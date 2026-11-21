@@ -11,6 +11,7 @@ import PlantSearch from "./PlantSearch.jsx";
 const mainNavLinks = [
   { to: "/", label: "Home" },
   { to: "/finder", label: "Plant Finder" },
+  { to: "/floraview", label: "FloraView" },
   { to: "/blog", label: "Blog" },
   { to: "/compare", label: "Compare", showCount: true },
   { to: "/saved-plants", label: "Saved Plants" },

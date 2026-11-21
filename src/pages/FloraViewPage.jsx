@@ -1,0 +1,214 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Camera, Check, Download, Image as ImageIcon, Layers, LockKeyhole, Plus, Sprout, Upload } from "lucide-react";
+import { useLanguage } from "../i18n/context.js";
+import { useCutouts } from "../floraview/cutouts.js";
+import { exportPhoto, exportSize, PhotoInputError, photoTypes, preparePhoto, sampleRoom } from "../floraview/photo.js";
+import PlantTools from "../floraview/PlantTools.jsx";
+import "../styles/floraview.css";
+
+const PlantCanvas = lazy(() => import("../floraview/PlantCanvas.jsx"));
+
+function PhotoPreview({ photo, label }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    canvas.width = photo.preview.width;
+    canvas.height = photo.preview.height;
+    canvas.getContext("2d").drawImage(photo.preview, 0, 0);
+  }, [photo]);
+  return <canvas className="fv-preview" ref={ref} role="img" aria-label={label} />;
+}
+
+export default function FloraViewPage() {
+  const { t } = useLanguage();
+  const [params] = useSearchParams();
+  const requested = params.get("plant");
+  const { assets, missing, ready } = useCutouts();
+  const [choice, setChoice] = useState(null);
+  const plant = assets.find(asset => asset.id === (choice || requested)) || assets[0];
+  const [photo, setPhoto] = useState(null);
+  const [pending, setPending] = useState(null);
+  const [items, setItems] = useState([]);
+  const [selected, setSelected] = useState(null);
+  const [error, setError] = useState("");
+  const [reading, setReading] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const upload = useRef(null), camera = useRef(null);
+  const revision = useRef(0), nextId = useRef(1), alive = useRef(true);
+  const index = items.findIndex(item => item.id === selected);
+  const item = items[index];
+  const editing = photo && !pending;
+  const output = photo && exportSize(photo);
+  const unavailable = ready && requested && !assets.some(asset => asset.id === requested);
+
+  useEffect(() => {
+    alive.current = true;
+    return () => { alive.current = false; };
+  }, []);
+
+  function addPlant() {
+    if (!plant) return;
+    const id = nextId.current++;
+    const offset = (items.length % 4) * 0.055;
+    const original = { x: 0.50 + offset, y: 0.64 - offset, size: 0.47, rotation: 0 };
+    setItems(list => [...list, { id, plantId: plant.id, original, ...original }]);
+    setSelected(id);
+  }
+
+  function applyPhoto(next) {
+    setPending(null);
+    setPhoto(next);
+    if (!photo) addPlant();
+  }
+
+  async function readPhoto(source, sample = false) {
+    if (!source || exporting) return;
+    const request = ++revision.current;
+    setReading(true);
+    setError("");
+    try {
+      const next = await preparePhoto(source);
+      if (!alive.current || request !== revision.current) return;
+      if (sample) applyPhoto(next);
+      else setPending(next);
+    } catch (err) {
+      if (alive.current && request === revision.current) {
+        setError(err instanceof PhotoInputError
+          ? err.message : "This photo could not be opened. Try another image.");
+      }
+    } finally {
+      if (alive.current && request === revision.current) setReading(false);
+    }
+  }
+
+  function fromInput(event) {
+    const file = event.target.files[0];
+    event.target.value = "";
+    readPhoto(file);
+  }
+
+  function change(id, values) {
+    setItems(list => list.map(entry => entry.id === id ? { ...entry, ...values } : entry));
+  }
+
+  function remove() {
+    setItems(list => list.filter(entry => entry.id !== selected));
+    setSelected(null);
+  }
+
+  function reorder(step) {
+    setItems(list => {
+      const position = list.findIndex(entry => entry.id === selected);
+      const destination = position + step;
+      if (position < 0 || destination < 0 || destination >= list.length) return list;
+      const next = [...list];
+      [next[position], next[destination]] = [next[destination], next[position]];
+      return next;
+    });
+  }
+
+  async function download() {
+    setExporting(true);
+    setError("");
+    try {
+      const blob = await exportPhoto(photo, items, assets);
+      if (!alive.current) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "floraview.png";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    } catch {
+      if (alive.current) setError("The PNG could not be created. Try a smaller photo.");
+    } finally {
+      if (alive.current) setExporting(false);
+    }
+  }
+
+  const photoButtons = <>
+    <button className={"button " + (editing ? "secondary" : "primary")} type="button" onClick={() => upload.current.click()} disabled={reading || exporting}>
+      <Upload size={17} aria-hidden="true" /> {t(photo ? "Replace photo" : "Upload photo")}
+    </button>
+    <button className="button secondary fv-camera" type="button" onClick={() => camera.current.click()} disabled={reading || exporting}>
+      <Camera size={17} aria-hidden="true" /> {t("Take photo")}
+    </button>
+  </>;
+
+  return <section className="container fv-page">
+    <header className="fv-heading">
+      <div><h1>Flora<em>View</em></h1><p>{t("Arrange plants in a photo of your home or garden.")}</p></div>
+      <button className="button primary fv-download" type="button" disabled={!editing || reading || exporting} onClick={download}>
+        <Download size={18} aria-hidden="true" /> {t(exporting ? "Preparing PNG…" : "Download PNG")}
+      </button>
+    </header>
+    <input type="file" ref={upload} accept={photoTypes} hidden onChange={fromInput} />
+    <input type="file" ref={camera} accept="image/*" capture="environment" hidden onChange={fromInput} />
+    {error && <p className="fv-alert" role="alert">{t(error)}</p>}
+    <div className="fv-layout">
+      <section className="fv-workspace" aria-labelledby="fv-space-title">
+        <div className="fv-panel-heading"><h2 id="fv-space-title"><ImageIcon />{t(pending ? "Photo preview" : "Your space")}</h2>
+          {editing && <div className="fv-inline-actions">{photoButtons}</div>}
+        </div>
+        <div className={"fv-frame" + (dragging ? " is-dragging" : "")}
+          onDragOver={e => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false); }}
+          onDrop={e => { e.preventDefault(); setDragging(false); readPhoto(e.dataTransfer.files[0]); }}>
+          {pending ? <PhotoPreview photo={pending} label={t("Your chosen photograph")} /> : editing ?
+            <Suspense fallback={<p className="fv-loading">{t("Opening canvas…")}</p>}>
+              <PlantCanvas photo={photo} assets={assets} items={items} selected={selected} onSelect={setSelected}
+                onChange={change} onRemove={remove} />
+            </Suspense> :
+            <div className="fv-start">
+              <div className="fv-start-copy"><h3>{t("Start with a photo")}</h3>
+                <p>{t("Choose a room or garden photo, then place your plant.")}</p>
+                <div className="fv-start-actions">{photoButtons}</div>
+                <button type="button" className="fv-sample" disabled={reading || !ready} onClick={() => readPhoto(sampleRoom, true)}>{t("Try the sample room")}</button>
+              </div>
+            </div>}
+          {(reading || dragging) && <div className="fv-overlay" role="status">{t(dragging ? "Drop your photo here" : "Opening photo…")}</div>}
+        </div>
+        {pending ? <div className="fv-confirm">
+          <p>{pending.width} × {pending.height} px</p>
+          <button className="button secondary" type="button" disabled={reading} onClick={() => setPending(null)}>{t("Cancel")}</button>
+          <button className="button primary" type="button" disabled={reading || !ready} onClick={() => applyPhoto(pending)}>{t("Use photo")}</button>
+        </div> : editing ? <>
+          <PlantTools item={item} index={index} total={items.length} change={values => change(selected, values)} reorder={reorder} remove={remove} />
+          <p className="fv-hint">{t("Drag a plant to move it. Use the corner handles to resize and the round handle above to rotate.")}</p>
+        </> : <div className="fv-file-note"><Upload size={15} />{t("Drop a JPG, PNG or WebP here")}<span>{t("Up to 35 MB")}</span></div>}
+        <div className="fv-caption"><span><LockKeyhole size={14} />{t("Your photos stay on this device.")}</span>
+          {editing && <span>PNG · {output.width} × {output.height}</span>}
+        </div>
+      </section>
+      <aside className="fv-library" aria-labelledby="fv-library-title">
+        <div className="fv-panel-heading"><h2 id="fv-library-title"><Sprout />{t("Plant library")}</h2></div>
+        <div className="fv-library-body">
+          {assets.map(asset => <button className="fv-specimen" type="button" key={asset.id} aria-pressed={plant?.id === asset.id}
+            onClick={() => setChoice(asset.id)}>
+            <span className="fv-specimen-art"><img src={asset.url} alt="" />
+              {plant?.id === asset.id && <span className="fv-check"><Check size={14} /></span>}
+            </span>
+            <span className="fv-specimen-label"><strong>{t(asset.name)}</strong><small>{t(asset.category)}</small></span>
+          </button>)}
+          {!ready && <p role="status">{t("Loading plants…")}</p>}
+          {missing.map(asset => <p key={asset.id} role="status">{t("The cutout for {name} is unavailable.", { name: t(asset.name) })}</p>)}
+          {unavailable && !missing.some(asset => asset.id === requested) && <p role="status">{t("This plant has no FloraView cutout yet.")}</p>}
+          <button className="button secondary fv-add" type="button" disabled={!editing || !plant || reading} onClick={addPlant}>
+            <Plus size={17} />{t("Add to photo")}
+          </button>
+        </div>
+        {editing && <div className="fv-scene">
+          <h3><Layers size={16} />{t("In your photo")} <span>{items.length}</span></h3>
+          {items.length ? <ul>{[...items].reverse().map(entry => <li key={entry.id}>
+            <button type="button" aria-pressed={selected === entry.id} onClick={() => setSelected(selected === entry.id ? null : entry.id)}>
+              <span>{t(assets.find(asset => asset.id === entry.plantId).name)} · {entry.id}</span>{selected === entry.id && <Check size={16} />}
+            </button></li>)}</ul> : <p>{t("Add a plant from the library.")}</p>}
+        </div>}
+      </aside>
+    </div>
+  </section>;
+}

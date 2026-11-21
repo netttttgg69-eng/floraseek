@@ -9,6 +9,8 @@ import PlantImage from "../components/PlantImage.jsx";
 import SavePlantButton from "../components/SavePlantButton.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
 import { formatList, getPlantBySlug, getRelatedPlants, labelFor } from "../data/plants.js";
+import VisualisePlantButton from "../components/VisualisePlantButton.jsx";
+import { cutouts } from "../floraview/cutouts.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function PlantPage() {
@@ -50,6 +52,7 @@ export default function PlantPage() {
             <div className="profile-actions">
               <SavePlantButton plant={plant} className="profile-save-button" />
               <ComparePlantButton plant={plant} className="profile-compare-button" />
+              {cutouts.some(asset => asset.id === plant.id) && <VisualisePlantButton plant={plant} />}
             </div>
           </div>
           <div className="plant-hero-image-frame">

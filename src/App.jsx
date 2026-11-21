@@ -12,6 +12,7 @@ import CategoryPage from "./pages/CategoryPage.jsx";
 import ComparePage from "./pages/ComparePage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import FindMyPlantPage from "./pages/FindMyPlantPage.jsx";
+import FloraViewPage from "./pages/FloraViewPage.jsx";
 import PlantPage from "./pages/PlantPage.jsx";
 import SavedPlantsPage from "./pages/SavedPlantsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
@@ -25,6 +26,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="finder" element={<FinderPage />} />
+          <Route path="floraview" element={<FloraViewPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="find-my-plant" element={<FindMyPlantPage />} />
           <Route path="saved-plants" element={<SavedPlantsPage />} />
