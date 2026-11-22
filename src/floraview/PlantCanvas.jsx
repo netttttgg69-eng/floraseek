@@ -5,11 +5,25 @@ import "konva/lib/shapes/Transformer";
 import { plantBounds } from "./photo.js";
 import { useLanguage } from "../i18n/context.js";
 
+function SelectionControls({ selected, width, height }) {
+  const transformer = useRef(null);
+  useLayoutEffect(() => {
+    const controls = transformer.current;
+    const node = selected && controls.getLayer().findOne("#instance-" + selected);
+    controls.nodes(node ? [node] : []);
+  }, [selected]);
+  return <Transformer ref={transformer} enabledAnchors={["top-left", "top-right", "bottom-left", "bottom-right"]}
+    keepRatio flipEnabled={false} ignoreStroke rotateAnchorOffset={26} anchorSize={12} anchorCornerRadius={6}
+    anchorFill="#f3f8ed" anchorStroke="#35604a" borderStroke="#35604a" borderDash={[5, 3]}
+    boundBoxFunc={(oldBox, box) => {
+      const size = Math.max(Math.abs(box.width), Math.abs(box.height)) / Math.min(width, height);
+      return size < 0.08 || size > 2 ? oldBox : box;
+    }} />;
+}
+
 export default function PlantCanvas({ photo, assets, items, selected, onSelect, onChange, onRemove }) {
   const { t } = useLanguage();
   const host = useRef(null);
-  const stage = useRef(null);
-  const transformer = useRef(null);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([{ contentRect }]) => {
@@ -20,10 +34,6 @@ export default function PlantCanvas({ photo, assets, items, selected, onSelect, 
   }, []);
   const scale = Math.min(viewport.width / photo.width, viewport.height / photo.height);
   const width = photo.width * scale, height = photo.height * scale;
-  useLayoutEffect(() => {
-    const node = selected && stage.current?.findOne("#instance-" + selected);
-    transformer.current?.nodes(node ? [node] : []);
-  }, [selected, width, height]);
 
   function keyboard(event) {
     const item = items.find(entry => entry.id === selected);
@@ -42,7 +52,7 @@ export default function PlantCanvas({ photo, assets, items, selected, onSelect, 
   return (
     <div className="fv-canvas" ref={host} tabIndex={0} role="group" aria-label={t("Photo canvas. Use arrow keys to move the selected plant.")} onKeyDown={keyboard}
       onPointerDown={() => host.current.focus({ preventScroll: true })}>
-      {width > 0 && <Stage ref={stage} width={width} height={height}
+      {width > 0 && <Stage width={width} height={height}
         onPointerDown={event => { if (event.target === event.target.getStage()) onSelect(null); }}>
         <Layer listening={false}>
           <CanvasImage image={photo.preview} width={width} height={height} />
@@ -62,13 +72,7 @@ export default function PlantCanvas({ photo, assets, items, selected, onSelect, 
                 onChange(item.id, { x: target.x() / width, y: target.y() / height, size, rotation: target.rotation() });
               }} />;
           })}
-          <Transformer ref={transformer} enabledAnchors={["top-left", "top-right", "bottom-left", "bottom-right"]}
-            keepRatio flipEnabled={false} ignoreStroke rotateAnchorOffset={26} anchorSize={12} anchorCornerRadius={6}
-            anchorFill="#f3f8ed" anchorStroke="#35604a" borderStroke="#35604a" borderDash={[5, 3]}
-            boundBoxFunc={(oldBox, box) => {
-              const size = Math.max(Math.abs(box.width), Math.abs(box.height)) / Math.min(width, height);
-              return size < 0.08 || size > 2 ? oldBox : box;
-            }} />
+          <SelectionControls selected={selected} width={width} height={height} />
         </Layer>
       </Stage>}
     </div>

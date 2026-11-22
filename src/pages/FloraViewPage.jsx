@@ -26,7 +26,6 @@ export default function FloraViewPage() {
   const requested = params.get("plant");
   const { assets, missing, ready } = useCutouts();
   const [choice, setChoice] = useState(null);
-  const plant = assets.find(asset => asset.id === (choice || requested)) || assets[0];
   const [photo, setPhoto] = useState(null);
   const [pending, setPending] = useState(null);
   const [items, setItems] = useState([]);
@@ -35,11 +34,15 @@ export default function FloraViewPage() {
   const [reading, setReading] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [notice, setNotice] = useState(null);
+  const queuedPlant = useRef(null);
   const upload = useRef(null), camera = useRef(null);
   const revision = useRef(0), nextId = useRef(1), alive = useRef(true);
   const index = items.findIndex(item => item.id === selected);
   const item = items[index];
   const editing = photo && !pending;
+  const activePlantId = (editing && item?.plantId) || choice || requested;
+  const plant = assets.find(asset => asset.id === activePlantId) || assets[0];
   const output = photo && exportSize(photo);
   const unavailable = ready && requested && !assets.some(asset => asset.id === requested);
 
@@ -48,19 +51,42 @@ export default function FloraViewPage() {
     return () => { alive.current = false; };
   }, []);
 
-  function addPlant() {
-    if (!plant) return;
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(null), 2500);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  function addPlant(asset) {
     const id = nextId.current++;
-    const offset = (items.length % 4) * 0.055;
-    const original = { x: 0.50 + offset, y: 0.64 - offset, size: 0.47, rotation: 0 };
-    setItems(list => [...list, { id, plantId: plant.id, original, ...original }]);
+    const original = { x: 0.5, y: 0.5, size: 0.47, rotation: 0 };
+    setItems(list => [...list, { id, plantId: asset.id, original, ...original }]);
+    setChoice(asset.id);
+    setSelected(id);
+    setNotice({ id, name: asset.name });
+  }
+
+  function choosePlant(asset) {
+    if (editing) {
+      addPlant(asset);
+    } else {
+      queuedPlant.current = asset;
+      setChoice(asset.id);
+    }
+  }
+
+  function selectInstance(id) {
+    const entry = items.find(instance => instance.id === id);
+    if (entry) setChoice(entry.plantId);
     setSelected(id);
   }
 
   function applyPhoto(next) {
     setPending(null);
     setPhoto(next);
-    if (!photo) addPlant();
+    const firstPlant = queuedPlant.current || (!photo && plant);
+    queuedPlant.current = null;
+    if (firstPlant) addPlant(firstPlant);
   }
 
   async function readPhoto(source, sample = false) {
@@ -160,7 +186,7 @@ export default function FloraViewPage() {
           onDrop={e => { e.preventDefault(); setDragging(false); readPhoto(e.dataTransfer.files[0]); }}>
           {pending ? <PhotoPreview photo={pending} label={t("Your chosen photograph")} /> : editing ?
             <Suspense fallback={<p className="fv-loading">{t("Opening canvas…")}</p>}>
-              <PlantCanvas photo={photo} assets={assets} items={items} selected={selected} onSelect={setSelected}
+              <PlantCanvas photo={photo} assets={assets} items={items} selected={selected} onSelect={selectInstance}
                 onChange={change} onRemove={remove} />
             </Suspense> :
             <div className="fv-start">
@@ -174,7 +200,13 @@ export default function FloraViewPage() {
         </div>
         {pending ? <div className="fv-confirm">
           <p>{pending.width} × {pending.height} px</p>
-          <button className="button secondary" type="button" disabled={reading} onClick={() => setPending(null)}>{t("Cancel")}</button>
+          <button className="button secondary" type="button" disabled={reading} onClick={() => {
+            if (photo) {
+              queuedPlant.current = null;
+              if (item) setChoice(item.plantId);
+            }
+            setPending(null);
+          }}>{t("Cancel")}</button>
           <button className="button primary" type="button" disabled={reading || !ready} onClick={() => applyPhoto(pending)}>{t("Use photo")}</button>
         </div> : editing ? <>
           <PlantTools item={item} index={index} total={items.length} change={values => change(selected, values)} reorder={reorder} remove={remove} />
@@ -188,7 +220,7 @@ export default function FloraViewPage() {
         <div className="fv-panel-heading"><h2 id="fv-library-title"><Sprout />{t("Plant library")}</h2></div>
         <div className="fv-library-body">
           {assets.map(asset => <button className="fv-specimen" type="button" key={asset.id} aria-pressed={plant?.id === asset.id}
-            onClick={() => setChoice(asset.id)}>
+            onClick={() => choosePlant(asset)}>
             <span className="fv-specimen-art"><img src={asset.url} alt="" />
               {plant?.id === asset.id && <span className="fv-check"><Check size={14} /></span>}
             </span>
@@ -197,18 +229,21 @@ export default function FloraViewPage() {
           {!ready && <p role="status">{t("Loading plants…")}</p>}
           {missing.map(asset => <p key={asset.id} role="status">{t("The cutout for {name} is unavailable.", { name: t(asset.name) })}</p>)}
           {unavailable && !missing.some(asset => asset.id === requested) && <p role="status">{t("This plant has no FloraView cutout yet.")}</p>}
-          <button className="button secondary fv-add" type="button" disabled={!editing || !plant || reading} onClick={addPlant}>
+          <button className="button secondary fv-add" type="button" disabled={!editing || !plant || reading} onClick={() => addPlant(plant)}>
             <Plus size={17} />{t("Add to photo")}
           </button>
         </div>
         {editing && <div className="fv-scene">
           <h3><Layers size={16} />{t("In your photo")} <span>{items.length}</span></h3>
           {items.length ? <ul>{[...items].reverse().map(entry => <li key={entry.id}>
-            <button type="button" aria-pressed={selected === entry.id} onClick={() => setSelected(selected === entry.id ? null : entry.id)}>
+            <button type="button" aria-pressed={selected === entry.id} onClick={() => selectInstance(selected === entry.id ? null : entry.id)}>
               <span>{t(assets.find(asset => asset.id === entry.plantId).name)} · {entry.id}</span>{selected === entry.id && <Check size={16} />}
             </button></li>)}</ul> : <p>{t("Add a plant from the library.")}</p>}
         </div>}
       </aside>
+    </div>
+    <div role="status" aria-atomic="true" className="fv-notice">
+      {notice && <span key={notice.id}><Check size={16} aria-hidden="true" />{t("{name} added to your photo.", { name: t(notice.name) })}</span>}
     </div>
   </section>;
 }

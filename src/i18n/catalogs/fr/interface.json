@@ -388,6 +388,7 @@
   "The cutout for {name} is unavailable.": "L’image détourée de {name} est indisponible.",
   "This plant has no FloraView cutout yet.": "Cette plante n’a pas encore d’image détourée pour FloraView.",
   "Add to photo": "Ajouter à la photo",
+  "{name} added to your photo.": "{name} ajouté à votre photo.",
   "In your photo": "Sur votre photo",
   "Add a plant from the library.": "Ajoutez une plante de la bibliothèque."
 }

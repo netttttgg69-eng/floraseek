@@ -36,6 +36,8 @@
 .fv-specimen-label strong { font: 400 clamp(1.25rem, 1.6vw, 1.6rem)/1.2 var(--serif); }
 .fv-specimen-label small { color: var(--muted); font-size: .84rem; }
 .fv-page .fv-add { width: 100%; }
+.fv-notice { position: fixed; z-index: 20; bottom: max(1rem, env(safe-area-inset-bottom)); inset-inline: 1rem; display: flex; justify-content: center; pointer-events: none; }
+.fv-notice span { display: flex; align-items: center; gap: .5rem; padding: .65rem 1rem; border-radius: 4px; background: #254d36; color: white; font-size: .9rem; }
 .fv-scene { padding: .95rem; border-top: 1px solid var(--line); }
 .fv-scene h3 span { margin-left: auto; color: var(--muted); font-size: .85rem; }
 .fv-scene ul { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; gap: .3rem; max-height: 15rem; overflow: auto; }
