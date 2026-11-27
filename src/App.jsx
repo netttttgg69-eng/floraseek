@@ -7,7 +7,7 @@ import AiPolicyPage from "./pages/AiPolicyPage.jsx";
 import BlogArticlePage from "./pages/BlogArticlePage.jsx";
 import BlogPage from "./pages/BlogPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import FinderPage from "./pages/FinderPage.jsx";
+import { lazy, Suspense } from "react";
 import CategoryPage from "./pages/CategoryPage.jsx";
 import ComparePage from "./pages/ComparePage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
@@ -17,7 +17,9 @@ import PlantPage from "./pages/PlantPage.jsx";
 import SavedPlantsPage from "./pages/SavedPlantsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
-export default function App() {
+const ClientFinder = lazy(() => import("./pages/FinderPage.jsx"));
+
+export default function App({ Finder = ClientFinder }) {
   return (
     <>
       <ScrollToTop />
@@ -25,7 +27,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
-          <Route path="finder" element={<FinderPage />} />
+          <Route path="finder" element={<Suspense fallback={null}><Finder /></Suspense>} />
           <Route path="floraview" element={<FloraViewPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="find-my-plant" element={<FindMyPlantPage />} />

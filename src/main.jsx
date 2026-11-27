@@ -8,6 +8,7 @@ import { LanguageContext } from "./i18n/context.js";
 import { initialLanguage, localizedPath, preferenceKey, splitLanguage } from "./i18n/languages.js";
 import { loadLanguage } from "./i18n/resources.js";
 import "./styles/index.css";
+import "./styles/finder.css";
 
 const history = createBrowserHistory({ v5Compat: true });
 let preference;

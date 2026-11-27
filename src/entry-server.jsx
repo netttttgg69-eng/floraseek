@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server.mjs";
 import App from "./App.jsx";
+import FinderPage from "./pages/FinderPage.jsx";
 import { LanguageContext } from "./i18n/context.js";
 import { languages, localizedPath } from "./i18n/languages.js";
 import { loadLanguage } from "./i18n/resources.js";
@@ -17,7 +18,7 @@ export async function renderPage(path, locale) {
   const body = renderToString(
     <LanguageContext.Provider value={{ locale, t }}>
       <StaticRouter location={location} basename={localizedPath(locale, "") || "/"}>
-        <App />
+        <App Finder={FinderPage} />
       </StaticRouter>
     </LanguageContext.Provider>
   );
