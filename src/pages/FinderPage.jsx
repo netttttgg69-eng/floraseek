@@ -1,11 +1,11 @@
-import { useCallback, useMemo, useState } from "react";
-import { BookOpen, MapPin, Search, SlidersHorizontal, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { BookOpen, MapPin, Search, X } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import ClimateFinder from "../components/ClimateFinder.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import RandomPlantButton from "../components/RandomPlantButton.jsx";
 import { buildSearchIndex, clearSelections, discover, facets, readSelections, toggleSelection } from "../data/discovery.js";
-import FilterPanel, { FilterDrawer } from "../finder/FilterPanel.jsx";
+import FilterPanel from "../finder/FilterPanel.jsx";
 import DiscoveryResult from "../finder/DiscoveryResult.jsx";
 import { useLanguage } from "../i18n/context.js";
 
@@ -27,9 +27,6 @@ export default function FinderPage() {
   const { t } = useLanguage();
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
-  const [sidebar, setSidebar] = useState(true);
-  const [drawer, setDrawer] = useState(false);
-  const closeDrawer = useCallback(() => setDrawer(false), []);
   const query = params.get("q") || "";
   const selections = useMemo(() => readSelections(params), [params]);
   const searchIndex = useMemo(() => buildSearchIndex(t), [t]);
@@ -84,22 +81,14 @@ export default function FinderPage() {
         </Link>
       </div>
     </header>
-    <div className={`container discovery-layout ${sidebar ? "" : "is-wide"}`}>
-      {sidebar && <aside aria-label={t("Plant filters")} className="discovery-sidebar" id="discovery-sidebar">
-        <FilterPanel {...panelProps} close={() => setSidebar(false)} />
-      </aside>}
+    <div className="container discovery-layout">
+      <FilterPanel {...panelProps} />
       <section className="discovery-results" aria-label={t("Plant Finder")}>
-        <div className="discovery-search-row">
-          {!sidebar && <button className="button secondary discovery-open-desktop" type="button" aria-expanded={false}
-            onClick={() => setSidebar(true)}><SlidersHorizontal size={17} />{t("Filters")}</button>}
-          <button className="button secondary discovery-open-mobile" type="button" aria-haspopup="dialog"
-            onClick={() => setDrawer(true)}><SlidersHorizontal size={17} />{t("Filters")}{chips.length > 0 && <small>{chips.length}</small>}</button>
-          <label className="discovery-search">
-            <span className="sr-only">{t("Search plants")}</span><Search size={19} aria-hidden="true" />
-            <input type="search" value={query} placeholder={t("Search by plant name or trait")}
-              onChange={e => setParam("q", e.target.value, true)} />
-          </label>
-        </div>
+        <label className="discovery-search">
+          <span className="sr-only">{t("Search plants")}</span><Search size={19} aria-hidden="true" />
+          <input type="search" value={query} placeholder={t("Search by plant name or trait")}
+            onChange={e => setParam("q", e.target.value, true)} />
+        </label>
         {chips.length > 0 && <div className="discovery-chips" role="group" aria-label={t("Active filters")}>
           {chips.map(chip => <button key={chip.id} onClick={chip.remove} type="button"
             aria-label={t("Remove {label} filter, {value}", chip)}><span>{chip.label} · <strong>{chip.value}</strong></span><X size={14} /></button>)}
@@ -116,6 +105,5 @@ export default function FinderPage() {
           <EmptyState message="Remove a filter or broaden your search to find more profiles." onReset={clearAll} />}
       </section>
     </div>
-    {drawer && <FilterDrawer {...panelProps} close={closeDrawer} count={results.length} clearAll={chips.length ? clearAll : undefined} />}
   </div>;
 }

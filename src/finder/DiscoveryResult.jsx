@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpen, ChevronDown } from "lucide-react";
+import { BookOpen, ChevronDown, Sun } from "lucide-react";
 import { Link } from "react-router-dom";
 import ComparePlantButton from "../components/ComparePlantButton.jsx";
 import PlantImage from "../components/PlantImage.jsx";
@@ -12,8 +12,49 @@ function traitText(profile, key, t, locale, selection) {
   const value = profile.traits[key];
   if (!value) return t("Unknown");
   if (facet.unit) return formatInterval(value, facet.unit, locale);
-  const options = selection ? profile.index[key].filter(v => selection.values.includes(v)) : profile.index[key];
-  return options.map(v => t(facet.labels[v])).join(", ");
+  if (!selection) return value.map(v => t(facet.labels[v] ?? v)).join(", ");
+  return profile.index[key].filter(v => selection.values.includes(v)).map(v => t(facet.labels[v])).join(", ");
+}
+
+const settings = {
+  "Bathroom": "bathrooms",
+  "Coastal garden": "coastal gardens",
+  "Garden border": "garden borders",
+  "Greenhouse": "greenhouses",
+  "Hanging basket": "hanging baskets",
+  "Kitchen garden": "kitchen gardens",
+  "Lawn": "lawns",
+  "Meadow": "meadows",
+  "Mounted display": "mounted displays",
+  "Path edge": "path edges",
+  "Patio": "patios",
+  "Pond": "ponds",
+  "Pond edge": "pond edges",
+  "Rock garden": "rock gardens",
+  "Rock wall": "rock walls",
+  "Slope": "slopes",
+  "Specialist collection": "specialist collections",
+  "Stream bank": "stream banks",
+  "Terrarium": "terrariums",
+  "Window box": "window boxes",
+  "Windowsill": "windowsills",
+  "Woodland garden": "woodland gardens",
+};
+
+function suitability(profile, selections, t, locale) {
+  if (!profile.traits.sunlight) return t(profile.plant.shortDescription);
+  const preferredOption = key => profile.index[key].find(option => selections[key]?.values.includes(option)) ?? profile.index[key][0];
+  const light = t(facets.sunlight.labels[preferredOption("sunlight")]).toLocaleLowerCase(locale);
+  const selectedSites = selections.location?.values || [];
+  const sites = profile.index.location
+    .filter(site => !selectedSites.length || selectedSites.includes(site))
+    .map(site => settings[facets.location.labels[site]])
+    .filter(Boolean).slice(0, 2).map(site => t(site));
+  const sentence = sites.length ? t("Suited to {settings} with {light}.", {
+    settings: new Intl.ListFormat(locale, { type: "disjunction" }).format(sites), light,
+  }) : t("Suited to {light}.", { light });
+  const water = preferredOption("water");
+  return water && water !== UNKNOWN ? sentence + " " + t(facets.water.labels[water]) + "." : sentence;
 }
 
 function Source({ record }) {
@@ -51,9 +92,9 @@ export default function DiscoveryResult({ profile, selections }) {
   const { plant } = profile;
   const activeKeys = Object.keys(selections).filter(key => !["category", "difficulty", "climate"].includes(key));
   activeKeys.push(...Object.keys(selections).filter(key => !activeKeys.includes(key)));
-  const summaryKeys = [...new Set([...activeKeys, "sunlight", "water", "difficulty", "climate"])]
+  const summaryKeys = [...new Set([...activeKeys, "difficulty", "climate"])]
     .filter(key => key !== "category" && (profile.traits[key] || selections[key]?.values.includes(UNKNOWN))).slice(0, 2);
-  return <article className="discovery-result">
+  return <article className="discovery-result" data-plant={plant.id}>
     <div className="discovery-photo">
       <Link to={`/plants/${plant.slug}`} aria-label={t("Open {name}", { name: t(plant.name) })}>
         <PlantImage plant={plant} src={plant.thumbnail} />
@@ -65,6 +106,7 @@ export default function DiscoveryResult({ profile, selections }) {
       <h3><Link to={`/plants/${plant.slug}`}>{t(plant.name)}</Link></h3>
       {profile.taxon && <i className="discovery-taxon">{profile.taxon}</i>}
     </div>
+    <p className="discovery-suitability"><Sun aria-hidden="true" /><span>{suitability(profile, selections, t, locale)}</span></p>
     <dl className="discovery-summary">
       {summaryKeys.map(key => <div key={key}><dt>{t(facets[key].label)}</dt>
         <dd>{traitText(profile, key, t, locale, selections[key])}

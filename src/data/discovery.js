@@ -57,6 +57,10 @@ export const facets = Object.fromEntries(Object.entries(names).map(([key, label]
   const known = profiles.flatMap(({ traits }) => traits[key] || []);
   const options = filterOptions[key]?.filter(option => option.value !== "all") ||
     (unit ? [] : [...new Set(known)].sort().map(value => ({ value: optionKey(value), label: value })));
+  if (key === "placement") options.push(
+    { value: "balcony", label: "Balcony (outdoor containers)" },
+    { value: "garden", label: "Garden (documented garden sites)" },
+  );
   if (profiles.some(({ plant, traits }) => plant.type !== "technique" && !traits[key])) options.push({ value: UNKNOWN, label: "Unknown" });
   return [key, { key, label, unit, options, labels: Object.fromEntries(options.map(o => [o.value, o.label])) }];
 }));
@@ -70,6 +74,10 @@ function valuesFor(profile, key) {
 // Pre-index the categorical values once. Numeric intervals retain their original units.
 for (const profile of profiles) {
   profile.index = Object.fromEntries(Object.keys(names).filter(key => !units[key]).map(key => [key, valuesFor(profile, key)]));
+  // Space shortcuts combine existing evidence without changing the botanical record.
+  const { placement, container, location } = profile.index;
+  if (placement.includes("outdoors") && container.includes("suitable-for-containers")) placement.push("balcony");
+  if (location.some(site => site.split("-").includes("garden"))) placement.push("garden");
 }
 
 function bound(params, name, unit) {

@@ -55,6 +55,16 @@ test("unknown safety never qualifies as non-toxic and techniques have no botanic
   assert.equal(find("category=Techniques&catSafety=unknown").results.length, 0);
 });
 
+test("balcony and garden share the placement filter and use documented growing settings", () => {
+  const balcony = profiles.filter(({ traits }) =>
+    traits.placement?.includes("Outdoors") && traits.container?.includes("Suitable for containers"));
+  const garden = profiles.filter(({ traits }) => traits.location?.some(site => /\bgarden\b/i.test(site)));
+  assert.deepEqual(ids(find("placement=balcony")), balcony.map(p => p.plant.id));
+  assert.deepEqual(ids(find("placement=garden")), garden.map(p => p.plant.id));
+  assert.deepEqual(new Set(ids(find("placement=balcony&placement=garden"))),
+    new Set([...balcony, ...garden].map(p => p.plant.id)));
+});
+
 test("space limits use mature maxima and the plant must accommodate the requested temperature range", () => {
   assert.ok(ids(find("heightMax=61")).includes("aloe-vera"));
   assert.ok(!ids(find("heightMax=60")).includes("aloe-vera"));
