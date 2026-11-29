@@ -5,7 +5,6 @@ import { useLanguage } from "../i18n/context.js";
 import { useCutouts } from "../floraview/cutouts.js";
 import { exportPhoto, exportSize, PhotoInputError, photoTypes, preparePhoto, sampleRoom } from "../floraview/photo.js";
 import PlantTools from "../floraview/PlantTools.jsx";
-import "../styles/floraview.css";
 
 const PlantCanvas = lazy(() => import("../floraview/PlantCanvas.jsx"));
 

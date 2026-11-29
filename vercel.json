@@ -1,6 +1,7 @@
 {
-  "rewrites": [
-    { "source": "/fr/:path*", "destination": "/fr/404/index.html" },
-    { "source": "/(.*)", "destination": "/404/index.html" }
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/fr(?:/.*)?", "dest": "/fr/404/index.html", "status": 404 },
+    { "src": "/.*", "dest": "/404/index.html", "status": 404 }
   ]
 }

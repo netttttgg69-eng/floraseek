@@ -39,20 +39,19 @@ function loadCutout(plant) {
   return cache.get(plant.id);
 }
 
-export function useCutouts(id) {
+export function useCutouts() {
   const [result, setResult] = useState({ assets: [], missing: [], ready: false });
   useEffect(() => {
     let current = true;
-    const candidates = id ? cutouts.filter(plant => plant.id === id) : cutouts;
-    Promise.allSettled(candidates.map(loadCutout)).then(results => {
+    Promise.allSettled(cutouts.map(loadCutout)).then(results => {
       if (!current) return;
       setResult({
         assets: results.flatMap(r => r.status === "fulfilled" ? [r.value] : []),
-        missing: candidates.filter((_, i) => results[i].status === "rejected"),
+        missing: cutouts.filter((_, i) => results[i].status === "rejected"),
         ready: true,
       });
     });
     return () => { current = false; };
-  }, [id]);
+  }, []);
   return result;
 }

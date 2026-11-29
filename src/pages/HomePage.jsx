@@ -1,11 +1,12 @@
 import { useLanguage } from "../i18n/context.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { beginnerGuide, choosingGuide } from "../data/recommendations.js";
 import ClimateFinder from "../components/ClimateFinder.jsx";
 import ExplorePlants from "../components/ExplorePlants.jsx";
 import PlantOfWeek from "../components/PlantOfWeek.jsx";
 
-const words = ["Houseplant", "Flower", "Succulent", "Tree", "Herb", "Fern", "Cactus", "Shrub", "Plant"];
+const words = ["Plant", "Houseplant", "Flower", "Succulent", "Tree", "Herb", "Fern", "Cactus", "Shrub"];
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
 function Headline({ playing }) {
@@ -20,7 +21,7 @@ function Headline({ playing }) {
 
   return (
     <h1 className="hero-title" aria-label={t("Find your perfect plant")}>
-      {t("Find your perfect")}
+      {t("Find your perfect")}{" "}
       <span className="hero-words" aria-hidden="true" key={step}>
         {step > 0 && <em className="word-out">{t(words[(step - 1) % words.length])}</em>}
         <em className={step ? "word-in" : ""}>{t(words[step % words.length])}</em>
@@ -67,6 +68,14 @@ export default function HomePage() {
       <section className="section container">
         <h2 className="section-title">{t("Plant of the Week")}</h2>
         <PlantOfWeek />
+      </section>
+      <section className="section container">
+        <h2>{t("What plant should I get?")}</h2>
+        <ul className="guide-links">
+          <li><Link to="/best-indoor-plants">{t("Best indoor plants for your space")}</Link></li>
+          <li><Link to={beginnerGuide}>{t("Plants for beginners")}</Link></li>
+          <li><Link to={choosingGuide}>{t("How to choose a plant")}</Link></li>
+        </ul>
       </section>
       <section className="section container climate-section">
         <ClimateFinder />

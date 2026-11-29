@@ -89,6 +89,12 @@ export default function BlogArticlePage() {
 
       <section className="section blog-return-section">
         <div className="container">
+          {post.relatedPlantSlugs?.length > 0 && (
+            <ul className="guide-links">
+              <li><Link to="/best-indoor-plants">{t("Best indoor plants for your space")}</Link></li>
+              <li><Link to="/find-my-plant">{t("Take the plant recommendation quiz")}</Link></li>
+            </ul>
+          )}
           <Link className="button secondary" to="/blog">
             <ArrowLeft size={18} aria-hidden="true" />
             {t("Return to Blog")}

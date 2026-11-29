@@ -1,6 +1,5 @@
 import { getPlantBySlug } from "../data/plants.js";
 
-const modules = import.meta.glob("./catalogs/*/*.json", { import: "default" });
 const cache = new Map();
 const identity = makeTranslator({});
 const profileLists = new Set(["/", "/finder", "/saved-plants", "/compare", "/flowers", "/plants", "/find-my-plant"]);
@@ -16,7 +15,7 @@ export async function loadLanguage(locale, pathname) {
   if (/^\/blog(?:\/|$)/.test(path)) sections.push("journal");
   const key = [locale, ...sections].join("/");
   if (!cache.has(key)) {
-    const pending = Promise.all(sections.map(section => modules[`./catalogs/${locale}/${section}.json`]?.()));
+    const pending = import("./catalogs.js").then(({ loadSections }) => loadSections(locale, sections));
     cache.set(key, pending.then(parts => makeTranslator(Object.assign({}, ...parts))).catch(error => {
       cache.delete(key);
       throw error;

@@ -437,3 +437,10 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 html:lang(fr) .hero-words { font-size: .76em; }
 html:not(:lang(en)) .hero-words { min-width: 0; max-width: 100%; }
 html:not(:lang(en)) .hero-title { overflow-wrap: anywhere; }
+
+.guide-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; padding: 0; margin: 1rem 0; }
+.guide-links a { display: inline-block; padding-block: .5rem; color: var(--theme-accent); text-decoration: underline; text-underline-offset: .22em; }
+@media (max-width: 38rem) {
+  .guide-links { align-items: flex-start; flex-direction: column; }
+  .plant-card-actions .compare-plant-button, .plant-card .plant-card-save, .header-icon-button { min-height: 2.75rem; min-width: 2.75rem; }
+}

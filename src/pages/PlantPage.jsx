@@ -1,5 +1,5 @@
 import { useLanguage } from "../i18n/context.js";
-import { ArrowLeft, Compass, Leaf, ShoppingBag, ThermometerSun } from "lucide-react";
+import { ArrowLeft, Compass, Leaf, ThermometerSun } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import Badge from "../components/Badge.jsx";
 import ComparePlantButton from "../components/ComparePlantButton.jsx";
@@ -11,6 +11,8 @@ import SectionHeader from "../components/SectionHeader.jsx";
 import { formatList, getPlantBySlug, getRelatedPlants, labelFor } from "../data/plants.js";
 import VisualisePlantButton from "../components/VisualisePlantButton.jsx";
 import { cutouts } from "../floraview/cutouts.js";
+import { getPublishedBlogPosts } from "../data/blogPosts.js";
+import { indoorPicks } from "../data/recommendations.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function PlantPage() {
@@ -26,7 +28,7 @@ export default function PlantPage() {
   const shopUrl = (plant.shopUrl || "").trim();
   const description = plant.shortDescription || plant.summary;
   const isTechniqueProfile = plant.category === "Techniques" || plant.type === "technique";
-  const shopCardLabel = isTechniqueProfile ? "Learn how to do this" : "Shop seeds here";
+  const relatedArticles = getPublishedBlogPosts().filter(post => post.relatedPlantSlugs?.includes(plant.slug));
 
   return (
     <>
@@ -91,32 +93,21 @@ export default function PlantPage() {
           </article>
 
           <article className="detail-card shop-card">
-            <div>
-              <p className="eyebrow">
-                <ShoppingBag size={16} aria-hidden="true" />
-                {isTechniqueProfile ? t("Technique") : t("Seeds")}
-              </p>
-              <h2>{isTechniqueProfile ? t("Technique guide") : t("Seed availability")}</h2>
-              {!shopUrl && !isTechniqueProfile && <p className="shop-note">{t("Coming soon")}</p>}
-            </div>
-            {isTechniqueProfile ? (
-              <a className="button primary shop-button" href="#growing-guide">
-                {t(shopCardLabel)}
-              </a>
-            ) : shopUrl ? (
-              <a
-                className="button primary shop-button"
-                href={shopUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t(shopCardLabel)}
-              </a>
-            ) : (
-              <button className="button primary shop-button" type="button" disabled>
-                {t(shopCardLabel)}
-              </button>
-            )}
+            <h2>{isTechniqueProfile ? t("Technique guide") : t("Is this plant right for me?")}</h2>
+            <ul className="guide-links">
+              {isTechniqueProfile ? (
+                <li><a href="#growing-guide">{t("Learn how to do this")}</a></li>
+              ) : (
+                <li><Link to={"/finder?" + new URLSearchParams({ category: plant.category, difficulty: plant.difficulty })}>{t("Find plants with similar care needs")}</Link></li>
+              )}
+              {indoorPicks.some(pick => pick.slug === plant.slug) && (
+                <li><Link to="/best-indoor-plants">{t("Best indoor plants for your space")}</Link></li>
+              )}
+              {relatedArticles.map(post => (
+                <li key={post.slug}><Link to={"/blog/" + post.slug}>{t(post.title)}</Link></li>
+              ))}
+            </ul>
+            {shopUrl && !isTechniqueProfile && <a className="text-link" href={shopUrl} target="_blank" rel="noopener noreferrer">{t("Shop seeds here")}</a>}
           </article>
         </div>
       </section>

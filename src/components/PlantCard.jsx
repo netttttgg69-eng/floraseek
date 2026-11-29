@@ -16,7 +16,7 @@ const compactCategoryLabels = {
   Techniques: "Technique",
 };
 
-export default function PlantCard({ plant, variant = "default" }) {
+export default function PlantCard({ plant, variant = "default", eyebrow, description }) {
   const { t } = useLanguage();
   const compact = variant === "finder";
   return (
@@ -25,7 +25,7 @@ export default function PlantCard({ plant, variant = "default" }) {
       <SavePlantButton plant={plant} className="plant-card-save" />
       <div className="plant-card-body">
         <div>
-          <p className="eyebrow">{t(labelFor("type", plant.type))}</p>
+          <p className="eyebrow">{t(eyebrow || labelFor("type", plant.type))}</p>
           <h3><Link className="plant-title-link" to={`/plants/${plant.slug}`}>{t(plant.name)}</Link></h3>
         </div>
         {compact ? (
@@ -37,7 +37,7 @@ export default function PlantCard({ plant, variant = "default" }) {
         ) : (
           <>
             <Badge category="category" value={plant.category} />
-            <p>{t(plant.shortDescription || plant.summary)}</p>
+            <p>{t(description || plant.shortDescription || plant.summary)}</p>
             <dl className="plant-facts">
               <div><dt>{t("Difficulty")}</dt><dd>{t(labelFor("difficulty", plant.difficulty))}</dd></div>
               <div><dt>{t("Climate")}</dt><dd>{formatList(plant.climates, "climate", t)}</dd></div>

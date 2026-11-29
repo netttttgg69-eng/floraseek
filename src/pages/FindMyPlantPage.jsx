@@ -44,11 +44,11 @@ export default function FindMyPlantPage() {
         <div className="page-heading">
           <p className="eyebrow">
             <Sparkles size={16} aria-hidden="true" />
-            {t("Find My Plant")}
+            {t("Plant recommendation quiz")}
           </p>
-          <h1>{t("Find a plant that fits you.")}</h1>
+          <h1>{t("What plant is right for me?")}</h1>
           <p>
-            {t("Answer a few questions about your space and preferences to find your closest matches.")}
+            {t("Choose your climate, the kinds of plants you like and how much care you want to give. The quiz suggests three matches and explains each choice.")}
           </p>
         </div>
 

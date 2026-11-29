@@ -306,6 +306,7 @@ export const blogPosts = [
   {
     title: "The Story Behind Floraseek",
     slug: "the-story-behind-floraseek",
+    indexable: false,
     description:
       "An editable founder-story draft with placeholders for the origins, build process, and future plans for Floraseek.",
     category: "Floraseek Updates",

@@ -72,11 +72,12 @@ export default function FinderPage() {
           <p>{t("Find plants that fit your light, space and care routine.")}</p>
           <div className="discovery-links">
             <Link to="/find-my-plant"><BookOpen size={16} />{t("Take the Plant Quiz")}</Link>
+            <Link to="/best-indoor-plants">{t("Best indoor plants")}</Link>
             <RandomPlantButton className="discovery-random" />
           </div>
         </div>
         <Link className="discovery-specimen" to="/plants/calathea" aria-label={t("Open {name}", { name: t("Calathea") })}>
-          <img src="/images/new-plants/calathea.webp" alt="" width="1200" height="900" />
+          <img src="/images/new-plants/calathea.webp" alt={t("Calathea leaves with dark green bands on a bright green background")} width="1200" height="900" />
           <span>{t("Calathea")}</span>
         </Link>
       </div>

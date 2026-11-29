@@ -3,12 +3,14 @@ import React, { startTransition, useSyncExternalStore } from "react";
 import ReactDOM from "react-dom/client";
 import { Router } from "react-router-dom";
 import { createBrowserHistory } from "@remix-run/router";
+import { loadToolPage } from "./toolRoutes.js";
 import App from "./App.jsx";
 import { LanguageContext } from "./i18n/context.js";
 import { initialLanguage, localizedPath, preferenceKey, splitLanguage } from "./i18n/languages.js";
 import { loadLanguage } from "./i18n/resources.js";
 import "./styles/index.css";
 import "./styles/finder.css";
+import "./styles/floraview.css";
 
 const history = createBrowserHistory({ v5Compat: true });
 let preference;
@@ -33,11 +35,11 @@ async function update() {
   const request = ++revision;
   const { action, location } = history;
   const { locale, path } = splitLanguage(location.pathname);
-  const t = await loadLanguage(locale, path);
+  const [t, ToolPage] = await Promise.all([loadLanguage(locale, path), loadToolPage(path)]);
   if (request !== revision) return;
   document.documentElement.lang = locale;
   applyPageMetadata(pageMetadata(path, locale, t));
-  snapshot = { action, location, language: { locale, t, switchLanguage } };
+  snapshot = { action, location, ToolPage, language: { locale, t, switchLanguage } };
   startTransition(() => subscribers.forEach(fn => fn()));
 }
 function subscribe(fn) {
@@ -45,11 +47,11 @@ function subscribe(fn) {
   return () => subscribers.delete(fn);
 }
 export default function Website() {
-  const { action, location, language } = useSyncExternalStore(subscribe, () => snapshot);
+  const { action, location, language, ToolPage } = useSyncExternalStore(subscribe, () => snapshot);
   return (
     <LanguageContext.Provider value={language}>
       <Router basename={localizedPath(language.locale, "") || "/"} location={location} navigator={history} navigationType={action}>
-        <App />
+        <App ToolPage={ToolPage} />
       </Router>
     </LanguageContext.Provider>
   );
