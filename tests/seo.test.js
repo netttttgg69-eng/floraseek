@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { createServer } from "vite";
 import { plants } from "../src/data/plants.js";
+import { getPublishedBlogPosts } from "../src/data/blogPosts.js";
+import { cleanDocumentPath } from "../src/i18n/languages.js";
+import { readFileSync } from "node:fs";
 
 let server, site;
 before(async () => {
@@ -21,6 +24,7 @@ test("indexable pages and canonical profile URLs render without a browser", asyn
       const { body, meta } = await site.renderPage(path, code);
       assert.equal(meta.canonical, site.origin + site.localizedPath(code, path));
       assert.equal(body.match(/<h1[ >]/g)?.length, 1, path);
+      assert.equal(meta.indexable, path !== "/saved-plants", path);
       if (!meta.indexable) continue;
       assert.ok(meta.schema && meta.alternates.length, path);
       assert.ok(!titles.has(meta.title) && !descriptions.has(meta.description), path);
@@ -28,17 +32,36 @@ test("indexable pages and canonical profile URLs render without a browser", asyn
       descriptions.add(meta.description);
     }
     for (const { slug } of plants) assert.ok(site.canonicalPaths.includes("/plants/" + slug));
+    for (const { slug } of getPublishedBlogPosts()) assert.ok(site.canonicalPaths.includes("/blog/" + slug));
   }
 });
 
-test("legacy, personal, draft and missing routes stay outside the indexable set", async () => {
+test("legacy, personal, administrative and missing routes stay outside the indexable set", async () => {
   const alias = await site.renderPage("/aloevera", "fr");
   assert.equal(alias.redirect, "/fr/plants/aloe-vera");
   assert.ok(!site.canonicalPaths.includes("/aloevera"));
-  for (const path of ["/saved-plants", "/blog/the-story-behind-floraseek", "/missing-page"]) {
+  for (const path of ["/saved-plants", "/admin", "/preview", "/private", "/blog/unpublished-post", "/missing-page"]) {
     const { meta } = await site.renderPage(path, "en");
     assert.equal(meta.indexable, false, path);
     assert.deepEqual(meta.alternates, [], path);
+  }
+});
+
+test("Vercel and the browser agree on the URL for every prerendered index document", () => {
+  const { routes } = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url)));
+  const filesystem = routes.findIndex(route => route.handle === "filesystem");
+  assert.ok(filesystem > 0);
+  const redirects = routes.slice(0, filesystem).filter(route => route.status === 308);
+  for (const { code } of site.languages) {
+    for (const path of [...site.canonicalPaths, ...site.legacyPaths]) {
+      const url = site.localizedPath(code, path);
+      const file = url.replace(/\/$/, "") + "/index.html";
+      const route = redirects.find(rule => new RegExp("^" + rule.src).test(file));
+      assert.ok(route, file);
+      assert.equal(file.replace(new RegExp("^" + route.src), route.headers.Location), url);
+      assert.equal(cleanDocumentPath(file), url);
+      assert.equal(cleanDocumentPath(url), url);
+    }
   }
 });
 

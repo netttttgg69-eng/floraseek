@@ -18,7 +18,7 @@ export function pageMetadata(pathname, locale, t) {
   const post = path.startsWith("/blog/") && getBlogPostBySlug(path.slice(6));
   const canonicalPath = plant ? "/plants/" + plant.slug : path;
   const known = Boolean(pages[path] || plant || post);
-  const indexable = known && path !== "/saved-plants" && post?.indexable !== false;
+  const indexable = known && path !== "/saved-plants";
   const [heading, summary] = post ? [post.title, post.description] : pages[path] || pages["404"];
   let title = t(heading);
   let description = t(summary);
@@ -48,7 +48,7 @@ export function pageMetadata(pathname, locale, t) {
       image: post.coverImage ? absolute(post.coverImage) : undefined, author: organization, publisher: organization };
   } else if (path === "/blog") {
     schema = { "@context": "https://schema.org", "@type": "Blog", inLanguage: locale, name: title,
-      description, url, blogPost: getPublishedBlogPosts().filter(entry => entry.indexable !== false).map(article) };
+      description, url, blogPost: getPublishedBlogPosts().map(article) };
   } else if (path === "/") {
     schema = { ...page, "@type": "WebSite", name: "Floraseek", url: absolute("/") };
   } else if (path === "/best-indoor-plants") {

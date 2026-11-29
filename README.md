@@ -20,7 +20,7 @@ npm run preview
 - Output directory: `dist`
 - Install command: `npm install`
 
-The Vite build prerenders English and French HTML. Page metadata in `src/i18n/pages.json`, published journal entries and the plant catalogue supply the routes. Each build writes `sitemap.xml` and `robots.txt` into `dist`. Finder filters share the Finder canonical URL. Browser-saved lists and journal entries marked `indexable: false` remain accessible and are excluded from the sitemap.
+The Vite build prerenders English and French HTML. Page metadata in `src/i18n/pages.json`, published journal entries and the plant catalogue supply the routes. Each build writes `sitemap.xml` and `robots.txt` into `dist`. Finder filters share the Finder canonical URL. Browser-saved lists are excluded from the sitemap.
 
 Vercel serves the generated pages and assets first. Unrecognised paths use the localised 404 page with a 404 status.
 
