@@ -65,14 +65,23 @@ test("Vercel and the browser agree on the URL for every prerendered index docume
   }
 });
 
-test("the indoor shortlist links to the same profiles it describes in structured data", async () => {
+test("recommendation guides link to the profiles and Finder presets they describe", async () => {
+  const guides = [
+    ["/best-indoor-plants", ["/finder?placement=indoors", "/compare", "/find-my-plant", "/floraview?plant=pothos"]],
+    ["/low-maintenance-plants", ["/finder?placement=indoors&water=allow-to-dry-between-waterings",
+      "/finder?placement=outdoors&water=little-once-established", "/compare"]],
+  ];
   for (const { code } of site.languages) {
-    const { body, meta } = await site.renderPage("/best-indoor-plants", code);
-    for (const item of meta.schema.mainEntity.itemListElement) {
-      assert.ok(body.includes('href="' + new URL(item.url).pathname + '"'), item.url);
-    }
-    for (const path of ["/finder?placement=indoors", "/compare", "/find-my-plant", "/floraview?plant=pothos"]) {
-      assert.ok(body.includes('href="' + site.localizedPath(code, path) + '"'), path);
+    for (const [guide, links] of guides) {
+      const { body, meta } = await site.renderPage(guide, code);
+      assert.equal(meta.schema["@type"], "CollectionPage");
+      for (const item of meta.schema.mainEntity.itemListElement) {
+        assert.ok(body.includes('href="' + new URL(item.url).pathname + '"'), item.url);
+      }
+      for (const path of links) {
+        const href = site.localizedPath(code, path).replaceAll("&", "&amp;");
+        assert.ok(body.includes('href="' + href + '"'), path);
+      }
     }
   }
 });

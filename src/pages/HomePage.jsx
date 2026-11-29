@@ -49,10 +49,10 @@ export default function HomePage() {
       <section className="home-hero container">
         <div className="hero-copy">
           <Headline playing={playing} />
-          <p>{t("Explore, compare and learn about plants for your home, garden and lifestyle.")}</p>
+          <p>{t("Take the plant quiz for a personal shortlist, or use the Plant Finder to match a plant to the light and space you have.")}</p>
           <div className="hero-actions">
-            <Link className="button primary" to="/find-my-plant">{t("Find My Plant")}</Link>
-            <Link className="button secondary" to="/finder">{t("Browse Plants")}</Link>
+            <Link className="button primary" to="/find-my-plant">{t("Take the plant quiz")}</Link>
+            <Link className="button secondary" to="/finder">{t("Open Plant Finder")}</Link>
           </div>
         </div>
         <div className="hero-emblem" aria-hidden="true">
@@ -71,10 +71,12 @@ export default function HomePage() {
       </section>
       <section className="section container">
         <h2>{t("What plant should I get?")}</h2>
+        <p>{t("Choose a spot first. A trailing pothos can grow down from a shelf, while a rubber plant needs room to grow upwards. Then consider how often you want to check the soil.")}</p>
         <ul className="guide-links">
           <li><Link to="/best-indoor-plants">{t("Best indoor plants for your space")}</Link></li>
-          <li><Link to={beginnerGuide}>{t("Plants for beginners")}</Link></li>
+          <li><Link to={beginnerGuide}>{t("Seven houseplants for beginners")}</Link></li>
           <li><Link to={choosingGuide}>{t("How to choose a plant")}</Link></li>
+          <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>
         </ul>
       </section>
       <section className="section container climate-section">

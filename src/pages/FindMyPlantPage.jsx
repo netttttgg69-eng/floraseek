@@ -8,6 +8,7 @@ import PlantImage from "../components/PlantImage.jsx";
 import SavePlantButton from "../components/SavePlantButton.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
 import { labelFor } from "../data/plants.js";
+import { beginnerGuide } from "../data/recommendations.js";
 import {
   getQuizRecommendations,
   getResolvedQuizAnswers,
@@ -48,7 +49,7 @@ export default function FindMyPlantPage() {
           </p>
           <h1>{t("What plant is right for me?")}</h1>
           <p>
-            {t("Choose your climate, the kinds of plants you like and how much care you want to give. The quiz suggests three matches and explains each choice.")}
+            {t("Answer three questions about your climate, the plants you enjoy and your preferred care level. See why each of your three matches made the shortlist, then check its growing guide against the spot you have in mind.")}
           </p>
         </div>
 
@@ -170,6 +171,7 @@ export default function FindMyPlantPage() {
               </div>
 
               <div className="quiz-actions results-actions">
+                <Link className="button secondary" to="/compare">{t("View plants added to Compare")}</Link>
                 <button className="button secondary" type="button" onClick={restartQuiz}>
                   <RotateCcw size={17} aria-hidden="true" />
                   {t("Retake the quiz")}
@@ -182,6 +184,11 @@ export default function FindMyPlantPage() {
             </div>
           )}
         </div>
+        <ul className="guide-links">
+          <li><Link to="/finder">{t("Filter plants by growing conditions")}</Link></li>
+          <li><Link to={beginnerGuide}>{t("Seven houseplants for beginners")}</Link></li>
+          <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>
+        </ul>
       </div>
     </section>
   );

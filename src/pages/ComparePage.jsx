@@ -32,9 +32,9 @@ export default function ComparePage() {
         <div className="page-heading">
           <p className="eyebrow">
             <GitCompareArrows size={16} aria-hidden="true" />
-            {t("Plant Comparison")}
+            {t("Plant comparison tool")}
           </p>
-          <h1>{t("Compare your shortlist.")}</h1>
+          <h1>{t("Compare plants side by side")}</h1>
           <p>
             {t("Review plant characteristics side by side. Highlighted rows show where your plants differ.")}
           </p>

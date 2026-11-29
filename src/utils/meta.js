@@ -1,7 +1,7 @@
 import { getPlantBySlug, plants } from "../data/plants.js";
 import { getBlogPostBySlug, getPublishedBlogPosts, getReadingTimeMinutes } from "../data/blogPosts.js";
 import { languages, localizedPath } from "../i18n/languages.js";
-import { indoorPicks } from "../data/recommendations.js";
+import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import pages from "../i18n/pages.json";
 
 export const origin = "https://www.floraseek.org";
@@ -51,9 +51,10 @@ export function pageMetadata(pathname, locale, t) {
       description, url, blogPost: getPublishedBlogPosts().map(article) };
   } else if (path === "/") {
     schema = { ...page, "@type": "WebSite", name: "Floraseek", url: absolute("/") };
-  } else if (path === "/best-indoor-plants") {
+  } else if (path === "/best-indoor-plants" || path === "/low-maintenance-plants") {
+    const picks = path === "/best-indoor-plants" ? indoorPicks : lowMaintenancePicks;
     schema = { ...page, "@type": "CollectionPage", mainEntity: {
-      "@type": "ItemList", itemListElement: indoorPicks.map(({ slug }, index) => ({
+      "@type": "ItemList", itemListElement: picks.map(({ slug }, index) => ({
         "@type": "ListItem", position: index + 1, name: t(getPlantBySlug(slug).name), url: pageUrl("/plants/" + slug),
       })),
     } };

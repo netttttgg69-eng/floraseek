@@ -16,28 +16,28 @@
     "Read practical guides to choosing a plant, finding a first houseplant and matching indoor plants to the light in your room."
   ],
   "/compare": [
-    "Compare plants side by side",
-    "Build a shortlist from plant profiles, then compare growing difficulty, climate and plant types in one place."
+    "Plant comparison tool for your shortlist",
+    "Select Compare on plant profiles or quiz results to see their climate, growing difficulty and plant type side by side. Highlighted rows show what differs."
   ],
   "/contact": [
     "Contact Floraseek",
     "Contact Floraseek for questions, feedback, bug reports, or suggestions."
   ],
   "/find-my-plant": [
-    "What plant is right for me? Plant recommendation quiz",
-    "Answer three questions about your climate, preferred plants and care level. Get three plant recommendations with reasons for each match."
+    "Plant recommendation quiz – What plant is right for me?",
+    "Get three plant suggestions based on your climate, plant preferences and care level. See why each one fits and open its guide to check the growing conditions."
   ],
   "/floraview": [
     "FloraView plant visualiser",
     "Preview supported plants in a photo of your home or garden. Move and resize them to explore different arrangements before choosing a spot."
   ],
   "/finder": [
-    "Plant Finder by light, space and care needs",
-    "Filter plants by sunlight, watering, mature size and pet safety. Explore matching profiles and compare the plants that suit your growing space."
+    "Plant Finder for indoor and outdoor plants",
+    "Find plants for your room, balcony or garden. Filter by light, watering needs, mature size and pet safety, then compare the profiles that fit."
   ],
   "/": [
-    "Find your perfect plant",
-    "Find a plant for your home or garden. Take the recommendation quiz, explore growing conditions in the Plant Finder and compare your shortlist."
+    "What plant should I get? Find your perfect plant",
+    "Choose a plant for your home or garden. Get a personal shortlist from the quiz, explore beginner guides and compare plants that suit your space."
   ],
   "/saved-plants": [
     "Saved Plants",
@@ -54,5 +54,9 @@
   "/best-indoor-plants": [
     "Best indoor plants for your space",
     "Compare a cast iron plant for a dim corner, pothos for a shelf and a rubber plant for a bright room. Explore care guides and filter more indoor plants."
+  ],
+  "/low-maintenance-plants": [
+    "Low-maintenance plants for less frequent watering",
+    "Compare ZZ plant, jade plant and culinary thyme for three different spots. Learn when to water each and find more plants with similar care needs."
   ]
 }

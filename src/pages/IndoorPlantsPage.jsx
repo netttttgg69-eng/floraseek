@@ -34,6 +34,7 @@ export default function IndoorPlantsPage() {
           <li><Link to="/find-my-plant">{t("Take the plant recommendation quiz")}</Link></li>
           <li><Link to={beginnerGuide}>{t("Plants for beginners")}</Link></li>
           <li><Link to={choosingGuide}>{t("How to choose a plant")}</Link></li>
+          <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>
         </ul>
       </section>
     </div>

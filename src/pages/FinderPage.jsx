@@ -4,6 +4,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import ClimateFinder from "../components/ClimateFinder.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import RandomPlantButton from "../components/RandomPlantButton.jsx";
+import { choosingGuide } from "../data/recommendations.js";
 import { buildSearchIndex, clearSelections, discover, facets, readSelections, toggleSelection } from "../data/discovery.js";
 import FilterPanel from "../finder/FilterPanel.jsx";
 import DiscoveryResult from "../finder/DiscoveryResult.jsx";
@@ -68,11 +69,11 @@ export default function FinderPage() {
     <header className="discovery-hero">
       <div className="container discovery-hero-inner">
         <div className="discovery-intro">
-          <h1>{t("Plant Finder")}</h1>
-          <p>{t("Find plants that fit your light, space and care routine.")}</p>
+          <h1>{t("Plant Finder for home and garden")}</h1>
+          <p>{t("Start with indoor or outdoor plants. Narrow the results by sunlight, watering needs or mature size, then open a profile to see how to grow it.")}</p>
           <div className="discovery-links">
             <Link to="/find-my-plant"><BookOpen size={16} />{t("Take the Plant Quiz")}</Link>
-            <Link to="/best-indoor-plants">{t("Best indoor plants")}</Link>
+            <Link to="/finder?placement=indoors">{t("Open the indoor plant finder")}</Link>
             <RandomPlantButton className="discovery-random" />
           </div>
         </div>
@@ -105,6 +106,15 @@ export default function FinderPage() {
         {results.length ? <ResultList key={params.toString()} results={results} selections={{ ...selections, ...searchSelections }} /> :
           <EmptyState message="Remove a filter or broaden your search to find more profiles." onReset={clearAll} />}
       </section>
+    </div>
+    <div className="container">
+      <h2>{t("Help choosing between plants")}</h2>
+      <ul className="guide-links">
+        <li><Link to={choosingGuide}>{t("How to choose a plant")}</Link></li>
+        <li><Link to="/best-indoor-plants">{t("Best indoor plants for your space")}</Link></li>
+        <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>
+        <li><Link to="/compare">{t("Plant comparison tool")}</Link></li>
+      </ul>
     </div>
   </div>;
 }

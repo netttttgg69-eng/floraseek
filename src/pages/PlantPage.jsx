@@ -12,7 +12,7 @@ import { formatList, getPlantBySlug, getRelatedPlants, labelFor } from "../data/
 import VisualisePlantButton from "../components/VisualisePlantButton.jsx";
 import { cutouts } from "../floraview/cutouts.js";
 import { getPublishedBlogPosts } from "../data/blogPosts.js";
-import { indoorPicks } from "../data/recommendations.js";
+import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function PlantPage() {
@@ -102,6 +102,9 @@ export default function PlantPage() {
               )}
               {indoorPicks.some(pick => pick.slug === plant.slug) && (
                 <li><Link to="/best-indoor-plants">{t("Best indoor plants for your space")}</Link></li>
+              )}
+              {lowMaintenancePicks.some(pick => pick.slug === plant.slug) && (
+                <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>
               )}
               {relatedArticles.map(post => (
                 <li key={post.slug}><Link to={"/blog/" + post.slug}>{t(post.title)}</Link></li>

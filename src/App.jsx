@@ -9,6 +9,7 @@ import BlogPage from "./pages/BlogPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import { toolRoutes } from "./toolRoutes.js";
 import IndoorPlantsPage from "./pages/IndoorPlantsPage.jsx";
+import LowMaintenancePlantsPage from "./pages/LowMaintenancePlantsPage.jsx";
 import CategoryPage from "./pages/CategoryPage.jsx";
 import ComparePage from "./pages/ComparePage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
@@ -29,6 +30,7 @@ export default function App({ ToolPage }) {
             <Route key={path} path={path} element={ToolPage && <ToolPage />} />
           ))}
           <Route path="best-indoor-plants" element={<IndoorPlantsPage />} />
+          <Route path="low-maintenance-plants" element={<LowMaintenancePlantsPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="find-my-plant" element={<FindMyPlantPage />} />
           <Route path="saved-plants" element={<SavedPlantsPage />} />
