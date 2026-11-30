@@ -21,6 +21,29 @@ export default function IndoorPlantsPage() {
         </div>
       </section>
       <section className="section">
+        <div className="section-header"><h2 id="compare-indoor-spots">{t("Compare light, space and watering")}</h2></div>
+        <div className="comparison-scroller" role="region" tabIndex={0} aria-labelledby="compare-indoor-spots">
+          <table className="comparison-table" aria-labelledby="compare-indoor-spots">
+            <thead>
+              <tr>
+                <th scope="col">{t("Plant")}</th>
+                <th scope="col">{t("Where it fits")}</th>
+                <th scope="col">{t("When to water")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {indoorPicks.map(({ slug, spot, watering }) => (
+                <tr key={slug}>
+                  <th scope="row"><Link to={`/plants/${slug}`}>{t(getPlantBySlug(slug).name)}</Link></th>
+                  <td>{t(spot)}</td>
+                  <td>{t(watering)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className="section">
         <div className="section-header">
           <h2>{t("Narrow your shortlist")}</h2>
           <p>{t("Use Compare on the plants above to review their growing conditions side by side. For a sense of shape and scale, try a pothos in a photo of your room.")}</p>

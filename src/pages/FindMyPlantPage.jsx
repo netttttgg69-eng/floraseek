@@ -51,6 +51,12 @@ export default function FindMyPlantPage() {
           <p>
             {t("Answer three questions about your climate, the plants you enjoy and your preferred care level. See why each of your three matches made the shortlist, then check its growing guide against the spot you have in mind.")}
           </p>
+          {stepIndex === 0 && (
+            <p>
+              {t("For example, choose a desert climate, succulents and easy care, and jade is one of your matches. A bright windowsill suits it if you let the potting mix dry between waterings.")}{" "}
+              <Link className="text-link" to="/plants/jade-plant">{t("Read the jade plant guide")}</Link>
+            </p>
+          )}
         </div>
 
         <div className="quiz-shell">
