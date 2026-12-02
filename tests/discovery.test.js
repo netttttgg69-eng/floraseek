@@ -14,7 +14,7 @@ const ids = result => result.results.map(p => p.plant.id);
 
 test("the catalogue exposes each dimension once and keeps a source for every advanced value", () => {
   const keys = sections.flatMap(s => s.keys);
-  assert.equal(new Set(keys).size, 33);
+  assert.equal(new Set(keys).size, 39);
   assert.deepEqual(keys.sort(), Object.keys(facets).sort());
   assert.deepEqual(ids(find()), plants.map(p => p.id));
   for (const facet of Object.values(facets)) {

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Camera, Check, Download, Image as ImageIcon, Layers, LockKeyhole, Plus, Sprout, Upload } from "lucide-react";
 import { useLanguage } from "../i18n/context.js";
-import { useCutouts } from "../floraview/cutouts.js";
+import { cutouts, loadCutout } from "../floraview/cutouts.js";
 import { exportPhoto, exportSize, PhotoInputError, photoTypes, preparePhoto, sampleRoom } from "../floraview/photo.js";
 import PlantTools from "../floraview/PlantTools.jsx";
 
@@ -23,7 +23,9 @@ export default function FloraViewPage() {
   const { t } = useLanguage();
   const [params] = useSearchParams();
   const requested = params.get("plant");
-  const { assets, missing, ready } = useCutouts();
+  const [assets, setAssets] = useState([]);
+  const [loadingPlants, setLoadingPlants] = useState(0);
+  const placements = useRef(Promise.resolve());
   const [choice, setChoice] = useState(null);
   const [photo, setPhoto] = useState(null);
   const [pending, setPending] = useState(null);
@@ -41,9 +43,9 @@ export default function FloraViewPage() {
   const item = items[index];
   const editing = photo && !pending;
   const activePlantId = (editing && item?.plantId) || choice || requested;
-  const plant = assets.find(asset => asset.id === activePlantId) || assets[0];
+  const plant = cutouts.find(asset => asset.id === activePlantId) || cutouts[0];
   const output = photo && exportSize(photo);
-  const unavailable = ready && requested && !assets.some(asset => asset.id === requested);
+  const unavailable = requested && !cutouts.some(asset => asset.id === requested);
 
   useEffect(() => {
     alive.current = true;
@@ -56,9 +58,27 @@ export default function FloraViewPage() {
     return () => clearTimeout(timer);
   }, [notice]);
 
-  function addPlant(asset) {
+  function addPlant(specimen) {
+    // Reserve click order while individual cutouts decode, including repeated selections.
+    setLoadingPlants(count => count + 1);
+    const decoded = loadCutout(specimen).catch(() => null);
+    placements.current = placements.current.then(async () => {
+      const asset = await decoded;
+      if (!alive.current) return;
+      setLoadingPlants(count => count - 1);
+      if (!asset) {
+        setError(t("The cutout for {name} is unavailable.", { name: t(specimen.name) }));
+        return;
+      }
+      setAssets(list => list.some(entry => entry.id === asset.id) ? list : [...list, asset]);
+      placeDecodedPlant(asset);
+    });
+  }
+
+  function placeDecodedPlant(asset) {
     const id = nextId.current++;
-    const original = { x: 0.5, y: 0.5, size: 0.47, rotation: 0 };
+    const offset = ((id - 1) % 5) * 0.045;
+    const original = { x: 0.5 + offset, y: 0.5 - offset, size: 0.47, rotation: 0 };
     setItems(list => [...list, { id, plantId: asset.id, original, ...original }]);
     setChoice(asset.id);
     setSelected(id);
@@ -167,7 +187,7 @@ export default function FloraViewPage() {
   return <section className="container fv-page">
     <header className="fv-heading">
       <div><h1>Flora<em>View</em></h1><p>{t("Arrange plants in a photo of your home or garden.")}</p></div>
-      <button className="button primary fv-download" type="button" disabled={!editing || reading || exporting} onClick={download}>
+      <button className="button primary fv-download" type="button" disabled={!editing || reading || exporting || loadingPlants > 0} onClick={download}>
         <Download size={18} aria-hidden="true" /> {t(exporting ? "Preparing PNG…" : "Download PNG")}
       </button>
     </header>
@@ -179,7 +199,7 @@ export default function FloraViewPage() {
         <div className="fv-panel-heading"><h2 id="fv-space-title"><ImageIcon />{t(pending ? "Photo preview" : "Your space")}</h2>
           {editing && <div className="fv-inline-actions">{photoButtons}</div>}
         </div>
-        <div className={"fv-frame" + (dragging ? " is-dragging" : "")}
+        <div id="fv-photo-canvas" className={"fv-frame" + (dragging ? " is-dragging" : "")}
           onDragOver={e => { e.preventDefault(); setDragging(true); }}
           onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false); }}
           onDrop={e => { e.preventDefault(); setDragging(false); readPhoto(e.dataTransfer.files[0]); }}>
@@ -192,7 +212,7 @@ export default function FloraViewPage() {
               <div className="fv-start-copy"><h3>{t("Start with a photo")}</h3>
                 <p>{t("Choose a room or garden photo, then place your plant.")}</p>
                 <div className="fv-start-actions">{photoButtons}</div>
-                <button type="button" className="fv-sample" disabled={reading || !ready} onClick={() => readPhoto(sampleRoom, true)}>{t("Try the sample room")}</button>
+                <button type="button" className="fv-sample" disabled={reading} onClick={() => readPhoto(sampleRoom, true)}>{t("Try the sample room")}</button>
               </div>
             </div>}
           {(reading || dragging) && <div className="fv-overlay" role="status">{t(dragging ? "Drop your photo here" : "Opening photo…")}</div>}
@@ -206,7 +226,7 @@ export default function FloraViewPage() {
             }
             setPending(null);
           }}>{t("Cancel")}</button>
-          <button className="button primary" type="button" disabled={reading || !ready} onClick={() => applyPhoto(pending)}>{t("Use photo")}</button>
+          <button className="button primary" type="button" disabled={reading} onClick={() => applyPhoto(pending)}>{t("Use photo")}</button>
         </div> : editing ? <>
           <PlantTools item={item} index={index} total={items.length} change={values => change(selected, values)} reorder={reorder} remove={remove} />
           <p className="fv-hint">{t("Drag a plant to move it. Use the corner handles to resize and the round handle above to rotate.")}</p>
@@ -218,19 +238,22 @@ export default function FloraViewPage() {
       <aside className="fv-library" aria-labelledby="fv-library-title">
         <div className="fv-panel-heading"><h2 id="fv-library-title"><Sprout />{t("Plant library")}</h2></div>
         <div className="fv-library-body">
-          {assets.map(asset => <button className="fv-specimen" type="button" key={asset.id} aria-pressed={plant?.id === asset.id}
+          {cutouts.map(asset => <button className="fv-specimen" type="button" key={asset.id} aria-pressed={plant?.id === asset.id}
             onClick={() => choosePlant(asset)}>
-            <span className="fv-specimen-art"><img src={asset.url} alt="" />
+            <span className="fv-specimen-art"><img src={asset.previewUrl} alt="" loading="lazy" decoding="async" />
               {plant?.id === asset.id && <span className="fv-check"><Check size={14} /></span>}
             </span>
             <span className="fv-specimen-label"><strong>{t(asset.name)}</strong><small>{t(asset.category)}</small></span>
           </button>)}
-          {!ready && <p role="status">{t("Loading plants…")}</p>}
-          {missing.map(asset => <p key={asset.id} role="status">{t("The cutout for {name} is unavailable.", { name: t(asset.name) })}</p>)}
-          {unavailable && !missing.some(asset => asset.id === requested) && <p role="status">{t("This plant has no FloraView cutout yet.")}</p>}
+          {loadingPlants > 0 && <p role="status">{t("Loading plants…")}</p>}
+          {unavailable && <p role="status">{t("This plant has no FloraView cutout yet.")}</p>}
           <button className="button secondary fv-add" type="button" disabled={!editing || !plant || reading} onClick={() => addPlant(plant)}>
             <Plus size={17} />{t("Add to photo")}
           </button>
+        </div>
+        <div className="fv-library-links">
+          {editing && <a href="#fv-photo-canvas">{t("View canvas")}</a>}
+          <a href="/images/plant-cutouts/CREDITS.md">{t("Image credits")}</a>
         </div>
         {editing && <div className="fv-scene">
           <h3><Layers size={16} />{t("In your photo")} <span>{items.length}</span></h3>

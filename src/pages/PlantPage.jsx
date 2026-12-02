@@ -44,6 +44,7 @@ export default function PlantPage() {
               {t("{type} profile", { type: t(labelFor("type", plant.type)) })}
             </p>
             <h1>{t(plant.name)}</h1>
+            {plant.scientificName && <i lang="la">{plant.scientificName}</i>}
             <p>{t(description)}</p>
             <div className="profile-badges">
               <Badge category="category" value={plant.category} />
@@ -59,6 +60,7 @@ export default function PlantPage() {
           </div>
           <div className="plant-hero-image-frame">
             <PlantImage plant={plant} size="hero" />
+            {plant.photoCredit && <small>{t("Photo (resized)")} · <a href={plant.photoCredit.source}>{plant.photoCredit.author}</a> · <a href={plant.photoCredit.licenseUrl}>{plant.photoCredit.license}</a></small>}
           </div>
         </div>
       </section>

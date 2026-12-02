@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
 import { plants } from "../data/plants.js";
 
 // Opt in by catalogue ID. Only decoded images with usable transparency reach the editor.
-const supportedIds = [
+const photoIds = [
   "monstera-deliciosa",
   "snake-plant",
   "peace-lily",
@@ -10,13 +9,22 @@ const supportedIds = [
   "rubber-plant",
   "pothos",
 ];
-export const cutouts = supportedIds.map(id => plants.find(plant => plant.id === id)).filter(Boolean);
+const renderedIds = [
+  "boston-fern", "parlor-palm", "zz-plant", "aloe-vera", "cactus", "spider-plant", "orchid",
+  "tulip", "sunflower", "poppy", "peony", "daffodil", "lavender", "hydrangea", "iris", "water-lily",
+];
+export const cutouts = [...photoIds, ...renderedIds].map(id => {
+  const plant = plants.find(entry => entry.id === id);
+  const base = "/images/plant-cutouts/" + id;
+  return { ...plant, url: base + (photoIds.includes(id) ? ".png" : ".webp"),
+    previewUrl: "/images/plant-cutouts/thumbs/" + id + ".png" };
+});
 const cache = new Map();
 
-function loadCutout(plant) {
+export function loadCutout(plant) {
   if (!cache.has(plant.id)) {
     const request = (async () => {
-      const url = "/images/plant-cutouts/" + plant.id + ".png";
+      const { url } = plant;
       const image = new Image();
       image.src = url;
       await image.decode();
@@ -37,21 +45,4 @@ function loadCutout(plant) {
     request.catch(() => cache.delete(plant.id));
   }
   return cache.get(plant.id);
-}
-
-export function useCutouts() {
-  const [result, setResult] = useState({ assets: [], missing: [], ready: false });
-  useEffect(() => {
-    let current = true;
-    Promise.allSettled(cutouts.map(loadCutout)).then(results => {
-      if (!current) return;
-      setResult({
-        assets: results.flatMap(r => r.status === "fulfilled" ? [r.value] : []),
-        missing: cutouts.filter((_, i) => results[i].status === "rejected"),
-        ready: true,
-      });
-    });
-    return () => { current = false; };
-  }, []);
-  return result;
 }

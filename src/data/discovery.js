@@ -5,20 +5,25 @@ import { botanyById } from "./discoveryBotany.js";
 import { careById } from "./discoveryCare.js";
 import { petsById } from "./discoveryPets.js";
 
+import { indoorTraits } from "./discoveryIndoor.js";
+import { cultivationById } from "./discoveryCultivation.js";
+
 export const UNKNOWN = "unknown";
 export const sections = [
-  { label: "Catalogue", keys: ["category", "difficulty", "climate"] },
-  { label: "Growing conditions", keys: ["sunlight", "water", "humidity", "soil", "ph"] },
+  { label: "Catalogue", keys: ["category", "plantType", "difficulty", "climate", "nativeRegion"] },
+  { label: "Growing conditions", keys: ["sunlight", "water", "humidity", "wateringFrequency", "soil", "ph"] },
   { label: "Climate tolerance", keys: ["temperature", "frost", "drought", "wind"] },
   { label: "Space & placement", keys: ["placement", "location", "container", "height", "width"] },
   { label: "Flowers & foliage", keys: ["flowerColour", "season", "fragrance", "leafColour", "leafShape", "foliage"] },
-  { label: "Growth & care", keys: ["habit", "speed", "lifespan", "pruning", "fertiliser", "pests"] },
-  { label: "Safety & wildlife", keys: ["catSafety", "dogSafety", "humanToxicity", "wildlife"] },
+  { label: "Growth & care", keys: ["habit", "speed", "lifespan", "pruning", "fertiliser", "pests", "maintenance", "propagationDifficulty"] },
+  { label: "Safety & wildlife", keys: ["catSafety", "dogSafety", "humanToxicity", "wildlife", "edibility"] },
 ];
 
 const names = {
+  plantType: "Plant type", nativeRegion: "Native region", edibility: "Edible parts",
+  maintenance: "Maintenance requirements", propagationDifficulty: "Propagation difficulty",
   category: "Category", difficulty: "Difficulty", climate: "Climate",
-  sunlight: "Sunlight", water: "Water requirements", placement: "Indoor or outdoor",
+  sunlight: "Sunlight", water: "Water requirements", wateringFrequency: "Seasonal watering frequency", placement: "Indoor or outdoor",
   humidity: "Humidity", temperature: "Daytime growing temperature", soil: "Soil type", ph: "Soil pH",
   frost: "Frost tolerance", drought: "Drought tolerance", wind: "Wind tolerance",
   height: "Mature height", width: "Mature width", speed: "Growth speed",
@@ -32,7 +37,7 @@ const names = {
 const units = { height: "cm", width: "cm", temperature: "°C" };
 
 export const profiles = plants.map(plant => {
-  const records = [botanyById[plant.id], careById[plant.id], petsById[plant.id]].filter(Boolean);
+  const records = [botanyById[plant.id], careById[plant.id], petsById[plant.id], cultivationById[plant.id], indoorTraits[plant.id]].filter(Boolean);
   const traits = { category: [plant.category], difficulty: [plant.difficulty], climate: plant.climates };
   const evidence = {};
   for (const record of records) {

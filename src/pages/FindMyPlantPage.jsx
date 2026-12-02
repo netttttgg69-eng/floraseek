@@ -49,11 +49,11 @@ export default function FindMyPlantPage() {
           </p>
           <h1>{t("What plant is right for me?")}</h1>
           <p>
-            {t("Answer three questions about your climate, the plants you enjoy and your preferred care level. See why each of your three matches made the shortlist, then check its growing guide against the spot you have in mind.")}
+            {t("Choose your growing spot, climate, favourite plants and care level. Compare up to three matches and see what each needs to thrive.")}
           </p>
           {stepIndex === 0 && (
             <p>
-              {t("For example, choose a desert climate, succulents and easy care, and jade is one of your matches. A bright windowsill suits it if you let the potting mix dry between waterings.")}{" "}
+              {t("A jade plant suits a bright windowsill if you can let the potting mix dry between waterings.")}{" "}
               <Link className="text-link" to="/plants/jade-plant">{t("Read the jade plant guide")}</Link>
             </p>
           )}
@@ -126,7 +126,7 @@ export default function FindMyPlantPage() {
                 {t("These plants are the closest matches for your answers.")}
               </SectionHeader>
 
-              {resolvedAnswers.climate === "not-sure" && (
+              {!["bright", "dim"].includes(resolvedAnswers.spot) && resolvedAnswers.climate === "not-sure" && (
                 <div className="climate-prompt">
                   <MapPin size={18} aria-hidden="true" />
                   <p>
@@ -140,7 +140,8 @@ export default function FindMyPlantPage() {
               )}
 
               <div className="card-grid three">
-                {recommendations.map(({ plant, reasons }) => (
+                {recommendations.length === 0 && <p role="status">{t("No documented match for this combination. Retake the quiz to try a different spot or explore the Finder.")}</p>}
+                {recommendations.map(({ plant, reasons, caution }) => (
                   <article className="quiz-result-card plant-card" key={plant.id}>
                     <PlantImage plant={plant} />
                     <div className="plant-card-body">
@@ -162,6 +163,7 @@ export default function FindMyPlantPage() {
                           <li key={reason}>{t(reason)}</li>
                         ))}
                       </ul>
+                      {caution && <p><strong>{t("Care note")}</strong> · {t(caution)}</p>}
 
                       <div className="plant-card-actions">
                         <Link className="text-link" to={`/plants/${plant.slug}`}>

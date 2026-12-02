@@ -1,5 +1,7 @@
 import { growingGuides } from "./guides/index.js";
 
+import { indoorSpecies } from "./indoorSpecies.js";
+
 export const ALL_VALUE = "all";
 
 export const filterOptions = {
@@ -1884,6 +1886,15 @@ export const plants = [
     shortDescription: "Staghorn fern is an epiphytic fern with large fronds that resemble antlers. It is often displayed mounted on boards or baskets because its growth habit and form make it very different from ordinary potted plants.",
     accent: "moss",
   },
+  ...indoorSpecies.map(plant => ({
+    ...plant,
+    slug: plant.id,
+    shortDescription: plant.summary,
+    image: "/images/catalogue/" + plant.id + ".jpg",
+    type: "plant",
+    legacyPaths: [],
+    accent: "moss",
+  })),
 ].map((plant) => ({
   ...plant,
   growingGuide: growingGuides[plant.id],

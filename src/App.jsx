@@ -13,7 +13,6 @@ import LowMaintenancePlantsPage from "./pages/LowMaintenancePlantsPage.jsx";
 import CategoryPage from "./pages/CategoryPage.jsx";
 import ComparePage from "./pages/ComparePage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
-import FindMyPlantPage from "./pages/FindMyPlantPage.jsx";
 import PlantPage from "./pages/PlantPage.jsx";
 import SavedPlantsPage from "./pages/SavedPlantsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
@@ -32,7 +31,6 @@ export default function App({ ToolPage }) {
           <Route path="best-indoor-plants" element={<IndoorPlantsPage />} />
           <Route path="low-maintenance-plants" element={<LowMaintenancePlantsPage />} />
           <Route path="compare" element={<ComparePage />} />
-          <Route path="find-my-plant" element={<FindMyPlantPage />} />
           <Route path="saved-plants" element={<SavedPlantsPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogArticlePage />} />

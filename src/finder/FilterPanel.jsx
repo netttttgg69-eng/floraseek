@@ -11,7 +11,7 @@ const primary = [
 const secondary = [
   { label: "Pet safety", icon: PawPrint, keys: ["catSafety", "dogSafety"] },
   { label: "Humidity", icon: Droplet, keys: ["humidity"] },
-  { label: "Plant style", icon: Sparkles, keys: ["category", "habit"] },
+  { label: "Plant style", icon: Sparkles, keys: ["category", "plantType", "habit"] },
   { label: "Mature size", icon: Maximize2, keys: ["height", "width"] },
   { label: "Growth speed", icon: ChartNoAxesColumnIncreasing, keys: ["speed"] },
   { label: "Climate", icon: CloudSun, keys: ["climate"] },

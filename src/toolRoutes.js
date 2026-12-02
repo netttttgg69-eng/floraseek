@@ -2,6 +2,7 @@ import { matchRoutes } from "react-router-dom";
 
 export const toolRoutes = [
   { path: "/finder", load: () => import("./pages/FinderPage.jsx") },
+  { path: "/find-my-plant", load: () => import("./pages/FindMyPlantPage.jsx") },
   { path: "/floraview", load: () => import("./pages/FloraViewPage.jsx") },
 ];
 

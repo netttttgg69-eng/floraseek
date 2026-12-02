@@ -88,3 +88,9 @@
   .fv-inline-actions { gap: .25rem; }
   .fv-inline-actions .button { padding-inline: .45rem; }
 }
+
+.fv-library-body { max-height: min(68vh, 45rem); overflow-y: auto; }
+.fv-library-links { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem .95rem; font-size: .875rem; }
+@media (max-width: 50rem) {
+  .fv-library-body { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); max-height: 20rem; }
+}
