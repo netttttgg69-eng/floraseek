@@ -2,5 +2,9 @@
 const modules = import.meta.glob("./catalogs/*/*.json", { import: "default" });
 
 export function loadSections(locale, sections) {
-  return Promise.all(sections.map(section => modules[`./catalogs/${locale}/${section}.json`]?.()));
+  return Promise.all(sections.map(section => {
+    const load = modules[`./catalogs/${locale}/${section}.json`];
+    if (!load) throw new Error(`Missing translation catalog: ${locale}/${section}`);
+    return load();
+  }));
 }

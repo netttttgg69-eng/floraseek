@@ -155,6 +155,18 @@ export function buildSearchIndex(t = value => value) {
 function parseSearch(query) {
   let phrase = normalizeSearchQuery(query);
   const safety = [];
+  // Chinese has no word boundaries; keep animal safety as a structured match.
+  // In particular, “无毒” must never match “有毒” or an unknown classification.
+  for (const [pattern, value] of [
+    [/(?:对)?(猫咪|猫|狗狗|狗|宠物)\s*(?:有毒|不安全|不友好)/g, "toxic"],
+    [/(?:对)?(猫咪|猫|狗狗|狗|宠物)\s*(?:无毒|安全|友好)/g, "non-toxic"],
+  ]) {
+    phrase = phrase.replace(pattern, (_, animal) => {
+      if (animal.startsWith("猫") || animal === "宠物") safety.push(["catSafety", value]);
+      if (animal.startsWith("狗") || animal === "宠物") safety.push(["dogSafety", value]);
+      return " ";
+    });
+  }
   const rules = [
     [/\b(?:not safe|unsafe) (?:for|around) (cats?|dogs?|pets?)\b/g, "toxic"],
     [/\b(?:not toxic|non[- ]?toxic|safe) (?:to|for|around) (cats?|dogs?|pets?)\b/g, "non-toxic"],

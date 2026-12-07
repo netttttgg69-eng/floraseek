@@ -15,7 +15,7 @@ function has(catalog, key) {
 }
 
 test("published languages and URL priority are independent of the saved preference", () => {
-  assert.deepEqual(languages.map(lang => lang.code), ["en", "fr"]);
+  assert.deepEqual(languages.map(lang => lang.code), ["en", "fr", "zh-Hans"]);
   assert.equal(initialLanguage("/fr/finder", "en", ["es"]), "fr");
   assert.equal(initialLanguage("/finder", "en", ["fr-FR"]), "en");
   assert.equal(initialLanguage("/", "es", ["fr-CA"]), "en");

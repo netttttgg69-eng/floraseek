@@ -37,7 +37,7 @@ export default function LanguageSelector() {
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
     <button type="button" ref={button} onClick={() => setOpen(!open)} aria-expanded={open}
       aria-controls="site-languages" aria-label={t("Language") + " · " + languages.find(item => item.code === locale).name}>
-      <Globe size={17} aria-hidden="true" /><span>{locale}</span>
+      <Globe size={17} aria-hidden="true" /><span>{locale === "zh-Hans" ? "中文" : locale}</span>
     </button>
     <ul id="site-languages" hidden={!open}>
       {languages.map(({ code, name }) => <li key={code}><a lang={code} hrefLang={code}

@@ -21,7 +21,7 @@ npm run preview
 - Output directory: `dist`
 - Install command: `npm install`
 
-The Vite build prerenders English and French HTML. Page metadata in `src/i18n/pages.json`, published journal entries and the plant catalogue supply the routes. Each build writes `sitemap.xml` and `robots.txt` into `dist`. Finder filters share the Finder canonical URL. Browser-saved lists are excluded from the sitemap.
+The Vite build prerenders English, French and Simplified Chinese HTML. Page metadata in `src/i18n/pages.json`, published journal entries and the plant catalogue supply the routes. Each build writes `sitemap.xml` (including reciprocal language alternates) and `robots.txt` into `dist`. Finder filters share the Finder canonical URL. Browser-saved lists are excluded from the sitemap.
 
 Vercel serves the generated pages and assets first. Unrecognised paths use the localised 404 page with a 404 status.
 
@@ -33,7 +33,9 @@ The local `codex/organic-search-improvements` branch contains the next SEO chang
 
 ## Search content and images
 
-Extend an existing guide when it already answers the search intent. Keep incomplete articles at `status: "draft"`; only published articles appear in listings, structured data and the generated sitemap. Translate public content into French before publishing it. English and French are the supported languages; files under `translations/drafts/` are not published languages.
+Extend an existing guide when it already answers the search intent. Keep incomplete articles at `status: "draft"`; only published articles appear in listings, structured data and the generated sitemap. Translate public content into French and Simplified Chinese before publishing it. Published catalogs live in `src/i18n/catalogs/fr` and `src/i18n/catalogs/zh-Hans`; files under `translations/drafts/` are not loaded. Chinese URLs use `/zh-hans` with `zh-Hans` HTML language and hreflang attributes. Spanish and Traditional Chinese remain unpublished.
+
+The language selector retains the current route, query and fragment, and saves an explicit choice in browser storage. A fresh visit to `/` restores that choice; deep links and prefixed URLs retain their requested language. Without storage or JavaScript, each prerendered URL serves its own language. See `docs/simplified-chinese-progress.md` for translation coverage and validation.
 
 Each localized URL determines its language. The language selector switches explicitly between equivalent URLs; browser language and saved preferences do not redirect incoming search links.
 

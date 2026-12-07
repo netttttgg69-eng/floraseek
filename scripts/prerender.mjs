@@ -23,7 +23,7 @@ function redirectDocument(locale, meta, path) {
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: "custom" });
 try {
   const { renderPage, canonicalPaths, legacyPaths, localizedPath, languages, origin } = await server.ssrLoadModule("/src/entry-server.jsx");
-  const urls = new Set();
+  const urls = new Map();
   for (const { code } of languages) {
     for (const path of [...canonicalPaths, ...legacyPaths, "/404"]) {
       const { body, meta, redirect } = await renderPage(path, code);
@@ -48,12 +48,13 @@ try {
       if (meta.indexable) {
         const requestedUrl = origin + localizedPath(code, path);
         if (meta.canonical !== requestedUrl) throw new Error("Noncanonical sitemap entry: " + requestedUrl);
-        urls.add(meta.canonical);
+        urls.set(meta.canonical, meta.alternates);
       }
     }
   }
-  const entries = Array.from(urls, url => "<url><loc>" + escape(url) + "</loc></url>");
-  await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries.join("\n") + "\n</urlset>\n");
+  const entries = Array.from(urls, ([url, alternates]) => "<url><loc>" + escape(url) + "</loc>" +
+    alternates.map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${escape(href)}"/>`).join("") + "</url>");
+  await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + entries.join("\n") + "\n</urlset>\n");
   await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
   console.log("Pre-rendered " + entries.length + " indexable URLs.");
 } finally {

@@ -47,16 +47,21 @@ export async function searchCities(city, language = "en") {
   const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
   url.searchParams.set("name", query);
   url.searchParams.set("count", "8");
-  url.searchParams.set("language", language);
+  // The geocoder uses language codes rather than our script-specific route locale.
+  url.searchParams.set("language", language === "zh-Hans" ? "zh" : language);
   url.searchParams.set("format", "json");
 
-  const response = await fetch(url);
+  const response = await fetch(url).catch(() => {
+    throw new Error("City search failed. Please try again.");
+  });
 
   if (!response.ok) {
     throw new Error("City search failed. Please try again.");
   }
 
-  const data = await response.json();
+  const data = await response.json().catch(() => {
+    throw new Error("City search failed. Please try again.");
+  });
   return (data.results || []).map((location) => ({
     id: location.id,
     admin1: location.admin1 || "",
@@ -90,13 +95,17 @@ export async function estimateClimateForLocation(location) {
   url.searchParams.set("daily", "temperature_2m_mean,precipitation_sum");
   url.searchParams.set("timezone", "auto");
 
-  const response = await fetch(url);
+  const response = await fetch(url).catch(() => {
+    throw new Error("Historical climate lookup failed. Please try another city.");
+  });
 
   if (!response.ok) {
     throw new Error("Historical climate lookup failed. Please try another city.");
   }
 
-  const data = await response.json();
+  const data = await response.json().catch(() => {
+    throw new Error("Historical climate lookup failed. Please try another city.");
+  });
   const stats = summarizeHistoricalClimate(data.daily);
   const climate = estimateClimateCategory(stats);
   const result = {

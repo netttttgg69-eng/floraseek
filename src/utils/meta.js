@@ -27,7 +27,7 @@ export function pageMetadata(pathname, locale, t) {
     const template = plant.type === "technique" ? "{name} growing technique and guide" : "{name} care and growing conditions";
     title = t(template, { name: t(plant.name) });
     const overview = t(plant.shortDescription || plant.summary);
-    const firstSentence = overview.match(/^.+?[.!?](?=\s|$)/u)?.[0];
+    const firstSentence = overview.match(/^.+?(?:[。！？]|[.!?](?=\s|$))/u)?.[0];
     description = overview.length > 160 && firstSentence?.length >= 45 ? firstSentence : overview;
   }
   const pageUrl = route => absolute(localizedPath(locale, route));

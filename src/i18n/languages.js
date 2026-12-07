@@ -1,6 +1,7 @@
 export const languages = [
   { code: "en", name: "English", prefix: "" },
   { code: "fr", name: "Français", prefix: "/fr" },
+  { code: "zh-Hans", name: "简体中文", prefix: "/zh-hans" },
 ];
 
 export function splitLanguage(pathname) {
@@ -34,4 +35,11 @@ export const preferenceKey = "floraseek.language";
 export function initialLanguage(pathname) {
   // A shared or indexed URL must keep its language regardless of browser settings.
   return splitLanguage(pathname).locale;
+}
+
+// Restore an explicit choice only on a fresh visit to the bare homepage.
+// Shared deep links and every prefixed URL always retain their own language.
+export function preferredEntryPath(pathname, savedLanguage) {
+  if (pathname !== "/" || !languages.some(({ code }) => code === savedLanguage)) return pathname;
+  return localizedPath(savedLanguage, "/");
 }

@@ -16,6 +16,15 @@ before(async () => {
 });
 after(() => server?.close());
 
+test("Chinese inline article fragments use Chinese punctuation without English word spaces", async () => {
+  const { loadLanguage } = await server.ssrLoadModule("/src/i18n/resources.js");
+  const zh = await loadLanguage("zh-Hans", "/blog/7-easy-houseplants-for-beginners");
+  const fr = await loadLanguage("fr", "/blog/7-easy-houseplants-for-beginners");
+  assert.equal(zh(", "), "、");
+  assert.equal(zh(" before moving into fussier tropical plants."), "，积累经验后再尝试要求更高的热带植物。");
+  assert.ok(fr(" before moving into fussier tropical plants.").startsWith(" "));
+});
+
 test("indexable pages and canonical profile URLs render without a browser", async () => {
   for (const { code } of site.languages) {
     const titles = new Set();

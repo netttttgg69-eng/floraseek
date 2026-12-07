@@ -54,7 +54,7 @@ function suitability(profile, selections, t, locale) {
     settings: new Intl.ListFormat(locale, { type: "disjunction" }).format(sites), light,
   }) : t("Suited to {light}.", { light });
   const water = preferredOption("water");
-  return water && water !== UNKNOWN ? sentence + " " + t(facets.water.labels[water]) + "." : sentence;
+  return water && water !== UNKNOWN ? sentence + " " + t(facets.water.labels[water]) + (locale === "zh-Hans" ? "。" : ".") : sentence;
 }
 
 function Source({ record }) {
