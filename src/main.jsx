@@ -6,22 +6,17 @@ import { createBrowserHistory } from "@remix-run/router";
 import { loadToolPage } from "./toolRoutes.js";
 import App from "./App.jsx";
 import { LanguageContext } from "./i18n/context.js";
-import { cleanDocumentPath, initialLanguage, localizedPath, preferenceKey, splitLanguage } from "./i18n/languages.js";
+import { cleanDocumentPath, localizedPath, preferenceKey, splitLanguage } from "./i18n/languages.js";
 import { loadLanguage } from "./i18n/resources.js";
 import "./styles/index.css";
 import "./styles/finder.css";
 import "./styles/floraview.css";
 
 const history = createBrowserHistory({ v5Compat: true });
-let preference;
-try { preference = localStorage.getItem(preferenceKey); } catch { /* Private storage. */ }
 const initial = history.location;
 const cleanPath = cleanDocumentPath(initial.pathname);
-const preferred = initialLanguage(cleanPath, preference, navigator.languages);
-const initialRoute = splitLanguage(cleanPath);
-const entryPath = preferred === initialRoute.locale ? cleanPath : localizedPath(preferred, initialRoute.path);
-if (entryPath !== initial.pathname) {
-  history.replace({ pathname: entryPath, search: initial.search, hash: initial.hash }, initial.state);
+if (cleanPath !== initial.pathname) {
+  history.replace({ pathname: cleanPath, search: initial.search, hash: initial.hash }, initial.state);
 }
 
 function switchLanguage(next) {

@@ -5,6 +5,8 @@ import { Link, useParams } from "react-router-dom";
 import BlogArticleContent from "../components/BlogArticleContent.jsx";
 import BlogCard from "../components/BlogCard.jsx";
 import BlogCoverImage from "../components/BlogCoverImage.jsx";
+import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { articleBreadcrumbs } from "../utils/breadcrumbs.js";
 import {
   formatBlogDate,
   getBlogPostBySlug,
@@ -30,6 +32,7 @@ export default function BlogArticlePage() {
         <header className="blog-article-hero">
           <div className="container blog-article-hero-grid">
             <div className="blog-article-hero-copy">
+              <Breadcrumbs items={articleBreadcrumbs(post)} />
               <Link className="back-link" to="/blog">
                 <ArrowLeft size={17} aria-hidden="true" />
                 {t("Back to Blog")}

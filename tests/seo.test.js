@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { createServer } from "vite";
 import { plants } from "../src/data/plants.js";
-import { getPublishedBlogPosts } from "../src/data/blogPosts.js";
+import { getPublishedBlogPosts, blogPosts } from "../src/data/blogPosts.js";
 import { cleanDocumentPath } from "../src/i18n/languages.js";
 import { readFileSync } from "node:fs";
 
@@ -27,12 +27,48 @@ test("indexable pages and canonical profile URLs render without a browser", asyn
       assert.equal(meta.indexable, path !== "/saved-plants", path);
       if (!meta.indexable) continue;
       assert.ok(meta.schema && meta.alternates.length, path);
+      if (path === "/") assert.equal(meta.schema.url, meta.canonical);
+      if (path.startsWith("/plants/") || path.startsWith("/blog/")) {
+        assert.equal(meta.breadcrumbSchema["@type"], "BreadcrumbList", path);
+        const items = meta.breadcrumbSchema.itemListElement;
+        assert.deepEqual(items.map(item => item.position), [1, 2, 3], path);
+        assert.equal(items.at(-1).item, meta.canonical, path);
+        for (const item of items.slice(0, -1)) {
+          assert.ok(body.includes('href="' + new URL(item.item).pathname + '"'), item.item);
+        }
+        assert.ok(body.includes('aria-current="page"'), path);
+      }
       assert.ok(!titles.has(meta.title) && !descriptions.has(meta.description), path);
       titles.add(meta.title);
       descriptions.add(meta.description);
     }
     for (const { slug } of plants) assert.ok(site.canonicalPaths.includes("/plants/" + slug));
     for (const { slug } of getPublishedBlogPosts()) assert.ok(site.canonicalPaths.includes("/blog/" + slug));
+  }
+});
+
+test("unfinished articles are not indexable or included in the sitemap route set", async () => {
+  for (const post of blogPosts.filter(entry => entry.status !== "published")) {
+    const path = "/blog/" + post.slug;
+    assert.ok(!site.canonicalPaths.includes(path));
+    for (const { code } of site.languages) {
+      const { meta, body } = await site.renderPage(path, code);
+      assert.equal(meta.indexable, false);
+      assert.equal(meta.schema, undefined);
+      assert.equal(meta.breadcrumbSchema, undefined);
+      assert.equal(meta.canonical, null);
+      assert.ok(!body.includes("[add"));
+    }
+  }
+});
+
+test("global navigation keeps the quiz and evergreen guides discoverable in both languages", async () => {
+  for (const { code } of site.languages) {
+    const { body } = await site.renderPage("/about", code);
+    const footer = body.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+    for (const path of ["/find-my-plant", "/best-indoor-plants", "/low-maintenance-plants", "/blog/7-easy-houseplants-for-beginners"]) {
+      assert.ok(footer?.includes('href="' + site.localizedPath(code, path) + '"'), code + path);
+    }
   }
 });
 

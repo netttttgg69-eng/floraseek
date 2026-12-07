@@ -2,6 +2,8 @@ import { useLanguage } from "../i18n/context.js";
 import { ArrowLeft, Compass, Leaf, ThermometerSun } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import Badge from "../components/Badge.jsx";
+import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { plantBreadcrumbs } from "../utils/breadcrumbs.js";
 import ComparePlantButton from "../components/ComparePlantButton.jsx";
 import PlantCard from "../components/PlantCard.jsx";
 import PlantGuides from "../components/PlantGuides.jsx";
@@ -35,6 +37,7 @@ export default function PlantPage() {
       <section className="plant-hero">
         <div className="container plant-hero-grid">
           <div className="plant-hero-copy">
+            <Breadcrumbs items={plantBreadcrumbs(plant)} />
             <Link className="back-link" to="/finder">
               <ArrowLeft size={17} aria-hidden="true" />
               {t("Back to Plant Finder")}
@@ -112,7 +115,7 @@ export default function PlantPage() {
                 <li key={post.slug}><Link to={"/blog/" + post.slug}>{t(post.title)}</Link></li>
               ))}
             </ul>
-            {shopUrl && !isTechniqueProfile && <a className="text-link" href={shopUrl} target="_blank" rel="noopener noreferrer">{t("Shop seeds here")}</a>}
+            {shopUrl && !isTechniqueProfile && <a className="text-link" href={shopUrl} target="_blank" rel="sponsored noopener noreferrer">{t("Shop seeds here")}</a>}
           </article>
         </div>
       </section>

@@ -299,4 +299,7 @@ export const indoorSpecies = [
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     }
   }
-];
+].map(plant => ({
+  ...plant,
+  thumbnail: "/images/catalogue/thumbs/" + plant.id + ".webp",
+}));

@@ -37,6 +37,7 @@ try {
         meta.canonical && `<link data-floraseek-seo rel="canonical" href="${escape(meta.canonical)}">`,
         ...meta.alternates.map(([lang, href]) => `<link data-floraseek-seo rel="alternate" hreflang="${lang}" href="${escape(href)}">`),
         meta.schema && `<script data-floraseek-seo type="application/ld+json">${JSON.stringify(meta.schema).replaceAll("<", "\\u003c")}</script>`,
+        meta.breadcrumbSchema && `<script data-floraseek-seo type="application/ld+json">${JSON.stringify(meta.breadcrumbSchema).replaceAll("<", "\\u003c")}</script>`,
         !meta.indexable && '<meta data-floraseek-seo name="robots" content="noindex, follow">',
       ].filter(Boolean).join("\n    ");
       const html = template.replace('<html lang="en">', `<html lang="${code}">`)

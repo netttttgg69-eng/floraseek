@@ -14,6 +14,7 @@ export const blogPosts = [
       "A practical starter guide to seven forgiving houseplants and the simple care habits that help them thrive.",
     category: "Plant Guides",
     date: "2026-09-22",
+    updatedAt: "2026-12-07",
     coverImage: "/images/blog/beginner-houseplants.webp",
     coverImageAlt:
       "A collection of leafy houseplants in terracotta pots arranged on and around a wooden cabinet",
@@ -50,10 +51,16 @@ export const blogPosts = [
         ],
       },
       {
-        type: "image",
-        label: "Beginner Houseplants",
-        alt: "Placeholder for beginner-friendly houseplants grouped near a bright window",
-        caption:
+        type: "paragraph",
+        children: [
+          "Not sure which of these plants fits your home? ",
+          { type: "link", text: "Take the plant recommendation quiz", to: "/find-my-plant" },
+          " for a shortlist based on your growing spot and care preferences, then check the individual growing guides before choosing.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text:
           "A strong first plant is one that matches your room before it asks you to change your routine.",
       },
       {
@@ -72,6 +79,24 @@ export const blogPosts = [
           "Look for plants that store water in thick leaves, stems, rhizomes, or roots.",
           "Avoid plants that require constant humidity, pure water, or exact temperature ranges for your first few purchases.",
           "Use pots with drainage holes and a free-draining indoor potting mix.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Choose an easy plant for your room",
+      },
+      {
+        type: "paragraph",
+        text:
+          "Easy plants for beginners still need a suitable spot. Check the light where the pot will sit, not just how bright the room looks from the doorway. Choose one plant whose needs fit the space and the time you can give it.",
+      },
+      {
+        type: "list",
+        items: [
+          "Gentle daylight and less frequent watering: compare snake plant and ZZ plant. Let the potting mix dry between waterings. Low light does not mean a windowless room.",
+          "A shelf with bright indirect light: try pothos if you have space for trailing stems. Check the mix before watering and trim stems when they outgrow the shelf.",
+          "A bright windowsill: consider aloe vera if the spot gets enough light and the pot can dry between waterings. A dim corner will not suit it.",
+          "Time for regular moisture checks: compare spider plant and peace lily. Check their growing guides for when to water; do not give every plant the same watering schedule.",
         ],
       },
       {
@@ -171,6 +196,7 @@ export const blogPosts = [
       "A room-by-room way to choose plants by light, space, care style, humidity, and household safety.",
     category: "Plant Care",
     date: "2026-09-15",
+    updatedAt: "2026-12-07",
     coverImage: "/images/blog/choosing-plants.webp",
     coverImageAlt:
       "Several indoor plants arranged on a table beside a glass water carafe and a white mug",
@@ -201,10 +227,8 @@ export const blogPosts = [
         ],
       },
       {
-        type: "image",
-        label: "Plant Placement",
-        alt: "Placeholder for an indoor room showing a window, shelf, and floor plant position",
-        caption:
+        type: "paragraph",
+        text:
           "The right plant is usually the one whose needs already match the spot you have available.",
       },
       {
@@ -219,10 +243,10 @@ export const blogPosts = [
       {
         type: "list",
         items: [
-          "North-facing or shaded rooms usually need tolerant foliage plants.",
+          "Check the light at the plant's position throughout the day. Window direction, your hemisphere, nearby buildings and trees all affect how much light reaches the leaves.",
           "Bright rooms with filtered light can support many tropical houseplants.",
           "Sunny windows suit succulents, herbs, and plants that naturally like stronger light.",
-          "Dark corners should be styled with objects or rotated plants rather than treated as permanent growing spots.",
+          "A corner without usable daylight needs a grow light to support a living plant. Low-light tolerance does not mean a plant can grow in darkness.",
         ],
       },
       {
@@ -313,7 +337,7 @@ export const blogPosts = [
     coverImage: "/images/blog/floraseek-story.webp",
     coverImageAlt:
       "An open laptop on a round table framed by large green indoor plants",
-    status: "published",
+    status: "draft",
     topics: [
       "Floraseek",
       "founder story",

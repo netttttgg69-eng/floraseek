@@ -7,8 +7,9 @@ The previous Wix Git Integration export is preserved in `wix-archive/original-wi
 ## Local Preview
 
 ```sh
-npm install
+npm ci
 npm run lint
+npm test
 npm run build
 npm run preview
 ```
@@ -23,6 +24,20 @@ npm run preview
 The Vite build prerenders English and French HTML. Page metadata in `src/i18n/pages.json`, published journal entries and the plant catalogue supply the routes. Each build writes `sitemap.xml` and `robots.txt` into `dist`. Finder filters share the Finder canonical URL. Browser-saved lists are excluded from the sitemap.
 
 Vercel serves the generated pages and assets first. Unrecognised paths use the localised 404 page with a 404 status.
+
+## Continuing development on another device
+
+Check the branch before editing: as verified on 7 December 2026, `main` still contains the original Wix scaffold. The current React site is on `feature/floraview`, at `4aa996d`, which includes `82cce8d`. Create review branches from the current application branch, and inspect `git status` before switching. Do not merge into `main` or push to a Vercel-connected branch without checking the intended deployment workflow.
+
+The local `codex/organic-search-improvements` branch contains the next SEO changes for review. Nothing from that review has been pushed or deployed. See [the SEO handoff](docs/seo-handoff-2026-12-07.md) for deployment evidence, checks and remaining work.
+
+## Search content and images
+
+Extend an existing guide when it already answers the search intent. Keep incomplete articles at `status: "draft"`; only published articles appear in listings, structured data and the generated sitemap. Translate public content into French before publishing it. English and French are the supported languages; files under `translations/drafts/` are not published languages.
+
+Each localized URL determines its language. The language selector switches explicitly between equivalent URLs; browser language and saved preferences do not redirect incoming search links.
+
+The new catalogue species use committed WebP thumbnails in listings and mobile profile images. Original photos remain available for larger displays. To regenerate those thumbnails, run `python3 scripts/catalogue-thumbnails.py` with Pillow and WebP support installed. This optional image tool is not required for the site build.
 
 ## FloraView
 

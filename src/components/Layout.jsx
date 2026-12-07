@@ -7,6 +7,7 @@ import { Menu, Search, X } from "lucide-react";
 import useComparison from "../hooks/useComparison.js";
 import FlowerBuckDisplay from "./FlowerBuckDisplay.jsx";
 import PlantSearch from "./PlantSearch.jsx";
+import { beginnerGuide } from "../data/recommendations.js";
 
 const mainNavLinks = [
   { to: "/", label: "Home" },
@@ -156,6 +157,10 @@ export default function Layout() {
             <img className="brand-logo" src="/images/floraseek-logo.svg" alt="Floraseek" width="224" height="48" />
           </NavLink>
           <nav className="footer-links" aria-label={t("Footer navigation")}>
+            <NavLink to="/find-my-plant">{t("Plant recommendation quiz")}</NavLink>
+            <NavLink to="/best-indoor-plants">{t("Best indoor plants for your space")}</NavLink>
+            <NavLink to={beginnerGuide}>{t("Plants for beginners")}</NavLink>
+            <NavLink to="/low-maintenance-plants">{t("Low-maintenance plants")}</NavLink>
             <NavLink to="/flowers">{t("Flowers")}</NavLink>
             <NavLink to="/plants">{t("Plants")}</NavLink>
             <NavLink to="/about">{t("About the Creator")}</NavLink>

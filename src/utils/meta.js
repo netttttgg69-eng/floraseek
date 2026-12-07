@@ -3,6 +3,7 @@ import { getBlogPostBySlug, getPublishedBlogPosts, getReadingTimeMinutes } from 
 import { languages, localizedPath } from "../i18n/languages.js";
 import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import pages from "../i18n/pages.json";
+import { articleBreadcrumbs, plantBreadcrumbs } from "./breadcrumbs.js";
 
 export const origin = "https://www.floraseek.org";
 const absolute = path => new URL(path, origin).href;
@@ -50,7 +51,7 @@ export function pageMetadata(pathname, locale, t) {
     schema = { "@context": "https://schema.org", "@type": "Blog", inLanguage: locale, name: title,
       description, url, blogPost: getPublishedBlogPosts().map(article) };
   } else if (path === "/") {
-    schema = { ...page, "@type": "WebSite", name: "Floraseek", url: absolute("/") };
+    schema = { ...page, "@type": "WebSite", name: "Floraseek" };
   } else if (path === "/best-indoor-plants" || path === "/low-maintenance-plants") {
     const picks = path === "/best-indoor-plants" ? indoorPicks : lowMaintenancePicks;
     schema = { ...page, "@type": "CollectionPage", mainEntity: {
@@ -64,8 +65,16 @@ export function pageMetadata(pathname, locale, t) {
   } else if (indexable) {
     schema = page;
   }
+  const breadcrumbs = plant ? plantBreadcrumbs(plant) : post ? articleBreadcrumbs(post) : [];
+  const breadcrumbSchema = indexable && breadcrumbs.length ? {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map(({ path: route, label }, index) => ({
+      "@type": "ListItem", position: index + 1, name: t(label), item: pageUrl(route),
+    })),
+  } : undefined;
   return {
     title: title + " | Floraseek", description, schema, indexable,
+    breadcrumbSchema,
     canonical: url,
     alternates: indexable ? [...languages.map(({ code }) => [code, absolute(localizedPath(code, canonicalPath))]),
       ["x-default", absolute(canonicalPath)]] : [],
@@ -86,5 +95,6 @@ export function applyPageMetadata(meta) {
   if (meta.canonical) append("link", { rel: "canonical", href: meta.canonical });
   for (const [hreflang, href] of meta.alternates) append("link", { rel: "alternate", hreflang, href });
   if (meta.schema) append("script", { type: "application/ld+json" }, JSON.stringify(meta.schema));
+  if (meta.breadcrumbSchema) append("script", { type: "application/ld+json" }, JSON.stringify(meta.breadcrumbSchema));
   if (!meta.indexable) append("meta", { name: "robots", content: "noindex, follow" });
 }

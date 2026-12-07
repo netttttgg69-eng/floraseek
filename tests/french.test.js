@@ -18,8 +18,12 @@ test("published languages and URL priority are independent of the saved preferen
   assert.deepEqual(languages.map(lang => lang.code), ["en", "fr"]);
   assert.equal(initialLanguage("/fr/finder", "en", ["es"]), "fr");
   assert.equal(initialLanguage("/finder", "en", ["fr-FR"]), "en");
-  assert.equal(initialLanguage("/", "es", ["fr-CA"]), "fr");
+  assert.equal(initialLanguage("/", "es", ["fr-CA"]), "en");
   assert.equal(initialLanguage("/", null, ["es", "zh-TW"]), "en");
+  for (const path of ["/", "/find-my-plant", "/plants/hoya-carnosa", "/blog", "/missing-page"]) {
+    assert.equal(initialLanguage(path, "fr", ["fr-FR"]), "en");
+    assert.equal(initialLanguage(localizedPath("fr", path), "en", ["en-AU"]), "fr");
+  }
   for (const path of ["/", "/plants/sunflower", "/blog"]) {
     for (const { code } of languages) assert.deepEqual(splitLanguage(localizedPath(code, path)), { locale: code, path });
   }

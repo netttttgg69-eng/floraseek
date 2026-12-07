@@ -31,8 +31,7 @@ export function browserLanguage(tags = []) {
 }
 
 export const preferenceKey = "floraseek.language";
-export function initialLanguage(pathname, preference, tags) {
-  const { locale } = splitLanguage(pathname);
-  if (locale !== "en") return locale;
-  return languages.find(({ code }) => code === preference)?.code || browserLanguage(tags);
+export function initialLanguage(pathname) {
+  // A shared or indexed URL must keep its language regardless of browser settings.
+  return splitLanguage(pathname).locale;
 }
