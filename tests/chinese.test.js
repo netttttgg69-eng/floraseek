@@ -1,3 +1,4 @@
+import { loadGrowingGuides } from "../src/data/guides/load.js";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
@@ -9,6 +10,8 @@ import { estimateClimateForLocation, searchCities } from "../src/utils/openMeteo
 import {
   browserLanguage, cleanDocumentPath, initialLanguage, languages, localizedPath, preferredEntryPath, splitLanguage,
 } from "../src/i18n/languages.js";
+
+const growingGuides = await loadGrowingGuides();
 
 const catalogDirectory = locale => new URL(`../src/i18n/catalogs/${locale}/`, import.meta.url);
 const read = (section, locale = "zh-Hans") => JSON.parse(readFileSync(
@@ -43,8 +46,8 @@ test("Chinese catalogs cover the published French inventory and preserve every i
   }
 });
 
-test("all 140 Chinese plant profiles include names, descriptions, image labels and complete growing guides", () => {
-  assert.equal(plants.length, 140);
+test("all 200 Chinese catalogue profiles include names, descriptions, image labels and complete growing guides", () => {
+  assert.equal(plants.length, 200);
   const draftNames = JSON.parse(readFileSync(new URL("../translations/drafts/zh-Hans/names.json", import.meta.url), "utf8"));
   for (const [name, translation] of Object.entries(draftNames)) {
     // The existing Marigold draft referred to T. erecta; this profile documents T. patula.
@@ -60,10 +63,10 @@ test("all 140 Chinese plant profiles include names, descriptions, image labels a
     for (const text of [plant.summary, plant.shortDescription]) has(profiles, text);
     has(messages, plant.imageAlt || plant.name);
     const guide = read("guide-" + plant.id);
-    for (const step of [...plant.growingGuide.planting, ...plant.growingGuide.care]) {
+    for (const step of [...growingGuides[plant.id].planting, ...growingGuides[plant.id].care]) {
       for (const text of [step.title, step.instruction, step.note]) has(guide, text);
     }
-    for (const reference of plant.growingGuide.references) has(ui, reference.title);
+    for (const reference of growingGuides[plant.id].references) has(ui, reference.title);
     if (plant.scientificName) {
       // Latin names remain a separate botanical identity, rather than a translated name key.
       assert.notEqual(names[plant.name], plant.scientificName);

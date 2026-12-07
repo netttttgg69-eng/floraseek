@@ -69,9 +69,9 @@ One reused plant name was corrected after checking [the Chinese flora entry for 
 
 ## Remaining manual verification and release status
 
-- [ ] Confirm receipt of a newly exported FloraView PNG before release.
+- [x] Confirm receipt of a newly exported FloraView PNG before release.
 
-Implementation and translation work are complete and ready for review. **Before deployment, confirm that FloraView's PNG is actually received by the browser.** The Chinese export action displayed its translated progress and returned without an application error, but the browser automation download listener timed out. A pre-existing download was identified by timestamp and was not counted as evidence for this run. The export implementation itself was not changed. Do not claim this browser download-receipt check passed.
+Implementation, translation and browser export verification are complete. During the catalogue expansion baseline check on 7 December 2026, the Chinese FloraView sample-room flow downloaded a new PNG through the browser. The download event returned `/Users/ylz/Downloads/floraview (1).png`; filesystem inspection confirmed PNG format, 1600 × 1067 pixels, 8-bit RGBA. The previous download-receipt limitation is resolved. Baseline verification also passed all 40 tests, lint and the 465-URL production build.
 
 Deployment remains unapproved. Nothing was committed, pushed or deployed, and no dependencies were installed. After an approved release, repeat live HTTP checks for Chinese canonicals, aliases and 404 status on the chosen hosting project; local Vite preview does not emulate Vercel's production routing. Search-engine indexing/ranking is not claimed.
 
@@ -87,4 +87,4 @@ Deployment remains unapproved. Nothing was committed, pushed or deployed, and no
 - `tests/chinese.test.js`, `tests/french.test.js`, `tests/seo.test.js`: Chinese coverage and multilingual regressions.
 - `README.md`, `docs/simplified-chinese-progress.md`: supported language behavior and this resumable handoff.
 
-To resume: review the local diff and perform the PNG receipt check above. Re-run tests/build only if source changes. Commit, push and deployment each require the user's approval.
+To resume: review the local diff and the completed PNG receipt evidence above. Re-run tests/build only if source changes. Commit, push and deployment each require the user's approval.

@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server.mjs";
 import App from "./App.jsx";
-import { loadToolPage } from "./toolRoutes.js";
+import { loadToolPage, loadPlantGuide } from "./toolRoutes.js";
 import { LanguageContext } from "./i18n/context.js";
 import { languages, localizedPath } from "./i18n/languages.js";
 import { loadLanguage } from "./i18n/resources.js";
@@ -13,14 +13,14 @@ export const legacyPaths = [...new Set(plants.flatMap(plant => plant.legacyPaths
 export { languages, localizedPath, canonicalPaths, origin };
 
 export async function renderPage(path, locale) {
-  const [t, ToolPage] = await Promise.all([loadLanguage(locale, path), loadToolPage(path)]);
+  const [t, ToolPage, plantGuide] = await Promise.all([loadLanguage(locale, path), loadToolPage(path), loadPlantGuide(path)]);
   const location = localizedPath(locale, path);
   const meta = pageMetadata(path, locale, t);
   if (legacyPaths.includes(path)) return { meta, redirect: new URL(meta.canonical).pathname };
   const body = renderToString(
     <LanguageContext.Provider value={{ locale, t }}>
       <StaticRouter location={location} basename={localizedPath(locale, "") || "/"}>
-        <App ToolPage={ToolPage} />
+        <App ToolPage={ToolPage} plantGuide={plantGuide} />
       </StaticRouter>
     </LanguageContext.Provider>
   );

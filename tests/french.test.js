@@ -1,3 +1,4 @@
+import { loadGrowingGuides } from "../src/data/guides/load.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -5,6 +6,8 @@ import { plants, searchPlants, filterOptions } from "../src/data/plants.js";
 import { blogPosts, blogCategories } from "../src/data/blogPosts.js";
 import { quizQuestions } from "../src/utils/plantQuiz.js";
 import { languages, initialLanguage, localizedPath, splitLanguage } from "../src/i18n/languages.js";
+
+const growingGuides = await loadGrowingGuides();
 
 const read = section => JSON.parse(readFileSync(new URL("../src/i18n/catalogs/fr/" + section + ".json", import.meta.url)));
 const names = read("names"), profiles = read("profiles"), ui = read("interface"), journal = read("journal");
@@ -35,10 +38,10 @@ test("every French profile, instruction, step note and reference label is availa
     has(profiles, plant.summary);
     has(profiles, plant.shortDescription);
     const guide = read("guide-" + plant.id);
-    for (const step of [...plant.growingGuide.planting, ...plant.growingGuide.care]) {
+    for (const step of [...growingGuides[plant.id].planting, ...growingGuides[plant.id].care]) {
       for (const key of [step.title, step.instruction, step.note]) has(guide, key);
     }
-    for (const ref of plant.growingGuide.references) {
+    for (const ref of growingGuides[plant.id].references) {
       if (!ref.title.startsWith("NC State Extension · ")) has(ui, ref.title);
     }
   }

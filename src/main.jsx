@@ -3,7 +3,7 @@ import React, { startTransition, useSyncExternalStore } from "react";
 import ReactDOM from "react-dom/client";
 import { Router } from "react-router-dom";
 import { createBrowserHistory } from "@remix-run/router";
-import { loadToolPage } from "./toolRoutes.js";
+import { loadToolPage, loadPlantGuide } from "./toolRoutes.js";
 import App from "./App.jsx";
 import { LanguageContext } from "./i18n/context.js";
 import { cleanDocumentPath, languages, localizedPath, preferenceKey, preferredEntryPath, splitLanguage } from "./i18n/languages.js";
@@ -35,11 +35,11 @@ async function update() {
   const request = ++revision;
   const { action, location } = history;
   const { locale, path } = splitLanguage(location.pathname);
-  const [t, ToolPage] = await Promise.all([loadLanguage(locale, path), loadToolPage(path)]);
+  const [t, ToolPage, plantGuide] = await Promise.all([loadLanguage(locale, path), loadToolPage(path), loadPlantGuide(path)]);
   if (request !== revision) return;
   document.documentElement.lang = locale;
   applyPageMetadata(pageMetadata(path, locale, t));
-  snapshot = { action, location, ToolPage, language: { locale, t, switchLanguage } };
+  snapshot = { action, location, ToolPage, plantGuide, language: { locale, t, switchLanguage } };
   startTransition(() => subscribers.forEach(fn => fn()));
 }
 function subscribe(fn) {
@@ -47,11 +47,11 @@ function subscribe(fn) {
   return () => subscribers.delete(fn);
 }
 export default function Website() {
-  const { action, location, language, ToolPage } = useSyncExternalStore(subscribe, () => snapshot);
+  const { action, location, language, ToolPage, plantGuide } = useSyncExternalStore(subscribe, () => snapshot);
   return (
     <LanguageContext.Provider value={language}>
       <Router basename={localizedPath(language.locale, "") || "/"} location={location} navigator={history} navigationType={action}>
-        <App ToolPage={ToolPage} />
+        <App ToolPage={ToolPage} plantGuide={plantGuide} />
       </Router>
     </LanguageContext.Provider>
   );

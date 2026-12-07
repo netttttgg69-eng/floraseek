@@ -13,7 +13,7 @@ export default function IndoorPlantsPage() {
         <p>{t("Look at the spot where your plant will live. Does it get gentle daylight or bright, filtered sun? Is there space for a pot on the floor, or just a shelf with room for a vine?")}</p>
       </header>
       <section>
-        <div className="section-header"><h2>{t("Three houseplants for different spots")}</h2></div>
+        <div className="section-header"><h2>{t("Houseplants for different spots")}</h2></div>
         <div className="card-grid">
           {indoorPicks.map(({ slug, spot, reason }) => (
             <PlantCard key={slug} plant={getPlantBySlug(slug)} eyebrow={spot} description={reason} />

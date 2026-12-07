@@ -7,6 +7,7 @@ import { petsById } from "./discoveryPets.js";
 
 import { indoorTraits } from "./discoveryIndoor.js";
 import { cultivationById } from "./discoveryCultivation.js";
+import { expansionTraits } from "./expansion/index.js";
 
 export const UNKNOWN = "unknown";
 export const sections = [
@@ -37,7 +38,7 @@ const names = {
 const units = { height: "cm", width: "cm", temperature: "°C" };
 
 export const profiles = plants.map(plant => {
-  const records = [botanyById[plant.id], careById[plant.id], petsById[plant.id], cultivationById[plant.id], indoorTraits[plant.id]].filter(Boolean);
+  const records = [botanyById[plant.id], careById[plant.id], petsById[plant.id], cultivationById[plant.id], indoorTraits[plant.id], expansionTraits[plant.id]].filter(Boolean);
   const traits = { category: [plant.category], difficulty: [plant.difficulty], climate: plant.climates };
   const evidence = {};
   for (const record of records) {
@@ -144,7 +145,7 @@ export function buildSearchIndex(t = value => value) {
     const taxa = [...new Set(Object.values(evidence).flat().map(record => record.taxon).filter(Boolean))];
     const values = Object.entries(traits).filter(([key]) => !units[key]).flatMap(([, vals]) => vals);
     return {
-      names: [plant.name, t(plant.name), ...taxa].map(normalizeSearchQuery),
+      names: [plant.name, t(plant.name), plant.scientificName || "", ...(plant.alternativeNames || []).flatMap(name => [name, t(name)]), ...taxa].filter(Boolean).map(normalizeSearchQuery),
       text: [getPlantSearchText(plant, t), normalizeSearchQuery([...taxa, ...values, ...values.map(v => t(v))].join(" "))].join(" "),
     };
   });

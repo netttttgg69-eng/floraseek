@@ -4,6 +4,24 @@ export const choosingGuide = "/blog/how-to-choose-the-perfect-plant-for-your-hom
 // Each selection addresses a different growing spot. The profile supplies its care guide and facts.
 export const indoorPicks = [
   {
+    slug: "howea-forsteriana",
+    spot: "A spacious room with filtered daylight",
+    watering: "Let the upper mix dry before watering; keep the root ball free of standing water.",
+    reason: "Kentia palm brings arching fronds to a room with indirect light. It grows slowly indoors and needs room for its crown. Avoid sudden exposure to hot sun and inspect the leaf undersides for mites.",
+  },
+  {
+    slug: "streptocarpus-ionanthus",
+    spot: "A bright shelf for a compact flowering plant",
+    watering: "Use room-temperature water when the surface begins to dry, keeping the crown dry.",
+    reason: "African violet offers flowers in a small space when it receives bright filtered light. A shallow, draining pot and careful watering suit its fine roots; a dark shelf usually produces leaves without many blooms.",
+  },
+  {
+    slug: "aeschynanthus-radicans",
+    spot: "A hanging basket beside a bright window",
+    watering: "Let the surface partly dry, then water thoroughly and drain the basket.",
+    reason: "Lipstick plant trails from a basket and produces tubular flowers in good light. Give it an airy mix and steady warmth; cold drafts and constantly wet roots can cause leaves to drop.",
+  },
+  {
     slug: "cast-iron-plant",
     spot: "A corner with gentle daylight",
     watering: "Let the soil partly dry. In a cool, dim corner, check deeper in the pot before watering.",
@@ -24,6 +42,21 @@ export const indoorPicks = [
 ];
 
 export const lowMaintenancePicks = [
+  {
+    slug: "lomandra-longifolia",
+    spot: "Outdoors · A sunny or partly shaded border",
+    reason: "Lomandra forms a tough clump of arching leaves for an Australian garden. Water regularly during establishment; established plants tolerate dry periods. Leave room for the mature clump and avoid burying the crown.",
+  },
+  {
+    slug: "haworthia-cooperi",
+    spot: "Indoors · A bright window out of harsh sun",
+    reason: "Cooper’s haworthia stays compact and stores water in its translucent-tipped leaves. Let its gritty mix dry between waterings. Strong afternoon sun can scorch the leaves, and cool wet compost can rot the roots.",
+  },
+  {
+    slug: "salvia-nemorosa",
+    spot: "Outdoors · A sunny, freely draining flower bed",
+    reason: "Woodland sage provides purple flower spikes for pollinators without constant feeding. Water while roots establish, then during prolonged dry spells. Cut back spent flower stems to encourage another flush.",
+  },
   {
     slug: "zz-plant",
     spot: "Indoors · A room with indirect light",

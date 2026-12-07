@@ -1,0 +1,784 @@
+{
+  "checkedOn": "2026-12-07",
+  "method": "curl HEAD with redirects and normal TLS certificate verification",
+  "uniqueUrls": 129,
+  "http200": 124,
+  "http403": 5,
+  "note": "The five restricted URLs were corroborated using accessible or indexed primary-source text. HTTP 403 is recorded honestly; no direct-download success is claimed. No internal broken links were found in the separate generated-page audit.",
+  "results": [
+    {
+      "url": "https://www.rhs.org.uk/plants/136827/alocasia-zebrina/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/136827/alocasia-zebrina/details",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/alocasia/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/alocasia/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/",
+      "error": null
+    },
+    {
+      "url": "https://libguides.nybg.org/c.php?g=1111759",
+      "status": 200,
+      "resolved": "https://libguides.nybg.org/c.php?g=1111759",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/money-tree",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/money-tree",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/monstera-adansonii/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/monstera-adansonii/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/swiss-cheese-plants/how-to-grow-swiss-cheese-plants",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/swiss-cheese-plants/how-to-grow-swiss-cheese-plants",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/philodendron-erubescens/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/philodendron-erubescens/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/69146/philodendron-erubescens/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/69146/philodendron-erubescens/details",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/philodendron/growing-guide",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/philodendron/growing-guide",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/scindapsus-pictus/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/scindapsus-pictus/",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/satin-pothos",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/satin-pothos",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/howea-forsteriana/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/howea-forsteriana/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/8845/howea-forsteriana/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/8845/howea-forsteriana/details",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/forster-sentry-palm",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/forster-sentry-palm",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-seifrizii/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/chamaedorea-seifrizii/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/46437/chamaedorea-seifrizii/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/46437/chamaedorea-seifrizii/details",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/asplenium-bulbiferum/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/asplenium-bulbiferum/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/1723/asplenium-bulbiferum-forst-f/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/1723/asplenium-bulbiferum-forst-f/details",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mother-fern",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mother-fern",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/davallia-fejeensis/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/davallia-fejeensis/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/5360/davallia-fejeensis/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/5360/davallia-fejeensis/details",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ball-fern",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ball-fern",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/adiantum-raddianum/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/adiantum-raddianum/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/20650/adiantum-raddianum/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/20650/adiantum-raddianum/details",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/goeppertia-insignis/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/goeppertia-insignis/",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/5026/ctenanthe-burle-marxii/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/5026/ctenanthe-burle-marxii/details",
+      "error": null
+    },
+    {
+      "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1385",
+      "status": 200,
+      "resolved": "https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1385",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/304072/dischidia-nummularia/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/304072/dischidia-nummularia/details",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/aeschynanthus-radicans/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/aeschynanthus-radicans/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/nematanthus-gregarius/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/nematanthus-gregarius/",
+      "error": null
+    },
+    {
+      "url": "https://anbg.gov.au/gnp/interns-2006/anigozanthos-flavidus.html",
+      "status": 200,
+      "resolved": "https://anbg.gov.au/gnp/interns-2006/anigozanthos-flavidus.html",
+      "error": null
+    },
+    {
+      "url": "https://anbg.gov.au/banksia/index.html",
+      "status": 200,
+      "resolved": "https://anbg.gov.au/banksia/index.html",
+      "error": null
+    },
+    {
+      "url": "https://anpsa.org.au/plant_profiles/grevillea-rosmarinifolia/",
+      "status": 200,
+      "resolved": "https://anpsa.org.au/plant_profiles/grevillea-rosmarinifolia/",
+      "error": null
+    },
+    {
+      "url": "https://www.anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+      "status": 200,
+      "resolved": "https://www.anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+      "error": null
+    },
+    {
+      "url": "https://anbg.gov.au/telopea/index.html",
+      "status": 200,
+      "resolved": "https://anbg.gov.au/telopea/index.html",
+      "error": null
+    },
+    {
+      "url": "https://anpsa.org.au/plant_profiles/chamelaucium-uncinatum/",
+      "status": 200,
+      "resolved": "https://anpsa.org.au/plant_profiles/chamelaucium-uncinatum/",
+      "error": null
+    },
+    {
+      "url": "https://anbg.gov.au/gnp/interns-2015/brachyscome-iberidifolia.html",
+      "status": 200,
+      "resolved": "https://anbg.gov.au/gnp/interns-2015/brachyscome-iberidifolia.html",
+      "error": null
+    },
+    {
+      "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+      "status": 200,
+      "resolved": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+      "error": null
+    },
+    {
+      "url": "https://anbg.gov.au/gnp/interns-2007/lomandra-longifolia.html",
+      "status": 200,
+      "resolved": "https://anbg.gov.au/gnp/interns-2007/lomandra-longifolia.html",
+      "error": null
+    },
+    {
+      "url": "https://anpsa.org.au/plant_profiles/hardenbergia-violacea/",
+      "status": 200,
+      "resolved": "https://anpsa.org.au/plant_profiles/hardenbergia-violacea/",
+      "error": null
+    },
+    {
+      "url": "https://anpsa.org.au/plant_profiles/syzygium-australe/",
+      "status": 200,
+      "resolved": "https://anpsa.org.au/plant_profiles/syzygium-australe/",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/echinacea-purpurea/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/echinacea-purpurea/",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-fulgida/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/rudbeckia-fulgida/",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/helleborus-orientalis/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/helleborus-orientalis/",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/coreopsis-grandiflora/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/coreopsis-grandiflora/",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coreopsis",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coreopsis",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/carnation",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/carnation",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/allium-schoenoprasum/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/allium-schoenoprasum/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/herbs/chives/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/herbs/chives/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chives",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chives",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/anethum-graveolens/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/anethum-graveolens/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/herbs/dill/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/herbs/dill/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dill",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dill",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/cymbopogon-citratus/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/cymbopogon-citratus/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/herbs/lemongrass/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/herbs/lemongrass/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/melissa-officinalis/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/melissa-officinalis/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/herbs/lemon-balm/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/herbs/lemon-balm/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-balm",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-balm",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/herbs/tarragon/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/herbs/tarragon/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/217000/artemisia-dracunculus-french/details/",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/217000/artemisia-dracunculus-french/details/",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tarragon",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tarragon",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/eruca-vesicaria/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/eruca-vesicaria/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/vegetables/rocket/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/vegetables/rocket/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/vegetables/chard/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/vegetables/chard/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/spinacia-oleracea/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/spinacia-oleracea/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/vegetables/spinach/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/vegetables/spinach/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/vegetables/peas/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/vegetables/peas/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/vegetables/french-beans/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/vegetables/french-beans/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://www.fsai.ie/consumer-advice/food-safety-and-hygiene/advice-on-eating-legumes",
+      "status": 200,
+      "resolved": "https://www.fsai.ie/consumer-advice/food-safety-and-hygiene/advice-on-eating-legumes",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/ficus-carica/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/ficus-carica/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/fruit/figs/grow-your-own",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/fruit/figs/grow-your-own",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/zingiber-officinale/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/zingiber-officinale/",
+      "error": null
+    },
+    {
+      "url": "https://hort.extension.wisc.edu/articles/ginger-zingiber-officinale/",
+      "status": 200,
+      "resolved": "https://hort.extension.wisc.edu/articles/ginger-zingiber-officinale/",
+      "error": null
+    },
+    {
+      "url": "https://blogs.ifas.ufl.edu/marionco/2023/09/01/growing-turmeric-ginger-in-florida-part-2-of-2/",
+      "status": 200,
+      "resolved": "https://blogs.ifas.ufl.edu/marionco/2023/09/01/growing-turmeric-ginger-in-florida-part-2-of-2/",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/curcuma-longa/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/curcuma-longa/",
+      "error": null
+    },
+    {
+      "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A71814-2/general-information",
+      "status": 403,
+      "resolved": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A71814-2/general-information",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/african-violets/growing-guide",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/african-violets/growing-guide",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/african-violet",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/african-violet",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/tillandsia-xerographica/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/tillandsia-xerographica/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/57269/tillandsia-xerographica/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/57269/tillandsia-xerographica/details",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/types/houseplants/air-plants",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/types/houseplants/air-plants",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/tillandsia-usneoides/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/tillandsia-usneoides/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/18258/tillandsia-usneoides/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/18258/tillandsia-usneoides/details",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/trials-awards/plant-trial-results/tillandsia",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/trials-awards/plant-trial-results/tillandsia",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/sarracenia-leucophylla/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/sarracenia-leucophylla/",
+      "error": null
+    },
+    {
+      "url": "https://www.carnivorousplants.org/grow/guides/Sarracenia",
+      "status": 200,
+      "resolved": "https://www.carnivorousplants.org/grow/guides/Sarracenia",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/drosera-rotundifolia/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/drosera-rotundifolia/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/31937/drosera-rotundifolia/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/31937/drosera-rotundifolia/details",
+      "error": null
+    },
+    {
+      "url": "https://research.fs.usda.gov/feis/species-reviews/drorot",
+      "status": 200,
+      "resolved": "https://research.fs.usda.gov/feis/species-reviews/drorot",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/8115/grevillea-rosmarinifolia/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/8115/grevillea-rosmarinifolia/details",
+      "error": null
+    },
+    {
+      "url": "https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0009/286830/Improved-on-farm-management-of-Waratah-bud-and-stem-borer.pdf",
+      "status": 403,
+      "resolved": "https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0009/286830/Improved-on-farm-management-of-Waratah-bud-and-stem-borer.pdf",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/62627/chamelaucium-uncinatum/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/62627/chamelaucium-uncinatum/details",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/8260/hardenbergia-violacea/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/8260/hardenbergia-violacea/details",
+      "error": null
+    },
+    {
+      "url": "https://www.abc.net.au/gardening/how-to/picking-tough-plants/9435280",
+      "status": 200,
+      "resolved": "https://www.abc.net.au/gardening/how-to/picking-tough-plants/9435280",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/salvia/growing-guide",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/salvia/growing-guide",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/clematis-montana/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/clematis-montana/",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/clematis",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/clematis",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/trachelospermum-jasminoides/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/trachelospermum-jasminoides/",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/star-jasmine",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/star-jasmine",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/bougainvillea-glabra/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/bougainvillea-glabra/",
+      "error": null
+    },
+    {
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-spinach-and-swiss-chard",
+      "status": 403,
+      "resolved": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-spinach-and-swiss-chard",
+      "error": null
+    },
+    {
+      "url": "https://ask.ifas.ufl.edu/publication/HS1406.pdf",
+      "status": 200,
+      "resolved": "https://ask.ifas.ufl.edu/publication/HS1406.pdf",
+      "error": null
+    },
+    {
+      "url": "https://ask.ifas.ufl.edu/publication/HS1397/pdf",
+      "status": 200,
+      "resolved": "https://ask.ifas.ufl.edu/publication/HS1397/pdf",
+      "error": null
+    },
+    {
+      "url": "https://pza.sanbi.org/kumara-plicatilis",
+      "status": 403,
+      "resolved": "https://pza.sanbi.org/kumara-plicatilis",
+      "error": null
+    },
+    {
+      "url": "https://pza.sanbi.org/kumara-genus",
+      "status": 403,
+      "resolved": "https://pza.sanbi.org/kumara-genus",
+      "error": null
+    },
+    {
+      "url": "https://www.botanic.cam.ac.uk/the-garden/plant-list/aloe-plicatilis/",
+      "status": 200,
+      "resolved": "https://www.botanic.cam.ac.uk/the-garden/plant-list/aloe-plicatilis/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/155369/haworthia-cooperi/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/155369/haworthia-cooperi/details",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/haworthia",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/haworthia",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/haworthia",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/haworthia",
+      "error": null
+    },
+    {
+      "url": "https://www.nparks.gov.sg/florafaunaweb/flora/6/8/6829",
+      "status": 200,
+      "resolved": "https://www.nparks.gov.sg/florafaunaweb/flora/6/8/6829",
+      "error": null
+    },
+    {
+      "url": "https://ecos.fws.gov/docs/tess/species_nonpublish/2038.pdf",
+      "status": 200,
+      "resolved": "https://ecos.fws.gov/docs/tess/species_nonpublish/2038.pdf",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/10815/mammillaria-elongata/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/10815/mammillaria-elongata/details",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/278576/epiphyllum-anguliger/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/278576/epiphyllum-anguliger/details",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/epiphyllum/growing-guide",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/epiphyllum/growing-guide",
+      "error": null
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/adenium-obesum/",
+      "status": 200,
+      "resolved": "https://plants.ces.ncsu.edu/plants/adenium-obesum/",
+      "error": null
+    },
+    {
+      "url": "https://www.rhs.org.uk/plants/426/adenium-obesum/details",
+      "status": 200,
+      "resolved": "https://www.rhs.org.uk/plants/426/adenium-obesum/details",
+      "error": null
+    },
+    {
+      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/desert-rose",
+      "status": 200,
+      "resolved": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/desert-rose",
+      "error": null
+    }
+  ]
+}

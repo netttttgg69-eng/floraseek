@@ -11,6 +11,7 @@ npm ci
 npm run lint
 npm test
 npm run build
+npm run test:build
 npm run preview
 ```
 
@@ -39,7 +40,17 @@ The language selector retains the current route, query and fragment, and saves a
 
 Each localized URL determines its language. The language selector switches explicitly between equivalent URLs; browser language and saved preferences do not redirect incoming search links.
 
-The new catalogue species use committed WebP thumbnails in listings and mobile profile images. Original photos remain available for larger displays. To regenerate those thumbnails, run `python3 scripts/catalogue-thumbnails.py` with Pillow and WebP support installed. This optional image tool is not required for the site build.
+Profiles with existing catalogue photography use committed WebP thumbnails in listings and mobile profile images. Original photos remain available for larger displays. To regenerate those thumbnails, run `python3 scripts/catalogue-thumbnails.py` with Pillow and WebP support installed. This optional image tool is not required for the site build. The 60 additions described below use placeholders until their photographs are supplied.
+
+## Catalogue expansion to 200 profiles
+
+The catalogue preserves its original 140 entries and adds 60 distinct botanical profiles in English, French and Simplified Chinese. The total is 200 catalogue entries: 194 botanical profiles and six retained gardening techniques. Some original botanical profiles describe genera rather than a single species.
+
+New identities and source-backed discovery traits live in `src/data/expansion/`. Their English planting and care guides live in three `src/data/guides/expanded*.js` files, loaded on profile navigation by `src/data/guides/load.js`. Translations retain the existing shared catalogs and individual `guide-<id>.json` catalogs. Prerendering resolves the same loader before generating complete HTML.
+
+Photographs for these 60 entries are deliberately pending. Add the matching JPEG to `public/images/catalogue/<id>.jpg`, then restart the development server or run a new production build. Vite detects available photos; until then cards, profiles and comparisons show a neutral placeholder without requesting nonexistent files. No placeholder is advertised as a real photo in structured data. The exact filenames and species are listed in `docs/catalogue-expansion/completion-report.md`. No new FloraView cutouts or affiliate destinations are assumed.
+
+`npm test` validates all 200 entries, preservation of the original profiles, translations, discovery, quiz eligibility, persistence and SEO. After `npm run build`, `npm run test:build` audits all 180 new localized HTML documents, complete guide content, internal links, JSON-LD, canonical/hreflang tags, image placeholders and the 645-URL sitemap.
 
 ## FloraView
 

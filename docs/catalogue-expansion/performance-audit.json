@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-07T10:01:18.599Z",
+  "node": "v24.18.1",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "methodology": "Read-only source imports; HEAD baseline extracted under /private/tmp. 150 warmups then 1,200 per-call samples (60 for index construction). Timings are local Node microbenchmarks; main agent may run build/tests concurrently, so they are not browser or production latency guarantees.",
+  "baseline": {
+    "commit": "3680c2e96432e3be1c94f18b8d1ed08118be3b02",
+    "catalogueEntries": 140
+  },
+  "final": {
+    "catalogueEntries": 200,
+    "biologicalPlantProfiles": 194,
+    "techniqueEntries": 6,
+    "addedProfiles": 60
+  },
+  "preservation": {
+    "original140HashMismatches": [],
+    "fixtureHashesIndependentlyMatchCommittedHead": true,
+    "passed": true
+  },
+  "nameSearchCoverage": {
+    "en": {
+      "newProfilesChecked": 60,
+      "uniqueNameQueries": 203,
+      "simpleAndAdvancedSearchPassed": true
+    },
+    "fr": {
+      "newProfilesChecked": 60,
+      "uniqueNameQueries": 332,
+      "simpleAndAdvancedSearchPassed": true
+    },
+    "zh-Hans": {
+      "newProfilesChecked": 60,
+      "uniqueNameQueries": 332,
+      "simpleAndAdvancedSearchPassed": true
+    }
+  },
+  "quiz": {
+    "answerOptions": [
+      {
+        "id": "spot",
+        "count": 5
+      },
+      {
+        "id": "climate",
+        "count": 6
+      },
+      {
+        "id": "category",
+        "count": 8
+      },
+      {
+        "id": "difficulty",
+        "count": 3
+      }
+    ],
+    "realAnswerCombinations": 720,
+    "totalCandidateIds": 200,
+    "newCandidateIds": 60,
+    "uniqueTop3Ids": 123,
+    "newUniqueTop3Ids": 35,
+    "combinationsWithNewTop3": 449,
+    "noResultsCombinations": 72,
+    "enumerationMs": 32.82,
+    "newTop3AppearanceCounts": {
+      "chamaedorea-seifrizii": 147,
+      "rudbeckia-fulgida": 48,
+      "adiantum-raddianum": 41,
+      "streptocarpus-ionanthus": 36,
+      "drosera-rotundifolia": 22,
+      "lomandra-longifolia": 22,
+      "syzygium-australe": 18,
+      "disocactus-anguliger": 16,
+      "adenium-obesum": 14,
+      "astrophytum-asterias": 13,
+      "goeppertia-insignis": 12,
+      "telopea-speciosissima": 12,
+      "dianthus-caryophyllus": 12,
+      "kumara-plicatilis": 12,
+      "haworthia-cooperi": 12,
+      "banksia-integrifolia": 11,
+      "allium-schoenoprasum": 11,
+      "phaseolus-vulgaris": 10,
+      "philodendron-erubescens": 9,
+      "ficus-carica": 8,
+      "tillandsia-usneoides": 7,
+      "zingiber-officinale": 7,
+      "sarracenia-leucophylla": 5,
+      "scaevola-aemula": 5,
+      "bougainvillea-glabra": 4,
+      "cymbopogon-citratus": 4,
+      "curcuma-longa": 4,
+      "hardenbergia-violacea": 3,
+      "helleborus-orientalis": 2,
+      "coreopsis-grandiflora": 2,
+      "lathyrus-odoratus": 2,
+      "asplenium-bulbiferum": 1,
+      "echinacea-purpurea": 1,
+      "trachelospermum-jasminoides": 1,
+      "passiflora-edulis": 1
+    },
+    "baselineNoResultsCombinations": 72,
+    "newNoResultsCombinations": 0,
+    "emptyCombinationExplanation": "All 72 current empty combinations select Techniques with a specific indoor/outdoor lighting spot; technique entries lack qualifying placement traits. Those combinations were already empty in committed HEAD."
+  },
+  "benchmarks": {
+    "queryCases": [
+      "peace lily",
+      "rose",
+      "fern",
+      "bright indirect",
+      "salvia",
+      "pachira aquatica",
+      "asplenium bulbiferum",
+      "not-a-real-plant"
+    ],
+    "filterCases": [
+      {},
+      {
+        "difficulty": "easy"
+      },
+      {
+        "category": "Flowers"
+      },
+      {
+        "climate": "temperate"
+      },
+      {
+        "difficulty": "easy",
+        "climate": "subtropical"
+      },
+      {
+        "category": "Special Plants",
+        "difficulty": "hard"
+      }
+    ],
+    "facetCases": [
+      [
+        "",
+        ""
+      ],
+      [
+        "",
+        "cat-safe"
+      ],
+      [
+        "",
+        "peace lily"
+      ],
+      [
+        "sunlight=full-sun&placement=outdoors",
+        ""
+      ],
+      [
+        "water=allow-to-dry-between-waterings&maintenance=low-maintenance",
+        ""
+      ],
+      [
+        "heightMax=100&widthMax=100",
+        ""
+      ],
+      [
+        "temperatureMin=20&temperatureMax=25",
+        ""
+      ],
+      [
+        "catSafety=unknown&dogSafety=unknown",
+        ""
+      ]
+    ],
+    "baseline140": {
+      "simpleSearch": {
+        "iterations": 1200,
+        "medianMs": 0.8538,
+        "p95Ms": 1.0068,
+        "meanMs": 0.8702,
+        "maxMs": 1.1823,
+        "resultCountChecksum": 3900
+      },
+      "simpleFilters": {
+        "iterations": 1200,
+        "medianMs": 0.0034,
+        "p95Ms": 0.0058,
+        "meanMs": 0.0038,
+        "maxMs": 0.0503,
+        "resultCountChecksum": 69400
+      },
+      "advancedSearchAndFacetCounts": {
+        "iterations": 1200,
+        "medianMs": 0.2034,
+        "p95Ms": 0.5311,
+        "meanMs": 0.211,
+        "maxMs": 0.731,
+        "resultCountChecksum": 55200
+      },
+      "quizTop3": {
+        "iterations": 1200,
+        "medianMs": 0.0177,
+        "p95Ms": 0.0425,
+        "meanMs": 0.0194,
+        "maxMs": 0.1704,
+        "resultCountChecksum": 3204
+      },
+      "advancedIndexConstruction": {
+        "iterations": 60,
+        "medianMs": 2.0405,
+        "p95Ms": 2.9345,
+        "meanMs": 2.0871,
+        "maxMs": 3.032,
+        "resultCountChecksum": 8400
+      }
+    },
+    "final200": {
+      "simpleSearch": {
+        "iterations": 1200,
+        "medianMs": 1.4971,
+        "p95Ms": 1.6849,
+        "meanMs": 1.5123,
+        "maxMs": 1.9718,
+        "resultCountChecksum": 6000
+      },
+      "simpleFilters": {
+        "iterations": 1200,
+        "medianMs": 0.0049,
+        "p95Ms": 0.0075,
+        "meanMs": 0.0052,
+        "maxMs": 0.0327,
+        "resultCountChecksum": 98800
+      },
+      "advancedSearchAndFacetCounts": {
+        "iterations": 1200,
+        "medianMs": 0.3073,
+        "p95Ms": 0.723,
+        "meanMs": 0.3141,
+        "maxMs": 1.0074,
+        "resultCountChecksum": 88800
+      },
+      "quizTop3": {
+        "iterations": 1200,
+        "medianMs": 0.0222,
+        "p95Ms": 0.0622,
+        "meanMs": 0.0263,
+        "maxMs": 0.256,
+        "resultCountChecksum": 3204
+      },
+      "advancedIndexConstruction": {
+        "iterations": 60,
+        "medianMs": 3.4032,
+        "p95Ms": 4.7772,
+        "meanMs": 3.5282,
+        "maxMs": 4.8646,
+        "resultCountChecksum": 12000
+      }
+    }
+  },
+  "fileScope": {
+    "trackedChangedFiles": 30,
+    "untrackedFiles": 137,
+    "changedImageFiles": [],
+    "trackedBinaryDiffs": [],
+    "spanishChangedFiles": [],
+    "activeLanguages": [
+      "en",
+      "fr",
+      "zh-Hans"
+    ],
+    "passed": true
+  }
+}

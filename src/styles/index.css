@@ -202,6 +202,13 @@ input::placeholder { color: var(--muted); }
 .gallery-tile { width: clamp(11rem, 19vw, 19rem); display: grid; align-content: start; padding-bottom: .2rem; }
 .gallery-tile:focus-visible { outline-offset: -2px; }
 .plant-image { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; object-position: center; background: var(--surface); }
+.plant-image-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; color: var(--muted); background: var(--surface); text-align: center; padding: 1rem; }
+.plant-image-placeholder span { font-size: .875rem; }
+.plant-aliases { font-size: .9rem; color: var(--muted); }
+.plant-growing-facts { margin-top: 1.5rem; }
+.plant-growing-facts dd { overflow-wrap: anywhere; }
+.expanded-plant-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+@media (max-width: 52rem) { .expanded-plant-facts { grid-template-columns: minmax(0, 1fr); } }
 .blog-cover { width: 100%; object-fit: cover; background: var(--surface); }
 .gallery-tile strong { margin-top: .68rem; font: 400 clamp(1.25rem, 1.85vw, 1.7rem)/1.14 var(--serif); letter-spacing: -.025em; }
 .gallery-tile small { margin-top: .22rem; color: var(--muted); font-size: .82rem; }

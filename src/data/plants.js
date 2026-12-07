@@ -1,6 +1,7 @@
 import { growingGuides } from "./guides/index.js";
 
 import { indoorSpecies } from "./indoorSpecies.js";
+import { expandedPlants } from "./expansion/index.js";
 
 export const ALL_VALUE = "all";
 
@@ -1895,6 +1896,7 @@ export const plants = [
     legacyPaths: [],
     accent: "moss",
   })),
+  ...expandedPlants,
 ].map((plant) => ({
   ...plant,
   growingGuide: growingGuides[plant.id],
@@ -1925,6 +1927,8 @@ const botanicalSearchAliases = {
 export function getPlantSearchText(plant, translate = value => value) {
   return [
     plant.name,
+    plant.scientificName || "",
+    ...(plant.alternativeNames || []),
     botanicalSearchAliases[plant.id] || "",
     plant.summary,
     plant.shortDescription,
@@ -1989,10 +1993,11 @@ export function getRelatedPlants(currentPlant, limit = 3) {
       const sharedClimate = plant.climates.some((climate) => currentPlant.climates.includes(climate));
       const sharedType = plant.type === currentPlant.type;
       const sharedDifficulty = plant.difficulty === currentPlant.difficulty;
+      const sharedCategory = plant.category === currentPlant.category;
 
       return {
         plant,
-        score: Number(sharedClimate) + Number(sharedType) + Number(sharedDifficulty),
+        score: 3 * Number(sharedCategory) + Number(sharedClimate) + Number(sharedType) + Number(sharedDifficulty),
       };
     })
     .sort((a, b) => b.score - a.score || a.plant.name.localeCompare(b.plant.name));

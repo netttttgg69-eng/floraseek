@@ -4,6 +4,7 @@ import { languages, localizedPath } from "../i18n/languages.js";
 import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import pages from "../i18n/pages.json";
 import { articleBreadcrumbs, plantBreadcrumbs } from "./breadcrumbs.js";
+import { hasPlantPhoto } from "./plantImages.js";
 
 export const origin = "https://www.floraseek.org";
 const absolute = path => new URL(path, origin).href;
@@ -25,10 +26,11 @@ export function pageMetadata(pathname, locale, t) {
   let description = t(summary);
   if (plant) {
     const template = plant.type === "technique" ? "{name} growing technique and guide" : "{name} care and growing conditions";
-    title = t(template, { name: t(plant.name) });
+    title = plant.seoTitle ? t(plant.seoTitle) : t(template, { name: t(plant.name) });
     const overview = t(plant.shortDescription || plant.summary);
     const firstSentence = overview.match(/^.+?(?:[。！？]|[.!?](?=\s|$))/u)?.[0];
-    description = overview.length > 160 && firstSentence?.length >= 45 ? firstSentence : overview;
+    description = plant.seoDescription ? t(plant.seoDescription) :
+      overview.length > 160 && firstSentence?.length >= 45 ? firstSentence : overview;
   }
   const pageUrl = route => absolute(localizedPath(locale, route));
   const url = known ? pageUrl(canonicalPath) : null;
@@ -60,8 +62,10 @@ export function pageMetadata(pathname, locale, t) {
       })),
     } };
   } else if (plant) {
-    schema = { ...page, about: { "@type": "Thing", name: t(plant.name) },
-      image: plant.image && !plant.image.endsWith("/placeholder.png") ? absolute(plant.image) : undefined };
+    schema = { ...page, about: { "@type": "Thing", name: t(plant.name),
+      alternateName: [plant.scientificName, ...(plant.alternativeNames || []).map(name => t(name))].filter(Boolean),
+      description: t(plant.shortDescription || plant.summary),
+    }, image: hasPlantPhoto(plant) ? absolute(plant.image) : undefined };
   } else if (indexable) {
     schema = page;
   }

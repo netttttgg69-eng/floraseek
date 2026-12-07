@@ -11,13 +11,12 @@ import { toolRoutes } from "./toolRoutes.js";
 import IndoorPlantsPage from "./pages/IndoorPlantsPage.jsx";
 import LowMaintenancePlantsPage from "./pages/LowMaintenancePlantsPage.jsx";
 import CategoryPage from "./pages/CategoryPage.jsx";
-import ComparePage from "./pages/ComparePage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import PlantPage from "./pages/PlantPage.jsx";
 import SavedPlantsPage from "./pages/SavedPlantsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
-export default function App({ ToolPage }) {
+export default function App({ ToolPage, plantGuide }) {
   return (
     <>
       <ScrollToTop />
@@ -30,7 +29,6 @@ export default function App({ ToolPage }) {
           ))}
           <Route path="best-indoor-plants" element={<IndoorPlantsPage />} />
           <Route path="low-maintenance-plants" element={<LowMaintenancePlantsPage />} />
-          <Route path="compare" element={<ComparePage />} />
           <Route path="saved-plants" element={<SavedPlantsPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogArticlePage />} />
@@ -39,8 +37,8 @@ export default function App({ ToolPage }) {
           <Route path="contact" element={<ContactPage />} />
           <Route path="flowers" element={<CategoryPage type="flower" />} />
           <Route path="plants" element={<CategoryPage type="plant" />} />
-          <Route path="plants/:slug" element={<PlantPage />} />
-          <Route path=":legacySlug" element={<PlantPage legacy />} />
+          <Route path="plants/:slug" element={<PlantPage guide={plantGuide} />} />
+          <Route path=":legacySlug" element={<PlantPage guide={plantGuide} legacy />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

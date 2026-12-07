@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { growingGuides } from "../src/data/guides/index.js";
+import { loadGrowingGuides } from "../src/data/guides/load.js";
+const growingGuides = await loadGrowingGuides();
 import { plants } from "../src/data/plants.js";
 
 test("every catalogue profile has its own complete, referenced growing guide", () => {
   assert.deepEqual(Object.keys(growingGuides).sort(), plants.map(({ id }) => id).sort());
 
-  for (const { id, growingGuide } of plants) {
-    assert.equal(growingGuide, growingGuides[id]);
+  for (const { id } of plants) {
+    const growingGuide = growingGuides[id];
     for (const section of ["planting", "care"]) {
       const steps = growingGuide[section];
       assert.ok(Array.isArray(steps) && steps.length > 0, id + " lacks " + section);

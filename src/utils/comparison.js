@@ -1,3 +1,5 @@
+import { plantFactFields, plantFactText } from "./plantFacts.js";
+
 export const COMPARISON_KEY = "floraseek-comparison";
 export const COMPARISON_EVENT = "floraseek-comparison-change";
 
@@ -58,7 +60,13 @@ export function clearComparisonPlantIds() {
 }
 
 export function getComparisonRows(selectedPlants, helpers) {
+  const profileFor = plant => helpers.profileFor?.(plant.id);
+  const traitsFor = plant => profileFor(plant)?.traits || plant.cultivation?.traits;
   const rows = [
+    {
+      key: "scientificName", label: "Scientific name",
+      getValue: plant => plant.scientificName || profileFor(plant)?.taxon || "Unknown",
+    },
     {
       key: "shortDescription",
       label: "Short description",
@@ -85,6 +93,13 @@ export function getComparisonRows(selectedPlants, helpers) {
       getValue: (plant) => plant.category,
     },
   ];
+
+  for (const [key, label, unit] of plantFactFields) {
+    if (selectedPlants.some(plant => traitsFor(plant)?.[key])) {
+      rows.push({ key, label, getValue: plant =>
+        plantFactText(traitsFor(plant)?.[key], unit, helpers.t, helpers.locale) });
+    }
+  }
 
   return rows.map((row) => {
     const values = selectedPlants.map((plant) => row.getValue(plant));

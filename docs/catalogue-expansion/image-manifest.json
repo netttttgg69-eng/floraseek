@@ -1,0 +1,1142 @@
+[
+  {
+    "number": 1,
+    "id": "alocasia-zebrina",
+    "commonName": "Zebra Alocasia",
+    "scientificName": "Alocasia zebrina",
+    "frenchName": "Alocasia zébré",
+    "simplifiedChineseName": "斑马海芋",
+    "filename": "alocasia-zebrina.jpg",
+    "repositoryPath": "public/images/catalogue/alocasia-zebrina.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/alocasia-zebrina.jpg",
+    "publicUrl": "/images/catalogue/alocasia-zebrina.jpg",
+    "profilePaths": [
+      "/plants/alocasia-zebrina",
+      "/fr/plants/alocasia-zebrina",
+      "/zh-hans/plants/alocasia-zebrina"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 2,
+    "id": "pachira-aquatica",
+    "commonName": "Money Tree",
+    "scientificName": "Pachira aquatica",
+    "frenchName": "Pachira aquatique",
+    "simplifiedChineseName": "发财树",
+    "filename": "pachira-aquatica.jpg",
+    "repositoryPath": "public/images/catalogue/pachira-aquatica.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/pachira-aquatica.jpg",
+    "publicUrl": "/images/catalogue/pachira-aquatica.jpg",
+    "profilePaths": [
+      "/plants/pachira-aquatica",
+      "/fr/plants/pachira-aquatica",
+      "/zh-hans/plants/pachira-aquatica"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 3,
+    "id": "monstera-adansonii",
+    "commonName": "Swiss Cheese Vine",
+    "scientificName": "Monstera adansonii",
+    "frenchName": "Monstera d’Adanson",
+    "simplifiedChineseName": "多孔龟背竹",
+    "filename": "monstera-adansonii.jpg",
+    "repositoryPath": "public/images/catalogue/monstera-adansonii.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/monstera-adansonii.jpg",
+    "publicUrl": "/images/catalogue/monstera-adansonii.jpg",
+    "profilePaths": [
+      "/plants/monstera-adansonii",
+      "/fr/plants/monstera-adansonii",
+      "/zh-hans/plants/monstera-adansonii"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 4,
+    "id": "philodendron-erubescens",
+    "commonName": "Blushing Philodendron",
+    "scientificName": "Philodendron erubescens",
+    "frenchName": "Philodendron rougissant",
+    "simplifiedChineseName": "红柄喜林芋",
+    "filename": "philodendron-erubescens.jpg",
+    "repositoryPath": "public/images/catalogue/philodendron-erubescens.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/philodendron-erubescens.jpg",
+    "publicUrl": "/images/catalogue/philodendron-erubescens.jpg",
+    "profilePaths": [
+      "/plants/philodendron-erubescens",
+      "/fr/plants/philodendron-erubescens",
+      "/zh-hans/plants/philodendron-erubescens"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 5,
+    "id": "scindapsus-pictus",
+    "commonName": "Satin Pothos",
+    "scientificName": "Scindapsus pictus",
+    "frenchName": "Scindapsus argenté",
+    "simplifiedChineseName": "银斑葛",
+    "filename": "scindapsus-pictus.jpg",
+    "repositoryPath": "public/images/catalogue/scindapsus-pictus.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/scindapsus-pictus.jpg",
+    "publicUrl": "/images/catalogue/scindapsus-pictus.jpg",
+    "profilePaths": [
+      "/plants/scindapsus-pictus",
+      "/fr/plants/scindapsus-pictus",
+      "/zh-hans/plants/scindapsus-pictus"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 6,
+    "id": "howea-forsteriana",
+    "commonName": "Kentia Palm",
+    "scientificName": "Howea forsteriana",
+    "frenchName": "Kentia",
+    "simplifiedChineseName": "肯蒂亚棕",
+    "filename": "howea-forsteriana.jpg",
+    "repositoryPath": "public/images/catalogue/howea-forsteriana.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/howea-forsteriana.jpg",
+    "publicUrl": "/images/catalogue/howea-forsteriana.jpg",
+    "profilePaths": [
+      "/plants/howea-forsteriana",
+      "/fr/plants/howea-forsteriana",
+      "/zh-hans/plants/howea-forsteriana"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 7,
+    "id": "chamaedorea-seifrizii",
+    "commonName": "Bamboo Palm",
+    "scientificName": "Chamaedorea seifrizii",
+    "frenchName": "Palmier bambou",
+    "simplifiedChineseName": "竹茎袖珍椰子",
+    "filename": "chamaedorea-seifrizii.jpg",
+    "repositoryPath": "public/images/catalogue/chamaedorea-seifrizii.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/chamaedorea-seifrizii.jpg",
+    "publicUrl": "/images/catalogue/chamaedorea-seifrizii.jpg",
+    "profilePaths": [
+      "/plants/chamaedorea-seifrizii",
+      "/fr/plants/chamaedorea-seifrizii",
+      "/zh-hans/plants/chamaedorea-seifrizii"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 8,
+    "id": "asplenium-bulbiferum",
+    "commonName": "Mother Fern",
+    "scientificName": "Asplenium bulbiferum",
+    "frenchName": "Doradille vivipare",
+    "simplifiedChineseName": "珠芽铁角蕨",
+    "filename": "asplenium-bulbiferum.jpg",
+    "repositoryPath": "public/images/catalogue/asplenium-bulbiferum.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/asplenium-bulbiferum.jpg",
+    "publicUrl": "/images/catalogue/asplenium-bulbiferum.jpg",
+    "profilePaths": [
+      "/plants/asplenium-bulbiferum",
+      "/fr/plants/asplenium-bulbiferum",
+      "/zh-hans/plants/asplenium-bulbiferum"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 9,
+    "id": "davallia-fejeensis",
+    "commonName": "Rabbit’s Foot Fern",
+    "scientificName": "Davallia fejeensis",
+    "frenchName": "Fougère patte de lapin",
+    "simplifiedChineseName": "兔脚蕨",
+    "filename": "davallia-fejeensis.jpg",
+    "repositoryPath": "public/images/catalogue/davallia-fejeensis.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/davallia-fejeensis.jpg",
+    "publicUrl": "/images/catalogue/davallia-fejeensis.jpg",
+    "profilePaths": [
+      "/plants/davallia-fejeensis",
+      "/fr/plants/davallia-fejeensis",
+      "/zh-hans/plants/davallia-fejeensis"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 10,
+    "id": "adiantum-raddianum",
+    "commonName": "Delta Maidenhair Fern",
+    "scientificName": "Adiantum raddianum",
+    "frenchName": "Capillaire de Raddi",
+    "simplifiedChineseName": "楔叶铁线蕨",
+    "filename": "adiantum-raddianum.jpg",
+    "repositoryPath": "public/images/catalogue/adiantum-raddianum.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/adiantum-raddianum.jpg",
+    "publicUrl": "/images/catalogue/adiantum-raddianum.jpg",
+    "profilePaths": [
+      "/plants/adiantum-raddianum",
+      "/fr/plants/adiantum-raddianum",
+      "/zh-hans/plants/adiantum-raddianum"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 11,
+    "id": "goeppertia-insignis",
+    "commonName": "Rattlesnake Plant",
+    "scientificName": "Goeppertia insignis",
+    "frenchName": "Calathéa lancifolia",
+    "simplifiedChineseName": "响尾蛇竹芋",
+    "filename": "goeppertia-insignis.jpg",
+    "repositoryPath": "public/images/catalogue/goeppertia-insignis.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/goeppertia-insignis.jpg",
+    "publicUrl": "/images/catalogue/goeppertia-insignis.jpg",
+    "profilePaths": [
+      "/plants/goeppertia-insignis",
+      "/fr/plants/goeppertia-insignis",
+      "/zh-hans/plants/goeppertia-insignis"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 12,
+    "id": "ctenanthe-burle-marxii",
+    "commonName": "Fishbone Prayer Plant",
+    "scientificName": "Ctenanthe burle-marxii",
+    "frenchName": "Cténanthe de Burle Marx",
+    "simplifiedChineseName": "鱼骨竹芋",
+    "filename": "ctenanthe-burle-marxii.jpg",
+    "repositoryPath": "public/images/catalogue/ctenanthe-burle-marxii.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/ctenanthe-burle-marxii.jpg",
+    "publicUrl": "/images/catalogue/ctenanthe-burle-marxii.jpg",
+    "profilePaths": [
+      "/plants/ctenanthe-burle-marxii",
+      "/fr/plants/ctenanthe-burle-marxii",
+      "/zh-hans/plants/ctenanthe-burle-marxii"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 13,
+    "id": "dischidia-nummularia",
+    "commonName": "String of Nickels",
+    "scientificName": "Dischidia nummularia",
+    "frenchName": "Dischidie à feuilles rondes",
+    "simplifiedChineseName": "圆叶眼树莲",
+    "filename": "dischidia-nummularia.jpg",
+    "repositoryPath": "public/images/catalogue/dischidia-nummularia.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/dischidia-nummularia.jpg",
+    "publicUrl": "/images/catalogue/dischidia-nummularia.jpg",
+    "profilePaths": [
+      "/plants/dischidia-nummularia",
+      "/fr/plants/dischidia-nummularia",
+      "/zh-hans/plants/dischidia-nummularia"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 14,
+    "id": "aeschynanthus-radicans",
+    "commonName": "Lipstick Plant",
+    "scientificName": "Aeschynanthus radicans",
+    "frenchName": "Aeschynanthe radicant",
+    "simplifiedChineseName": "口红吊兰",
+    "filename": "aeschynanthus-radicans.jpg",
+    "repositoryPath": "public/images/catalogue/aeschynanthus-radicans.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/aeschynanthus-radicans.jpg",
+    "publicUrl": "/images/catalogue/aeschynanthus-radicans.jpg",
+    "profilePaths": [
+      "/plants/aeschynanthus-radicans",
+      "/fr/plants/aeschynanthus-radicans",
+      "/zh-hans/plants/aeschynanthus-radicans"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 15,
+    "id": "nematanthus-gregarius",
+    "commonName": "Goldfish Plant",
+    "scientificName": "Nematanthus gregarius",
+    "frenchName": "Nématanthus",
+    "simplifiedChineseName": "金鱼吊兰",
+    "filename": "nematanthus-gregarius.jpg",
+    "repositoryPath": "public/images/catalogue/nematanthus-gregarius.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/nematanthus-gregarius.jpg",
+    "publicUrl": "/images/catalogue/nematanthus-gregarius.jpg",
+    "profilePaths": [
+      "/plants/nematanthus-gregarius",
+      "/fr/plants/nematanthus-gregarius",
+      "/zh-hans/plants/nematanthus-gregarius"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 16,
+    "id": "streptocarpus-ionanthus",
+    "commonName": "African Violet",
+    "scientificName": "Streptocarpus ionanthus",
+    "frenchName": "Violette africaine",
+    "simplifiedChineseName": "非洲紫罗兰",
+    "filename": "streptocarpus-ionanthus.jpg",
+    "repositoryPath": "public/images/catalogue/streptocarpus-ionanthus.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/streptocarpus-ionanthus.jpg",
+    "publicUrl": "/images/catalogue/streptocarpus-ionanthus.jpg",
+    "profilePaths": [
+      "/plants/streptocarpus-ionanthus",
+      "/fr/plants/streptocarpus-ionanthus",
+      "/zh-hans/plants/streptocarpus-ionanthus"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 17,
+    "id": "tillandsia-xerographica",
+    "commonName": "Xerographic Air Plant",
+    "scientificName": "Tillandsia xerographica",
+    "frenchName": "Tillandsia xérographique",
+    "simplifiedChineseName": "霸王空气凤梨",
+    "filename": "tillandsia-xerographica.jpg",
+    "repositoryPath": "public/images/catalogue/tillandsia-xerographica.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/tillandsia-xerographica.jpg",
+    "publicUrl": "/images/catalogue/tillandsia-xerographica.jpg",
+    "profilePaths": [
+      "/plants/tillandsia-xerographica",
+      "/fr/plants/tillandsia-xerographica",
+      "/zh-hans/plants/tillandsia-xerographica"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 18,
+    "id": "tillandsia-usneoides",
+    "commonName": "Spanish Moss",
+    "scientificName": "Tillandsia usneoides",
+    "frenchName": "Barbe de vieillard",
+    "simplifiedChineseName": "松萝凤梨",
+    "filename": "tillandsia-usneoides.jpg",
+    "repositoryPath": "public/images/catalogue/tillandsia-usneoides.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/tillandsia-usneoides.jpg",
+    "publicUrl": "/images/catalogue/tillandsia-usneoides.jpg",
+    "profilePaths": [
+      "/plants/tillandsia-usneoides",
+      "/fr/plants/tillandsia-usneoides",
+      "/zh-hans/plants/tillandsia-usneoides"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 19,
+    "id": "sarracenia-leucophylla",
+    "commonName": "White-topped Pitcher Plant",
+    "scientificName": "Sarracenia leucophylla",
+    "frenchName": "Sarracénie à feuilles blanches",
+    "simplifiedChineseName": "白网纹瓶子草",
+    "filename": "sarracenia-leucophylla.jpg",
+    "repositoryPath": "public/images/catalogue/sarracenia-leucophylla.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/sarracenia-leucophylla.jpg",
+    "publicUrl": "/images/catalogue/sarracenia-leucophylla.jpg",
+    "profilePaths": [
+      "/plants/sarracenia-leucophylla",
+      "/fr/plants/sarracenia-leucophylla",
+      "/zh-hans/plants/sarracenia-leucophylla"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 20,
+    "id": "drosera-rotundifolia",
+    "commonName": "Round-leaved Sundew",
+    "scientificName": "Drosera rotundifolia",
+    "frenchName": "Rossolis à feuilles rondes",
+    "simplifiedChineseName": "圆叶茅膏菜",
+    "filename": "drosera-rotundifolia.jpg",
+    "repositoryPath": "public/images/catalogue/drosera-rotundifolia.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/drosera-rotundifolia.jpg",
+    "publicUrl": "/images/catalogue/drosera-rotundifolia.jpg",
+    "profilePaths": [
+      "/plants/drosera-rotundifolia",
+      "/fr/plants/drosera-rotundifolia",
+      "/zh-hans/plants/drosera-rotundifolia"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 21,
+    "id": "anigozanthos-flavidus",
+    "commonName": "Tall Kangaroo Paw",
+    "scientificName": "Anigozanthos flavidus",
+    "frenchName": "Grande patte de kangourou",
+    "simplifiedChineseName": "高茎袋鼠爪",
+    "filename": "anigozanthos-flavidus.jpg",
+    "repositoryPath": "public/images/catalogue/anigozanthos-flavidus.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/anigozanthos-flavidus.jpg",
+    "publicUrl": "/images/catalogue/anigozanthos-flavidus.jpg",
+    "profilePaths": [
+      "/plants/anigozanthos-flavidus",
+      "/fr/plants/anigozanthos-flavidus",
+      "/zh-hans/plants/anigozanthos-flavidus"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 22,
+    "id": "banksia-integrifolia",
+    "commonName": "Coast Banksia",
+    "scientificName": "Banksia integrifolia",
+    "frenchName": "Banksia côtier",
+    "simplifiedChineseName": "海岸班克木",
+    "filename": "banksia-integrifolia.jpg",
+    "repositoryPath": "public/images/catalogue/banksia-integrifolia.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/banksia-integrifolia.jpg",
+    "publicUrl": "/images/catalogue/banksia-integrifolia.jpg",
+    "profilePaths": [
+      "/plants/banksia-integrifolia",
+      "/fr/plants/banksia-integrifolia",
+      "/zh-hans/plants/banksia-integrifolia"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 23,
+    "id": "grevillea-rosmarinifolia",
+    "commonName": "Rosemary Grevillea",
+    "scientificName": "Grevillea rosmarinifolia",
+    "frenchName": "Grévilléa à feuilles de romarin",
+    "simplifiedChineseName": "迷迭香叶银桦",
+    "filename": "grevillea-rosmarinifolia.jpg",
+    "repositoryPath": "public/images/catalogue/grevillea-rosmarinifolia.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/grevillea-rosmarinifolia.jpg",
+    "publicUrl": "/images/catalogue/grevillea-rosmarinifolia.jpg",
+    "profilePaths": [
+      "/plants/grevillea-rosmarinifolia",
+      "/fr/plants/grevillea-rosmarinifolia",
+      "/zh-hans/plants/grevillea-rosmarinifolia"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 24,
+    "id": "telopea-speciosissima",
+    "commonName": "Waratah",
+    "scientificName": "Telopea speciosissima",
+    "frenchName": "Waratah de Nouvelle-Galles du Sud",
+    "simplifiedChineseName": "新南威尔士州瓦拉塔",
+    "filename": "telopea-speciosissima.jpg",
+    "repositoryPath": "public/images/catalogue/telopea-speciosissima.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/telopea-speciosissima.jpg",
+    "publicUrl": "/images/catalogue/telopea-speciosissima.jpg",
+    "profilePaths": [
+      "/plants/telopea-speciosissima",
+      "/fr/plants/telopea-speciosissima",
+      "/zh-hans/plants/telopea-speciosissima"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 25,
+    "id": "chamelaucium-uncinatum",
+    "commonName": "Geraldton Wax",
+    "scientificName": "Chamelaucium uncinatum",
+    "frenchName": "Fleur de cire de Geraldton",
+    "simplifiedChineseName": "澳洲腊梅",
+    "filename": "chamelaucium-uncinatum.jpg",
+    "repositoryPath": "public/images/catalogue/chamelaucium-uncinatum.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/chamelaucium-uncinatum.jpg",
+    "publicUrl": "/images/catalogue/chamelaucium-uncinatum.jpg",
+    "profilePaths": [
+      "/plants/chamelaucium-uncinatum",
+      "/fr/plants/chamelaucium-uncinatum",
+      "/zh-hans/plants/chamelaucium-uncinatum"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 26,
+    "id": "brachyscome-iberidifolia",
+    "commonName": "Swan River Daisy",
+    "scientificName": "Brachyscome iberidifolia",
+    "frenchName": "Brachycome à feuilles d’ibéris",
+    "simplifiedChineseName": "雁河菊",
+    "filename": "brachyscome-iberidifolia.jpg",
+    "repositoryPath": "public/images/catalogue/brachyscome-iberidifolia.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/brachyscome-iberidifolia.jpg",
+    "publicUrl": "/images/catalogue/brachyscome-iberidifolia.jpg",
+    "profilePaths": [
+      "/plants/brachyscome-iberidifolia",
+      "/fr/plants/brachyscome-iberidifolia",
+      "/zh-hans/plants/brachyscome-iberidifolia"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 27,
+    "id": "scaevola-aemula",
+    "commonName": "Fan Flower",
+    "scientificName": "Scaevola aemula",
+    "frenchName": "Scaévola éventail",
+    "simplifiedChineseName": "扇花",
+    "filename": "scaevola-aemula.jpg",
+    "repositoryPath": "public/images/catalogue/scaevola-aemula.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/scaevola-aemula.jpg",
+    "publicUrl": "/images/catalogue/scaevola-aemula.jpg",
+    "profilePaths": [
+      "/plants/scaevola-aemula",
+      "/fr/plants/scaevola-aemula",
+      "/zh-hans/plants/scaevola-aemula"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 28,
+    "id": "lomandra-longifolia",
+    "commonName": "Spiny-headed Mat-rush",
+    "scientificName": "Lomandra longifolia",
+    "frenchName": "Lomandra à longues feuilles",
+    "simplifiedChineseName": "长叶澳洲草",
+    "filename": "lomandra-longifolia.jpg",
+    "repositoryPath": "public/images/catalogue/lomandra-longifolia.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/lomandra-longifolia.jpg",
+    "publicUrl": "/images/catalogue/lomandra-longifolia.jpg",
+    "profilePaths": [
+      "/plants/lomandra-longifolia",
+      "/fr/plants/lomandra-longifolia",
+      "/zh-hans/plants/lomandra-longifolia"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 29,
+    "id": "hardenbergia-violacea",
+    "commonName": "Purple Coral Pea",
+    "scientificName": "Hardenbergia violacea",
+    "frenchName": "Hardenbergia violet",
+    "simplifiedChineseName": "紫珊瑚豌豆",
+    "filename": "hardenbergia-violacea.jpg",
+    "repositoryPath": "public/images/catalogue/hardenbergia-violacea.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/hardenbergia-violacea.jpg",
+    "publicUrl": "/images/catalogue/hardenbergia-violacea.jpg",
+    "profilePaths": [
+      "/plants/hardenbergia-violacea",
+      "/fr/plants/hardenbergia-violacea",
+      "/zh-hans/plants/hardenbergia-violacea"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 30,
+    "id": "syzygium-australe",
+    "commonName": "Brush Cherry",
+    "scientificName": "Syzygium australe",
+    "frenchName": "Cerisier australien",
+    "simplifiedChineseName": "澳洲蒲桃",
+    "filename": "syzygium-australe.jpg",
+    "repositoryPath": "public/images/catalogue/syzygium-australe.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/syzygium-australe.jpg",
+    "publicUrl": "/images/catalogue/syzygium-australe.jpg",
+    "profilePaths": [
+      "/plants/syzygium-australe",
+      "/fr/plants/syzygium-australe",
+      "/zh-hans/plants/syzygium-australe"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 31,
+    "id": "echinacea-purpurea",
+    "commonName": "Purple Coneflower",
+    "scientificName": "Echinacea purpurea",
+    "frenchName": "Échinacée pourpre",
+    "simplifiedChineseName": "紫松果菊",
+    "filename": "echinacea-purpurea.jpg",
+    "repositoryPath": "public/images/catalogue/echinacea-purpurea.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/echinacea-purpurea.jpg",
+    "publicUrl": "/images/catalogue/echinacea-purpurea.jpg",
+    "profilePaths": [
+      "/plants/echinacea-purpurea",
+      "/fr/plants/echinacea-purpurea",
+      "/zh-hans/plants/echinacea-purpurea"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 32,
+    "id": "rudbeckia-fulgida",
+    "commonName": "Black-eyed Susan",
+    "scientificName": "Rudbeckia fulgida",
+    "frenchName": "Rudbeckia lumineux",
+    "simplifiedChineseName": "光辉金光菊",
+    "filename": "rudbeckia-fulgida.jpg",
+    "repositoryPath": "public/images/catalogue/rudbeckia-fulgida.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/rudbeckia-fulgida.jpg",
+    "publicUrl": "/images/catalogue/rudbeckia-fulgida.jpg",
+    "profilePaths": [
+      "/plants/rudbeckia-fulgida",
+      "/fr/plants/rudbeckia-fulgida",
+      "/zh-hans/plants/rudbeckia-fulgida"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 33,
+    "id": "helleborus-orientalis",
+    "commonName": "Lenten Rose",
+    "scientificName": "Helleborus orientalis",
+    "frenchName": "Hellébore d’Orient",
+    "simplifiedChineseName": "东方铁筷子",
+    "filename": "helleborus-orientalis.jpg",
+    "repositoryPath": "public/images/catalogue/helleborus-orientalis.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/helleborus-orientalis.jpg",
+    "publicUrl": "/images/catalogue/helleborus-orientalis.jpg",
+    "profilePaths": [
+      "/plants/helleborus-orientalis",
+      "/fr/plants/helleborus-orientalis",
+      "/zh-hans/plants/helleborus-orientalis"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 34,
+    "id": "salvia-nemorosa",
+    "commonName": "Woodland Sage",
+    "scientificName": "Salvia nemorosa",
+    "frenchName": "Sauge des bois",
+    "simplifiedChineseName": "林荫鼠尾草",
+    "filename": "salvia-nemorosa.jpg",
+    "repositoryPath": "public/images/catalogue/salvia-nemorosa.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/salvia-nemorosa.jpg",
+    "publicUrl": "/images/catalogue/salvia-nemorosa.jpg",
+    "profilePaths": [
+      "/plants/salvia-nemorosa",
+      "/fr/plants/salvia-nemorosa",
+      "/zh-hans/plants/salvia-nemorosa"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 35,
+    "id": "coreopsis-grandiflora",
+    "commonName": "Large-flowered Tickseed",
+    "scientificName": "Coreopsis grandiflora",
+    "frenchName": "Coréopsis à grandes fleurs",
+    "simplifiedChineseName": "大花金鸡菊",
+    "filename": "coreopsis-grandiflora.jpg",
+    "repositoryPath": "public/images/catalogue/coreopsis-grandiflora.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/coreopsis-grandiflora.jpg",
+    "publicUrl": "/images/catalogue/coreopsis-grandiflora.jpg",
+    "profilePaths": [
+      "/plants/coreopsis-grandiflora",
+      "/fr/plants/coreopsis-grandiflora",
+      "/zh-hans/plants/coreopsis-grandiflora"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 36,
+    "id": "dianthus-caryophyllus",
+    "commonName": "Carnation",
+    "scientificName": "Dianthus caryophyllus",
+    "frenchName": "Œillet des fleuristes",
+    "simplifiedChineseName": "康乃馨",
+    "filename": "dianthus-caryophyllus.jpg",
+    "repositoryPath": "public/images/catalogue/dianthus-caryophyllus.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/dianthus-caryophyllus.jpg",
+    "publicUrl": "/images/catalogue/dianthus-caryophyllus.jpg",
+    "profilePaths": [
+      "/plants/dianthus-caryophyllus",
+      "/fr/plants/dianthus-caryophyllus",
+      "/zh-hans/plants/dianthus-caryophyllus"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 37,
+    "id": "lathyrus-odoratus",
+    "commonName": "Sweet Pea",
+    "scientificName": "Lathyrus odoratus",
+    "frenchName": "Pois de senteur",
+    "simplifiedChineseName": "香豌豆",
+    "filename": "lathyrus-odoratus.jpg",
+    "repositoryPath": "public/images/catalogue/lathyrus-odoratus.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/lathyrus-odoratus.jpg",
+    "publicUrl": "/images/catalogue/lathyrus-odoratus.jpg",
+    "profilePaths": [
+      "/plants/lathyrus-odoratus",
+      "/fr/plants/lathyrus-odoratus",
+      "/zh-hans/plants/lathyrus-odoratus"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 38,
+    "id": "clematis-montana",
+    "commonName": "Mountain Clematis",
+    "scientificName": "Clematis montana",
+    "frenchName": "Clématite des montagnes",
+    "simplifiedChineseName": "绣球藤",
+    "filename": "clematis-montana.jpg",
+    "repositoryPath": "public/images/catalogue/clematis-montana.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/clematis-montana.jpg",
+    "publicUrl": "/images/catalogue/clematis-montana.jpg",
+    "profilePaths": [
+      "/plants/clematis-montana",
+      "/fr/plants/clematis-montana",
+      "/zh-hans/plants/clematis-montana"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 39,
+    "id": "trachelospermum-jasminoides",
+    "commonName": "Star Jasmine",
+    "scientificName": "Trachelospermum jasminoides",
+    "frenchName": "Jasmin étoilé",
+    "simplifiedChineseName": "络石",
+    "filename": "trachelospermum-jasminoides.jpg",
+    "repositoryPath": "public/images/catalogue/trachelospermum-jasminoides.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/trachelospermum-jasminoides.jpg",
+    "publicUrl": "/images/catalogue/trachelospermum-jasminoides.jpg",
+    "profilePaths": [
+      "/plants/trachelospermum-jasminoides",
+      "/fr/plants/trachelospermum-jasminoides",
+      "/zh-hans/plants/trachelospermum-jasminoides"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 40,
+    "id": "bougainvillea-glabra",
+    "commonName": "Lesser Bougainvillea",
+    "scientificName": "Bougainvillea glabra",
+    "frenchName": "Bougainvillier glabre",
+    "simplifiedChineseName": "光叶子花",
+    "filename": "bougainvillea-glabra.jpg",
+    "repositoryPath": "public/images/catalogue/bougainvillea-glabra.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/bougainvillea-glabra.jpg",
+    "publicUrl": "/images/catalogue/bougainvillea-glabra.jpg",
+    "profilePaths": [
+      "/plants/bougainvillea-glabra",
+      "/fr/plants/bougainvillea-glabra",
+      "/zh-hans/plants/bougainvillea-glabra"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 41,
+    "id": "allium-schoenoprasum",
+    "commonName": "Chives",
+    "scientificName": "Allium schoenoprasum",
+    "frenchName": "Ciboulette",
+    "simplifiedChineseName": "细香葱",
+    "filename": "allium-schoenoprasum.jpg",
+    "repositoryPath": "public/images/catalogue/allium-schoenoprasum.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/allium-schoenoprasum.jpg",
+    "publicUrl": "/images/catalogue/allium-schoenoprasum.jpg",
+    "profilePaths": [
+      "/plants/allium-schoenoprasum",
+      "/fr/plants/allium-schoenoprasum",
+      "/zh-hans/plants/allium-schoenoprasum"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 42,
+    "id": "anethum-graveolens",
+    "commonName": "Dill",
+    "scientificName": "Anethum graveolens",
+    "frenchName": "Aneth",
+    "simplifiedChineseName": "莳萝",
+    "filename": "anethum-graveolens.jpg",
+    "repositoryPath": "public/images/catalogue/anethum-graveolens.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/anethum-graveolens.jpg",
+    "publicUrl": "/images/catalogue/anethum-graveolens.jpg",
+    "profilePaths": [
+      "/plants/anethum-graveolens",
+      "/fr/plants/anethum-graveolens",
+      "/zh-hans/plants/anethum-graveolens"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 43,
+    "id": "cymbopogon-citratus",
+    "commonName": "Lemongrass",
+    "scientificName": "Cymbopogon citratus",
+    "frenchName": "Citronnelle",
+    "simplifiedChineseName": "柠檬香茅",
+    "filename": "cymbopogon-citratus.jpg",
+    "repositoryPath": "public/images/catalogue/cymbopogon-citratus.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/cymbopogon-citratus.jpg",
+    "publicUrl": "/images/catalogue/cymbopogon-citratus.jpg",
+    "profilePaths": [
+      "/plants/cymbopogon-citratus",
+      "/fr/plants/cymbopogon-citratus",
+      "/zh-hans/plants/cymbopogon-citratus"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 44,
+    "id": "melissa-officinalis",
+    "commonName": "Lemon Balm",
+    "scientificName": "Melissa officinalis",
+    "frenchName": "Mélisse officinale",
+    "simplifiedChineseName": "香蜂草",
+    "filename": "melissa-officinalis.jpg",
+    "repositoryPath": "public/images/catalogue/melissa-officinalis.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/melissa-officinalis.jpg",
+    "publicUrl": "/images/catalogue/melissa-officinalis.jpg",
+    "profilePaths": [
+      "/plants/melissa-officinalis",
+      "/fr/plants/melissa-officinalis",
+      "/zh-hans/plants/melissa-officinalis"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 45,
+    "id": "artemisia-dracunculus",
+    "commonName": "French Tarragon",
+    "scientificName": "Artemisia dracunculus",
+    "frenchName": "Estragon français",
+    "simplifiedChineseName": "法国龙蒿",
+    "filename": "artemisia-dracunculus.jpg",
+    "repositoryPath": "public/images/catalogue/artemisia-dracunculus.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/artemisia-dracunculus.jpg",
+    "publicUrl": "/images/catalogue/artemisia-dracunculus.jpg",
+    "profilePaths": [
+      "/plants/artemisia-dracunculus",
+      "/fr/plants/artemisia-dracunculus",
+      "/zh-hans/plants/artemisia-dracunculus"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 46,
+    "id": "eruca-vesicaria",
+    "commonName": "Rocket",
+    "scientificName": "Eruca vesicaria",
+    "frenchName": "Roquette cultivée",
+    "simplifiedChineseName": "芝麻菜",
+    "filename": "eruca-vesicaria.jpg",
+    "repositoryPath": "public/images/catalogue/eruca-vesicaria.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/eruca-vesicaria.jpg",
+    "publicUrl": "/images/catalogue/eruca-vesicaria.jpg",
+    "profilePaths": [
+      "/plants/eruca-vesicaria",
+      "/fr/plants/eruca-vesicaria",
+      "/zh-hans/plants/eruca-vesicaria"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 47,
+    "id": "beta-vulgaris",
+    "commonName": "Swiss Chard",
+    "scientificName": "Beta vulgaris (Cicla Group)",
+    "frenchName": "Blette",
+    "simplifiedChineseName": "叶用甜菜",
+    "filename": "beta-vulgaris.jpg",
+    "repositoryPath": "public/images/catalogue/beta-vulgaris.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/beta-vulgaris.jpg",
+    "publicUrl": "/images/catalogue/beta-vulgaris.jpg",
+    "profilePaths": [
+      "/plants/beta-vulgaris",
+      "/fr/plants/beta-vulgaris",
+      "/zh-hans/plants/beta-vulgaris"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 48,
+    "id": "spinacia-oleracea",
+    "commonName": "Spinach",
+    "scientificName": "Spinacia oleracea",
+    "frenchName": "Épinard",
+    "simplifiedChineseName": "菠菜",
+    "filename": "spinacia-oleracea.jpg",
+    "repositoryPath": "public/images/catalogue/spinacia-oleracea.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/spinacia-oleracea.jpg",
+    "publicUrl": "/images/catalogue/spinacia-oleracea.jpg",
+    "profilePaths": [
+      "/plants/spinacia-oleracea",
+      "/fr/plants/spinacia-oleracea",
+      "/zh-hans/plants/spinacia-oleracea"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 49,
+    "id": "pisum-sativum",
+    "commonName": "Garden Pea",
+    "scientificName": "Lathyrus oleraceus",
+    "frenchName": "Pois potager",
+    "simplifiedChineseName": "豌豆",
+    "filename": "pisum-sativum.jpg",
+    "repositoryPath": "public/images/catalogue/pisum-sativum.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/pisum-sativum.jpg",
+    "publicUrl": "/images/catalogue/pisum-sativum.jpg",
+    "profilePaths": [
+      "/plants/pisum-sativum",
+      "/fr/plants/pisum-sativum",
+      "/zh-hans/plants/pisum-sativum"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 50,
+    "id": "phaseolus-vulgaris",
+    "commonName": "Common Bean",
+    "scientificName": "Phaseolus vulgaris",
+    "frenchName": "Haricot commun",
+    "simplifiedChineseName": "菜豆",
+    "filename": "phaseolus-vulgaris.jpg",
+    "repositoryPath": "public/images/catalogue/phaseolus-vulgaris.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/phaseolus-vulgaris.jpg",
+    "publicUrl": "/images/catalogue/phaseolus-vulgaris.jpg",
+    "profilePaths": [
+      "/plants/phaseolus-vulgaris",
+      "/fr/plants/phaseolus-vulgaris",
+      "/zh-hans/plants/phaseolus-vulgaris"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 51,
+    "id": "passiflora-edulis",
+    "commonName": "Passion Fruit",
+    "scientificName": "Passiflora edulis",
+    "frenchName": "Passiflore à fruits",
+    "simplifiedChineseName": "百香果",
+    "filename": "passiflora-edulis.jpg",
+    "repositoryPath": "public/images/catalogue/passiflora-edulis.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/passiflora-edulis.jpg",
+    "publicUrl": "/images/catalogue/passiflora-edulis.jpg",
+    "profilePaths": [
+      "/plants/passiflora-edulis",
+      "/fr/plants/passiflora-edulis",
+      "/zh-hans/plants/passiflora-edulis"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 52,
+    "id": "ficus-carica",
+    "commonName": "Common Fig",
+    "scientificName": "Ficus carica",
+    "frenchName": "Figuier commun",
+    "simplifiedChineseName": "无花果",
+    "filename": "ficus-carica.jpg",
+    "repositoryPath": "public/images/catalogue/ficus-carica.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/ficus-carica.jpg",
+    "publicUrl": "/images/catalogue/ficus-carica.jpg",
+    "profilePaths": [
+      "/plants/ficus-carica",
+      "/fr/plants/ficus-carica",
+      "/zh-hans/plants/ficus-carica"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 53,
+    "id": "zingiber-officinale",
+    "commonName": "Ginger",
+    "scientificName": "Zingiber officinale",
+    "frenchName": "Gingembre",
+    "simplifiedChineseName": "姜",
+    "filename": "zingiber-officinale.jpg",
+    "repositoryPath": "public/images/catalogue/zingiber-officinale.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/zingiber-officinale.jpg",
+    "publicUrl": "/images/catalogue/zingiber-officinale.jpg",
+    "profilePaths": [
+      "/plants/zingiber-officinale",
+      "/fr/plants/zingiber-officinale",
+      "/zh-hans/plants/zingiber-officinale"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 54,
+    "id": "curcuma-longa",
+    "commonName": "Turmeric",
+    "scientificName": "Curcuma longa",
+    "frenchName": "Curcuma",
+    "simplifiedChineseName": "姜黄",
+    "filename": "curcuma-longa.jpg",
+    "repositoryPath": "public/images/catalogue/curcuma-longa.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/curcuma-longa.jpg",
+    "publicUrl": "/images/catalogue/curcuma-longa.jpg",
+    "profilePaths": [
+      "/plants/curcuma-longa",
+      "/fr/plants/curcuma-longa",
+      "/zh-hans/plants/curcuma-longa"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 55,
+    "id": "kumara-plicatilis",
+    "commonName": "Fan Aloe",
+    "scientificName": "Kumara plicatilis",
+    "frenchName": "Aloès éventail",
+    "simplifiedChineseName": "扇叶芦荟",
+    "filename": "kumara-plicatilis.jpg",
+    "repositoryPath": "public/images/catalogue/kumara-plicatilis.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/kumara-plicatilis.jpg",
+    "publicUrl": "/images/catalogue/kumara-plicatilis.jpg",
+    "profilePaths": [
+      "/plants/kumara-plicatilis",
+      "/fr/plants/kumara-plicatilis",
+      "/zh-hans/plants/kumara-plicatilis"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 56,
+    "id": "haworthia-cooperi",
+    "commonName": "Cooper’s Haworthia",
+    "scientificName": "Haworthia cooperi",
+    "frenchName": "Haworthia de Cooper",
+    "simplifiedChineseName": "玉露",
+    "filename": "haworthia-cooperi.jpg",
+    "repositoryPath": "public/images/catalogue/haworthia-cooperi.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/haworthia-cooperi.jpg",
+    "publicUrl": "/images/catalogue/haworthia-cooperi.jpg",
+    "profilePaths": [
+      "/plants/haworthia-cooperi",
+      "/fr/plants/haworthia-cooperi",
+      "/zh-hans/plants/haworthia-cooperi"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 57,
+    "id": "astrophytum-asterias",
+    "commonName": "Star Cactus",
+    "scientificName": "Astrophytum asterias",
+    "frenchName": "Cactus étoile",
+    "simplifiedChineseName": "兜",
+    "filename": "astrophytum-asterias.jpg",
+    "repositoryPath": "public/images/catalogue/astrophytum-asterias.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/astrophytum-asterias.jpg",
+    "publicUrl": "/images/catalogue/astrophytum-asterias.jpg",
+    "profilePaths": [
+      "/plants/astrophytum-asterias",
+      "/fr/plants/astrophytum-asterias",
+      "/zh-hans/plants/astrophytum-asterias"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 58,
+    "id": "mammillaria-elongata",
+    "commonName": "Ladyfinger Cactus",
+    "scientificName": "Mammillaria elongata",
+    "frenchName": "Mammillaire allongée",
+    "simplifiedChineseName": "金手指",
+    "filename": "mammillaria-elongata.jpg",
+    "repositoryPath": "public/images/catalogue/mammillaria-elongata.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/mammillaria-elongata.jpg",
+    "publicUrl": "/images/catalogue/mammillaria-elongata.jpg",
+    "profilePaths": [
+      "/plants/mammillaria-elongata",
+      "/fr/plants/mammillaria-elongata",
+      "/zh-hans/plants/mammillaria-elongata"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 59,
+    "id": "disocactus-anguliger",
+    "commonName": "Fishbone Cactus",
+    "scientificName": "Disocactus anguliger",
+    "frenchName": "Cactus arête de poisson",
+    "simplifiedChineseName": "鱼骨令箭荷花",
+    "filename": "disocactus-anguliger.jpg",
+    "repositoryPath": "public/images/catalogue/disocactus-anguliger.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/disocactus-anguliger.jpg",
+    "publicUrl": "/images/catalogue/disocactus-anguliger.jpg",
+    "profilePaths": [
+      "/plants/disocactus-anguliger",
+      "/fr/plants/disocactus-anguliger",
+      "/zh-hans/plants/disocactus-anguliger"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  },
+  {
+    "number": 60,
+    "id": "adenium-obesum",
+    "commonName": "Desert Rose",
+    "scientificName": "Adenium obesum",
+    "frenchName": "Rose du désert",
+    "simplifiedChineseName": "沙漠玫瑰",
+    "filename": "adenium-obesum.jpg",
+    "repositoryPath": "public/images/catalogue/adenium-obesum.jpg",
+    "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/public/images/catalogue/adenium-obesum.jpg",
+    "publicUrl": "/images/catalogue/adenium-obesum.jpg",
+    "profilePaths": [
+      "/plants/adenium-obesum",
+      "/fr/plants/adenium-obesum",
+      "/zh-hans/plants/adenium-obesum"
+    ],
+    "photoStatus": "pending",
+    "floraViewEnabled": false
+  }
+]

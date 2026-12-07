@@ -1,0 +1,66 @@
+{
+  "verifiedOn": "2026-12-07",
+  "branch": "codex/organic-search-improvements",
+  "baselineCommit": "3680c2e96432e3be1c94f18b8d1ed08118be3b02",
+  "catalogueEntries": 200,
+  "botanicalProfiles": 194,
+  "retainedTechniqueProfiles": 6,
+  "addedProfiles": 60,
+  "automatedTests": {
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": "passed",
+  "productionBuild": "passed",
+  "buildAudit": {
+    "profilesChecked": 180,
+    "guideSteps": 2160,
+    "internalLinks": 6498,
+    "placeholderPages": 180,
+    "sitemapUrls": 645,
+    "entryBytes": 467926,
+    "entryGzipBytes": 120721,
+    "lazyEnglishGuideChunks": [
+      "expandedEdiblesSucculents-Dpj5k5WX.js",
+      "expandedIndoor-B432Kl_X.js",
+      "expandedOutdoor-Da2ky4cE.js"
+    ]
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4176",
+    "languages": [
+      "en",
+      "fr",
+      "zh-Hans"
+    ],
+    "profiles": [
+      "beta-vulgaris",
+      "howea-forsteriana",
+      "telopea-speciosissima"
+    ],
+    "checks": [
+      "Chinese alias search 豪威椰子 → Howea forsteriana",
+      "Chinese non-toxic cat filter retains Kentia; toxic peace lily excluded",
+      "Expand eight-step care guide",
+      "Save chard and Kentia; selections persist after reload and French switch",
+      "Compare chard/Kentia/peace lily: science, dimensions and Unknown/Non-toxic/Toxic safety values",
+      "Four-step French quiz recommends new Chamaedorea seifrizii",
+      "Indoor and low-maintenance guides each show three additions and three existing picks",
+      "Neutral placeholders without broken images",
+      "New profiles have no FloraView plant action",
+      "Desktop/tablet/mobile document width checks at 1440,768,390,320px",
+      "Mobile comparison table scrolls inside its region without page overflow"
+    ],
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "brokenImagesOnCheckedPages": 0
+  },
+  "release": {
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "dependenciesAdded": false,
+    "plantImagesGeneratedSearchedOrDownloaded": false
+  }
+}

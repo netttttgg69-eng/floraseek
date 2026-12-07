@@ -8,6 +8,7 @@ import ComparePlantButton from "../components/ComparePlantButton.jsx";
 import PlantCard from "../components/PlantCard.jsx";
 import PlantGuides from "../components/PlantGuides.jsx";
 import PlantImage from "../components/PlantImage.jsx";
+import PlantGrowingFacts from "../components/PlantGrowingFacts.jsx";
 import SavePlantButton from "../components/SavePlantButton.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
 import { formatList, getPlantBySlug, getRelatedPlants, labelFor } from "../data/plants.js";
@@ -17,7 +18,7 @@ import { getPublishedBlogPosts } from "../data/blogPosts.js";
 import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 
-export default function PlantPage() {
+export default function PlantPage({ guide }) {
   const { t } = useLanguage();
   const { slug, legacySlug } = useParams();
   const plant = getPlantBySlug(slug || legacySlug);
@@ -48,6 +49,7 @@ export default function PlantPage() {
             </p>
             <h1>{t(plant.name)}</h1>
             {plant.scientificName && <i lang="la">{plant.scientificName}</i>}
+            {plant.alternativeNames?.length > 0 && <p className="plant-aliases">{t("Also known as")}: {plant.alternativeNames.map(name => t(name)).join(" · ")}</p>}
             <p>{t(description)}</p>
             <div className="profile-badges">
               <Badge category="category" value={plant.category} />
@@ -120,7 +122,8 @@ export default function PlantPage() {
         </div>
       </section>
 
-      <PlantGuides key={plant.id} guide={plant.growingGuide} />
+      <PlantGrowingFacts plant={plant} />
+      <PlantGuides key={plant.id} guide={guide} />
 
       <section className="section muted">
         <div className="container">

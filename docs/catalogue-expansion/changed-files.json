@@ -1,0 +1,874 @@
+{
+  "generatedOn": "2026-12-07",
+  "baselineCommit": "3680c2e96432e3be1c94f18b8d1ed08118be3b02",
+  "totalFiles": 173,
+  "modifiedFiles": 30,
+  "newFiles": 143,
+  "files": [
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/changed-files.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/changed-files.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/completion-report.md",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/completion-report.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/edibles-succulents-research.md",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/edibles-succulents-research.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/image-manifest.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/image-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/indoor-research.md",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/indoor-research.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/outdoor-research.md",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/outdoor-research.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/performance-audit.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/performance-audit.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/source-link-audit.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/source-link-audit.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/catalogue-expansion/verification-results.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/catalogue-expansion/verification-results.json"
+    },
+    {
+      "status": "M",
+      "path": "docs/simplified-chinese-progress.md",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/docs/simplified-chinese-progress.md"
+    },
+    {
+      "status": "M",
+      "path": "package.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/package.json"
+    },
+    {
+      "status": "M",
+      "path": "README.md",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/README.md"
+    },
+    {
+      "status": "??",
+      "path": "scripts/validate-catalogue-build.mjs",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/scripts/validate-catalogue-build.mjs"
+    },
+    {
+      "status": "M",
+      "path": "src/App.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/App.jsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/PlantGrowingFacts.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/components/PlantGrowingFacts.jsx"
+    },
+    {
+      "status": "M",
+      "path": "src/components/PlantImage.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/components/PlantImage.jsx"
+    },
+    {
+      "status": "M",
+      "path": "src/data/discovery.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/discovery.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/expansion/edibles-succulents.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/expansion/edibles-succulents.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/expansion/index.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/expansion/index.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/expansion/indoor.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/expansion/indoor.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/expansion/outdoor.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/expansion/outdoor.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/guides/expandedEdiblesSucculents.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/guides/expandedEdiblesSucculents.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/guides/expandedIndoor.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/guides/expandedIndoor.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/guides/expandedOutdoor.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/guides/expandedOutdoor.js"
+    },
+    {
+      "status": "??",
+      "path": "src/data/guides/load.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/guides/load.js"
+    },
+    {
+      "status": "M",
+      "path": "src/data/plants.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/plants.js"
+    },
+    {
+      "status": "M",
+      "path": "src/data/recommendations.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/data/recommendations.js"
+    },
+    {
+      "status": "M",
+      "path": "src/entry-server.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/entry-server.jsx"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/fr/finder.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/finder.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-adenium-obesum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-adenium-obesum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-adiantum-raddianum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-adiantum-raddianum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-aeschynanthus-radicans.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-aeschynanthus-radicans.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-allium-schoenoprasum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-allium-schoenoprasum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-alocasia-zebrina.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-alocasia-zebrina.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-anethum-graveolens.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-anethum-graveolens.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-anigozanthos-flavidus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-anigozanthos-flavidus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-artemisia-dracunculus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-artemisia-dracunculus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-asplenium-bulbiferum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-asplenium-bulbiferum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-astrophytum-asterias.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-astrophytum-asterias.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-banksia-integrifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-banksia-integrifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-beta-vulgaris.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-beta-vulgaris.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-bougainvillea-glabra.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-bougainvillea-glabra.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-brachyscome-iberidifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-brachyscome-iberidifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-chamaedorea-seifrizii.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-chamaedorea-seifrizii.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-chamelaucium-uncinatum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-chamelaucium-uncinatum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-clematis-montana.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-clematis-montana.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-coreopsis-grandiflora.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-coreopsis-grandiflora.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-ctenanthe-burle-marxii.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-ctenanthe-burle-marxii.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-curcuma-longa.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-curcuma-longa.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-cymbopogon-citratus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-cymbopogon-citratus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-davallia-fejeensis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-davallia-fejeensis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-dianthus-caryophyllus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-dianthus-caryophyllus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-dischidia-nummularia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-dischidia-nummularia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-disocactus-anguliger.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-disocactus-anguliger.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-drosera-rotundifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-drosera-rotundifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-echinacea-purpurea.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-echinacea-purpurea.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-eruca-vesicaria.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-eruca-vesicaria.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-ficus-carica.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-ficus-carica.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-goeppertia-insignis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-goeppertia-insignis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-grevillea-rosmarinifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-grevillea-rosmarinifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-hardenbergia-violacea.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-hardenbergia-violacea.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-haworthia-cooperi.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-haworthia-cooperi.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-helleborus-orientalis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-helleborus-orientalis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-howea-forsteriana.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-howea-forsteriana.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-kumara-plicatilis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-kumara-plicatilis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-lathyrus-odoratus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-lathyrus-odoratus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-lomandra-longifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-lomandra-longifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-mammillaria-elongata.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-mammillaria-elongata.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-melissa-officinalis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-melissa-officinalis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-monstera-adansonii.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-monstera-adansonii.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-nematanthus-gregarius.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-nematanthus-gregarius.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-pachira-aquatica.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-pachira-aquatica.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-passiflora-edulis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-passiflora-edulis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-phaseolus-vulgaris.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-phaseolus-vulgaris.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-philodendron-erubescens.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-philodendron-erubescens.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-pisum-sativum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-pisum-sativum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-rudbeckia-fulgida.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-rudbeckia-fulgida.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-salvia-nemorosa.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-salvia-nemorosa.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-sarracenia-leucophylla.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-sarracenia-leucophylla.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-scaevola-aemula.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-scaevola-aemula.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-scindapsus-pictus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-scindapsus-pictus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-spinacia-oleracea.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-spinacia-oleracea.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-streptocarpus-ionanthus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-streptocarpus-ionanthus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-syzygium-australe.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-syzygium-australe.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-telopea-speciosissima.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-telopea-speciosissima.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-tillandsia-usneoides.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-tillandsia-usneoides.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-tillandsia-xerographica.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-tillandsia-xerographica.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-trachelospermum-jasminoides.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-trachelospermum-jasminoides.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/fr/guide-zingiber-officinale.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/guide-zingiber-officinale.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/fr/interface.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/interface.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/fr/names.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/names.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/fr/profiles.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/fr/profiles.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/zh-Hans/finder.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/finder.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-adenium-obesum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-adenium-obesum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-adiantum-raddianum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-adiantum-raddianum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-aeschynanthus-radicans.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-aeschynanthus-radicans.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-allium-schoenoprasum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-allium-schoenoprasum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-alocasia-zebrina.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-alocasia-zebrina.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-anethum-graveolens.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-anethum-graveolens.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-anigozanthos-flavidus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-anigozanthos-flavidus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-artemisia-dracunculus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-artemisia-dracunculus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-asplenium-bulbiferum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-asplenium-bulbiferum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-astrophytum-asterias.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-astrophytum-asterias.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-banksia-integrifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-banksia-integrifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-beta-vulgaris.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-beta-vulgaris.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-bougainvillea-glabra.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-bougainvillea-glabra.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-brachyscome-iberidifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-brachyscome-iberidifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-chamaedorea-seifrizii.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-chamaedorea-seifrizii.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-chamelaucium-uncinatum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-chamelaucium-uncinatum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-clematis-montana.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-clematis-montana.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-coreopsis-grandiflora.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-coreopsis-grandiflora.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-ctenanthe-burle-marxii.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-ctenanthe-burle-marxii.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-curcuma-longa.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-curcuma-longa.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-cymbopogon-citratus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-cymbopogon-citratus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-davallia-fejeensis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-davallia-fejeensis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-dianthus-caryophyllus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-dianthus-caryophyllus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-dischidia-nummularia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-dischidia-nummularia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-disocactus-anguliger.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-disocactus-anguliger.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-drosera-rotundifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-drosera-rotundifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-echinacea-purpurea.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-echinacea-purpurea.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-eruca-vesicaria.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-eruca-vesicaria.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-ficus-carica.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-ficus-carica.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-goeppertia-insignis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-goeppertia-insignis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-grevillea-rosmarinifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-grevillea-rosmarinifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-hardenbergia-violacea.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-hardenbergia-violacea.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-haworthia-cooperi.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-haworthia-cooperi.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-helleborus-orientalis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-helleborus-orientalis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-howea-forsteriana.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-howea-forsteriana.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-kumara-plicatilis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-kumara-plicatilis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-lathyrus-odoratus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-lathyrus-odoratus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-lomandra-longifolia.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-lomandra-longifolia.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-mammillaria-elongata.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-mammillaria-elongata.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-melissa-officinalis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-melissa-officinalis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-monstera-adansonii.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-monstera-adansonii.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-nematanthus-gregarius.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-nematanthus-gregarius.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-pachira-aquatica.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-pachira-aquatica.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-passiflora-edulis.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-passiflora-edulis.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-phaseolus-vulgaris.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-phaseolus-vulgaris.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-philodendron-erubescens.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-philodendron-erubescens.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-pisum-sativum.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-pisum-sativum.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-rudbeckia-fulgida.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-rudbeckia-fulgida.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-salvia-nemorosa.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-salvia-nemorosa.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-sarracenia-leucophylla.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-sarracenia-leucophylla.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-scaevola-aemula.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-scaevola-aemula.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-scindapsus-pictus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-scindapsus-pictus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-spinacia-oleracea.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-spinacia-oleracea.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-streptocarpus-ionanthus.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-streptocarpus-ionanthus.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-syzygium-australe.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-syzygium-australe.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-telopea-speciosissima.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-telopea-speciosissima.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-tillandsia-usneoides.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-tillandsia-usneoides.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-tillandsia-xerographica.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-tillandsia-xerographica.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-trachelospermum-jasminoides.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-trachelospermum-jasminoides.json"
+    },
+    {
+      "status": "??",
+      "path": "src/i18n/catalogs/zh-Hans/guide-zingiber-officinale.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/guide-zingiber-officinale.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/zh-Hans/interface.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/interface.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/zh-Hans/names.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/names.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/catalogs/zh-Hans/profiles.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/catalogs/zh-Hans/profiles.json"
+    },
+    {
+      "status": "M",
+      "path": "src/i18n/resources.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/i18n/resources.js"
+    },
+    {
+      "status": "M",
+      "path": "src/main.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/main.jsx"
+    },
+    {
+      "status": "M",
+      "path": "src/pages/ComparePage.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/pages/ComparePage.jsx"
+    },
+    {
+      "status": "M",
+      "path": "src/pages/IndoorPlantsPage.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/pages/IndoorPlantsPage.jsx"
+    },
+    {
+      "status": "M",
+      "path": "src/pages/PlantPage.jsx",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/pages/PlantPage.jsx"
+    },
+    {
+      "status": "M",
+      "path": "src/styles/index.css",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/styles/index.css"
+    },
+    {
+      "status": "M",
+      "path": "src/toolRoutes.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/toolRoutes.js"
+    },
+    {
+      "status": "M",
+      "path": "src/utils/comparison.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/utils/comparison.js"
+    },
+    {
+      "status": "M",
+      "path": "src/utils/meta.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/utils/meta.js"
+    },
+    {
+      "status": "??",
+      "path": "src/utils/plantFacts.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/utils/plantFacts.js"
+    },
+    {
+      "status": "??",
+      "path": "src/utils/plantImages.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/src/utils/plantImages.js"
+    },
+    {
+      "status": "??",
+      "path": "tests/catalogueExpansion.test.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/tests/catalogueExpansion.test.js"
+    },
+    {
+      "status": "M",
+      "path": "tests/chinese.test.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/tests/chinese.test.js"
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/original-catalogue.json",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/tests/fixtures/original-catalogue.json"
+    },
+    {
+      "status": "M",
+      "path": "tests/french.test.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/tests/french.test.js"
+    },
+    {
+      "status": "M",
+      "path": "tests/plantGuides.test.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/tests/plantGuides.test.js"
+    },
+    {
+      "status": "M",
+      "path": "vite.config.js",
+      "absolutePath": "/Users/ylz/Documents/GitHub/floraseek/vite.config.js"
+    }
+  ]
+}
