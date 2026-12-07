@@ -195,15 +195,14 @@ input::placeholder { color: var(--muted); }
 .gallery-group { --gap: clamp(.75rem, 1.5vw, 1.6rem); display: flex; gap: var(--gap); padding-right: var(--gap); }
 .gallery-tile { width: clamp(11rem, 19vw, 19rem); display: grid; align-content: start; padding-bottom: .2rem; }
 .gallery-tile:focus-visible { outline-offset: -2px; }
-.plant-image, .blog-cover { width: 100%; object-fit: cover; background: var(--surface); }
-.gallery-tile .plant-image { aspect-ratio: 1.45; }
+.plant-image { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; object-position: center; background: var(--surface); }
+.blog-cover { width: 100%; object-fit: cover; background: var(--surface); }
 .gallery-tile strong { margin-top: .68rem; font: 400 clamp(1.25rem, 1.85vw, 1.7rem)/1.14 var(--serif); letter-spacing: -.025em; }
 .gallery-tile small { margin-top: .22rem; color: var(--muted); font-size: .82rem; }
 .gallery-tile:hover strong, .plant-title-link:hover, .blog-card h3 a:hover { color: var(--theme-accent); }
 .plant-week-card, .plant-hero-grid, .blog-article-hero-grid {
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.75rem, 5.5vw, 6.5rem);
 }
-.plant-week-card > img { aspect-ratio: 1.96; }
 .plant-week-copy > * + *, .plant-hero-copy > * + * { margin-top: 1rem; }
 .plant-week-copy h3 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
 .climate-section { padding-top: 0; }
@@ -231,7 +230,6 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 .card-grid, .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 2rem); }
 .finder-card-grid { grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); }
 .plant-card { position: relative; display: flex; flex-direction: column; min-width: 0; border-bottom: 1px solid var(--line); }
-.plant-card > .plant-image { aspect-ratio: 1.8; }
 .plant-card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; padding: 1rem 0; }
 .plant-card .eyebrow { font-size: .8rem; margin: 0 0 .25rem; }
 .plant-card-compact .eyebrow { display: none; }
@@ -253,7 +251,6 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 }
 .badge-difficulty { color: var(--theme-accent); }
 .plant-hero, .blog-article-hero { padding-block: clamp(2rem, 4vw, 4rem); border-bottom: 1px solid var(--line); }
-.plant-hero-image-frame img { aspect-ratio: 1.4; }
 .plant-hero-copy .back-link, .blog-article-hero-copy .back-link { margin-bottom: 1.1rem; }
 .plant-detail-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 7vw, 8rem); }
 .plant-facts { width: 100%; margin-top: 1rem; }
@@ -303,7 +300,6 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 .comparison-table th:not(:first-child), .comparison-table td { min-width: 14rem; max-width: 26rem; }
 .comparison-table td { color: var(--muted); }
 .comparison-plant-header { position: relative; display: grid; gap: .6rem; }
-.comparison-plant-header img { aspect-ratio: 1.85; max-height: 12rem; }
 .comparison-plant-header a { font: 400 1.6rem/1.2 var(--serif); }
 .comparison-remove { position: absolute; top: .4rem; right: .4rem; }
 
@@ -382,13 +378,12 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
   .explore-heading h2 { font-size: 1.85rem; }
   .gallery-tile { width: clamp(10.4rem, 49vw, 15rem); }
   .plant-week-card, .plant-hero-grid, .plant-detail-grid, .blog-article-hero-grid, .blog-card-featured, .policy-list { grid-template-columns: 1fr; }
-  .plant-hero-image-frame img, .blog-card-featured .blog-cover { aspect-ratio: 1.6; }
+  .blog-card-featured .blog-cover { aspect-ratio: 1.6; }
   .finder-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .8rem; gap: .65rem; }
   .reset-button { width: 100%; }
   .card-grid, .blog-grid { grid-template-columns: 1fr; }
   .finder-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .plant-card-compact h3 { font-size: 1.35rem; }
-  .plant-card-compact > .plant-image { aspect-ratio: 1.35; }
   .plant-card-compact .badge { font-size: .75rem; padding-inline: .3rem; }
   .blog-card-featured { gap: 0; }
   .footer-grid { align-items: flex-start; flex-direction: column; }

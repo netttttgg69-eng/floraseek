@@ -97,7 +97,7 @@ export default function DiscoveryResult({ profile, selections }) {
   return <article className="discovery-result" data-plant={plant.id}>
     <div className="discovery-photo">
       <Link to={`/plants/${plant.slug}`} aria-label={t("Open {name}", { name: t(plant.name) })}>
-        <PlantImage plant={plant} src={plant.thumbnail} />
+        <PlantImage plant={plant} />
       </Link>
       <SavePlantButton plant={plant} className="discovery-save" />
     </div>

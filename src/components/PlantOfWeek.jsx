@@ -13,7 +13,7 @@ export default function PlantOfWeek() {
 
   return (
     <article className="plant-week-card">
-      <PlantImage plant={plant} />
+      <PlantImage plant={plant} sizes="(max-width: 38rem) 91vw, (max-width: 100rem) 45vw, 640px" />
       <div className="plant-week-copy">
         <p className="eyebrow">
           <CalendarDays size={16} aria-hidden="true" />

@@ -1,0 +1,296 @@
+{
+  "rose": {
+    "src": "/images/responsive/rose.webp",
+    "width": 1069,
+    "height": 1600,
+    "thumbnailWidth": 561,
+    "thumbnailHeight": 840
+  },
+  "tulip": {
+    "src": "/images/responsive/tulip.webp",
+    "width": 1600,
+    "height": 1200,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 510
+  },
+  "lavender": {
+    "src": "/images/responsive/lavender.webp",
+    "width": 1067,
+    "height": 1600,
+    "thumbnailWidth": 560,
+    "thumbnailHeight": 840
+  },
+  "cactus": {
+    "src": "/images/responsive/cactus.webp",
+    "width": 1306,
+    "height": 1600,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 833
+  },
+  "aloe-vera": {
+    "src": "/images/responsive/aloe-vera.webp",
+    "width": 1200,
+    "height": 1600,
+    "thumbnailWidth": 630,
+    "thumbnailHeight": 840
+  },
+  "snake-plant": {
+    "src": "/images/responsive/snake-plant.webp",
+    "width": 1143,
+    "height": 1600,
+    "thumbnailWidth": 600,
+    "thumbnailHeight": 840
+  },
+  "peace-lily": {
+    "src": "/images/responsive/peace-lily.webp",
+    "width": 1067,
+    "height": 1600,
+    "thumbnailWidth": 560,
+    "thumbnailHeight": 840
+  },
+  "spider-plant": {
+    "src": "/images/responsive/spider-plant.webp",
+    "width": 1600,
+    "height": 1200,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 509
+  },
+  "zz-plant": {
+    "src": "/images/responsive/zz-plant.webp",
+    "width": 1600,
+    "height": 1201,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 511
+  },
+  "chinese-evergreen": {
+    "src": "/images/responsive/chinese-evergreen.webp",
+    "width": 1600,
+    "height": 1067,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 453
+  },
+  "monstera-deliciosa": {
+    "src": "/images/responsive/monstera-deliciosa.webp",
+    "width": 1600,
+    "height": 1067,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 453
+  },
+  "fiddle-leaf-fig": {
+    "src": "/images/responsive/fiddle-leaf-fig.webp",
+    "width": 1067,
+    "height": 1600,
+    "thumbnailWidth": 560,
+    "thumbnailHeight": 840
+  },
+  "orchid": {
+    "src": "/images/responsive/orchid.webp",
+    "width": 1200,
+    "height": 1600,
+    "thumbnailWidth": 630,
+    "thumbnailHeight": 840
+  },
+  "pitcher-plant": {
+    "src": "/images/responsive/pitcher-plant.webp",
+    "width": 1029,
+    "height": 1600,
+    "thumbnailWidth": 540,
+    "thumbnailHeight": 840
+  },
+  "welwitschia": {
+    "src": "/images/responsive/welwitschia.webp",
+    "width": 388,
+    "height": 515,
+    "thumbnailWidth": 388,
+    "thumbnailHeight": 515
+  },
+  "corpse-flower": {
+    "src": "/images/responsive/corpse-flower.webp",
+    "width": 1067,
+    "height": 1600,
+    "thumbnailWidth": 560,
+    "thumbnailHeight": 840
+  },
+  "pothos": {
+    "src": "/images/responsive/pothos.webp",
+    "width": 1280,
+    "height": 1600,
+    "thumbnailWidth": 672,
+    "thumbnailHeight": 840
+  },
+  "anthurium": {
+    "src": "/images/responsive/anthurium.webp",
+    "width": 1067,
+    "height": 1600,
+    "thumbnailWidth": 560,
+    "thumbnailHeight": 840
+  },
+  "kalanchoe": {
+    "src": "/images/responsive/kalanchoe.webp",
+    "width": 1181,
+    "height": 1600,
+    "thumbnailWidth": 620,
+    "thumbnailHeight": 840
+  },
+  "jade-plant": {
+    "src": "/images/responsive/jade-plant.webp",
+    "width": 1200,
+    "height": 1600,
+    "thumbnailWidth": 630,
+    "thumbnailHeight": 840
+  },
+  "croton": {
+    "src": "/images/responsive/croton.webp",
+    "width": 1067,
+    "height": 1600,
+    "thumbnailWidth": 560,
+    "thumbnailHeight": 840
+  },
+  "bonsai": {
+    "src": "/images/responsive/bonsai.webp",
+    "width": 1200,
+    "height": 1600,
+    "thumbnailWidth": 630,
+    "thumbnailHeight": 840
+  },
+  "hoya-carnosa": {
+    "src": "/images/responsive/hoya-carnosa.webp",
+    "width": 859,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 745
+  },
+  "fittonia-albivenis": {
+    "src": "/images/responsive/fittonia-albivenis.webp",
+    "width": 750,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 853
+  },
+  "tradescantia-zebrina": {
+    "src": "/images/responsive/tradescantia-zebrina.webp",
+    "width": 1000,
+    "height": 663,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 424
+  },
+  "saxifraga-stolonifera": {
+    "src": "/images/responsive/saxifraga-stolonifera.webp",
+    "width": 1000,
+    "height": 750,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480
+  },
+  "hypoestes-phyllostachya": {
+    "src": "/images/responsive/hypoestes-phyllostachya.webp",
+    "width": 690,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 928
+  },
+  "asplenium-nidus": {
+    "src": "/images/responsive/asplenium-nidus.webp",
+    "width": 1000,
+    "height": 750,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480
+  },
+  "syngonium-podophyllum": {
+    "src": "/images/responsive/syngonium-podophyllum.webp",
+    "width": 946,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 677
+  },
+  "cissus-alata": {
+    "src": "/images/responsive/cissus-alata.webp",
+    "width": 1000,
+    "height": 750,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480
+  },
+  "peperomia-argyreia": {
+    "src": "/images/responsive/peperomia-argyreia.webp",
+    "width": 1000,
+    "height": 714,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 457
+  },
+  "ficus-benjamina": {
+    "src": "/images/responsive/ficus-benjamina.webp",
+    "width": 750,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 853
+  },
+  "oxalis-triangularis": {
+    "src": "/images/responsive/oxalis-triangularis.webp",
+    "width": 1000,
+    "height": 711,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 455
+  },
+  "guzmania-lingulata": {
+    "src": "/images/responsive/guzmania-lingulata.webp",
+    "width": 1000,
+    "height": 666,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 426
+  },
+  "clivia-miniata": {
+    "src": "/images/responsive/clivia-miniata.webp",
+    "width": 1000,
+    "height": 750,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480
+  },
+  "pilea-cadierei": {
+    "src": "/images/responsive/pilea-cadierei.webp",
+    "width": 1000,
+    "height": 750,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480
+  },
+  "rhapis-excelsa": {
+    "src": "/images/responsive/rhapis-excelsa.webp",
+    "width": 668,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 958
+  },
+  "rhipsalis-baccifera": {
+    "src": "/images/responsive/rhipsalis-baccifera.webp",
+    "width": 1000,
+    "height": 825,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 528
+  },
+  "gynura-aurantiaca": {
+    "src": "/images/responsive/gynura-aurantiaca.webp",
+    "width": 730,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 877
+  },
+  "ceropegia-woodii": {
+    "src": "/images/responsive/ceropegia-woodii.webp",
+    "width": 1000,
+    "height": 667,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 427
+  },
+  "stromanthe-thalia": {
+    "src": "/images/responsive/stromanthe-thalia.webp",
+    "width": 1000,
+    "height": 562,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360
+  },
+  "ludisia-discolor": {
+    "src": "/images/responsive/ludisia-discolor.webp",
+    "width": 702,
+    "height": 1000,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 912
+  }
+}
