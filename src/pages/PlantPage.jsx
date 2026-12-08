@@ -17,6 +17,7 @@ import { cutouts } from "../floraview/cutouts.js";
 import { getPublishedBlogPosts } from "../data/blogPosts.js";
 import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import NotFoundPage from "./NotFoundPage.jsx";
+import { answerGuides, standaloneAnswerPaths } from "../data/answerGuides.js";
 
 export default function PlantPage({ guide }) {
   const { t } = useLanguage();
@@ -113,11 +114,17 @@ export default function PlantPage({ guide }) {
               {lowMaintenancePicks.some(pick => pick.slug === plant.slug) && (
                 <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>
               )}
+              {standaloneAnswerPaths.filter(path => answerGuides[path].table.rows.some(row => row.slug === plant.slug)).map(path => (
+                <li key={path}><Link to={path}>{t(path === "/pet-safe-houseplants" ? "Pet-safe houseplants" : "Low-light houseplants")}</Link></li>
+              ))}
               {relatedArticles.map(post => (
                 <li key={post.slug}><Link to={"/blog/" + post.slug}>{t(post.title)}</Link></li>
               ))}
             </ul>
-            {shopUrl && !isTechniqueProfile && <a className="text-link" href={shopUrl} target="_blank" rel="sponsored noopener noreferrer">{t("Shop seeds here")}</a>}
+            {shopUrl && !isTechniqueProfile && <>
+              <a className="text-link" href={shopUrl} target="_blank" rel="sponsored noopener noreferrer">{t("Shop seeds here")}</a>
+              <p className="shop-note">{t("Sponsored shopping link; may be an affiliate link.")}</p>
+            </>}
           </article>
         </div>
       </section>

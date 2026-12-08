@@ -4,8 +4,8 @@
     "This Floraseek page could not be found."
   ],
   "/about": [
-    "About the Creator",
-    "Learn about Lincoln Zhang, the creator of Floraseek."
+    "About Floraseek and its creator",
+    "Learn how Floraseek helps you choose plants, compare growing conditions and plan your space, and meet its creator, Lincoln Zhang."
   ],
   "/ai-policy": [
     "Our AI Policy",
@@ -53,10 +53,18 @@
   ],
   "/best-indoor-plants": [
     "Best indoor plants for your space",
-    "Compare a cast iron plant for a dim corner, pothos for a shelf and a rubber plant for a bright room. Explore care guides and filter more indoor plants."
+    "Choose indoor plants for your light, space and care routine. Compare houseplants, check pet-safety guidance and explore the Floraseek plant quiz."
   ],
   "/low-maintenance-plants": [
     "Low-maintenance plants for less frequent watering",
-    "Compare ZZ plant, jade plant and culinary thyme for three different spots. Learn when to water each and find more plants with similar care needs."
+    "Compare low-maintenance houseplants and outdoor plants by light and care needs. Check watering priorities, pet-safety limits and growing guides."
+  ],
+  "/pet-safe-houseplants": [
+    "Houseplants for homes with cats and dogs",
+    "Compare spider plant, parlor palm and cast iron plant, with species-specific ASPCA references and practical care notes for homes with cats and dogs."
+  ],
+  "/low-light-houseplants": [
+    "Houseplants for lower-light rooms",
+    "Compare cast iron plant, parlor palm and ZZ plant for lower-light rooms. Learn why low light is not darkness and how watering needs change."
   ]
 }

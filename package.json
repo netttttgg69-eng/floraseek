@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "test:build": "node scripts/validate-catalogue-build.mjs",
+    "test:build": "node scripts/validate-catalogue-build.mjs && node scripts/validate-search-build.mjs",
+    "audit:crawlers": "node scripts/audit-crawler-access.mjs",
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",

@@ -77,6 +77,8 @@ export default function HomePage() {
           <li><Link to={beginnerGuide}>{t("Seven houseplants for beginners")}</Link></li>
           <li><Link to={choosingGuide}>{t("How to choose a plant")}</Link></li>
           <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>
+          <li><Link to="/pet-safe-houseplants">{t("Pet-safe houseplants")}</Link></li>
+          <li><Link to="/low-light-houseplants">{t("Low-light houseplants")}</Link></li>
         </ul>
       </section>
       <section className="section container climate-section">

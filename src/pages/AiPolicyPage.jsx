@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n/context.js";
 import { Bot, CheckCircle2, Database, Shield } from "lucide-react";
+import { analyticsNotice } from "../data/siteInfo.js";
 
 const policySections = [
   {
@@ -39,6 +40,11 @@ export default function AiPolicyPage() {
         </div>
 
         <div className="policy-list">
+          <article className="detail-card">
+            <h2>{t("Privacy-conscious analytics")}</h2>
+            <p>{t(analyticsNotice)}</p>
+            <p>{t("Referral counts are incomplete when browsers or apps hide the source. Google AI Overviews cannot be distinguished reliably from other Google visits by the referring URL alone.")}</p>
+          </article>
           {policySections.map(({ body, icon: Icon, title }) => (
             <article className="detail-card" key={title}>
               <Icon size={24} aria-hidden="true" />

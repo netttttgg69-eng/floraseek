@@ -84,9 +84,10 @@ test("Chinese covers published articles, image descriptions, categories and page
   }
   for (const category of blogCategories) has(ui, category);
   const pages = JSON.parse(readFileSync(new URL("../src/i18n/pages.json", import.meta.url), "utf8"));
+  const pageMessages = { ...ui, ...read("site-info"), ...read("answers") };
   for (const [title, description] of Object.values(pages)) {
-    has(ui, title);
-    has(ui, description);
+    has(pageMessages, title);
+    has(pageMessages, description);
   }
   // Route-specific catalogs must not rename the shared navigation or published article titles.
   for (const key of ["Plant Finder", ...getPublishedBlogPosts().map(post => post.title)]) {

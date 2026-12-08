@@ -5,6 +5,8 @@ import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import pages from "../i18n/pages.json";
 import { articleBreadcrumbs, plantBreadcrumbs } from "./breadcrumbs.js";
 import { hasPlantPhoto } from "./plantImages.js";
+import { answerGuides, standaloneAnswerPaths } from "../data/answerGuides.js";
+import { siteDescription, toolInfo } from "../data/siteInfo.js";
 
 export const origin = "https://www.floraseek.org";
 const absolute = path => new URL(path, origin).href;
@@ -15,7 +17,7 @@ export const canonicalPaths = [
 ];
 
 export function pageMetadata(pathname, locale, t) {
-  const path = pathname.replace(/\/+$/, "") || "/";
+  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";
   const plant = !pages[path] && getPlantBySlug(path.replace(/^\/plants\//, ""));
   const post = path.startsWith("/blog/") && getBlogPostBySlug(path.slice(6));
   const canonicalPath = plant ? "/plants/" + plant.slug : path;
@@ -34,33 +36,61 @@ export function pageMetadata(pathname, locale, t) {
   }
   const pageUrl = route => absolute(localizedPath(locale, route));
   const url = known ? pageUrl(canonicalPath) : null;
+  const organizationId = origin + "/#organization";
+  const websiteId = pageUrl("/") + "#website";
+  const publisher = { "@id": organizationId };
+  const organization = {
+    "@type": "Organization", "@id": organizationId, name: "Floraseek", url: origin + "/",
+    logo: { "@type": "ImageObject", url: absolute("/favicon-512x512.png"), width: 512, height: 512 },
+    description: t(siteDescription), founder: { "@id": origin + "/#creator" },
+  };
+  const website = { "@type": "WebSite", "@id": websiteId, name: "Floraseek", url: pageUrl("/"), inLanguage: locale, publisher };
+  const identitySchema = indexable ? { "@context": "https://schema.org", "@graph": [organization,
+    { "@type": "Person", "@id": origin + "/#creator", name: "Lincoln Zhang", url: absolute("/about") },
+    ...(path === "/" ? [] : [website]),
+  ] } : undefined;
   const page = {
     "@context": "https://schema.org", "@type": "WebPage",
-    name: title, description, url, inLanguage: locale,
+    "@id": url && url + "#webpage", name: title, description, url, inLanguage: locale,
+    isPartOf: { "@id": websiteId }, publisher,
   };
+  const itemList = slugs => ({
+    "@type": "ItemList", numberOfItems: slugs.length,
+    itemListElement: slugs.map((slug, index) => ({
+      "@type": "ListItem", position: index + 1, name: t(getPlantBySlug(slug).name), url: pageUrl("/plants/" + slug),
+    })),
+  });
   const article = entry => ({
     "@type": "BlogPosting", headline: t(entry.title), description: t(entry.description),
     datePublished: entry.date, url: pageUrl("/blog/" + entry.slug), inLanguage: locale,
   });
   let schema;
   if (post && indexable) {
-    const organization = { "@type": "Organization", name: "Floraseek" };
-    schema = { "@context": "https://schema.org", ...article(post), dateModified: post.updatedAt || post.date,
+    schema = { "@context": "https://schema.org", ...article(post), dateModified: answerGuides[path]?.updatedAt || post.updatedAt || post.date,
       articleSection: t(post.category), keywords: post.topics?.map(topic => t(topic)),
       timeRequired: "PT" + getReadingTimeMinutes(post) + "M", mainEntityOfPage: pageUrl(path),
-      image: post.coverImage ? absolute(post.coverImage) : undefined, author: organization, publisher: organization };
+      image: post.coverImage ? absolute(post.coverImage) : undefined,
+      author: { "@type": "Organization", "@id": organizationId, name: "Floraseek" }, publisher, isPartOf: { "@id": websiteId } };
   } else if (path === "/blog") {
     schema = { "@context": "https://schema.org", "@type": "Blog", inLanguage: locale, name: title,
       description, url, blogPost: getPublishedBlogPosts().map(article) };
   } else if (path === "/") {
-    schema = { ...page, "@type": "WebSite", name: "Floraseek" };
+    schema = { "@context": "https://schema.org", ...website, description };
+  } else if (path === "/about") {
+    schema = { ...page, "@type": "AboutPage", about: [{ "@id": organizationId }, { "@id": origin + "/#creator" }] };
+  } else if (toolInfo[path]) {
+    schema = { ...page, mainEntity: {
+      "@type": "WebApplication", "@id": url + "#tool", name: title, description, url,
+      inLanguage: locale, applicationCategory: "LifestyleApplication", operatingSystem: "Web browser", publisher,
+    } };
+  } else if (path === "/plants" || path === "/flowers") {
+    const type = path === "/flowers" ? "flower" : "plant";
+    schema = { ...page, "@type": "CollectionPage", mainEntity: itemList(plants.filter(plant => plant.type === type).map(plant => plant.slug)) };
+  } else if (standaloneAnswerPaths.includes(path)) {
+    schema = { ...page, "@type": "CollectionPage", mainEntity: itemList(answerGuides[path].table.rows.map(row => row.slug)) };
   } else if (path === "/best-indoor-plants" || path === "/low-maintenance-plants") {
     const picks = path === "/best-indoor-plants" ? indoorPicks : lowMaintenancePicks;
-    schema = { ...page, "@type": "CollectionPage", mainEntity: {
-      "@type": "ItemList", itemListElement: picks.map(({ slug }, index) => ({
-        "@type": "ListItem", position: index + 1, name: t(getPlantBySlug(slug).name), url: pageUrl("/plants/" + slug),
-      })),
-    } };
+    schema = { ...page, "@type": "CollectionPage", mainEntity: itemList(picks.map(({ slug }) => slug)) };
   } else if (plant) {
     schema = { ...page, about: { "@type": "Thing", name: t(plant.name),
       alternateName: [plant.scientificName, ...(plant.alternativeNames || []).map(name => t(name))].filter(Boolean),
@@ -69,7 +99,14 @@ export function pageMetadata(pathname, locale, t) {
   } else if (indexable) {
     schema = page;
   }
-  const breadcrumbs = plant ? plantBreadcrumbs(plant) : post ? articleBreadcrumbs(post) : [];
+  if (schema && answerGuides[path]) {
+    const guide = answerGuides[path];
+    const sources = [...(guide.sources || []), ...(guide.table?.rows.flatMap(row => row.sources || []) || []),
+      ...(guide.sections?.flatMap(section => section.sources || []) || [])];
+    if (sources.length) schema.citation = [...new Set(sources.map(source => source.href))];
+  }
+  const breadcrumbs = plant ? plantBreadcrumbs(plant) : post ? articleBreadcrumbs(post)
+    : standaloneAnswerPaths.includes(path) ? [{ path: "/", label: "Home" }, { path, label: heading }] : [];
   const breadcrumbSchema = indexable && breadcrumbs.length ? {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: breadcrumbs.map(({ path: route, label }, index) => ({
@@ -78,7 +115,14 @@ export function pageMetadata(pathname, locale, t) {
   } : undefined;
   return {
     title: title + " | Floraseek", description, schema, indexable,
-    breadcrumbSchema,
+    breadcrumbSchema, identitySchema,
+    social: known ? [
+      ["property", "og:site_name", "Floraseek"], ["property", "og:title", title + " | Floraseek"],
+      ["property", "og:description", description], ["property", "og:url", url],
+      ["property", "og:type", post ? "article" : "website"],
+      ["property", "og:image", post?.coverImage ? absolute(post.coverImage) : plant && hasPlantPhoto(plant) ? absolute(plant.image) : absolute("/favicon-512x512.png")],
+      ["name", "twitter:card", "summary"],
+    ] : [],
     canonical: url,
     alternates: indexable ? [...languages.map(({ code }) => [code, absolute(localizedPath(code, canonicalPath))]),
       ["x-default", absolute(canonicalPath)]] : [],
@@ -98,7 +142,9 @@ export function applyPageMetadata(meta) {
   }
   if (meta.canonical) append("link", { rel: "canonical", href: meta.canonical });
   for (const [hreflang, href] of meta.alternates) append("link", { rel: "alternate", hreflang, href });
+  for (const [attribute, name, content] of meta.social) append("meta", { [attribute]: name, content });
   if (meta.schema) append("script", { type: "application/ld+json" }, JSON.stringify(meta.schema));
   if (meta.breadcrumbSchema) append("script", { type: "application/ld+json" }, JSON.stringify(meta.breadcrumbSchema));
+  if (meta.identitySchema) append("script", { type: "application/ld+json" }, JSON.stringify(meta.identitySchema));
   if (!meta.indexable) append("meta", { name: "robots", content: "noindex, follow" });
 }

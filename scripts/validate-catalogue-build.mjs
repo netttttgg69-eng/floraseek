@@ -6,14 +6,18 @@ import { plants } from "../src/data/plants.js";
 import { expandedPlants } from "../src/data/expansion/index.js";
 import { getGrowingGuide } from "../src/data/guides/load.js";
 import { languages, localizedPath } from "../src/i18n/languages.js";
+import { getPublishedBlogPosts } from "../src/data/blogPosts.js";
 
 const origin = "https://www.floraseek.org";
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 assert.equal(plants.length, 200);
-assert.equal(new Set(locations).size, 645);
-assert.equal(locations.length, 645);
+const pages = JSON.parse(await readFile("src/i18n/pages.json", "utf8"));
+const publicPageCount = Object.keys(pages).filter(path => path !== "404" && path !== "/saved-plants").length;
+const expectedUrls = (publicPageCount + plants.length + getPublishedBlogPosts().length) * languages.length;
+assert.equal(new Set(locations).size, expectedUrls);
+assert.equal(locations.length, expectedUrls);
 const files = new Set();
 async function inventory(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {

@@ -161,9 +161,11 @@ export default function Layout() {
             <NavLink to="/best-indoor-plants">{t("Best indoor plants for your space")}</NavLink>
             <NavLink to={beginnerGuide}>{t("Plants for beginners")}</NavLink>
             <NavLink to="/low-maintenance-plants">{t("Low-maintenance plants")}</NavLink>
+            <NavLink to="/pet-safe-houseplants">{t("Pet-safe houseplants")}</NavLink>
+            <NavLink to="/low-light-houseplants">{t("Low-light houseplants")}</NavLink>
             <NavLink to="/flowers">{t("Flowers")}</NavLink>
             <NavLink to="/plants">{t("Plants")}</NavLink>
-            <NavLink to="/about">{t("About the Creator")}</NavLink>
+            <NavLink to="/about">{t("About Floraseek")}</NavLink>
             <NavLink to="/contact">{t("Contact")}</NavLink>
             <NavLink to="/ai-policy">{t("AI Policy")}</NavLink>
           </nav>

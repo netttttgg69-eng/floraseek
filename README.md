@@ -30,7 +30,7 @@ Vercel serves the generated pages and assets first. Unrecognised paths use the l
 
 Check the branch before editing: as verified on 7 December 2026, `main` still contains the original Wix scaffold. The current React site is on `feature/floraview`, at `4aa996d`, which includes `82cce8d`. Create review branches from the current application branch, and inspect `git status` before switching. Do not merge into `main` or push to a Vercel-connected branch without checking the intended deployment workflow.
 
-The local `codex/organic-search-improvements` branch contains the next SEO changes for review. Nothing from that review has been pushed or deployed. See [the SEO handoff](docs/seo-handoff-2026-12-07.md) for deployment evidence, checks and remaining work.
+The 8 December GEO/AEO review began on a clean `codex/organic-search-improvements` checkout at `416b41d`, after the earlier SEO, Chinese and 200-entry catalogue commits. The GEO/AEO report records verification before release approval. Release this branch only after the current tests, remote branch and deployment target have been checked. See [the current GEO/AEO report](docs/geo-aeo-audit-2026-12-08.md). The [7 December SEO handoff](docs/seo-handoff-2026-12-07.md) remains a historical record; its pending-change and sitemap counts describe that earlier checkout.
 
 ## Search content and images
 
@@ -50,7 +50,7 @@ New identities and source-backed discovery traits live in `src/data/expansion/`.
 
 Photographs for these 60 entries are deliberately pending. Add the matching JPEG to `public/images/catalogue/<id>.jpg`, then restart the development server or run a new production build. Vite detects available photos; until then cards, profiles and comparisons show a neutral placeholder without requesting nonexistent files. No placeholder is advertised as a real photo in structured data. The exact filenames and species are listed in `docs/catalogue-expansion/completion-report.md`. No new FloraView cutouts or affiliate destinations are assumed.
 
-`npm test` validates all 200 entries, preservation of the original profiles, translations, discovery, quiz eligibility, persistence and SEO. After `npm run build`, `npm run test:build` audits all 180 new localized HTML documents, complete guide content, internal links, JSON-LD, canonical/hreflang tags, image placeholders and the 645-URL sitemap.
+`npm test` validates all 200 entries, preservation of the original profiles, translations, discovery, quiz eligibility, persistence and SEO. After `npm run build`, `npm run test:build` audits all 180 new localized HTML documents, complete guide content, internal links, JSON-LD, canonical/hreflang tags, image placeholders and the sitemap. A second validator checks all 651 indexable pages, including 600 localized catalogue pages, and all their internal links, assets, JSON-LD and reciprocal language alternates. Expected sitemap counts derive from source routes, so future catalogue additions remain supported.
 
 ## FloraView
 
@@ -64,3 +64,11 @@ To support another catalogue plant:
 4. Open the plant profile, follow **Visualise in My Space**, and test the new cutout on a light and a dark photograph.
 
 Supported photo formats are JPEG, PNG and WebP, up to 35 MiB and 80 megapixels. The working preview fits within 1800 pixels per side. PNG export redraws the original, fitting within 16 megapixels and 8192 pixels per side. Camera availability depends on the device and browser.
+
+## GEO/AEO content and measurement
+
+The `/pet-safe-houseplants` and `/low-light-houseplants` guides complement the existing indoor, beginner and low-maintenance guides. Answers, comparison tables and source links are in `src/data/answerGuides.js`; new French and Chinese strings are isolated in `answers.json` and `site-info.json`. Rendered answers and their citations stay together. Do not add unsupported expert credentials, ratings or review dates. Update `updatedAt` only when the associated article content actually changes.
+
+Public tools have static explanations plus WebApplication data. Brand entities, collection lists, social metadata and breadcrumbs use the same canonical routes as the visible site. No special AI-only schema or `llms.txt` is required; see the [crawler audit and rationale](docs/crawler-access-audit-2026-12-08.md). The existing wildcard robots policy and AI training permissions are unchanged. `npm run audit:crawlers` repeats bounded, read-only production probes; it is separate from offline tests and does not modify hosting.
+
+The existing Vercel collector now records allowlisted AI referral labels with privacy checks and query-free public URLs. Read [AI referral analytics](docs/ai-referral-analytics.md) for attribution limits, DNT/GPC handling and dashboard verification. Custom events need a supported Vercel plan; local tests cannot establish production ingestion. No billing settings are changed.

@@ -1,4 +1,5 @@
 import { getPlantBySlug } from "../data/plants.js";
+import { answerGuides } from "../data/answerGuides.js";
 
 const cache = new Map();
 const identity = makeTranslator({});
@@ -7,7 +8,8 @@ const profileLists = new Set(["/", "/finder", "/saved-plants", "/compare", "/flo
 export async function loadLanguage(locale, pathname) {
   if (locale === "en") return identity;
   const path = pathname.replace(/\/+$/, "") || "/";
-  const sections = ["interface", "names"];
+  const sections = ["interface", "names", "site-info"];
+  if (answerGuides[path]) sections.push("answers");
   const plant = getPlantBySlug(path.replace(/^\/plants\//, ""));
   if (plant || profileLists.has(path)) sections.push("profiles");
   if (plant || path === "/finder" || path === "/compare") sections.push("finder");

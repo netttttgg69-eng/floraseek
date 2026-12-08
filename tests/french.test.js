@@ -63,7 +63,8 @@ test("French covers article bodies, link text, quiz options, filters and metadat
   }
   for (const options of Object.values(filterOptions)) options.forEach(option => has(ui, option.label));
   const pages = JSON.parse(readFileSync(new URL("../src/i18n/pages.json", import.meta.url)));
-  for (const [title, description] of Object.values(pages)) { has(ui, title); has(ui, description); }
+  const pageMessages = { ...ui, ...read("site-info"), ...read("answers") };
+  for (const [title, description] of Object.values(pages)) { has(pageMessages, title); has(pageMessages, description); }
   for (const [key, value] of Object.entries(ui)) {
     const slots = text => [...text.matchAll(/\{\w+\}/g)].map(match => match[0]).sort();
     assert.deepEqual(slots(value), slots(key), key);

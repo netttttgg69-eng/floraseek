@@ -3,6 +3,7 @@ import PlantCard from "../components/PlantCard.jsx";
 import { getPlantBySlug } from "../data/plants.js";
 import { lowMaintenancePicks } from "../data/recommendations.js";
 import { useLanguage } from "../i18n/context.js";
+import AnswerGuide from "../components/AnswerGuide.jsx";
 
 export default function LowMaintenancePlantsPage() {
   const { t } = useLanguage();
@@ -12,6 +13,7 @@ export default function LowMaintenancePlantsPage() {
         <h1>{t("Low-maintenance plants for less frequent watering")}</h1>
         <p>{t("If watering is the job you tend to miss, start with the light. A ZZ plant and a jade plant both like their soil to dry out, but a window that suits the ZZ may be too dim for the jade.")}</p>
       </header>
+      <AnswerGuide path="/low-maintenance-plants" />
       <section>
         <div className="section-header"><h2>{t("Which plant suits your spot?")}</h2></div>
         <div className="card-grid">

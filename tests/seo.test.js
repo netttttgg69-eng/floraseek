@@ -16,6 +16,43 @@ before(async () => {
 });
 after(() => server?.close());
 
+test("brand entities, public tool descriptions and sourced answer guides are available in every locale", async () => {
+  const { toolInfo, siteDescription, analyticsNotice } = await server.ssrLoadModule("/src/data/siteInfo.js");
+  const { loadLanguage } = await server.ssrLoadModule("/src/i18n/resources.js");
+  const { answerGuides, standaloneAnswerPaths } = await server.ssrLoadModule("/src/data/answerGuides.js");
+  for (const { code } of site.languages) {
+    for (const path of [...Object.keys(toolInfo), ...Object.keys(answerGuides), "/about", "/ai-policy"]) {
+      const { body, meta } = await site.renderPage(path, code);
+      const t = await loadLanguage(code, path);
+      assert.equal(meta.social.find(([, name]) => name === "og:url")[2], meta.canonical);
+      assert.equal(meta.identitySchema["@graph"].find(node => node["@type"] === "Organization").name, "Floraseek");
+      if (toolInfo[path]) {
+        assert.equal(meta.schema.mainEntity["@type"], "WebApplication");
+        assert.equal(meta.schema.mainEntity.url, meta.canonical);
+        assert.ok(body.includes(t(path === "/floraview" ? answerGuides[path].question : toolInfo[path].title)));
+      }
+      if (standaloneAnswerPaths.includes(path)) {
+        assert.equal(meta.schema["@type"], "CollectionPage");
+        assert.equal(meta.breadcrumbSchema.itemListElement.at(-1).item, meta.canonical);
+        for (const item of meta.schema.mainEntity.itemListElement) assert.ok(body.includes(new URL(item.url).pathname));
+      }
+      for (const source of meta.schema.citation || []) assert.ok(body.includes(source), source);
+      if (path === "/about") assert.ok(body.includes(t(siteDescription)));
+      if (path === "/ai-policy" && code !== "en") assert.notEqual(t(analyticsNotice), analyticsNotice);
+      assert.doesNotMatch(body, /<script[^>]+(?:va\.vercel|_vercel\/insights)/, "SSR never injects analytics before privacy checks");
+    }
+  }
+});
+
+test("query strings and fragments never become canonical or social URLs", async () => {
+  const { pageMetadata } = await server.ssrLoadModule("/src/utils/meta.js");
+  for (const path of ["/finder", "/find-my-plant", "/floraview", "/compare", "/pet-safe-houseplants"]) {
+    const meta = pageMetadata(path + "?q=private&googsrc=ai-uk#secret", "en", value => value);
+    assert.equal(meta.canonical, site.origin + path);
+    assert.ok(meta.social.every(([, , value]) => !value.includes("private") && !value.includes("secret")));
+  }
+});
+
 test("Chinese inline article fragments use Chinese punctuation without English word spaces", async () => {
   const { loadLanguage } = await server.ssrLoadModule("/src/i18n/resources.js");
   const zh = await loadLanguage("zh-Hans", "/blog/7-easy-houseplants-for-beginners");

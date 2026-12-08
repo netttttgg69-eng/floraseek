@@ -1,0 +1,156 @@
+import { writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+
+// These are diagnostic requests from the operator's IP, not verified bot visits.
+// Google-Extended is a robots product token, not an HTTP crawler user agent.
+export const agents = {
+  baseline: "FloraseekPublicAccessAudit/1.0 (+https://www.floraseek.org/about)",
+  "OAI-SearchBot": "Mozilla/5.0 (compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot)",
+  "ChatGPT-User": "Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)",
+  PerplexityBot: "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+  "Perplexity-User": "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+  bingbot: "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+  Googlebot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+};
+
+export const publicPaths = [
+  "/", "/plants/pothos", "/plants/howea-forsteriana", "/finder", "/find-my-plant",
+  "/compare", "/floraview", "/best-indoor-plants", "/low-maintenance-plants",
+  "/blog/7-easy-houseplants-for-beginners", "/fr/plants/pothos", "/zh-hans/plants/pothos",
+];
+
+function attributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)]
+    .map(([, key, value]) => [key.toLowerCase(), value]));
+}
+
+export function inspectHtml(html) {
+  const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => attributes(match[0]));
+  const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match => attributes(match[0]));
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+  const mainText = main.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const scripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  let invalidJsonLd = 0;
+  for (const [, value] of scripts) {
+    try { JSON.parse(value); } catch { invalidJsonLd++; }
+  }
+  return {
+    lang: html.match(/<html\b[^>]*lang=["']([^"']*)/i)?.[1] || null,
+    canonical: links.find(link => link.rel === "canonical")?.href || null,
+    alternateLanguages: links.filter(link => link.rel === "alternate" && link.hreflang).map(link => link.hreflang),
+    robots: metas.filter(meta => /^(robots|googlebot|bingbot)$/i.test(meta.name || "")).map(meta => meta.content),
+    h1Count: (html.match(/<h1(?:\s|>)/gi) || []).length,
+    mainTextCharacters: mainText.length,
+    jsonLdCount: scripts.length,
+    invalidJsonLd,
+    challengeSuspected: /Vercel Security Checkpoint|cf-chl-|Checking your browser|verify you are human/i.test(html),
+  };
+}
+
+async function request(url, agent, redirect = "follow") {
+  try {
+    const response = await fetch(url, {
+      headers: { "User-Agent": agents[agent], Accept: "text/html,text/plain,application/xml;q=0.9,*/*;q=0.8" },
+      redirect, signal: AbortSignal.timeout(15000),
+    });
+    // Public pages are small; cap the response to prevent unexpected unbounded downloads.
+    const reader = response.body?.getReader();
+    const chunks = [];
+    let bytes = 0;
+    if (reader) {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > 5 * 1024 * 1024) { await reader.cancel(); throw new Error("Response exceeds 5 MiB"); }
+        chunks.push(value);
+      }
+    }
+    const body = Buffer.concat(chunks).toString("utf8");
+    const headers = Object.fromEntries(["content-type", "x-robots-tag", "server", "location", "x-vercel-mitigated", "cf-mitigated", "etag"]
+      .map(name => [name, response.headers.get(name)]).filter(([, value]) => value !== null));
+    return {
+      url, agent, status: response.status, finalUrl: response.url, headers, bytes,
+      ...(headers["content-type"]?.includes("text/html") ? { html: inspectHtml(body) } : {}),
+      ...(new URL(url).pathname === "/robots.txt" ? { body } : {}),
+      ...(new URL(url).pathname === "/sitemap.xml" ? { sitemapUrlCount: (body.match(/<loc>/g) || []).length } : {}),
+    };
+  } catch (error) {
+    return { url, agent, error: [error.message, error.cause?.code].filter(Boolean).join(": ") };
+  }
+}
+
+export async function audit(origin = "https://www.floraseek.org", previewOrigin) {
+  const site = new URL(origin);
+  if (!["https:", "http:"].includes(site.protocol)) throw new Error("Use an HTTP(S) origin");
+  const tasks = [];
+  for (const agent of Object.keys(agents)) {
+    for (const path of ["/robots.txt", ...publicPaths]) tasks.push({ url: new URL(path, site).href, agent, expected: 200 });
+  }
+  tasks.push({ url: new URL("/sitemap.xml", site).href, agent: "baseline", expected: 200 });
+  for (const prefix of ["", "/fr", "/zh-hans"]) {
+    tasks.push({ url: new URL(prefix + "/__floraseek_crawler_audit_missing__", site).href, agent: "baseline", expected: 404 });
+  }
+  if (site.origin === "https://www.floraseek.org") {
+    tasks.push({ url: "https://floraseek.org/", agent: "baseline", expected: 308, redirect: "manual" });
+  }
+  if (previewOrigin) tasks.push({ url: new URL("/", previewOrigin).href, agent: "baseline", expected: 200, preview: true });
+  const results = new Array(tasks.length);
+  let next = 0;
+  // At most three simultaneous requests; no retries or recursive site crawl.
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    while (next < tasks.length) {
+      const index = next++;
+      const task = tasks[index];
+      const result = await request(task.url, task.agent, task.redirect);
+      const problems = [];
+      if (result.error) problems.push(result.error);
+      if (result.status !== task.expected) problems.push(`Expected HTTP ${task.expected}`);
+      if (result.html?.challengeSuspected || result.headers?.["x-vercel-mitigated"] === "challenge" || result.headers?.["cf-mitigated"] === "challenge") problems.push("Possible bot challenge");
+      if (task.expected === 200 && result.html && !task.preview) {
+        if (result.html.h1Count !== 1 || result.html.mainTextCharacters < 200) problems.push("Missing substantial prerendered main content");
+        if (!result.html.canonical) problems.push("Missing canonical");
+        else if (result.html.canonical !== task.url) problems.push("Unexpected canonical URL");
+        if (!["en", "fr", "zh-Hans", "x-default"].every(lang => result.html.alternateLanguages.includes(lang))) problems.push("Missing language alternates");
+        if (/noindex/i.test([result.headers["x-robots-tag"], ...result.html.robots].join(" "))) problems.push("Public page is noindex");
+        if (!result.html.jsonLdCount || result.html.invalidJsonLd) problems.push("Missing or invalid JSON-LD");
+      }
+      if (new URL(task.url).pathname === "/robots.txt" && result.body) {
+        const directives = result.body.split(/\r?\n/).map(line => line.replace(/#.*/, "").trim()).filter(Boolean);
+        const baseline = ["User-agent: *", "Allow: /", `Sitemap: ${site.origin}/sitemap.xml`];
+        if (JSON.stringify(directives) !== JSON.stringify(baseline)) problems.push("Robots policy changed: review crawl and training permissions");
+      }
+      if (task.preview && !/noindex/i.test(result.headers?.["x-robots-tag"] || "")) problems.push("Preview lacks X-Robots-Tag: noindex");
+      results[index] = { ...result, expectedStatus: task.expected, problems };
+    }
+  }));
+  return {
+    checkedAt: new Date().toISOString(), origin: site.origin,
+    limitation: "User-agent probes originate from the operator's IP. They do not verify provider IP access, private WAF rules, indexing, citations or ranking.",
+    results,
+  };
+}
+
+async function main() {
+  const options = Object.fromEntries(process.argv.slice(2).map(value => {
+    const at = value.indexOf("=");
+    if (at === -1 || !["--origin", "--json", "--preview-origin"].includes(value.slice(0, at))) {
+      throw new Error("Usage: node scripts/audit-crawler-access.mjs [--origin=https://www.floraseek.org] [--json=/tmp/crawler-audit.json] [--preview-origin=https://example.vercel.app]");
+    }
+    return [value.slice(2, at), value.slice(at + 1)];
+  }));
+  const report = await audit(options.origin, options["preview-origin"]);
+  if (options.json) await writeFile(options.json, JSON.stringify(report, null, 2) + "\n");
+  console.table(report.results.map(result => ({
+    agent: result.agent, path: new URL(result.url).pathname,
+    status: result.status || "ERROR", main: result.html?.mainTextCharacters || "",
+    problems: result.problems.join("; "),
+  })));
+  const problems = report.results.filter(result => result.problems.length).length;
+  console.log(`${report.results.length} requests; ${problems} results need attention. ${report.limitation}`);
+  if (options.json) console.log("Full report: " + options.json);
+  if (problems) process.exitCode = 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

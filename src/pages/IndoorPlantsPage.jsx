@@ -3,6 +3,7 @@ import PlantCard from "../components/PlantCard.jsx";
 import { getPlantBySlug } from "../data/plants.js";
 import { beginnerGuide, choosingGuide, indoorPicks } from "../data/recommendations.js";
 import { useLanguage } from "../i18n/context.js";
+import AnswerGuide from "../components/AnswerGuide.jsx";
 
 export default function IndoorPlantsPage() {
   const { t } = useLanguage();
@@ -12,6 +13,7 @@ export default function IndoorPlantsPage() {
         <h1>{t("Best indoor plants for your space")}</h1>
         <p>{t("Look at the spot where your plant will live. Does it get gentle daylight or bright, filtered sun? Is there space for a pot on the floor, or just a shelf with room for a vine?")}</p>
       </header>
+      <AnswerGuide path="/best-indoor-plants" />
       <section>
         <div className="section-header"><h2>{t("Houseplants for different spots")}</h2></div>
         <div className="card-grid">

@@ -14,12 +14,15 @@ import {
   getRelatedBlogPosts,
 } from "../data/blogPosts.js";
 import NotFoundPage from "./NotFoundPage.jsx";
+import AnswerGuide from "../components/AnswerGuide.jsx";
+import { answerGuides } from "../data/answerGuides.js";
 
 export default function BlogArticlePage() {
   const { t, locale } = useLanguage();
   const { slug } = useParams();
   const post = getBlogPostBySlug(slug);
   const readingTime = post ? getReadingTimeMinutes(post) : 0;
+  const updatedAt = answerGuides["/blog/" + slug]?.updatedAt;
   const relatedPosts = useMemo(() => (post ? getRelatedBlogPosts(post) : []), [post]);
 
   if (!post) {
@@ -48,6 +51,7 @@ export default function BlogArticlePage() {
                   <CalendarDays size={16} aria-hidden="true" />
                   {formatBlogDate(post.date, locale)}
                 </time>
+                {updatedAt && <time dateTime={updatedAt}>{t("Updated")}{" "}{formatBlogDate(updatedAt, locale)}</time>}
                 <span>
                   <Clock size={16} aria-hidden="true" />
                   {t("{minutes} min read", { minutes: readingTime })}
@@ -69,6 +73,7 @@ export default function BlogArticlePage() {
 
         <section className="section">
           <div className="container blog-article-layout">
+            <AnswerGuide path={"/blog/" + post.slug} />
             <BlogArticleContent post={post} />
           </div>
         </section>

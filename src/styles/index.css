@@ -104,6 +104,7 @@ h3 { font-size: clamp(1.55rem, 2.5vw, 2rem); letter-spacing: -.035em; line-heigh
 .page-heading > p, .plant-hero-copy > p, .blog-article-hero-copy > p { max-width: 63ch; }
 .page-heading h1 + p, .page-heading p + p { margin-top: 1rem; }
 .page-heading .eyebrow, .blog-article-hero-copy .eyebrow { margin-bottom: .7rem; }
+.answer-guide .page-heading h1 + h2 { margin-top: 1.25rem; }
 .page-heading-actions, .profile-actions { margin-top: 1.4rem; }
 .site-header { position: relative; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; gap: clamp(.8rem, 1.8vw, 2rem); min-height: 4.25rem; }
