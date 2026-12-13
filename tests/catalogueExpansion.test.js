@@ -14,14 +14,17 @@ import { indoorPicks, lowMaintenancePicks } from "../src/data/recommendations.js
 const growingGuides = await loadGrowingGuides();
 
 const baseline = JSON.parse(readFileSync(new URL("./fixtures/original-catalogue.json", import.meta.url)));
-const additions = plants.filter(plant => !Object.hasOwn(baseline, plant.id));
+const previousCatalogue = JSON.parse(readFileSync(new URL("./fixtures/catalogue-before-50.json", import.meta.url)));
+// Keep the original expansion's checks scoped to its 60 source-reviewed taxa.
+// catalogueAdditions50.test.js independently audits the next 50 and the full baseline.
+const additions = plants.filter(plant => !Object.hasOwn(baseline, plant.id) && Object.hasOwn(previousCatalogue, plant.id));
 const readCatalog = (locale, section) => JSON.parse(readFileSync(new URL(`../src/i18n/catalogs/${locale}/${section}.json`, import.meta.url)));
 
-test("200 unique catalogue entries preserve all 140 original profiles and add 60 distinct taxa", () => {
-  assert.equal(plants.length, 200);
+test("250 unique catalogue entries preserve the original 140 profiles and previous 60 additions", () => {
+  assert.equal(plants.length, 250);
   assert.equal(additions.length, 60);
   assert.equal(plants.filter(plant => plant.type === "technique").length, 6);
-  for (const key of ["id", "slug", "name"]) assert.equal(new Set(plants.map(plant => plant[key].toLowerCase())).size, 200, key);
+  for (const key of ["id", "slug", "name"]) assert.equal(new Set(plants.map(plant => plant[key].toLowerCase())).size, plants.length, key);
   for (const [id, hash] of Object.entries(baseline)) {
     assert.equal(createHash("sha256").update(JSON.stringify(plants.find(plant => plant.id === id))).digest("hex"), hash, id);
   }
@@ -94,7 +97,7 @@ test("advanced filters, related suggestions and quiz scoring include the additio
         assert.ok(discover(selected, plant.scientificName, index).results.some(p => p.plant.id === plant.id), plant.id + key);
       }
     }
-    assert.ok(getQuizRecommendations({ category: plant.category, difficulty: plant.difficulty }, 200).some(result => result.plant.id === plant.id), plant.id);
+    assert.ok(getQuizRecommendations({ category: plant.category, difficulty: plant.difficulty }, plants.length).some(result => result.plant.id === plant.id), plant.id);
     assert.ok(getRelatedPlants(plant).length && !getRelatedPlants(plant).includes(plant));
     assert.ok(getRelatedPlants(plant).every(other => other.category === plant.category), plant.id + " related category");
   }

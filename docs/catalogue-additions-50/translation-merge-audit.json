@@ -1,0 +1,58 @@
+[
+  {
+    "locale": "fr",
+    "section": "names",
+    "originalKeys": 269,
+    "addedKeys": 101,
+    "preservedCollisions": []
+  },
+  {
+    "locale": "fr",
+    "section": "profiles",
+    "originalKeys": 488,
+    "addedKeys": 200,
+    "preservedCollisions": []
+  },
+  {
+    "locale": "fr",
+    "section": "interface",
+    "originalKeys": 664,
+    "addedKeys": 139,
+    "preservedCollisions": []
+  },
+  {
+    "locale": "fr",
+    "section": "finder",
+    "originalKeys": 317,
+    "addedKeys": 3,
+    "preservedCollisions": []
+  },
+  {
+    "locale": "zh-Hans",
+    "section": "names",
+    "originalKeys": 269,
+    "addedKeys": 101,
+    "preservedCollisions": []
+  },
+  {
+    "locale": "zh-Hans",
+    "section": "profiles",
+    "originalKeys": 488,
+    "addedKeys": 200,
+    "preservedCollisions": []
+  },
+  {
+    "locale": "zh-Hans",
+    "section": "interface",
+    "originalKeys": 783,
+    "addedKeys": 139,
+    "preservedCollisions": []
+  },
+  {
+    "locale": "zh-Hans",
+    "section": "finder",
+    "originalKeys": 317,
+    "addedKeys": 3,
+    "preservedCollisions": []
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "revision": "c8620b4",
+  "catalogueEntries": 200,
+  "botanicalProfiles": 194,
+  "languages": [
+    "en",
+    "fr",
+    "zh-Hans"
+  ],
+  "existingTests": 65,
+  "baselineTests": "pass",
+  "baselineLint": "pass",
+  "branch": "codex/organic-search-improvements",
+  "workingTreeInitiallyClean": true,
+  "remoteSynchronizedAtStart": true,
+  "entryChunk": "index-DnCfqcK-.js",
+  "entryBytes": 490615,
+  "entryGzipBytes": 127168
+}

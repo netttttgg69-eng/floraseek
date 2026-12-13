@@ -46,8 +46,8 @@ test("Chinese catalogs cover the published French inventory and preserve every i
   }
 });
 
-test("all 200 Chinese catalogue profiles include names, descriptions, image labels and complete growing guides", () => {
-  assert.equal(plants.length, 200);
+test("all 250 Chinese catalogue profiles include names, descriptions, image labels and complete growing guides", () => {
+  assert.equal(plants.length, 250);
   const draftNames = JSON.parse(readFileSync(new URL("../translations/drafts/zh-Hans/names.json", import.meta.url), "utf8"));
   for (const [name, translation] of Object.entries(draftNames)) {
     // The existing Marigold draft referred to T. erecta; this profile documents T. patula.

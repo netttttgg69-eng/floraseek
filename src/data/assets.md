@@ -1,5 +1,7 @@
 # Asset Notes
 
+The [catalogue photo register](../../docs/catalogue-photos/README.md) lists 111 photographs added on 13 December 2026. The [download records](../../docs/catalogue-photos/downloads.json) include source URLs, authors, licences, derivatives and checksums. Full and thumbnail WebPs use the original licence for each photograph. The application reads credits from `cataloguePhotos.js` and displays them on profiles and under **Image credits** on the About page.
+
 The Wix Git Integration export did not include the original Wix Studio canvas images or icon assets. The only image-like files available locally were dependency/template assets inside `node_modules`, which are not Floraseek content.
 
 Plant images live in `public/images/plants/` using the exact filenames listed in `src/data/plants.js`, and `public/images/plants/placeholder.png` is used as the fallback if a plant-specific image is missing.

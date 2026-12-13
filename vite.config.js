@@ -4,8 +4,9 @@ import { readdirSync } from "node:fs";
 
 // Public photos are optional. Discover them at startup/build so pending profiles
 // never request a missing file, and adding the named photograph needs no code edit.
-const catalogueImages = readdirSync(new URL("./public/images/catalogue/", import.meta.url))
-  .filter(name => /\.(?:jpe?g|png|webp)$/i.test(name)).map(name => "/images/catalogue/" + name);
+const catalogueImages = ["", "thumbs/"].flatMap(directory =>
+  readdirSync(new URL("./public/images/catalogue/" + directory, import.meta.url))
+    .filter(name => /\.(?:jpe?g|png|webp)$/i.test(name)).map(name => "/images/catalogue/" + directory + name));
 
 export default defineConfig({
   plugins: [react()],
@@ -13,7 +14,17 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: { "react-runtime": ["react", "react-dom", "react-router-dom"] },
+        manualChunks: {
+          "react-runtime": ["react", "react-dom", "react-router-dom"],
+          "catalogue-photos": ["./src/utils/plantImages.js", "./src/data/plantImageSources.json"],
+          // Cache the added catalogue records independently of the application.
+          // Detailed guides remain lazy-loaded only when a profile is opened.
+          "catalogue-additions": [
+            "./src/data/expansion/additionsIndoor.js",
+            "./src/data/expansion/additionsOutdoor.js",
+            "./src/data/expansion/additionsEdiblesSucculents.js",
+          ],
+        },
       },
     },
   },

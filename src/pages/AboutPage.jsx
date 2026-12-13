@@ -2,6 +2,7 @@ import { useLanguage } from "../i18n/context.js";
 import { Sprout } from "lucide-react";
 import { Link } from "react-router-dom";
 import { siteDescription } from "../data/siteInfo.js";
+import PhotoCredits from "../components/PhotoCredits.jsx";
 
 export default function AboutPage() {
   const { t } = useLanguage();
@@ -51,6 +52,7 @@ export default function AboutPage() {
             <Link className="text-link" to="/contact">{t("Contact Floraseek")}</Link>
           </section>
         </div>
+        <PhotoCredits />
       </div>
     </section>
   );

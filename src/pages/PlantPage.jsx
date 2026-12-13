@@ -8,6 +8,8 @@ import ComparePlantButton from "../components/ComparePlantButton.jsx";
 import PlantCard from "../components/PlantCard.jsx";
 import PlantGuides from "../components/PlantGuides.jsx";
 import PlantImage from "../components/PlantImage.jsx";
+import PhotoCredit from "../components/PhotoCredit.jsx";
+import { cataloguePhoto } from "../utils/plantImages.js";
 import PlantGrowingFacts from "../components/PlantGrowingFacts.jsx";
 import SavePlantButton from "../components/SavePlantButton.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
@@ -29,6 +31,7 @@ export default function PlantPage({ guide }) {
   }
 
   const relatedPlants = getRelatedPlants(plant);
+  const photoCredit = cataloguePhoto(plant) || plant.photoCredit;
   const shopUrl = (plant.shopUrl || "").trim();
   const description = plant.shortDescription || plant.summary;
   const isTechniqueProfile = plant.category === "Techniques" || plant.type === "technique";
@@ -66,7 +69,7 @@ export default function PlantPage({ guide }) {
           </div>
           <div className="plant-hero-image-frame">
             <PlantImage plant={plant} size="hero" />
-            {plant.photoCredit && <small>{t("Photo (resized)")} · <a href={plant.photoCredit.source}>{plant.photoCredit.author}</a> · <a href={plant.photoCredit.licenseUrl}>{plant.photoCredit.license}</a></small>}
+            {photoCredit && <PhotoCredit credit={photoCredit} />}
           </div>
         </div>
       </section>

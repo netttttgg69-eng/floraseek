@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { plants } from "../data/plants.js";
 import PlantImage from "./PlantImage.jsx";
+import { hasPlantPhoto } from "../utils/plantImages.js";
 
 function selectPlants() {
   const pool = plants.filter((plant) =>
-    plant.type !== "technique" && plant.image && !plant.image.endsWith("/placeholder.png")
+    plant.type !== "technique" && hasPlantPhoto(plant)
   );
   for (let end = pool.length - 1; end > 0; end--) {
     const index = Math.floor(Math.random() * (end + 1));

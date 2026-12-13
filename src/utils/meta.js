@@ -4,7 +4,7 @@ import { languages, localizedPath } from "../i18n/languages.js";
 import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import pages from "../i18n/pages.json";
 import { articleBreadcrumbs, plantBreadcrumbs } from "./breadcrumbs.js";
-import { hasPlantPhoto } from "./plantImages.js";
+import { plantPhotoUrl } from "./plantImages.js";
 import { answerGuides, standaloneAnswerPaths } from "../data/answerGuides.js";
 import { siteDescription, toolInfo } from "../data/siteInfo.js";
 
@@ -19,6 +19,7 @@ export const canonicalPaths = [
 export function pageMetadata(pathname, locale, t) {
   const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";
   const plant = !pages[path] && getPlantBySlug(path.replace(/^\/plants\//, ""));
+  const photoUrl = plant && plantPhotoUrl(plant);
   const post = path.startsWith("/blog/") && getBlogPostBySlug(path.slice(6));
   const canonicalPath = plant ? "/plants/" + plant.slug : path;
   const known = Boolean(pages[path] || plant || post);
@@ -95,7 +96,7 @@ export function pageMetadata(pathname, locale, t) {
     schema = { ...page, about: { "@type": "Thing", name: t(plant.name),
       alternateName: [plant.scientificName, ...(plant.alternativeNames || []).map(name => t(name))].filter(Boolean),
       description: t(plant.shortDescription || plant.summary),
-    }, image: hasPlantPhoto(plant) ? absolute(plant.image) : undefined };
+    }, image: photoUrl ? absolute(photoUrl) : undefined };
   } else if (indexable) {
     schema = page;
   }
@@ -120,7 +121,7 @@ export function pageMetadata(pathname, locale, t) {
       ["property", "og:site_name", "Floraseek"], ["property", "og:title", title + " | Floraseek"],
       ["property", "og:description", description], ["property", "og:url", url],
       ["property", "og:type", post ? "article" : "website"],
-      ["property", "og:image", post?.coverImage ? absolute(post.coverImage) : plant && hasPlantPhoto(plant) ? absolute(plant.image) : absolute("/favicon-512x512.png")],
+      ["property", "og:image", absolute(post?.coverImage || photoUrl || "/favicon-512x512.png")],
       ["name", "twitter:card", "summary"],
     ] : [],
     canonical: url,

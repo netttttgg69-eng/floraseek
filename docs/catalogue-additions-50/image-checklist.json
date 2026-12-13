@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Crystal Anthurium",
+    "scientificName": "Anthurium crystallinum",
+    "id": "anthurium-crystallinum",
+    "filename": "public/images/catalogue/anthurium-crystallinum.jpg"
+  },
+  {
+    "name": "Polka Dot Begonia",
+    "scientificName": "Begonia maculata",
+    "id": "begonia-maculata",
+    "filename": "public/images/catalogue/begonia-maculata.jpg"
+  },
+  {
+    "name": "Mini Monstera",
+    "scientificName": "Rhaphidophora tetrasperma",
+    "id": "rhaphidophora-tetrasperma",
+    "filename": "public/images/catalogue/rhaphidophora-tetrasperma.jpg"
+  },
+  {
+    "name": "Dragon Tail Plant",
+    "scientificName": "Epipremnum pinnatum",
+    "id": "epipremnum-pinnatum",
+    "filename": "public/images/catalogue/epipremnum-pinnatum.jpg"
+  },
+  {
+    "name": "Creeping Fig",
+    "scientificName": "Ficus pumila",
+    "id": "ficus-pumila",
+    "filename": "public/images/catalogue/ficus-pumila.jpg"
+  },
+  {
+    "name": "Japanese Aralia",
+    "scientificName": "Fatsia japonica",
+    "id": "fatsia-japonica",
+    "filename": "public/images/catalogue/fatsia-japonica.jpg"
+  },
+  {
+    "name": "China Doll Plant",
+    "scientificName": "Radermachera sinica",
+    "id": "radermachera-sinica",
+    "filename": "public/images/catalogue/radermachera-sinica.jpg"
+  },
+  {
+    "name": "Ming Aralia",
+    "scientificName": "Polyscias fruticosa",
+    "id": "polyscias-fruticosa",
+    "filename": "public/images/catalogue/polyscias-fruticosa.jpg"
+  },
+  {
+    "name": "Zebra Plant",
+    "scientificName": "Aphelandra squarrosa",
+    "id": "aphelandra-squarrosa",
+    "filename": "public/images/catalogue/aphelandra-squarrosa.jpg"
+  },
+  {
+    "name": "Swedish Ivy",
+    "scientificName": "Plectranthus verticillatus",
+    "id": "plectranthus-verticillatus",
+    "filename": "public/images/catalogue/plectranthus-verticillatus.jpg"
+  },
+  {
+    "name": "Friendship Plant",
+    "scientificName": "Pilea involucrata",
+    "id": "pilea-involucrata",
+    "filename": "public/images/catalogue/pilea-involucrata.jpg"
+  },
+  {
+    "name": "Ripple Peperomia",
+    "scientificName": "Peperomia caperata",
+    "id": "peperomia-caperata",
+    "filename": "public/images/catalogue/peperomia-caperata.jpg"
+  },
+  {
+    "name": "Peacock Plant",
+    "scientificName": "Goeppertia makoyana",
+    "id": "goeppertia-makoyana",
+    "filename": "public/images/catalogue/goeppertia-makoyana.jpg"
+  },
+  {
+    "name": "Crocodile Fern",
+    "scientificName": "Microsorum musifolium",
+    "id": "microsorum-musifolium",
+    "filename": "public/images/catalogue/microsorum-musifolium.jpg"
+  },
+  {
+    "name": "Giant Staghorn Fern",
+    "scientificName": "Platycerium superbum",
+    "id": "platycerium-superbum",
+    "filename": "public/images/catalogue/platycerium-superbum.jpg"
+  },
+  {
+    "name": "Pink Rock Orchid",
+    "scientificName": "Dendrobium kingianum",
+    "id": "dendrobium-kingianum",
+    "filename": "public/images/catalogue/dendrobium-kingianum.jpg"
+  },
+  {
+    "name": "Giant Taro",
+    "scientificName": "Alocasia macrorrhizos",
+    "id": "alocasia-macrorrhizos",
+    "filename": "public/images/catalogue/alocasia-macrorrhizos.jpg"
+  },
+  {
+    "name": "Silver Wattle",
+    "scientificName": "Acacia dealbata",
+    "id": "acacia-dealbata",
+    "filename": "public/images/catalogue/acacia-dealbata.jpg"
+  },
+  {
+    "name": "Gungurru",
+    "scientificName": "Eucalyptus caesia",
+    "id": "eucalyptus-caesia",
+    "filename": "public/images/catalogue/eucalyptus-caesia.jpg"
+  },
+  {
+    "name": "Red Flowering Gum",
+    "scientificName": "Corymbia ficifolia",
+    "id": "corymbia-ficifolia",
+    "filename": "public/images/catalogue/corymbia-ficifolia.jpg"
+  },
+  {
+    "name": "Lemon Myrtle",
+    "scientificName": "Backhousia citriodora",
+    "id": "backhousia-citriodora",
+    "filename": "public/images/catalogue/backhousia-citriodora.jpg"
+  },
+  {
+    "name": "Coastal Rosemary",
+    "scientificName": "Westringia fruticosa",
+    "id": "westringia-fruticosa",
+    "filename": "public/images/catalogue/westringia-fruticosa.jpg"
+  },
+  {
+    "name": "Common Correa",
+    "scientificName": "Correa reflexa",
+    "id": "correa-reflexa",
+    "filename": "public/images/catalogue/correa-reflexa.jpg"
+  },
+  {
+    "name": "Mānuka",
+    "scientificName": "Leptospermum scoparium",
+    "id": "leptospermum-scoparium",
+    "filename": "public/images/catalogue/leptospermum-scoparium.jpg"
+  },
+  {
+    "name": "Blue Flax-lily",
+    "scientificName": "Dianella caerulea",
+    "id": "dianella-caerulea",
+    "filename": "public/images/catalogue/dianella-caerulea.jpg"
+  },
+  {
+    "name": "Common Agapanthus",
+    "scientificName": "Agapanthus praecox",
+    "id": "agapanthus-praecox",
+    "filename": "public/images/catalogue/agapanthus-praecox.jpg"
+  },
+  {
+    "name": "Lilyturf",
+    "scientificName": "Liriope muscari",
+    "id": "liriope-muscari",
+    "filename": "public/images/catalogue/liriope-muscari.jpg"
+  },
+  {
+    "name": "Coral Bells",
+    "scientificName": "Heuchera sanguinea",
+    "id": "heuchera-sanguinea",
+    "filename": "public/images/catalogue/heuchera-sanguinea.jpg"
+  },
+  {
+    "name": "Fragrant Plantain Lily",
+    "scientificName": "Hosta plantaginea",
+    "id": "hosta-plantaginea",
+    "filename": "public/images/catalogue/hosta-plantaginea.jpg"
+  },
+  {
+    "name": "Chinese Wisteria",
+    "scientificName": "Wisteria sinensis",
+    "id": "wisteria-sinensis",
+    "filename": "public/images/catalogue/wisteria-sinensis.jpg"
+  },
+  {
+    "name": "Pink Jasmine",
+    "scientificName": "Jasminum polyanthum",
+    "id": "jasminum-polyanthum",
+    "filename": "public/images/catalogue/jasminum-polyanthum.jpg"
+  },
+  {
+    "name": "Wild Pansy",
+    "scientificName": "Viola tricolor",
+    "id": "viola-tricolor",
+    "filename": "public/images/catalogue/viola-tricolor.jpg"
+  },
+  {
+    "name": "Pot Marigold",
+    "scientificName": "Calendula officinalis",
+    "id": "calendula-officinalis",
+    "filename": "public/images/catalogue/calendula-officinalis.jpg"
+  },
+  {
+    "name": "Hollyhock",
+    "scientificName": "Alcea rosea",
+    "id": "alcea-rosea",
+    "filename": "public/images/catalogue/alcea-rosea.jpg"
+  },
+  {
+    "name": "Carrot",
+    "scientificName": "Daucus carota subsp. sativus",
+    "id": "daucus-carota-subsp-sativus",
+    "filename": "public/images/catalogue/daucus-carota-subsp-sativus.jpg"
+  },
+  {
+    "name": "Radish",
+    "scientificName": "Raphanus raphanistrum subsp. sativus",
+    "id": "raphanus-sativus",
+    "filename": "public/images/catalogue/raphanus-sativus.jpg"
+  },
+  {
+    "name": "Onion",
+    "scientificName": "Allium cepa",
+    "id": "allium-cepa",
+    "filename": "public/images/catalogue/allium-cepa.jpg"
+  },
+  {
+    "name": "Garlic",
+    "scientificName": "Allium sativum",
+    "id": "allium-sativum",
+    "filename": "public/images/catalogue/allium-sativum.jpg"
+  },
+  {
+    "name": "Eggplant",
+    "scientificName": "Solanum melongena",
+    "id": "solanum-melongena",
+    "filename": "public/images/catalogue/solanum-melongena.jpg"
+  },
+  {
+    "name": "Zucchini",
+    "scientificName": "Cucurbita pepo (Zucchini Group)",
+    "id": "cucurbita-pepo",
+    "filename": "public/images/catalogue/cucurbita-pepo.jpg"
+  },
+  {
+    "name": "Sweet Potato",
+    "scientificName": "Ipomoea batatas",
+    "id": "ipomoea-batatas",
+    "filename": "public/images/catalogue/ipomoea-batatas.jpg"
+  },
+  {
+    "name": "American Cranberry",
+    "scientificName": "Vaccinium macrocarpon",
+    "id": "vaccinium-macrocarpon",
+    "filename": "public/images/catalogue/vaccinium-macrocarpon.jpg"
+  },
+  {
+    "name": "String of Buttons",
+    "scientificName": "Crassula perforata",
+    "id": "crassula-perforata",
+    "filename": "public/images/catalogue/crassula-perforata.jpg"
+  },
+  {
+    "name": "Silver Dollar Jade",
+    "scientificName": "Crassula arborescens",
+    "id": "crassula-arborescens",
+    "filename": "public/images/catalogue/crassula-arborescens.jpg"
+  },
+  {
+    "name": "Blue Chalksticks",
+    "scientificName": "Curio repens",
+    "id": "curio-repens",
+    "filename": "public/images/catalogue/curio-repens.jpg"
+  },
+  {
+    "name": "African Milk Tree",
+    "scientificName": "Euphorbia trigona",
+    "id": "euphorbia-trigona",
+    "filename": "public/images/catalogue/euphorbia-trigona.jpg"
+  },
+  {
+    "name": "Crown of Thorns",
+    "scientificName": "Euphorbia milii",
+    "id": "euphorbia-milii",
+    "filename": "public/images/catalogue/euphorbia-milii.jpg"
+  },
+  {
+    "name": "Mother of Thousands",
+    "scientificName": "Kalanchoe daigremontiana",
+    "id": "kalanchoe-daigremontiana",
+    "filename": "public/images/catalogue/kalanchoe-daigremontiana.jpg"
+  },
+  {
+    "name": "Balloon Cactus",
+    "scientificName": "Parodia magnifica",
+    "id": "parodia-magnifica",
+    "filename": "public/images/catalogue/parodia-magnifica.jpg"
+  },
+  {
+    "name": "Dancing Bones Cactus",
+    "scientificName": "Hatiora salicornioides",
+    "id": "hatiora-salicornioides",
+    "filename": "public/images/catalogue/hatiora-salicornioides.jpg"
+  }
+]

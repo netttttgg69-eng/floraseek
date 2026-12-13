@@ -10,7 +10,7 @@ export default function PlantGrowingFacts({ plant }) {
     <p>{t("Facts describe the named taxon. Size and appearance can vary by cultivar and growing conditions.")}</p>
     <p>{t("Temperature ranges describe active growth, not frost survival. Read the care guide for seasonal and container advice.")}</p>
     <dl className="plant-facts expanded-plant-facts">
-      {plantFactFields.filter(([key]) => traits[key] || ["height", "width", "catSafety", "dogSafety", "humanToxicity"].includes(key))
+      {plantFactFields.filter(([key]) => traits[key] || ["height", "width", "temperature", "speed", "catSafety", "dogSafety", "humanToxicity"].includes(key))
         .map(([key, label, unit]) => <div key={key}>
           <dt>{t(label)}</dt><dd>{plantFactText(traits[key], unit, t, locale)}</dd>
         </div>)}

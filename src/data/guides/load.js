@@ -4,6 +4,9 @@ const loaders = {
   indoor: () => import("./expandedIndoor.js"),
   outdoor: () => import("./expandedOutdoor.js"),
   "edibles-succulents": () => import("./expandedEdiblesSucculents.js"),
+  "additions-indoor": () => import("./additionsIndoor.js"),
+  "additions-outdoor": () => import("./additionsOutdoor.js"),
+  "additions-edibles-succulents": () => import("./additionsEdiblesSucculents.js"),
 };
 const cache = new Map();
 function loadGroup(group) {

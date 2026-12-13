@@ -1,0 +1,961 @@
+[
+  {
+    "url": "https://anpsa.org.au/plant_profiles/acacia-dealbata/",
+    "status": 200,
+    "finalUrl": "https://anpsa.org.au/plant_profiles/acacia-dealbata/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/correa-reflexa/",
+    "status": 200,
+    "finalUrl": "https://anpsa.org.au/plant_profiles/correa-reflexa/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.1
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/dianella-caerulea/",
+    "status": 200,
+    "finalUrl": "https://anpsa.org.au/plant_profiles/dianella-caerulea/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/eucalyptus-caesia/",
+    "status": 200,
+    "finalUrl": "https://anpsa.org.au/plant_profiles/eucalyptus-caesia/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/platycerium-superbum/",
+    "status": 200,
+    "finalUrl": "https://anpsa.org.au/plant_profiles/platycerium-superbum/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://apps.lucidcentral.org/ferns/text/entities/platycerium_superbum.htm",
+    "status": 403,
+    "finalUrl": "https://apps.lucidcentral.org/ferns/text/entities/platycerium_superbum.htm",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.13
+  },
+  {
+    "url": "https://cce.cornell.edu/jefferson/starting-your-own-cranberry-patch",
+    "status": 200,
+    "finalUrl": "https://cce.cornell.edu/jefferson/starting-your-own-cranberry-patch",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.67
+  },
+  {
+    "url": "https://climbers.lsa.umich.edu/wisteria-sinensis-2/",
+    "status": 200,
+    "finalUrl": "https://climbers.lsa.umich.edu/wisteria-sinensis-2/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 1.6
+  },
+  {
+    "url": "https://extension.umaine.edu/cranberries/wp-content/uploads/sites/40/2020/04/Cranberries-and-a-Changing-Climate-opt.pdf",
+    "status": 200,
+    "finalUrl": "https://extension.umaine.edu/cranberries/wp-content/uploads/sites/40/2020/04/Cranberries-and-a-Changing-Climate-opt.pdf",
+    "contentType": "application/pdf",
+    "seconds": 1.03
+  },
+  {
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-onions",
+    "status": 403,
+    "finalUrl": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-onions",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/eggplant/",
+    "status": 200,
+    "finalUrl": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/eggplant/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 1.62
+  },
+  {
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/liriope/",
+    "status": 200,
+    "finalUrl": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/liriope/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 1.52
+  },
+  {
+    "url": "https://hortuscamden.com/plants/view/hatiora-salicornioides-haw.-britton-rose",
+    "status": 200,
+    "finalUrl": "https://hortuscamden.com/plants/view/hatiora-salicornioides-haw.-britton-rose",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.6
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/alcea-rosea/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/alcea-rosea/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.88
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/allium-cepa/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/allium-cepa/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.85
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/allium-sativum/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/allium-sativum/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.65
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/aphelandra-squarrosa/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/aphelandra-squarrosa/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.65
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/calendula-officinalis/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/calendula-officinalis/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.65
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/crassula-arborescens/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/crassula-arborescens/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/crassula-perforata/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/crassula-perforata/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/epipremnum-pinnatum/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/epipremnum-pinnatum/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.69
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-milii/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/euphorbia-milii/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-trigona/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/euphorbia-trigona/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/fatsia-japonica/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/fatsia-japonica/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-pumila/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/ficus-pumila/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.72
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.65
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/heuchera-sanguinea/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/heuchera-sanguinea/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/hosta-plantaginea/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/hosta-plantaginea/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.65
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/kalanchoe-daigremontiana/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/kalanchoe-daigremontiana/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.65
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/liriope-muscari/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/liriope-muscari/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/microsorum-musifolium/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/microsorum-musifolium/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/parodia/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/parodia/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.67
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/peperomia-caperata/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/peperomia-caperata/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.73
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/pilea-involucrata/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/pilea-involucrata/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.66
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/polyscias-fruticosa/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/polyscias-fruticosa/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.66
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/polyscias/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/polyscias/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.66
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.66
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/rhaphidophora-tetrasperma/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/rhaphidophora-tetrasperma/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.67
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/solanum-melongena/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/solanum-melongena/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.66
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/vaccinium-macrocarpon/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/vaccinium-macrocarpon/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.66
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/viola-tricolor/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/viola-tricolor/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.64
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/wisteria-sinensis/",
+    "status": 200,
+    "finalUrl": "https://plants.ces.ncsu.edu/plants/wisteria-sinensis/",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.65
+  },
+  {
+    "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2780",
+    "status": 200,
+    "finalUrl": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2780",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.39
+  },
+  {
+    "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2958",
+    "status": 200,
+    "finalUrl": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2958",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.28
+  },
+  {
+    "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3096",
+    "status": 200,
+    "finalUrl": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3096",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.28
+  },
+  {
+    "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/825",
+    "status": 200,
+    "finalUrl": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/825",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.41
+  },
+  {
+    "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/850",
+    "status": 200,
+    "finalUrl": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/850",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.54
+  },
+  {
+    "url": "https://publications.gc.ca/collections/collection_2023/aac-aafc/A118-10-6-2022-eng.pdf",
+    "status": 200,
+    "finalUrl": "https://publications.gc.ca/site/archivee-archived.html?url=https%3A%2F%2Fpublications.gc.ca%2Fcollections%2Fcollection_2023%2Faac-aafc%2FA118-10-6-2022-eng.pdf",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 1.02
+  },
+  {
+    "url": "https://pubs.nmsu.edu/_circulars/CR457.pdf",
+    "status": 200,
+    "finalUrl": "https://pubs.nmsu.edu/_circulars/CR457.pdf",
+    "contentType": "application/pdf",
+    "seconds": 1.5
+  },
+  {
+    "url": "https://pza.sanbi.org/agapanthus-praecox",
+    "status": 403,
+    "finalUrl": "https://pza.sanbi.org/agapanthus-praecox",
+    "contentType": "text/html",
+    "seconds": 1.05
+  },
+  {
+    "url": "https://pza.sanbi.org/crassula-arborescens",
+    "status": 403,
+    "finalUrl": "https://pza.sanbi.org/crassula-arborescens",
+    "contentType": "text/html",
+    "seconds": 1.08
+  },
+  {
+    "url": "https://pza.sanbi.org/curio-repens",
+    "status": 403,
+    "finalUrl": "https://pza.sanbi.org/curio-repens",
+    "contentType": "text/html",
+    "seconds": 1.07
+  },
+  {
+    "url": "https://pza.sanbi.org/plectranthus-verticillatus",
+    "status": 403,
+    "finalUrl": "https://pza.sanbi.org/plectranthus-verticillatus",
+    "contentType": "text/html",
+    "seconds": 0.89
+  },
+  {
+    "url": "https://resources.austplants.com.au/plant/backhousia-citriodora/",
+    "status": 200,
+    "finalUrl": "https://resources.austplants.com.au/plant/backhousia-citriodora/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.26
+  },
+  {
+    "url": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+    "status": 200,
+    "finalUrl": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.24
+  },
+  {
+    "url": "https://resources.austplants.com.au/plant/westringia-fruticosa/",
+    "status": 200,
+    "finalUrl": "https://resources.austplants.com.au/plant/westringia-fruticosa/",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.25
+  },
+  {
+    "url": "https://ucanr.edu/sites/default/files/2018-09/Landscaping76490.pdf",
+    "status": 200,
+    "finalUrl": "https://ucanr.edu/sites/default/files/2018-09/Landscaping76490.pdf",
+    "contentType": "application/pdf",
+    "seconds": 0.35
+  },
+  {
+    "url": "https://www.anbg.gov.au/acacia/species/A-dealbata.html",
+    "status": 200,
+    "finalUrl": "https://www.anbg.gov.au/acacia/species/A-dealbata.html",
+    "contentType": "text/html",
+    "seconds": 0.11
+  },
+  {
+    "url": "https://www.anbg.gov.au/gnp/gnp1/westringia-fruticosa.html",
+    "status": 200,
+    "finalUrl": "https://www.anbg.gov.au/gnp/gnp1/westringia-fruticosa.html",
+    "contentType": "text/html",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.anbg.gov.au/gnp/gnp14/backhousia-citriodora.html",
+    "status": 200,
+    "finalUrl": "https://www.anbg.gov.au/gnp/gnp14/backhousia-citriodora.html",
+    "contentType": "text/html",
+    "seconds": 0.07
+  },
+  {
+    "url": "https://www.anbg.gov.au/gnp/gnp7/correa-reflexa.html",
+    "status": 200,
+    "finalUrl": "https://www.anbg.gov.au/gnp/gnp7/correa-reflexa.html",
+    "contentType": "text/html",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.anbg.gov.au/gnp/gnp9/dendrobium-kingianum.html",
+    "status": 200,
+    "finalUrl": "https://www.anbg.gov.au/gnp/gnp9/dendrobium-kingianum.html",
+    "contentType": "text/html",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.anbg.gov.au/gnp/interns-2006/platycerium-superbum.html",
+    "status": 200,
+    "finalUrl": "https://www.anbg.gov.au/gnp/interns-2006/platycerium-superbum.html",
+    "contentType": "text/html",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.anbg.gov.au/leptospermum/leptospermum-scoparium.html",
+    "status": 200,
+    "finalUrl": "https://www.anbg.gov.au/leptospermum/leptospermum-scoparium.html",
+    "contentType": "text/html",
+    "seconds": 0.07
+  },
+  {
+    "url": "https://www.aos.org/explore-orchids/dendrobium-alliance/dendrobium-kingianum-bidwill-ex-lindl",
+    "status": 200,
+    "finalUrl": "https://www.aos.org/explore-orchids/dendrobium-alliance/dendrobium-kingianum-bidwill-ex-lindl",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.59
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/begonia",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/begonia",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.22
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coral-bells",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coral-bells",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.46
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/emerald-ripple-peperomia",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/emerald-ripple-peperomia",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.23
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/friendship-plant",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/friendship-plant",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.41
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.37
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hollyhock",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hollyhock",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.3
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hosta",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hosta",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.31
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.13
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pot-marigold",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pot-marigold",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.31
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/saffron-spike-zebra",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/saffron-spike-zebra",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.3
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sweet-potato-vine",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sweet-potato-vine",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.29
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/wisteria",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/wisteria",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.32
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zucchini-squash",
+    "status": 200,
+    "finalUrl": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zucchini-squash",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.31
+  },
+  {
+    "url": "https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0011/573707/primefact-myrtle-rust.pdf",
+    "status": 403,
+    "finalUrl": "https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0011/573707/primefact-myrtle-rust.pdf",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.11
+  },
+  {
+    "url": "https://www.marion.sa.gov.au/assets/meetings/agendas/FRAC230516-Final-Agenda.pdf#page=151",
+    "status": 200,
+    "finalUrl": "https://www.marion.sa.gov.au/assets/meetings/agendas/FRAC230516-Final-Agenda.pdf#page=151",
+    "contentType": "application/pdf",
+    "seconds": 0.15
+  },
+  {
+    "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/6/1636",
+    "status": 200,
+    "finalUrl": "https://www.nparks.gov.sg/florafaunaweb/flora/1/6/1636",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 1.71
+  },
+  {
+    "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/3/2339",
+    "status": 200,
+    "finalUrl": "https://www.nparks.gov.sg/florafaunaweb/flora/2/3/2339",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 1.71
+  },
+  {
+    "url": "https://www.nparks.gov.sg/florafaunaweb/flora/5/6/5680",
+    "status": 200,
+    "finalUrl": "https://www.nparks.gov.sg/florafaunaweb/flora/5/6/5680",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 1.97
+  },
+  {
+    "url": "https://www.nparks.gov.sg/florafaunaweb/flora/6/1/6120",
+    "status": 200,
+    "finalUrl": "https://www.nparks.gov.sg/florafaunaweb/flora/6/1/6120",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 1.67
+  },
+  {
+    "url": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms",
+    "status": 403,
+    "finalUrl": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.1
+  },
+  {
+    "url": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/blue-flax-lily-dianella",
+    "status": 403,
+    "finalUrl": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/blue-flax-lily-dianella",
+    "contentType": "text/html; charset=UTF-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/advice/grow-your-own/features/fascinating-facts-cranberries",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/advice/grow-your-own/features/fascinating-facts-cranberries",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.11
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/106221/radermachera-sinica/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/106221/radermachera-sinica/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.11
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/112222/begonia-maculata-c/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/112222/begonia-maculata-c/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.1
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/12494/peperomia-caperata/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/12494/peperomia-caperata/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/13263/plectranthus-verticillatus/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/13263/plectranthus-verticillatus/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/19017/viola-tricolor/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/19017/viola-tricolor/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.81
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/19126/wisteria-sinensis/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/19126/wisteria-sinensis/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.73
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/197177/alocasia-macrorrhizos/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/197177/alocasia-macrorrhizos/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/236185/parodia-magnifica/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/236185/parodia-magnifica/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/24107/acacia-dealbata/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/24107/acacia-dealbata/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/25099/anthurium-crystallinum/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/25099/anthurium-crystallinum/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/26768/aphelandra-squarrosa/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/26768/aphelandra-squarrosa/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.1
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/32739/euphorbia-milii/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/32739/euphorbia-milii/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/33717/hatiora-salicornioides/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/33717/hatiora-salicornioides/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.1
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/370632/cucurbita-pepo-british-summertime/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/370632/cucurbita-pepo-british-summertime/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/4716/crassula-arborescens/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/4716/crassula-arborescens/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/4744/crassula-perforata/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/4744/crassula-perforata/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/625/agapanthus-praecox/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/625/agapanthus-praecox/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.8
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/7147/fatsia-japonica/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/7147/fatsia-japonica/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.13
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.1
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/97816/epipremnum-pinnatum/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/97816/epipremnum-pinnatum/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/9978/leptospermum-scoparium/details",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/9978/leptospermum-scoparium/details",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/anthuriums/how-to-grow-anthuriums",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/anthuriums/how-to-grow-anthuriums",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/begonias/houseplants",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/begonias/houseplants",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.07
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/calathea/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/calathea/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/dendrobium",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/dendrobium",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/epipremnum/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/epipremnum/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.1
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/euphorbia/indoor-greenhouse",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/euphorbia/indoor-greenhouse",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/for-places/drought-resistant",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/for-places/drought-resistant",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/heuchera/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/heuchera/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.11
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/jasmine/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/jasmine/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/ornamental-figs/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/ornamental-figs/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/types/ferns/tender-ferns-houseplants",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/types/ferns/tender-ferns-houseplants",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/types/houseplants/monsteras-and-more",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/types/houseplants/monsteras-and-more",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/wisteria/pruning-guide",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/plants/wisteria/pruning-guide",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.09
+  },
+  {
+    "url": "https://www.rhs.org.uk/vegetables/aubergines/grow-your-own",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/vegetables/aubergines/grow-your-own",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/vegetables/carrots/grow-your-own",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/vegetables/carrots/grow-your-own",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/vegetables/courgettes/grow-your-own",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/vegetables/courgettes/grow-your-own",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/vegetables/garlic/grow-your-own",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/vegetables/garlic/grow-your-own",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/vegetables/radishes/grow-your-own",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/vegetables/radishes/grow-your-own",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.08
+  },
+  {
+    "url": "https://www.rhs.org.uk/vegetables/sweet-potatoes/grow-your-own",
+    "status": 200,
+    "finalUrl": "https://www.rhs.org.uk/vegetables/sweet-potatoes/grow-your-own",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.11
+  },
+  {
+    "url": "https://www.smgrowers.com/products/plants/plantdisplay.asp?cat_id=14&plant_id=1499",
+    "status": 200,
+    "finalUrl": "https://www.smgrowers.com/products/plants/plantdisplay.asp?cat_id=14&plant_id=1499",
+    "contentType": "text/html",
+    "seconds": 0.86
+  },
+  {
+    "url": "https://www.vpisglobal.com/wp-content/uploads/2024/07/Pet-safe-plants-version-1.pdf",
+    "status": 200,
+    "finalUrl": "https://www.vpisglobal.com/wp-content/uploads/2024/07/Pet-safe-plants-version-1.pdf",
+    "contentType": "application/pdf",
+    "seconds": 0.86
+  },
+  {
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-radishes-iowa",
+    "status": 200,
+    "finalUrl": "https://yardandgarden.extension.iastate.edu/how-to/growing-radishes-iowa",
+    "contentType": "text/html; charset=utf-8",
+    "seconds": 0.67
+  }
+]

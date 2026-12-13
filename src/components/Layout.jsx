@@ -1,6 +1,6 @@
 import { useLanguage } from "../i18n/context.js";
 import LanguageSelector from "./LanguageSelector.jsx";
-import { NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Menu, Search, X } from "lucide-react";
@@ -166,6 +166,7 @@ export default function Layout() {
             <NavLink to="/flowers">{t("Flowers")}</NavLink>
             <NavLink to="/plants">{t("Plants")}</NavLink>
             <NavLink to="/about">{t("About Floraseek")}</NavLink>
+            <Link to="/about#image-credits">{t("Image credits")}</Link>
             <NavLink to="/contact">{t("Contact")}</NavLink>
             <NavLink to="/ai-policy">{t("AI Policy")}</NavLink>
           </nav>

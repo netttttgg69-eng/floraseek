@@ -31,8 +31,12 @@ test("the catalogue exposes each dimension once and keeps a source for every adv
         assert.ok(values.every(Number.isFinite) && values[0] <= values[1]);
       }
       if (["catSafety", "dogSafety"].includes(key)) {
-        const trusted = values.includes("Non-toxic") ? ["www.aspca.org"] : ["www.aspca.org", "plants.ces.ncsu.edu"];
-        assert.ok(evidence[key].every(s => trusted.includes(new URL(s.source).hostname)));
+        // VPIS is a veterinary poison service; its list explicitly names the
+        // new safe taxa. RHS species records explicitly identify pet hazards.
+        const trusted = values.includes("Non-toxic")
+          ? ["www.aspca.org", "www.vpisglobal.com"]
+          : ["www.aspca.org", "plants.ces.ncsu.edu", "www.rhs.org.uk"];
+        assert.ok(evidence[key].every(s => trusted.includes(new URL(s.source).hostname)), plant.id + " " + key);
       }
     }
   }
