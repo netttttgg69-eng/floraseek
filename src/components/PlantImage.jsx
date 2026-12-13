@@ -31,7 +31,10 @@ export default function PlantImage({ plant, size = "card", src, sizes }) {
   return (
     <img
       className={`plant-image plant-image-${size}`}
-      style={photo?.position ? { objectPosition: photo.position } : undefined}
+      style={photo ? {
+        objectPosition: photo.position,
+        aspectRatio: hero ? photo.heroAspectRatio : undefined,
+      } : undefined}
       src={image}
       srcSet={candidates}
       sizes={candidates ? sizes || (hero ? featureSizes : cardSizes) : undefined}

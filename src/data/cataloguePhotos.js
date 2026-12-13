@@ -45,15 +45,16 @@ export const cataloguePhotos = {
     "thumbnailHeight": 426
   },
   "philodendron-erubescens": {
-    "title": "Philodendron erubescens - Parque Estadual da Serra do Mar - iNaturalist 76682013 (3).jpeg",
-    "author": "Gilmar R. Ferreira",
-    "source": "https://commons.wikimedia.org/wiki/File:Philodendron_erubescens_-_Parque_Estadual_da_Serra_do_Mar_-_iNaturalist_76682013_(3).jpeg",
+    "title": "Philodendron erubescens 'Red Emerald' (Araceae).jpg",
+    "author": "Filo gèn'",
+    "source": "https://commons.wikimedia.org/wiki/File:Philodendron_erubescens_%27Red_Emerald%27_(Araceae).jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "width": 1600,
-    "height": 1200,
+    "width": 1200,
+    "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 480
+    "thumbnailHeight": 853,
+    "position": "50% 8%"
   },
   "scindapsus-pictus": {
     "title": "Scindapsus pictus 2.jpg",
@@ -67,26 +68,29 @@ export const cataloguePhotos = {
     "thumbnailHeight": 853
   },
   "howea-forsteriana": {
-    "title": "KentiaPalms LordHoweIsland.jpg",
-    "author": "David Morgan-Mar",
-    "source": "https://commons.wikimedia.org/wiki/File:KentiaPalms_LordHoweIsland.jpg",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
-    "width": 1024,
-    "height": 683,
-    "thumbnailWidth": 640,
-    "thumbnailHeight": 427
-  },
-  "chamaedorea-seifrizii": {
-    "title": "Chamaedorea seifrizii kz01.jpg",
-    "author": "Krzysztof Ziarnek, Kenraiz",
-    "source": "https://commons.wikimedia.org/wiki/File:Chamaedorea_seifrizii_kz01.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "width": 1143,
+    "title": "Howea forsteriana Cemetery Neds Beach Lord Howe Island 4June2011.jpg",
+    "author": "Granitethighs",
+    "source": "https://commons.wikimedia.org/wiki/File:Howea_forsteriana_Cemetery_Neds_Beach_Lord_Howe_Island_4June2011.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 1200,
     "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 896
+    "thumbnailHeight": 853,
+    "position": "50% 27%",
+    "heroAspectRatio": "1 / 1"
+  },
+  "chamaedorea-seifrizii": {
+    "title": "Starr 070906-8759 Chamaedorea seifrizii.jpg",
+    "author": "Forest & Kim Starr",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_070906-8759_Chamaedorea_seifrizii.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "width": 1200,
+    "height": 1600,
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 853,
+    "position": "50% 0%"
   },
   "asplenium-bulbiferum": {
     "title": "Asplenium bulbiferum kz2.jpg",
@@ -144,15 +148,16 @@ export const cataloguePhotos = {
     "thumbnailHeight": 480
   },
   "dischidia-nummularia": {
-    "title": "Dischidia nummularia (Habius).jpg",
-    "author": "Christian Hummert ( Ixitixel )",
-    "source": "https://commons.wikimedia.org/wiki/File:Dischidia_nummularia_(Habius).jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "width": 1600,
-    "height": 1200,
+    "title": "Dischidia nummularia kz02.jpg",
+    "author": "Krzysztof Ziarnek, Kenraiz",
+    "source": "https://commons.wikimedia.org/wiki/File:Dischidia_nummularia_kz02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 1143,
+    "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 480
+    "thumbnailHeight": 896,
+    "position": "50% 42%"
   },
   "aeschynanthus-radicans": {
     "title": "Lipstick Plant (Aeschynanthus radicans).jpg",
@@ -185,7 +190,9 @@ export const cataloguePhotos = {
     "width": 1590,
     "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 644
+    "thumbnailHeight": 644,
+    "position": "50% 10%",
+    "heroAspectRatio": "6 / 5"
   },
   "tillandsia-xerographica": {
     "title": "Tillandsia xerographica 3.jpg",
@@ -210,15 +217,16 @@ export const cataloguePhotos = {
     "thumbnailHeight": 481
   },
   "sarracenia-leucophylla": {
-    "title": "Closeup of Sarracenia leucophylla 7.jpg",
-    "author": "Tippitiwichet",
-    "source": "https://commons.wikimedia.org/wiki/File:Closeup_of_Sarracenia_leucophylla_7.jpg",
+    "title": "A Gaggle of Pitchers (13183606004).jpg",
+    "author": "incidencematrix",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Gaggle_of_Pitchers_(13183606004).jpg",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "width": 1600,
-    "height": 899,
+    "height": 1356,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 360
+    "thumbnailHeight": 542,
+    "position": "50% 0%"
   },
   "drosera-rotundifolia": {
     "title": "CEN limousin Drosera rotundifolia juin.jpg",
@@ -276,11 +284,11 @@ export const cataloguePhotos = {
     "thumbnailHeight": 445
   },
   "chamelaucium-uncinatum": {
-    "title": "Chamelaucium uncinatum, loof en blomme, Manie van der Schijff BT, a.jpg",
-    "author": "JMK",
-    "source": "https://commons.wikimedia.org/wiki/File:Chamelaucium_uncinatum,_loof_en_blomme,_Manie_van_der_Schijff_BT,_a.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "title": "Starr 080313-3382 Chamelaucium uncinatum.jpg",
+    "author": "Forest & Kim Starr",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_080313-3382_Chamelaucium_uncinatum.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "width": 1600,
     "height": 1200,
     "thumbnailWidth": 640,
@@ -562,15 +570,17 @@ export const cataloguePhotos = {
     "thumbnailHeight": 480
   },
   "passiflora-edulis": {
-    "title": "Passion fruit (Passiflora edulis) flowers, Rosendals trädgård, Stockholm, Sweden julesvernex2.jpg",
-    "author": "Jules Verne Times Two",
-    "source": "https://commons.wikimedia.org/wiki/File:Passion_fruit_(Passiflora_edulis)_flowers,_Rosendals_tr%C3%A4dg%C3%A5rd,_Stockholm,_Sweden_julesvernex2.jpg",
+    "title": "Passiflora edulis flower and fruit.jpg",
+    "author": "Heydew",
+    "source": "https://commons.wikimedia.org/wiki/File:Passiflora_edulis_flower_and_fruit.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "width": 1600,
-    "height": 1495,
+    "width": 1206,
+    "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 598
+    "thumbnailHeight": 849,
+    "position": "50% 12%",
+    "heroAspectRatio": "1 / 1"
   },
   "ficus-carica": {
     "title": "Common Fig (Fico) (Ficus carica) - Cagliari, Italy 2024-03-26.jpg",
@@ -661,26 +671,26 @@ export const cataloguePhotos = {
     "thumbnailHeight": 480
   },
   "adenium-obesum": {
-    "title": "Red Adenium obesum flower with bud.jpg",
-    "author": "Undeka 11",
-    "source": "https://commons.wikimedia.org/wiki/File:Red_Adenium_obesum_flower_with_bud.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "title": "Adenium obesum flowers in Thailand.jpg",
+    "author": "Vee Satayamas",
+    "source": "https://commons.wikimedia.org/wiki/File:Adenium_obesum_flowers_in_Thailand.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "width": 1600,
     "height": 1200,
     "thumbnailWidth": 640,
     "thumbnailHeight": 480
   },
   "anthurium-crystallinum": {
-    "title": "Anthurium crystallinum 5zz.jpg",
-    "author": "David J. Stang",
-    "source": "https://commons.wikimedia.org/wiki/File:Anthurium_crystallinum_5zz.jpg",
+    "title": "20210731 Hortus botanicus Leiden - Anthurium crystallinum.jpg",
+    "author": "Rudolphous",
+    "source": "https://commons.wikimedia.org/wiki/File:20210731_Hortus_botanicus_Leiden_-_Anthurium_crystallinum.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 1600,
-    "height": 1067,
+    "height": 1200,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 427
+    "thumbnailHeight": 480
   },
   "begonia-maculata": {
     "title": "Begonia maculata kz01.jpg",
@@ -713,7 +723,9 @@ export const cataloguePhotos = {
     "width": 1600,
     "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 640
+    "thumbnailHeight": 640,
+    "position": "50% 100%",
+    "heroAspectRatio": "6 / 5"
   },
   "ficus-pumila": {
     "title": "Ficus pumila (81200).jpg",
@@ -738,15 +750,16 @@ export const cataloguePhotos = {
     "thumbnailHeight": 480
   },
   "radermachera-sinica": {
-    "title": "Radermachera sinica 4zz.jpg",
+    "title": "Radermachera sinica 5zz.jpg",
     "author": "David J. Stang",
-    "source": "https://commons.wikimedia.org/wiki/File:Radermachera_sinica_4zz.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Radermachera_sinica_5zz.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "width": 1600,
-    "height": 1067,
+    "width": 1067,
+    "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 427
+    "thumbnailHeight": 960,
+    "position": "50% 7%"
   },
   "polyscias-fruticosa": {
     "title": "Polyscias fruticosa kz1.jpg",
@@ -793,15 +806,15 @@ export const cataloguePhotos = {
     "thumbnailHeight": 480
   },
   "peperomia-caperata": {
-    "title": "Peperomia caperata Emerald Ripple 1zz.jpg",
-    "author": "David J. Stang",
-    "source": "https://commons.wikimedia.org/wiki/File:Peperomia_caperata_Emerald_Ripple_1zz.jpg",
+    "title": "Peperomia caperata Emerald Ripple Pepper პეპერომია.JPG",
+    "author": "Lazaregagnidze",
+    "source": "https://commons.wikimedia.org/wiki/File:Peperomia_caperata_Emerald_Ripple_Pepper_%E1%83%9E%E1%83%94%E1%83%9E%E1%83%94%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%98%E1%83%90.JPG",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 1600,
-    "height": 1067,
+    "height": 1063,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 427
+    "thumbnailHeight": 425
   },
   "goeppertia-makoyana": {
     "title": "HK Central 亞畢諾道 Arbuthnot Road 雲咸街 Wyndham Street 中央廣場 The Centrium green leaves October 2019 SS2 02.jpg",
@@ -889,7 +902,9 @@ export const cataloguePhotos = {
     "width": 1199,
     "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 854
+    "thumbnailHeight": 854,
+    "position": "50% 39%",
+    "heroAspectRatio": "6 / 5"
   },
   "backhousia-citriodora": {
     "title": "Backhousia citriodora flowers, Palm Beach Gold Coast IMGP0002.jpg",
@@ -1002,15 +1017,15 @@ export const cataloguePhotos = {
     "thumbnailHeight": 417
   },
   "jasminum-polyanthum": {
-    "title": "Jasminum polyanthum in Hinehopu Scenic Reserve.jpg",
-    "author": "Krzysztof Golik",
-    "source": "https://commons.wikimedia.org/wiki/File:Jasminum_polyanthum_in_Hinehopu_Scenic_Reserve.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "title": "Jasminum polyanthum2.jpg",
+    "author": "KENPEI",
+    "source": "https://commons.wikimedia.org/wiki/File:Jasminum_polyanthum2.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "width": 1600,
-    "height": 1067,
+    "height": 1189,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 427
+    "thumbnailHeight": 476
   },
   "viola-tricolor": {
     "title": "Auf dem Fichtelberg. Erzgebirgskreis, Sachsen 2H1A6264WI.jpg",
@@ -1102,15 +1117,16 @@ export const cataloguePhotos = {
     "thumbnailHeight": 480
   },
   "cucurbita-pepo": {
-    "title": "Zucchini Sorte Cavili F1, parthenokarb-Josef Schlaghecken.jpg",
-    "author": "Schlaghecken Josef",
-    "source": "https://commons.wikimedia.org/wiki/File:Zucchini_Sorte_Cavili_F1,_parthenokarb-Josef_Schlaghecken.jpg",
+    "title": "Planted Zucchini.jpg",
+    "author": "Anitah Pezz",
+    "source": "https://commons.wikimedia.org/wiki/File:Planted_Zucchini.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "width": 1600,
-    "height": 1200,
+    "width": 1066,
+    "height": 1600,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 480
+    "thumbnailHeight": 961,
+    "position": "50% 64%"
   },
   "ipomoea-batatas": {
     "title": "20210605 Hortus botanicus Leiden - Ipomoea batatas.jpg",
@@ -1168,15 +1184,15 @@ export const cataloguePhotos = {
     "thumbnailHeight": 402
   },
   "euphorbia-trigona": {
-    "title": "Euphorbia trigona 2zz.jpg",
-    "author": "David J. Stang",
-    "source": "https://commons.wikimedia.org/wiki/File:Euphorbia_trigona_2zz.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "title": "Cactus-like (4563295590).jpg",
+    "author": "carrotmadman6 from Mauritius",
+    "source": "https://commons.wikimedia.org/wiki/File:Cactus-like_(4563295590).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "width": 1600,
-    "height": 1067,
+    "height": 1200,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 427
+    "thumbnailHeight": 480
   },
   "euphorbia-milii": {
     "title": "HK TKL 調景嶺 Tiu Keng Leung view 翠嶺路 Chui Ling Road 鐵海棠 green plant n red flowers 虎刺梅 Euphorbia milii May 2018 IX2 02.jpg",
@@ -1190,15 +1206,15 @@ export const cataloguePhotos = {
     "thumbnailHeight": 427
   },
   "kalanchoe-daigremontiana": {
-    "title": "Kalanchoe daigremontiana, Universiteit van Pretoria.jpg",
-    "author": "JMK",
-    "source": "https://commons.wikimedia.org/wiki/File:Kalanchoe_daigremontiana,_Universiteit_van_Pretoria.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "title": "Kalanchoe daigremontiana-Jardin botanique Jean-Marie Pelt (2).jpg",
+    "author": "Ji-Elle",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalanchoe_daigremontiana-Jardin_botanique_Jean-Marie_Pelt_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 1600,
-    "height": 1200,
+    "height": 1067,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 480
+    "thumbnailHeight": 427
   },
   "parodia-magnifica": {
     "title": "Baloon cactus.jpg",
@@ -1220,6 +1236,7 @@ export const cataloguePhotos = {
     "width": 800,
     "height": 700,
     "thumbnailWidth": 640,
-    "thumbnailHeight": 560
+    "thumbnailHeight": 560,
+    "position": "50% 0%"
   }
 };
