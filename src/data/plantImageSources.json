@@ -1,45 +1,45 @@
 {
   "rose": {
     "src": "/images/responsive/rose.webp",
-    "width": 1069,
-    "height": 1600,
-    "thumbnailWidth": 561,
-    "thumbnailHeight": 840
+    "width": 1280,
+    "height": 960,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 510
   },
   "tulip": {
     "src": "/images/responsive/tulip.webp",
+    "width": 1600,
+    "height": 1600,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 680
+  },
+  "lavender": {
+    "src": "/images/responsive/lavender.webp",
+    "width": 1600,
+    "height": 1067,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 453
+  },
+  "cactus": {
+    "src": "/images/responsive/cactus.webp",
+    "width": 1600,
+    "height": 900,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 383
+  },
+  "aloe-vera": {
+    "src": "/images/responsive/aloe-vera.webp",
     "width": 1600,
     "height": 1200,
     "thumbnailWidth": 680,
     "thumbnailHeight": 510
   },
-  "lavender": {
-    "src": "/images/responsive/lavender.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumbnailWidth": 560,
-    "thumbnailHeight": 840
-  },
-  "cactus": {
-    "src": "/images/responsive/cactus.webp",
-    "width": 1306,
-    "height": 1600,
-    "thumbnailWidth": 680,
-    "thumbnailHeight": 833
-  },
-  "aloe-vera": {
-    "src": "/images/responsive/aloe-vera.webp",
-    "width": 1200,
-    "height": 1600,
-    "thumbnailWidth": 630,
-    "thumbnailHeight": 840
-  },
   "snake-plant": {
     "src": "/images/responsive/snake-plant.webp",
-    "width": 1143,
-    "height": 1600,
-    "thumbnailWidth": 600,
-    "thumbnailHeight": 840
+    "width": 1600,
+    "height": 900,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 383
   },
   "peace-lily": {
     "src": "/images/responsive/peace-lily.webp",
@@ -53,105 +53,105 @@
     "width": 1600,
     "height": 1200,
     "thumbnailWidth": 680,
-    "thumbnailHeight": 509
+    "thumbnailHeight": 510
   },
   "zz-plant": {
     "src": "/images/responsive/zz-plant.webp",
     "width": 1600,
-    "height": 1201,
+    "height": 900,
     "thumbnailWidth": 680,
-    "thumbnailHeight": 511
+    "thumbnailHeight": 383
   },
   "chinese-evergreen": {
     "src": "/images/responsive/chinese-evergreen.webp",
-    "width": 1600,
-    "height": 1067,
+    "width": 1000,
+    "height": 667,
     "thumbnailWidth": 680,
-    "thumbnailHeight": 453
+    "thumbnailHeight": 454
   },
   "monstera-deliciosa": {
     "src": "/images/responsive/monstera-deliciosa.webp",
     "width": 1600,
-    "height": 1067,
+    "height": 1200,
     "thumbnailWidth": 680,
-    "thumbnailHeight": 453
+    "thumbnailHeight": 510
   },
   "fiddle-leaf-fig": {
     "src": "/images/responsive/fiddle-leaf-fig.webp",
-    "width": 1067,
+    "width": 1200,
     "height": 1600,
-    "thumbnailWidth": 560,
+    "thumbnailWidth": 630,
     "thumbnailHeight": 840
   },
   "orchid": {
     "src": "/images/responsive/orchid.webp",
-    "width": 1200,
-    "height": 1600,
-    "thumbnailWidth": 630,
-    "thumbnailHeight": 840
+    "width": 1600,
+    "height": 1068,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 454
   },
   "pitcher-plant": {
     "src": "/images/responsive/pitcher-plant.webp",
-    "width": 1029,
+    "width": 1200,
     "height": 1600,
-    "thumbnailWidth": 540,
+    "thumbnailWidth": 630,
     "thumbnailHeight": 840
   },
   "welwitschia": {
     "src": "/images/responsive/welwitschia.webp",
-    "width": 388,
-    "height": 515,
-    "thumbnailWidth": 388,
-    "thumbnailHeight": 515
+    "width": 1600,
+    "height": 1200,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 510
   },
   "corpse-flower": {
     "src": "/images/responsive/corpse-flower.webp",
-    "width": 1067,
+    "width": 1120,
     "height": 1600,
-    "thumbnailWidth": 560,
+    "thumbnailWidth": 588,
     "thumbnailHeight": 840
   },
   "pothos": {
     "src": "/images/responsive/pothos.webp",
-    "width": 1280,
+    "width": 739,
     "height": 1600,
-    "thumbnailWidth": 672,
+    "thumbnailWidth": 388,
     "thumbnailHeight": 840
   },
   "anthurium": {
     "src": "/images/responsive/anthurium.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumbnailWidth": 560,
-    "thumbnailHeight": 840
+    "width": 1600,
+    "height": 1200,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 510
   },
   "kalanchoe": {
     "src": "/images/responsive/kalanchoe.webp",
-    "width": 1181,
-    "height": 1600,
-    "thumbnailWidth": 620,
-    "thumbnailHeight": 840
+    "width": 1600,
+    "height": 1067,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 453
   },
   "jade-plant": {
     "src": "/images/responsive/jade-plant.webp",
-    "width": 1200,
-    "height": 1600,
-    "thumbnailWidth": 630,
-    "thumbnailHeight": 840
+    "width": 1600,
+    "height": 1104,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 469
   },
   "croton": {
     "src": "/images/responsive/croton.webp",
-    "width": 1067,
+    "width": 1389,
     "height": 1600,
-    "thumbnailWidth": 560,
-    "thumbnailHeight": 840
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 783
   },
   "bonsai": {
     "src": "/images/responsive/bonsai.webp",
-    "width": 1200,
-    "height": 1600,
-    "thumbnailWidth": 630,
-    "thumbnailHeight": 840
+    "width": 1600,
+    "height": 1200,
+    "thumbnailWidth": 680,
+    "thumbnailHeight": 510
   },
   "hoya-carnosa": {
     "src": "/images/responsive/hoya-carnosa.webp",

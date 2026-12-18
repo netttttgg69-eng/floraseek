@@ -4,6 +4,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import ClimateFinder from "../components/ClimateFinder.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import RandomPlantButton from "../components/RandomPlantButton.jsx";
+import { reviewedPhotos } from "../data/reviewedPhotos.js";
 import { choosingGuide } from "../data/recommendations.js";
 import { buildSearchIndex, clearSelections, discover, facets, readSelections, toggleSelection } from "../data/discovery.js";
 import FilterPanel from "../finder/FilterPanel.jsx";
@@ -78,7 +79,7 @@ export default function FinderPage() {
           </div>
         </div>
         <Link className="discovery-specimen" to="/plants/calathea" aria-label={t("Open {name}", { name: t("Calathea") })}>
-          <img src="/images/new-plants/calathea.webp" alt={t("Calathea leaves with dark green bands on a bright green background")} width="1200" height="900" />
+          <img src="/images/new-plants/calathea.webp" alt={t(reviewedPhotos.calathea.alt)} width="1080" height="1440" />
           <span>{t("Calathea")}</span>
         </Link>
       </div>

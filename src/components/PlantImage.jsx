@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n/context.js";
 import imageSources from "../data/plantImageSources.json";
+import { reviewedPhotos } from "../data/reviewedPhotos.js";
 import { Leaf } from "lucide-react";
 import { useState } from "react";
 import { cataloguePhoto, hasPlantPhoto } from "../utils/plantImages.js";
@@ -14,6 +15,7 @@ export default function PlantImage({ plant, size = "card", src, sizes }) {
   const [failedImage, setFailedImage] = useState(null);
   const hero = size === "hero";
   const photo = !src && cataloguePhoto(plant);
+  const framing = !src && (photo || reviewedPhotos[plant.id]);
   const source = !src && (photo || imageSources[plant.id]);
   const thumbnail = photo?.thumbnail || plant.thumbnail;
   const hasLargerSource = source && thumbnail && source.thumbnailWidth < source.width;
@@ -31,14 +33,14 @@ export default function PlantImage({ plant, size = "card", src, sizes }) {
   return (
     <img
       className={`plant-image plant-image-${size}`}
-      style={photo ? {
-        objectPosition: photo.position,
-        aspectRatio: hero ? photo.heroAspectRatio : undefined,
+      style={framing ? {
+        objectPosition: framing.position,
+        aspectRatio: hero ? framing.heroAspectRatio : undefined,
       } : undefined}
       src={image}
       srcSet={candidates}
       sizes={candidates ? sizes || (hero ? featureSizes : cardSizes) : undefined}
-      alt={image === fallbackPlantImage ? "" : t(plant.imageAlt || plant.name)}
+      alt={image === fallbackPlantImage ? "" : t(framing?.alt || plant.imageAlt || plant.name)}
       loading={hero ? "eager" : "lazy"}
       decoding="async"
       onError={(event) => {

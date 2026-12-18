@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { plants } from "../src/data/plants.js";
@@ -7,7 +7,8 @@ import { expandedPlants } from "../src/data/expansion/index.js";
 import { getGrowingGuide } from "../src/data/guides/load.js";
 import { languages, localizedPath } from "../src/i18n/languages.js";
 import { getPublishedBlogPosts } from "../src/data/blogPosts.js";
-import { cataloguePhoto, plantPhotoUrl } from "../src/utils/plantImages.js";
+import { cataloguePhoto, plantPhotoCredit, plantPhotoUrl } from "../src/utils/plantImages.js";
+import { reviewedPhotos } from "../src/data/reviewedPhotos.js";
 
 const origin = "https://www.floraseek.org";
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -28,22 +29,54 @@ async function inventory(directory) {
   }
 }
 await inventory("dist");
+const responsive = JSON.parse(await readFile("src/data/plantImageSources.json", "utf8"));
+const imageFiles = new Set();
+let photoPages = 0;
 let profilesChecked = 0, guideSteps = 0, internalLinks = 0, placeholderPages = 0, creditedPhotoPages = 0;
 for (const { code } of languages) {
   const credits = await readFile("dist" + localizedPath(code, "/about") + "/index.html", "utf8");
+  const creditsByRoute = new Map([...credits.matchAll(/<li><a href="([^"]+)">[^<]*<\/a>(<small class="photo-credit">[\s\S]*?<\/small>)<\/li>/g)]
+    .map(([, route, caption]) => [route, caption]));
+  assert.equal(creditsByRoute.size, plants.length, code + " credit coverage");
   for (const plant of plants) {
-    const photo = cataloguePhoto(plant);
-    if (!photo) continue;
     const route = localizedPath(code, "/plants/" + plant.slug);
     const html = await readFile("dist" + route + "/index.html", "utf8");
-    const escaped = value => escape(value).replaceAll("'", "&#x27;");
-    assert.ok(html.includes(`src="${photo.src}"`), route + " local photo");
-    assert.ok(html.includes(`${photo.thumbnail} ${photo.thumbnailWidth}w, ${photo.src} ${photo.width}w`), route + " responsive sources");
-    assert.ok(html.includes(`property="og:image" content="${origin + photo.src}"`), route + " social photo");
-    for (const value of [photo.source, photo.author, photo.licenseUrl, photo.license, photo.title]) {
-      assert.ok(html.includes(escaped(value)), route + " profile credit " + value);
-      assert.ok(credits.includes(escaped(value)), route + " credits index " + value);
+    const original = plantPhotoUrl(plant);
+    if (!original) {
+      assert.ok(html.includes("plant-image-hero plant-image-placeholder"), route + " missing photo fallback");
+      continue;
     }
+    const photo = cataloguePhoto(plant);
+    const source = photo || responsive[plant.id];
+    const thumbnail = photo?.thumbnail || plant.thumbnail;
+    const hero = html.match(/<img\b[^>]*\bplant-image-hero\b[^>]*>/)?.[0];
+    assert.ok(hero && /alt="[^"]+"/.test(hero), route + " profile image and alt text");
+    for (const path of [original, source?.src, thumbnail].filter(Boolean)) {
+      assert.ok(files.has("dist" + path), route + " missing local photo " + path);
+      imageFiles.add(path);
+    }
+    // One older thumbnail is already as wide as its full-size WebP.
+    const hasPair = source && thumbnail && source.width > source.thumbnailWidth;
+    const displayed = hasPair ? source.src : thumbnail || original;
+    assert.ok(hero.includes(`src="${displayed}"`), route + " local photo");
+    if (hasPair) {
+      assert.ok(hero.includes(`${thumbnail} ${source.thumbnailWidth}w, ${source.src} ${source.width}w`), route + " responsive sources");
+    }
+    const framing = photo || reviewedPhotos[plant.id];
+    if (framing?.position) assert.ok(hero.includes("object-position:" + framing.position), route + " focal point");
+    if (framing?.heroAspectRatio) assert.ok(hero.includes("aspect-ratio:" + framing.heroAspectRatio), route + " aspect ratio");
+    assert.ok(html.includes(`property="og:image" content="${new URL(original, origin).href}"`), route + " social photo");
+    photoPages++;
+    const credit = plantPhotoCredit(plant);
+    assert.ok(credit, route + " missing photo credit");
+    const escaped = value => escape(value).replaceAll("'", "&#x27;");
+    const caption = html.match(/<small class="photo-credit">[\s\S]*?<\/small>/)?.[0];
+    const indexEntry = creditsByRoute.get(route);
+    for (const value of [credit.source, credit.attribution || credit.author, credit.licenseUrl, credit.license, credit.title]) {
+      assert.ok(caption?.includes(escaped(value)), route + " profile credit " + value);
+      assert.ok(indexEntry?.includes(escaped(value)), route + " credits index " + value);
+    }
+    if (credit.galleryId) assert.ok(indexEntry.includes("NC State #" + credit.galleryId), route + " gallery ID");
     creditedPhotoPages++;
   }
   const shared = Object.assign({}, ...await Promise.all(["names", "profiles", "interface", "finder"].map(async section =>
@@ -108,5 +141,7 @@ const additionChunks = assets.filter(name => /^additions(?:Indoor|Outdoor|Edible
 assert.equal(additionChunks.length, 3, "The next 50 guides must also remain separate lazy chunks");
 const entry = assets.find(name => /^index-.*\.js$/.test(name));
 const bytes = await readFile("dist/assets/" + entry);
-console.log(JSON.stringify({ profilesChecked, creditedPhotoPages, guideSteps, internalLinks, placeholderPages, sitemapUrls: locations.length,
+const sizes = await Promise.all([...imageFiles].map(path => stat("dist" + path)));
+console.log(JSON.stringify({ profilesChecked, photoPages, creditedPhotoPages, imageFiles: imageFiles.size,
+  imageBytes: sizes.reduce((sum, file) => sum + file.size, 0), guideSteps, internalLinks, placeholderPages, sitemapUrls: locations.length,
   entryBytes: bytes.length, entryGzipBytes: gzipSync(bytes).length, lazyEnglishGuideChunks: [...guideChunks, ...additionChunks] }, null, 2));

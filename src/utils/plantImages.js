@@ -1,5 +1,7 @@
 /* global __CATALOGUE_IMAGES__ */
 import { cataloguePhotos } from "../data/cataloguePhotos.js";
+import { reviewedPhotos } from "../data/reviewedPhotos.js";
+import { indoorPhotoDetails, legacyPhotoCredits } from "../data/legacyPhotos.js";
 
 export const pendingPlantImage = "/images/plants/placeholder.png";
 const availableImages = typeof __CATALOGUE_IMAGES__ === "undefined" ? null : new Set(__CATALOGUE_IMAGES__);
@@ -13,6 +15,13 @@ export function cataloguePhoto(plant) {
   if (availableImages && !availableImages.has(src)) return null;
   const thumbnail = `/images/catalogue/thumbs/${plant.id}.webp`;
   return { ...credit, src, thumbnail: !availableImages || availableImages.has(thumbnail) ? thumbnail : undefined };
+}
+
+export function plantPhotoCredit(plant) {
+  const photo = cataloguePhoto(plant);
+  if (photo) return photo;
+  if (!plant.photoCredit) return reviewedPhotos[plant.id] || legacyPhotoCredits[plant.id] || null;
+  return { ...plant.photoCredit, ...indoorPhotoDetails[plant.id] };
 }
 
 export function plantPhotoUrl(plant) {

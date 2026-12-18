@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { normalizeSearchQuery, plants } from "../data/plants.js";
 import { useLanguage } from "../i18n/context.js";
-import { cataloguePhoto } from "../utils/plantImages.js";
+import { plantPhotoCredit } from "../utils/plantImages.js";
 import PhotoCredit from "./PhotoCredit.jsx";
 
-const credited = plants.map(plant => ({ plant, credit: cataloguePhoto(plant) || plant.photoCredit }))
+const credited = plants.map(plant => ({ plant, credit: plantPhotoCredit(plant) }))
   .filter(({ credit }) => credit);
 
 export default function PhotoCredits() {
@@ -13,7 +13,10 @@ export default function PhotoCredits() {
   const [query, setQuery] = useState("");
   const term = normalizeSearchQuery(query);
   const results = credited.filter(({ plant, credit }) =>
-    normalizeSearchQuery([t(plant.name), plant.name, plant.scientificName, credit.title, credit.author, credit.license].join(" ")).includes(term)
+    normalizeSearchQuery([
+      t(plant.name), plant.name, plant.scientificName, credit.taxon, credit.title, credit.author, credit.attribution, credit.license,
+      credit.galleryId && `NC State #${credit.galleryId}`,
+    ].join(" ")).includes(term)
   ).sort((a, b) => t(a.plant.name).localeCompare(t(b.plant.name), locale));
 
   return <section id="image-credits" className="photo-credits">

@@ -206,6 +206,7 @@ input::placeholder { color: var(--muted); }
 .plant-hero-image-frame { min-width: 0; }
 .photo-credit { display: block; margin-top: .5rem; color: var(--muted); overflow-wrap: anywhere; }
 .photo-credit a { color: var(--theme-accent); text-decoration: underline; text-underline-offset: .18em; }
+.photo-credit a[rel="license"] { white-space: nowrap; }
 .photo-credits { margin-top: 3rem; scroll-margin-top: 6rem; }
 .photo-credits p { max-width: 70ch; margin-block: 1rem; }
 .photo-credits label { display: block; max-width: 30rem; }
