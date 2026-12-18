@@ -66,10 +66,15 @@ export const answerGuides = {
     },
     sections: [
       { heading: "Is the spot bright enough?", text: "Watch the actual plant position at different times of day. Long, weak stems, leaf loss or declining growth can mean the spot is too dim. Move the plant closer to suitable light or add a grow light; extra water cannot replace light.", sources: [lighting] },
-      { heading: "Does low light mean low maintenance?", text: "Not always. Choose a plant whose watering needs fit your routine as well as your room. Check the mix before watering and empty standing water from the saucer. If pets can reach the plant, compare the non-toxic options before choosing." },
+      {
+        heading: "Which low-light plant suits my watering routine?",
+        text: "If you often miss a watering, choose a cast iron plant for a shady spot with daylight. A ZZ plant also tolerates dry spells, but it is toxic to cats and dogs. If you check the soil regularly and have brighter indirect light, try a parlor palm. Let its soil dry slightly between waterings.",
+        sources: [castIron, zz, palm],
+      },
     ],
     links: [
       { to: "/finder?placement=indoors", label: "Filter indoor plants by light and watering" },
+      { to: "/finder?placement=indoors&sunlight=low-indoor-light&catSafety=non-toxic&dogSafety=non-toxic", label: "Find low-light houseplants non-toxic to cats and dogs" },
       { to: "/pet-safe-houseplants", label: "Houseplants for homes with cats and dogs" },
       { to: "/low-maintenance-plants", label: "Low-maintenance plants" },
       { to: "/find-my-plant", label: "Take the plant recommendation quiz" },
@@ -99,6 +104,7 @@ export const answerGuides = {
       ],
     },
     links: [
+      { to: "/low-light-houseplants", label: "Compare plants for lower light" },
       { to: "/pet-safe-houseplants", label: "Houseplants for homes with cats and dogs" },
       { to: "/blog/7-easy-houseplants-for-beginners", label: "Plants for beginners" },
     ],
