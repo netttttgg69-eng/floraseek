@@ -1,6 +1,13 @@
 import { growingGuides } from "./index.js";
 
 const loaders = {
+  "collection-indoor": () => import("./collectionIndoor.js"),
+  "collection-flowers": () => import("./collectionFlowers.js"),
+  "collection-food": () => import("./collectionFood.js"),
+  "collection-natives": () => import("./collectionNatives.js"),
+  "collection-succulents": () => import("./collectionSucculents.js"),
+  "collection-trees": () => import("./collectionTrees.js"),
+  "collection-special": () => import("./collectionSpecial.js"),
   indoor: () => import("./expandedIndoor.js"),
   outdoor: () => import("./expandedOutdoor.js"),
   "edibles-succulents": () => import("./expandedEdiblesSucculents.js"),

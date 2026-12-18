@@ -1,0 +1,906 @@
+[
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/",
+    "status": 200,
+    "plantIds": [
+      "araucaria-heterophylla"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants",
+    "status": 403,
+    "plantIds": [
+      "araucaria-heterophylla",
+      "asparagus-setaceus",
+      "tradescantia-pallida",
+      "dracaena-sanderiana",
+      "strobilanthes-auriculata-var-dyeriana",
+      "coleus-scutellarioides",
+      "begonia-rex",
+      "cycas-revoluta",
+      "neoregelia-carolinae"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/australian-pine",
+    "status": 200,
+    "plantIds": [
+      "araucaria-heterophylla"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/asparagus-setaceus/",
+    "status": 200,
+    "plantIds": [
+      "asparagus-setaceus"
+    ]
+  },
+  {
+    "url": "https://weeds.dpi.nsw.gov.au/Weed/Climbingasparagusfern",
+    "status": 200,
+    "plantIds": [
+      "asparagus-setaceus"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/tradescantia-pallida/",
+    "status": 200,
+    "plantIds": [
+      "tradescantia-pallida"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/propagation/softwood-cuttings",
+    "status": 200,
+    "plantIds": [
+      "tradescantia-pallida",
+      "strobilanthes-auriculata-var-dyeriana",
+      "coleus-scutellarioides",
+      "boronia-megastigma",
+      "crowea-exalata",
+      "cotinus-coggygria"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-sanderiana/",
+    "status": 200,
+    "plantIds": [
+      "dracaena-sanderiana"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/6097/dracaena-sanderiana-v/details",
+    "status": 200,
+    "plantIds": [
+      "dracaena-sanderiana"
+    ]
+  },
+  {
+    "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A60471006-2",
+    "status": 403,
+    "plantIds": [
+      "dracaena-sanderiana"
+    ]
+  },
+  {
+    "url": "https://hgic.clemson.edu/how-to-grow-and-care-for-lucky-bamboo-dracaena-sanderiana/",
+    "status": 200,
+    "plantIds": [
+      "dracaena-sanderiana"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/10385/livistona-chinensis/details",
+    "status": 200,
+    "plantIds": [
+      "livistona-chinensis"
+    ]
+  },
+  {
+    "url": "https://blogs.ifas.ufl.edu/citrusco/2023/01/26/foolproof-palm-care-chinese-fan-palm/",
+    "status": 200,
+    "plantIds": [
+      "livistona-chinensis"
+    ]
+  },
+  {
+    "url": "https://ask.ifas.ufl.edu/publication/ST365/pdf",
+    "status": 200,
+    "plantIds": [
+      "livistona-chinensis"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/strobilanthes-auriculata-var-dyeriana/",
+    "status": 200,
+    "plantIds": [
+      "strobilanthes-auriculata-var-dyeriana"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/coleus-scutellarioides/",
+    "status": 200,
+    "plantIds": [
+      "coleus-scutellarioides"
+    ]
+  },
+  {
+    "url": "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/herbaceous-info/Solenostemon_scutellarioides.php",
+    "status": 200,
+    "plantIds": [
+      "coleus-scutellarioides"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/101666/begonia-rex-r/details",
+    "status": 200,
+    "plantIds": [
+      "begonia-rex"
+    ]
+  },
+  {
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/begonias/",
+    "status": 200,
+    "plantIds": [
+      "begonia-rex"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/begonia",
+    "status": 200,
+    "plantIds": [
+      "begonia-rex"
+    ]
+  },
+  {
+    "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/7/1723",
+    "status": 200,
+    "plantIds": [
+      "begonia-rex"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/cycas-revoluta/",
+    "status": 200,
+    "plantIds": [
+      "cycas-revoluta"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sago-palm",
+    "status": 200,
+    "plantIds": [
+      "cycas-revoluta"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/187899/neoregelia-carolinae-var-tricolor/details",
+    "status": 200,
+    "plantIds": [
+      "neoregelia-carolinae"
+    ]
+  },
+  {
+    "url": "https://www.pslbg.org/blushing-bromeliad/",
+    "status": 200,
+    "plantIds": [
+      "neoregelia-carolinae"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/neoregelia",
+    "status": 200,
+    "plantIds": [
+      "neoregelia-carolinae"
+    ]
+  },
+  {
+    "url": "https://hort.extension.wisc.edu/articles/bromeliads/",
+    "status": 200,
+    "plantIds": [
+      "neoregelia-carolinae"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/monarda-didyma/",
+    "status": 200,
+    "plantIds": [
+      "monarda-didyma"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+    "status": 200,
+    "plantIds": [
+      "asclepias-tuberosa"
+    ]
+  },
+  {
+    "url": "https://hort.extension.wisc.edu/articles/butterflyweed-asclepias-tuberosa/",
+    "status": 200,
+    "plantIds": [
+      "asclepias-tuberosa"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/milkweed",
+    "status": 200,
+    "plantIds": [
+      "asclepias-tuberosa"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/lamprocapnos-spectabilis/",
+    "status": 200,
+    "plantIds": [
+      "lamprocapnos-spectabilis"
+    ]
+  },
+  {
+    "url": "https://hillsborogardening.org/eplant.php?plantnum=3566&return=d32",
+    "status": 200,
+    "plantIds": [
+      "lamprocapnos-spectabilis"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+    "status": 200,
+    "plantIds": [
+      "aquilegia-canadensis"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+    "status": 200,
+    "plantIds": [
+      "leucanthemum-x-superbum"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/tropaeolum-majus/",
+    "status": 200,
+    "plantIds": [
+      "tropaeolum-majus"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/nasturtium",
+    "status": 200,
+    "plantIds": [
+      "tropaeolum-majus"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/lobularia-maritima/",
+    "status": 200,
+    "plantIds": [
+      "lobularia-maritima"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/portulaca-grandiflora/",
+    "status": 200,
+    "plantIds": [
+      "portulaca-grandiflora"
+    ]
+  },
+  {
+    "url": "https://blogs.ifas.ufl.edu/charlotteco/2026/06/01/moss-rose-the-other-portulaca/",
+    "status": 200,
+    "plantIds": [
+      "portulaca-grandiflora"
+    ]
+  },
+  {
+    "url": "https://www.landscapeprofessionals.org/images/lp/ToolkitsTraining/documents/TechnicalTips/Portulaca.pdf",
+    "status": 200,
+    "plantIds": [
+      "portulaca-grandiflora"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/phlox-paniculata/",
+    "status": 200,
+    "plantIds": [
+      "phlox-paniculata"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/convallaria-majalis/",
+    "status": 200,
+    "plantIds": [
+      "convallaria-majalis"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lily-valley",
+    "status": 200,
+    "plantIds": [
+      "convallaria-majalis"
+    ]
+  },
+  {
+    "url": "https://www.petpoisonhelpline.com/poison/lily-of-the-valley/",
+    "status": 200,
+    "plantIds": [
+      "convallaria-majalis"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/persea-americana/",
+    "status": 200,
+    "plantIds": [
+      "persea-americana"
+    ]
+  },
+  {
+    "url": "https://ask.ifas.ufl.edu/publication/MG213/pdf",
+    "status": 200,
+    "plantIds": [
+      "persea-americana"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-newly-planted-trees-and-shrubs",
+    "status": 403,
+    "plantIds": [
+      "persea-americana",
+      "mangifera-indica",
+      "brachychiton-acerifolius",
+      "acacia-pycnantha",
+      "melaleuca-viminalis",
+      "banksia-serrata",
+      "cercis-canadensis",
+      "ginkgo-biloba",
+      "cotinus-coggygria",
+      "hamamelis-virginiana",
+      "magnolia-grandiflora"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/avocado",
+    "status": 200,
+    "plantIds": [
+      "persea-americana"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/news/have-pet-safe-super-bowlr-sunday-these-tips",
+    "status": 200,
+    "plantIds": [
+      "persea-americana"
+    ]
+  },
+  {
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/planting-trees-landscape",
+    "status": 200,
+    "plantIds": [
+      "persea-americana",
+      "mangifera-indica",
+      "brachychiton-acerifolius",
+      "acacia-pycnantha",
+      "melaleuca-viminalis",
+      "banksia-serrata",
+      "cercis-canadensis",
+      "ginkgo-biloba",
+      "cotinus-coggygria",
+      "hamamelis-virginiana",
+      "magnolia-grandiflora"
+    ]
+  },
+  {
+    "url": "https://ask.ifas.ufl.edu/publication/ST404/pdf",
+    "status": 200,
+    "plantIds": [
+      "mangifera-indica"
+    ]
+  },
+  {
+    "url": "https://ask.ifas.ufl.edu/publication/MG216/pdf",
+    "status": 200,
+    "plantIds": [
+      "mangifera-indica"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/ananas-comosus/",
+    "status": 200,
+    "plantIds": [
+      "ananas-comosus"
+    ]
+  },
+  {
+    "url": "https://ask.ifas.ufl.edu/publication/MG055/pdf",
+    "status": 200,
+    "plantIds": [
+      "ananas-comosus"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/",
+    "status": 200,
+    "plantIds": [
+      "citrullus-lanatus"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/agriculture/specialty-crops/commercial-fruit-production/vining-vegetable-growing-guide",
+    "status": 403,
+    "plantIds": [
+      "citrullus-lanatus"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/agriculture/specialty-crops/commercial-fruit-production/harvesting-and-storing-melons-squash-and-pumpkins",
+    "status": 403,
+    "plantIds": [
+      "citrullus-lanatus"
+    ]
+  },
+  {
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/watermelon/",
+    "status": 200,
+    "plantIds": [
+      "citrullus-lanatus"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/solanum-tuberosum/",
+    "status": 200,
+    "plantIds": [
+      "solanum-tuberosum"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes",
+    "status": 403,
+    "plantIds": [
+      "solanum-tuberosum"
+    ]
+  },
+  {
+    "url": "https://yardandgarden.extension.iastate.edu/faq/why-are-some-my-potato-tubers-green",
+    "status": 200,
+    "plantIds": [
+      "solanum-tuberosum"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/asparagus-officinalis/",
+    "status": 200,
+    "plantIds": [
+      "asparagus-officinalis"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-asparagus",
+    "status": 403,
+    "plantIds": [
+      "asparagus-officinalis"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/",
+    "status": 200,
+    "plantIds": [
+      "abelmoschus-esculentus"
+    ]
+  },
+  {
+    "url": "https://union.ces.ncsu.edu/news/growing-okra-in-the-home-garden/",
+    "status": 200,
+    "plantIds": [
+      "abelmoschus-esculentus"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/zea-mays/",
+    "status": 200,
+    "plantIds": [
+      "zea-mays"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-sweet-corn",
+    "status": 403,
+    "plantIds": [
+      "zea-mays"
+    ]
+  },
+  {
+    "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastrointestinal-foreign-body-obstruction-dogs",
+    "status": 200,
+    "plantIds": [
+      "zea-mays"
+    ]
+  },
+  {
+    "url": "https://extension.umn.edu/agriculture/crop-production/corn/common-smut-on-corn",
+    "status": 403,
+    "plantIds": [
+      "zea-mays"
+    ]
+  },
+  {
+    "url": "https://extension.usu.edu/vegetableguide/sweet-corn/planting",
+    "status": 200,
+    "plantIds": [
+      "zea-mays"
+    ]
+  },
+  {
+    "url": "https://resources.austplants.com.au/plant/brachychiton-acerifoliusillawarra-flame-tree/",
+    "status": 200,
+    "plantIds": [
+      "brachychiton-acerifolius"
+    ]
+  },
+  {
+    "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1053",
+    "status": 200,
+    "plantIds": [
+      "brachychiton-acerifolius"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/acacia-pycnantha/",
+    "status": 200,
+    "plantIds": [
+      "acacia-pycnantha"
+    ]
+  },
+  {
+    "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2715",
+    "status": 200,
+    "plantIds": [
+      "acacia-pycnantha"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/genera/acacia/",
+    "status": 200,
+    "plantIds": [
+      "acacia-pycnantha"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/callistemon-viminalis-syn-melaleuca-viminalis/",
+    "status": 200,
+    "plantIds": [
+      "melaleuca-viminalis"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/melaleuca-viminalis/",
+    "status": 200,
+    "plantIds": [
+      "melaleuca-viminalis"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/callistemon-viminalis",
+    "status": 200,
+    "plantIds": [
+      "melaleuca-viminalis"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/xerochrysum-bracteatum/",
+    "status": 200,
+    "plantIds": [
+      "xerochrysum-bracteatum"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+    "status": 200,
+    "plantIds": [
+      "xerochrysum-bracteatum"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/boronia-megastigma/",
+    "status": 200,
+    "plantIds": [
+      "boronia-megastigma"
+    ]
+  },
+  {
+    "url": "https://gardeningwithangus.com.au/boronia-megastigma-brown-boronia/",
+    "status": 200,
+    "plantIds": [
+      "boronia-megastigma"
+    ]
+  },
+  {
+    "url": "https://www.theplantcompany.co.nz/shop/product/shrubs/boronia-megastigma",
+    "status": 200,
+    "plantIds": [
+      "boronia-megastigma"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/banksia-serrata/",
+    "status": 200,
+    "plantIds": [
+      "banksia-serrata"
+    ]
+  },
+  {
+    "url": "https://gardeningwithangus.com.au/banksia-serrata-old-man-banksia/",
+    "status": 200,
+    "plantIds": [
+      "banksia-serrata"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/genera/banksia/",
+    "status": 200,
+    "plantIds": [
+      "banksia-serrata"
+    ]
+  },
+  {
+    "url": "https://anpsa.org.au/plant_profiles/crowea-exalata/",
+    "status": 200,
+    "plantIds": [
+      "crowea-exalata"
+    ]
+  },
+  {
+    "url": "https://fernview.com.au/online-nursery/hedges/crowea-exalata/",
+    "status": 200,
+    "plantIds": [
+      "crowea-exalata"
+    ]
+  },
+  {
+    "url": "https://www.camden.nsw.gov.au/assets/Uploads/Native-Plant-Factsheet-Crowea-exalata.pdf",
+    "status": 200,
+    "plantIds": [
+      "crowea-exalata"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/cephalocereus-senilis/",
+    "status": 200,
+    "plantIds": [
+      "cephalocereus-senilis"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/types/cacti-succulents",
+    "status": 200,
+    "plantIds": [
+      "cephalocereus-senilis",
+      "kroenleinia-grusonii",
+      "curio-radicans",
+      "agave-attenuata"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/6253/i-echinocactus-grusonii-i/details",
+    "status": 200,
+    "plantIds": [
+      "kroenleinia-grusonii"
+    ]
+  },
+  {
+    "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A77164085-1",
+    "status": 403,
+    "plantIds": [
+      "kroenleinia-grusonii"
+    ]
+  },
+  {
+    "url": "https://www.snwa.com/landscapes/plants/?id=14839",
+    "status": 200,
+    "plantIds": [
+      "kroenleinia-grusonii"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/",
+    "status": 200,
+    "plantIds": [
+      "schlumbergera-truncata"
+    ]
+  },
+  {
+    "url": "https://hgic.clemson.edu/pet-safe-indoor-houseplants-whats-safe-for-cats-and-dogs/",
+    "status": 200,
+    "plantIds": [
+      "schlumbergera-truncata"
+    ]
+  },
+  {
+    "url": "https://hgic.clemson.edu/factsheet/thanksgiving-christmas-cacti/",
+    "status": 200,
+    "plantIds": [
+      "schlumbergera-truncata"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/curio-radicans/",
+    "status": 200,
+    "plantIds": [
+      "curio-radicans"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/377094/curio-radicans/details",
+    "status": 200,
+    "plantIds": [
+      "curio-radicans"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/670/agave-attenuata/details",
+    "status": 200,
+    "plantIds": [
+      "agave-attenuata"
+    ]
+  },
+  {
+    "url": "https://waterwisegardenplanner.org/plants/agave-attenuata/",
+    "status": 403,
+    "plantIds": [
+      "agave-attenuata"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/cercis-canadensis/",
+    "status": 200,
+    "plantIds": [
+      "cercis-canadensis"
+    ]
+  },
+  {
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/germination-tree-seed",
+    "status": 200,
+    "plantIds": [
+      "cercis-canadensis"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/",
+    "status": 200,
+    "plantIds": [
+      "ginkgo-biloba"
+    ]
+  },
+  {
+    "url": "https://www.utep.edu/herbal-safety/herbal-facts/herbal%20facts%20sheet/ginko-maidenhair-tree.html",
+    "status": 200,
+    "plantIds": [
+      "ginkgo-biloba"
+    ]
+  },
+  {
+    "url": "https://www.aspca.org/news/popular-fall-plants-which-ones-are-pet-friendly",
+    "status": 200,
+    "plantIds": [
+      "ginkgo-biloba"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+    "status": 200,
+    "plantIds": [
+      "cotinus-coggygria"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/4552/cotinus-coggygria/details",
+    "status": 200,
+    "plantIds": [
+      "cotinus-coggygria"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/hamamelis-virginiana/",
+    "status": 200,
+    "plantIds": [
+      "hamamelis-virginiana"
+    ]
+  },
+  {
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-witch-hazels",
+    "status": 200,
+    "plantIds": [
+      "hamamelis-virginiana"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/magnolia-grandiflora/",
+    "status": 200,
+    "plantIds": [
+      "magnolia-grandiflora"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/arisaema-triphyllum/",
+    "status": 200,
+    "plantIds": [
+      "arisaema-triphyllum"
+    ]
+  },
+  {
+    "url": "https://yardandgarden.extension.iastate.edu/faq/when-can-i-transplant-jack-pulpit",
+    "status": 200,
+    "plantIds": [
+      "arisaema-triphyllum"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/21664/sauromatum-venosum/details",
+    "status": 200,
+    "plantIds": [
+      "sauromatum-venosum"
+    ]
+  },
+  {
+    "url": "https://www.promessedefleurs.ie/summer-flowering-bulbs/summer-bulbs-a-to-z/sauromatum-venosum.html",
+    "status": 200,
+    "plantIds": [
+      "sauromatum-venosum"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/133122/tacca-chantrieri/details",
+    "status": 200,
+    "plantIds": [
+      "tacca-chantrieri"
+    ]
+  },
+  {
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bat-flower/",
+    "status": 200,
+    "plantIds": [
+      "tacca-chantrieri"
+    ]
+  },
+  {
+    "url": "https://www.promessedefleurs.ie/summer-flowering-bulbs/summer-bulbs-by-variety/tacca-bat-plant/tacca-chantrieri.html",
+    "status": 200,
+    "plantIds": [
+      "tacca-chantrieri"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/darlingtonia-californica/",
+    "status": 200,
+    "plantIds": [
+      "darlingtonia-californica"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/5346/darlingtonia-californica/details",
+    "status": 200,
+    "plantIds": [
+      "darlingtonia-californica"
+    ]
+  },
+  {
+    "url": "https://cpn.carnivorousplants.org/articles/CPNv25n4p119_120.pdf",
+    "status": 200,
+    "plantIds": [
+      "darlingtonia-californica"
+    ]
+  },
+  {
+    "url": "https://plants.ces.ncsu.edu/plants/amaranthus-caudatus/",
+    "status": 200,
+    "plantIds": [
+      "amaranthus-caudatus"
+    ]
+  },
+  {
+    "url": "https://www.rhs.org.uk/plants/327899/amaranthus-caudatus-green-leaved/details",
+    "status": 200,
+    "plantIds": [
+      "amaranthus-caudatus"
+    ]
+  }
+]

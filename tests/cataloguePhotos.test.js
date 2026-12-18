@@ -9,10 +9,11 @@ import { reviewedPhotos } from "../src/data/reviewedPhotos.js";
 import { cataloguePhoto, hasPlantPhoto, pendingPlantImage, plantPhotoCredit, plantPhotoUrl } from "../src/utils/plantImages.js";
 
 const downloads = JSON.parse(readFileSync(new URL("../docs/catalogue-photos/downloads.json", import.meta.url)));
+const original = JSON.parse(readFileSync(new URL("./fixtures/catalogue-250.json", import.meta.url)));
 const local = path => new URL("../public" + path, import.meta.url);
 
 test("the 111 Commons photos have distinct local WebP pairs and commercially reusable credits", () => {
-  const registered = plants.filter(p => p.imagePending || p.image === pendingPlantImage);
+  const registered = plants.filter(p => original[p.id] && (p.imagePending || p.image === pendingPlantImage));
   assert.equal(registered.length, 111);
   assert.deepEqual(new Set(Object.keys(cataloguePhotos)), new Set(registered.map(p => p.id)));
   assert.equal(downloads.length, registered.length);
@@ -135,6 +136,11 @@ test("catalogue coverage includes Water Lily, preserves working images and retai
   for (const plant of plants) {
     const src = plantPhotoUrl(plant);
     const credit = plantPhotoCredit(plant);
+    if (!original[plant.id] && plant.imagePending && !cataloguePhotos[plant.id]) {
+      assert.equal(src, undefined);
+      assert.equal(credit, null);
+      continue;
+    }
     assert.ok(credit?.author.trim() && credit.title.trim() && credit.source && credit.licenseUrl, plant.id);
     assert.ok(src && src !== pendingPlantImage && existsSync(local(src)), plant.id);
     if (!plant.imagePending && plant.image !== pendingPlantImage) assert.equal(src, plant.image);

@@ -20,8 +20,8 @@ const previousCatalogue = JSON.parse(readFileSync(new URL("./fixtures/catalogue-
 const additions = plants.filter(plant => !Object.hasOwn(baseline, plant.id) && Object.hasOwn(previousCatalogue, plant.id));
 const readCatalog = (locale, section) => JSON.parse(readFileSync(new URL(`../src/i18n/catalogs/${locale}/${section}.json`, import.meta.url)));
 
-test("250 unique catalogue entries preserve the original 140 profiles and previous 60 additions", () => {
-  assert.equal(plants.length, 250);
+test("300 unique catalogue entries preserve the original 140 profiles and previous 60 additions", () => {
+  assert.equal(plants.length, 300);
   assert.equal(additions.length, 60);
   assert.equal(plants.filter(plant => plant.type === "technique").length, 6);
   for (const key of ["id", "slug", "name"]) assert.equal(new Set(plants.map(plant => plant[key].toLowerCase())).size, plants.length, key);

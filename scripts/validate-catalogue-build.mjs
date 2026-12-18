@@ -14,7 +14,7 @@ const origin = "https://www.floraseek.org";
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(plants.length, 250);
+assert.equal(plants.length, 300);
 const pages = JSON.parse(await readFile("src/i18n/pages.json", "utf8"));
 const publicPageCount = Object.keys(pages).filter(path => path !== "404" && path !== "/saved-plants").length;
 const expectedUrls = (publicPageCount + plants.length + getPublishedBlogPosts().length) * languages.length;
@@ -37,13 +37,23 @@ for (const { code } of languages) {
   const credits = await readFile("dist" + localizedPath(code, "/about") + "/index.html", "utf8");
   const creditsByRoute = new Map([...credits.matchAll(/<li><a href="([^"]+)">[^<]*<\/a>(<small class="photo-credit">[\s\S]*?<\/small>)<\/li>/g)]
     .map(([, route, caption]) => [route, caption]));
-  assert.equal(creditsByRoute.size, plants.length, code + " credit coverage");
+  assert.equal(creditsByRoute.size, plants.filter(plantPhotoCredit).length, code + " credit coverage");
   for (const plant of plants) {
     const route = localizedPath(code, "/plants/" + plant.slug);
     const html = await readFile("dist" + route + "/index.html", "utf8");
     const original = plantPhotoUrl(plant);
     if (!original) {
-      assert.ok(html.includes("plant-image-hero plant-image-placeholder"), route + " missing photo fallback");
+      // The Vite build sees optional JPEGs through __CATALOGUE_IMAGES__.
+      // Plain Node does not, so check the filesystem for the same files here.
+      if (plant.imagePending && existsSync("public" + plant.image)) {
+        assert.ok(html.includes(`src="${plant.image}"`), route + " optional JPEG");
+        assert.ok(files.has("dist" + plant.image), route + " packaged JPEG");
+        imageFiles.add(plant.image);
+        photoPages++;
+      } else {
+        assert.ok(html.includes("plant-image-hero plant-image-placeholder"), route + " missing photo fallback");
+      }
+      assert.ok(!creditsByRoute.has(route), route + " no fabricated photo credit");
       continue;
     }
     const photo = cataloguePhoto(plant);
@@ -95,6 +105,10 @@ for (const { code } of languages) {
     assert.ok(locations.includes(canonical), route + " sitemap");
     assert.ok(html.includes(escape(plant.scientificName)), route + " botanical name");
     assert.ok(html.includes(escape(t(plant.shortDescription)).replaceAll("'", "&#x27;")), route + " full description");
+    for (const id of plant.relatedPlantIds || []) {
+      const sibling = plants.find(candidate => candidate.id === id);
+      assert.ok(sibling && html.includes(`href="${localizedPath(code, "/plants/" + sibling.slug)}"`), route + " related " + id);
+    }
     const image = plantPhotoUrl(plant) || plant.image;
     const photoAvailable = existsSync("public" + image);
     if (!photoAvailable) {
@@ -128,6 +142,7 @@ for (const { code } of languages) {
         assert.equal(schema.url, canonical);
         assert.equal(schema.inLanguage, code);
         assert.ok(schema.about.alternateName.includes(plant.scientificName));
+        assert.deepEqual(schema.keywords, [t(plant.name), plant.scientificName, ...plant.alternativeNames.map(name => t(name))]);
         assert.equal(schema.image, photoAvailable ? origin + image : undefined, "Only advertise supplied photos in structured data");
       }
     }
@@ -139,9 +154,11 @@ const guideChunks = assets.filter(name => /^expanded(?:Indoor|Outdoor|EdiblesSuc
 assert.equal(guideChunks.length, 3, "Detailed English expansion guides must remain separate lazy chunks");
 const additionChunks = assets.filter(name => /^additions(?:Indoor|Outdoor|EdiblesSucculents)-.*\.js$/.test(name));
 assert.equal(additionChunks.length, 3, "The next 50 guides must also remain separate lazy chunks");
+const collectionChunks = assets.filter(name => /^collection(?:Indoor|Flowers|Food|Natives|Succulents|Trees|Special)-.*\.js$/.test(name));
+assert.equal(collectionChunks.length, 7, "Each collection should have a separate lazy guide chunk");
 const entry = assets.find(name => /^index-.*\.js$/.test(name));
 const bytes = await readFile("dist/assets/" + entry);
 const sizes = await Promise.all([...imageFiles].map(path => stat("dist" + path)));
 console.log(JSON.stringify({ profilesChecked, photoPages, creditedPhotoPages, imageFiles: imageFiles.size,
   imageBytes: sizes.reduce((sum, file) => sum + file.size, 0), guideSteps, internalLinks, placeholderPages, sitemapUrls: locations.length,
-  entryBytes: bytes.length, entryGzipBytes: gzipSync(bytes).length, lazyEnglishGuideChunks: [...guideChunks, ...additionChunks] }, null, 2));
+  entryBytes: bytes.length, entryGzipBytes: gzipSync(bytes).length, lazyEnglishGuideChunks: [...guideChunks, ...additionChunks, ...collectionChunks] }, null, 2));

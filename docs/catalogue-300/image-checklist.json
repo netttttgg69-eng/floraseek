@@ -1,0 +1,352 @@
+[
+  {
+    "group": "Indoor",
+    "name": "Norfolk Island Pine",
+    "scientificName": "Araucaria heterophylla",
+    "id": "araucaria-heterophylla",
+    "filename": "public/images/catalogue/araucaria-heterophylla.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Lace Asparagus Fern",
+    "scientificName": "Asparagus setaceus",
+    "id": "asparagus-setaceus",
+    "filename": "public/images/catalogue/asparagus-setaceus.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Purple Heart",
+    "scientificName": "Tradescantia pallida",
+    "id": "tradescantia-pallida",
+    "filename": "public/images/catalogue/tradescantia-pallida.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Lucky Bamboo",
+    "scientificName": "Dracaena sanderiana",
+    "id": "dracaena-sanderiana",
+    "filename": "public/images/catalogue/dracaena-sanderiana.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Chinese Fan Palm",
+    "scientificName": "Livistona chinensis",
+    "id": "livistona-chinensis",
+    "filename": "public/images/catalogue/livistona-chinensis.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Persian Shield",
+    "scientificName": "Strobilanthes auriculata var. dyeriana",
+    "id": "strobilanthes-auriculata-var-dyeriana",
+    "filename": "public/images/catalogue/strobilanthes-auriculata-var-dyeriana.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Coleus",
+    "scientificName": "Coleus scutellarioides",
+    "id": "coleus-scutellarioides",
+    "filename": "public/images/catalogue/coleus-scutellarioides.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Rex Begonia",
+    "scientificName": "Begonia rex",
+    "id": "begonia-rex",
+    "filename": "public/images/catalogue/begonia-rex.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Sago Palm",
+    "scientificName": "Cycas revoluta",
+    "id": "cycas-revoluta",
+    "filename": "public/images/catalogue/cycas-revoluta.jpg"
+  },
+  {
+    "group": "Indoor",
+    "name": "Blushing Bromeliad",
+    "scientificName": "Neoregelia carolinae",
+    "id": "neoregelia-carolinae",
+    "filename": "public/images/catalogue/neoregelia-carolinae.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Scarlet Bee Balm",
+    "scientificName": "Monarda didyma",
+    "id": "monarda-didyma",
+    "filename": "public/images/catalogue/monarda-didyma.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Butterfly Weed",
+    "scientificName": "Asclepias tuberosa",
+    "id": "asclepias-tuberosa",
+    "filename": "public/images/catalogue/asclepias-tuberosa.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Bleeding Heart",
+    "scientificName": "Lamprocapnos spectabilis",
+    "id": "lamprocapnos-spectabilis",
+    "filename": "public/images/catalogue/lamprocapnos-spectabilis.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Eastern Red Columbine",
+    "scientificName": "Aquilegia canadensis",
+    "id": "aquilegia-canadensis",
+    "filename": "public/images/catalogue/aquilegia-canadensis.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Shasta Daisy",
+    "scientificName": "Leucanthemum × superbum",
+    "id": "leucanthemum-x-superbum",
+    "filename": "public/images/catalogue/leucanthemum-x-superbum.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Garden Nasturtium",
+    "scientificName": "Tropaeolum majus",
+    "id": "tropaeolum-majus",
+    "filename": "public/images/catalogue/tropaeolum-majus.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Sweet Alyssum",
+    "scientificName": "Lobularia maritima",
+    "id": "lobularia-maritima",
+    "filename": "public/images/catalogue/lobularia-maritima.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Moss Rose",
+    "scientificName": "Portulaca grandiflora",
+    "id": "portulaca-grandiflora",
+    "filename": "public/images/catalogue/portulaca-grandiflora.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Garden Phlox",
+    "scientificName": "Phlox paniculata",
+    "id": "phlox-paniculata",
+    "filename": "public/images/catalogue/phlox-paniculata.jpg"
+  },
+  {
+    "group": "Flowers",
+    "name": "Lily of the Valley",
+    "scientificName": "Convallaria majalis",
+    "id": "convallaria-majalis",
+    "filename": "public/images/catalogue/convallaria-majalis.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Avocado Tree",
+    "scientificName": "Persea americana",
+    "id": "persea-americana",
+    "filename": "public/images/catalogue/persea-americana.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Mango Tree",
+    "scientificName": "Mangifera indica",
+    "id": "mangifera-indica",
+    "filename": "public/images/catalogue/mangifera-indica.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Pineapple",
+    "scientificName": "Ananas comosus",
+    "id": "ananas-comosus",
+    "filename": "public/images/catalogue/ananas-comosus.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Watermelon",
+    "scientificName": "Citrullus lanatus",
+    "id": "citrullus-lanatus",
+    "filename": "public/images/catalogue/citrullus-lanatus.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Potato",
+    "scientificName": "Solanum tuberosum",
+    "id": "solanum-tuberosum",
+    "filename": "public/images/catalogue/solanum-tuberosum.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Garden Asparagus",
+    "scientificName": "Asparagus officinalis",
+    "id": "asparagus-officinalis",
+    "filename": "public/images/catalogue/asparagus-officinalis.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Okra",
+    "scientificName": "Abelmoschus esculentus",
+    "id": "abelmoschus-esculentus",
+    "filename": "public/images/catalogue/abelmoschus-esculentus.jpg"
+  },
+  {
+    "group": "Food",
+    "name": "Sweet Corn",
+    "scientificName": "Zea mays",
+    "id": "zea-mays",
+    "filename": "public/images/catalogue/zea-mays.jpg"
+  },
+  {
+    "group": "Natives",
+    "name": "Illawarra Flame Tree",
+    "scientificName": "Brachychiton acerifolius",
+    "id": "brachychiton-acerifolius",
+    "filename": "public/images/catalogue/brachychiton-acerifolius.jpg"
+  },
+  {
+    "group": "Natives",
+    "name": "Golden Wattle",
+    "scientificName": "Acacia pycnantha",
+    "id": "acacia-pycnantha",
+    "filename": "public/images/catalogue/acacia-pycnantha.jpg"
+  },
+  {
+    "group": "Natives",
+    "name": "Weeping Bottlebrush",
+    "scientificName": "Melaleuca viminalis",
+    "id": "melaleuca-viminalis",
+    "filename": "public/images/catalogue/melaleuca-viminalis.jpg"
+  },
+  {
+    "group": "Natives",
+    "name": "Strawflower",
+    "scientificName": "Xerochrysum bracteatum",
+    "id": "xerochrysum-bracteatum",
+    "filename": "public/images/catalogue/xerochrysum-bracteatum.jpg"
+  },
+  {
+    "group": "Natives",
+    "name": "Brown Boronia",
+    "scientificName": "Boronia megastigma",
+    "id": "boronia-megastigma",
+    "filename": "public/images/catalogue/boronia-megastigma.jpg"
+  },
+  {
+    "group": "Natives",
+    "name": "Old Man Banksia",
+    "scientificName": "Banksia serrata",
+    "id": "banksia-serrata",
+    "filename": "public/images/catalogue/banksia-serrata.jpg"
+  },
+  {
+    "group": "Natives",
+    "name": "Small Crowea",
+    "scientificName": "Crowea exalata",
+    "id": "crowea-exalata",
+    "filename": "public/images/catalogue/crowea-exalata.jpg"
+  },
+  {
+    "group": "Succulents",
+    "name": "Old Man Cactus",
+    "scientificName": "Cephalocereus senilis",
+    "id": "cephalocereus-senilis",
+    "filename": "public/images/catalogue/cephalocereus-senilis.jpg"
+  },
+  {
+    "group": "Succulents",
+    "name": "Golden Barrel Cactus",
+    "scientificName": "Kroenleinia grusonii",
+    "id": "kroenleinia-grusonii",
+    "filename": "public/images/catalogue/kroenleinia-grusonii.jpg"
+  },
+  {
+    "group": "Succulents",
+    "name": "Thanksgiving Cactus",
+    "scientificName": "Schlumbergera truncata",
+    "id": "schlumbergera-truncata",
+    "filename": "public/images/catalogue/schlumbergera-truncata.jpg"
+  },
+  {
+    "group": "Succulents",
+    "name": "String of Bananas",
+    "scientificName": "Curio radicans",
+    "id": "curio-radicans",
+    "filename": "public/images/catalogue/curio-radicans.jpg"
+  },
+  {
+    "group": "Succulents",
+    "name": "Foxtail Agave",
+    "scientificName": "Agave attenuata",
+    "id": "agave-attenuata",
+    "filename": "public/images/catalogue/agave-attenuata.jpg"
+  },
+  {
+    "group": "Trees",
+    "name": "Eastern Redbud",
+    "scientificName": "Cercis canadensis",
+    "id": "cercis-canadensis",
+    "filename": "public/images/catalogue/cercis-canadensis.jpg"
+  },
+  {
+    "group": "Trees",
+    "name": "Ginkgo",
+    "scientificName": "Ginkgo biloba",
+    "id": "ginkgo-biloba",
+    "filename": "public/images/catalogue/ginkgo-biloba.jpg"
+  },
+  {
+    "group": "Trees",
+    "name": "Smoke Bush",
+    "scientificName": "Cotinus coggygria",
+    "id": "cotinus-coggygria",
+    "filename": "public/images/catalogue/cotinus-coggygria.jpg"
+  },
+  {
+    "group": "Trees",
+    "name": "American Witch Hazel",
+    "scientificName": "Hamamelis virginiana",
+    "id": "hamamelis-virginiana",
+    "filename": "public/images/catalogue/hamamelis-virginiana.jpg"
+  },
+  {
+    "group": "Trees",
+    "name": "Southern Magnolia",
+    "scientificName": "Magnolia grandiflora",
+    "id": "magnolia-grandiflora",
+    "filename": "public/images/catalogue/magnolia-grandiflora.jpg"
+  },
+  {
+    "group": "Special",
+    "name": "Jack-in-the-Pulpit",
+    "scientificName": "Arisaema triphyllum",
+    "id": "arisaema-triphyllum",
+    "filename": "public/images/catalogue/arisaema-triphyllum.jpg"
+  },
+  {
+    "group": "Special",
+    "name": "Voodoo Lily",
+    "scientificName": "Sauromatum venosum",
+    "id": "sauromatum-venosum",
+    "filename": "public/images/catalogue/sauromatum-venosum.jpg"
+  },
+  {
+    "group": "Special",
+    "name": "Black Bat Flower",
+    "scientificName": "Tacca chantrieri",
+    "id": "tacca-chantrieri",
+    "filename": "public/images/catalogue/tacca-chantrieri.jpg"
+  },
+  {
+    "group": "Special",
+    "name": "Cobra Lily",
+    "scientificName": "Darlingtonia californica",
+    "id": "darlingtonia-californica",
+    "filename": "public/images/catalogue/darlingtonia-californica.jpg"
+  },
+  {
+    "group": "Special",
+    "name": "Love-Lies-Bleeding",
+    "scientificName": "Amaranthus caudatus",
+    "id": "amaranthus-caudatus",
+    "filename": "public/images/catalogue/amaranthus-caudatus.jpg"
+  }
+]

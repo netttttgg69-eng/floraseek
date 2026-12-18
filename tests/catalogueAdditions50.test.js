@@ -13,6 +13,8 @@ import { readSavedPlantIds, toggleSavedPlantId } from "../src/utils/savedPlants.
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const baseline = read("./fixtures/catalogue-before-50.json");
+const prior = read("./fixtures/catalogue-250.json");
+const latest = plants.filter(plant => !Object.hasOwn(prior, plant.id));
 const additions = plants.filter(plant => !Object.hasOwn(baseline, plant.id));
 const guides = await loadGrowingGuides();
 const hash = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -20,18 +22,23 @@ const catalog = (locale, section) => read(`../src/i18n/catalogs/${locale}/${sect
 const taxonKey = value => value?.toLowerCase().replace(/\s+/g, " ").trim();
 const isBotanicalAlias = value => /^[A-Z][a-z]+ (?:[a-z][a-z.-]*|×)(?: [a-z][a-z.-]*)*$/.test(value);
 
-test("exactly 50 new plants preserve all 200 existing records, discovery facts and care guides", () => {
+test("two batches of 50 preserve all previous records, discovery facts and care guides", () => {
   assert.equal(Object.keys(baseline).length, 200);
-  assert.equal(plants.length, 250);
-  assert.equal(additions.length, 50);
-  assert.equal(plants.filter(plant => plant.type !== "technique").length, 244);
+  assert.equal(plants.length, 300);
+  assert.equal(additions.length, 100);
+  assert.equal(plants.filter(plant => plant.type !== "technique").length, 294);
+  assert.equal(Object.keys(prior).length, 250);
+  assert.equal(latest.length, 50);
+  for (const [id, expected] of Object.entries(prior)) {
+    assert.equal(hash([profiles.find(p => p.plant.id === id), guides[id]]), expected, id + " at fc89634");
+  }
   for (const [id, expected] of Object.entries(baseline)) {
     assert.equal(hash(plants.find(plant => plant.id === id)), expected.plant, id + " original plant");
     assert.equal(hash(profiles.find(profile => profile.plant.id === id)), expected.profile, id + " original discovery facts");
     assert.equal(hash(guides[id]), expected.guide, id + " original guide");
   }
   for (const field of ["id", "slug", "name"]) {
-    assert.equal(new Set(plants.map(plant => plant[field].toLowerCase())).size, 250, field);
+    assert.equal(new Set(plants.map(plant => plant[field].toLowerCase())).size, plants.length, field);
   }
   const oldTaxa = new Set(profiles.filter(profile => baseline[profile.plant.id]).map(profile => taxonKey(profile.taxon)));
   const newTaxa = new Set();
@@ -45,7 +52,7 @@ test("exactly 50 new plants preserve all 200 existing records, discovery facts a
   }
 });
 
-test("all 50 profiles have detailed, distinct, sourced planting and care content", async () => {
+test("both batches have detailed, distinct, sourced planting and care content", async () => {
   for (const plant of additions) {
     assert.match(plant.id, /^[a-z]+(?:-[a-z]+)+$/);
     assert.equal(getPlantBySlug(plant.slug), plant);
@@ -140,10 +147,10 @@ test("every applicable facet and numeric interval can find each new plant", () =
   }
 });
 
-test("all 50 have photos, retain their original fallback paths and cannot expose unprovided FloraView assets or affiliate links", () => {
+test("the previous 50 have photos, retain their original fallback paths and cannot expose unprovided FloraView assets or affiliate links", () => {
   const checklist = read("../docs/catalogue-additions-50/image-checklist.json");
   assert.equal(checklist.length, 50);
-  for (const plant of additions) {
+  for (const plant of additions.filter(p => prior[p.id])) {
     assert.equal(plant.image, `/images/catalogue/${plant.id}.jpg`);
     assert.equal(plant.imagePending, true);
     assert.equal(plant.shopUrl, "");
@@ -173,4 +180,78 @@ test("all new IDs survive saved-plant and comparison storage with sourced compar
     if (previousWindow === undefined) delete globalThis.window;
     else globalThis.window = previousWindow;
   }
+});
+
+test("the 300-entry checklist covers exactly the seven new groups and their pending assets", () => {
+  const checklist = read("../docs/catalogue-300/image-checklist.json");
+  assert.equal(checklist.length, 50);
+  assert.deepEqual(new Set(checklist.map(row => row.id)), new Set(latest.map(p => p.id)));
+  const counts = {};
+  for (const { group } of checklist) counts[group] = (counts[group] || 0) + 1;
+  assert.deepEqual(counts, {
+    Indoor: 10, Flowers: 10, Food: 8, Natives: 7, Succulents: 5, Trees: 5, Special: 5,
+  });
+  for (const { id, name, scientificName, filename, group } of checklist) {
+    const plant = getPlantBySlug(id);
+    assert.equal(plant.guideGroup, "collection-" + group.toLowerCase());
+    assert.equal(name, plant.name);
+    assert.equal(scientificName, plant.scientificName);
+    assert.equal(filename, "public" + plant.image);
+    assert.equal(plant.image, "/images/catalogue/" + id + ".jpg");
+    assert.equal(plant.imagePending, true);
+    assert.equal(hasPlantPhoto(plant), false);
+    assert.equal(plant.shopUrl, "");
+    assert.ok(!cutouts.some(asset => asset.id === id));
+    assert.equal(new Set(plant.relatedPlantIds).size, 3);
+    assert.deepEqual(getRelatedPlants(plant).map(other => other.id), plant.relatedPlantIds);
+    assert.ok(!plant.relatedPlantIds.includes(id));
+  }
+});
+
+test("new identities and aliases are distinct across the full catalogue in each locale", () => {
+  const key = s => s.normalize("NFD").toLowerCase().replace(/[^\p{L}]/gu, "");
+  for (const locale of ["en", "fr", "zh-Hans"]) {
+    const names = locale === "en" ? {} : catalog(locale, "names");
+    const descriptions = locale === "en" ? {} : catalog(locale, "profiles");
+    const t = s => names[s] ?? descriptions[s] ?? s;
+    const index = buildSearchIndex(t);
+    const owners = new Map();
+    const fields = ["seoTitle", "seoDescription", "shortDescription"];
+    for (const profile of profiles) {
+      const { plant, taxon } = profile;
+      for (const name of [plant.name, taxon, ...(plant.alternativeNames || [])].filter(Boolean)) {
+        const label = t(name);
+        const other = owners.get(key(label));
+        if (!prior[plant.id] || (other && !prior[other])) {
+          assert.ok(!other || other === plant.id, locale + " " + label + " shared with " + other);
+          assert.ok(discover({}, label, index).results.includes(profile), locale + " " + label);
+        }
+        owners.set(key(label), plant.id);
+      }
+    }
+    for (const field of fields) {
+      const texts = plants.map(plant => t(plant[field])).filter(Boolean);
+      for (const plant of latest) assert.equal(texts.filter(s => s === t(plant[field])).length, 1, locale + " " + plant.id + " " + field);
+    }
+    const instructions = latest.flatMap(plant => {
+      const guide = guides[plant.id];
+      const local = locale === "en" ? {} : catalog(locale, "guide-" + plant.id);
+      return [...guide.planting, ...guide.care].map(step => local[step.instruction] ?? step.instruction);
+    });
+    assert.equal(instructions.length, 600);
+    assert.equal(new Set(instructions).size, 600);
+  }
+});
+
+test("combined filters, conflicting safety evidence and the default three quiz results", () => {
+  const index = buildSearchIndex();
+  const matches = (params, query) => discover(readSelections(new URLSearchParams(params)), query, index).results.map(p => p.plant.id);
+  const pets = "catSafety=non-toxic&dogSafety=non-toxic";
+  assert.deepEqual(matches(pets + "&placement=indoors&sunlight=bright-indirect-light", "Araucaria excelsa"), ["araucaria-heterophylla"]);
+  assert.deepEqual(matches(pets, "Tropaeolum majus"), []);
+  assert.deepEqual(matches(pets, "Sago Palm"), []);
+  assert.deepEqual(matches("edibility=edible-tubers&placement=outdoors", "potato"), ["solanum-tuberosum"]);
+  assert.deepEqual(matches("nativeRegion=oceania&flowerColour=red-burgundy&heightMax=1000", "Callistemon viminalis"), ["melaleuca-viminalis"]);
+  const top = getQuizRecommendations({ category: "Edible Plants", climate: "subtropical", spot: "sun", difficulty: "hard" });
+  for (const id of ["persea-americana", "mangifera-indica"]) assert.ok(top.some(result => result.plant.id === id));
 });

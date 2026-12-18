@@ -16,6 +16,26 @@ before(async () => {
 });
 after(() => server?.close());
 
+test("a new profile exposes a sponsored action only when a merchant URL is supplied", async () => {
+  const { getPlantBySlug } = await server.ssrLoadModule("/src/data/plants.js");
+  const plant = getPlantBySlug("ananas-comosus");
+  const path = "/plants/" + plant.slug;
+  const original = plant.shopUrl;
+  const merchant = "https://merchant.example/pineapple";
+  try {
+    for (const { code } of site.languages) {
+      plant.shopUrl = "";
+      const unlisted = await site.renderPage(path, code);
+      assert.doesNotMatch(unlisted.body, /rel="sponsored/);
+      plant.shopUrl = merchant;
+      const listed = await site.renderPage(path, code);
+      assert.ok(listed.body.includes(`href="${merchant}" target="_blank" rel="sponsored noopener noreferrer"`));
+    }
+  } finally {
+    plant.shopUrl = original;
+  }
+});
+
 test("brand entities, public tool descriptions and sourced answer guides are available in every locale", async () => {
   const { toolInfo, siteDescription, analyticsNotice } = await server.ssrLoadModule("/src/data/siteInfo.js");
   const { loadLanguage } = await server.ssrLoadModule("/src/i18n/resources.js");

@@ -1987,8 +1987,13 @@ export function getPlantBySlug(slug) {
 }
 
 export function getRelatedPlants(currentPlant, limit = 3) {
+  const selected = (currentPlant.relatedPlantIds || [])
+    .map(id => plants.find(plant => plant.id === id))
+    .filter(plant => plant && plant.id !== currentPlant.id);
+  if (selected.length >= limit) return selected.slice(0, limit);
+
   const scored = plants
-    .filter((plant) => plant.id !== currentPlant.id)
+    .filter((plant) => plant.id !== currentPlant.id && !selected.includes(plant))
     .map((plant) => {
       const sharedClimate = plant.climates.some((climate) => currentPlant.climates.includes(climate));
       const sharedType = plant.type === currentPlant.type;
@@ -2002,7 +2007,7 @@ export function getRelatedPlants(currentPlant, limit = 3) {
     })
     .sort((a, b) => b.score - a.score || a.plant.name.localeCompare(b.plant.name));
 
-  return scored.slice(0, limit).map(({ plant }) => plant);
+  return [...selected, ...scored.slice(0, limit - selected.length).map(({ plant }) => plant)];
 }
 
 export const missingAssetNote =

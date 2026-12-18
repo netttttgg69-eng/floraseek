@@ -93,10 +93,16 @@ export function pageMetadata(pathname, locale, t) {
     const picks = path === "/best-indoor-plants" ? indoorPicks : lowMaintenancePicks;
     schema = { ...page, "@type": "CollectionPage", mainEntity: itemList(picks.map(({ slug }) => slug)) };
   } else if (plant) {
-    schema = { ...page, about: { "@type": "Thing", name: t(plant.name),
-      alternateName: [plant.scientificName, ...(plant.alternativeNames || []).map(name => t(name))].filter(Boolean),
-      description: t(plant.shortDescription || plant.summary),
-    }, image: photoUrl ? absolute(photoUrl) : undefined };
+    const alternateName = [plant.scientificName, ...(plant.alternativeNames || []).map(name => t(name))].filter(Boolean);
+    schema = {
+      ...page,
+      keywords: alternateName.length ? [t(plant.name), ...alternateName] : undefined,
+      about: {
+        "@type": "Thing", name: t(plant.name), alternateName,
+        description: t(plant.shortDescription || plant.summary),
+      },
+      image: photoUrl ? absolute(photoUrl) : undefined,
+    };
   } else if (indexable) {
     schema = page;
   }

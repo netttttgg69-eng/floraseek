@@ -12,6 +12,13 @@ function find(query = "", text = "") {
 }
 const ids = result => result.results.map(p => p.plant.id);
 
+// These university extension articles identify the exact species. Other
+// portulacas and holiday cacti can have very similar common names.
+const speciesSafetyArticles = {
+  "portulaca-grandiflora": ["Toxic", "https://blogs.ifas.ufl.edu/charlotteco/2026/06/01/moss-rose-the-other-portulaca/"],
+  "schlumbergera-truncata": ["Non-toxic", "https://hgic.clemson.edu/pet-safe-indoor-houseplants-whats-safe-for-cats-and-dogs/"],
+};
+
 test("the catalogue exposes each dimension once and keeps a source for every advanced value", () => {
   const keys = sections.flatMap(s => s.keys);
   assert.equal(new Set(keys).size, 39);
@@ -36,7 +43,13 @@ test("the catalogue exposes each dimension once and keeps a source for every adv
         const trusted = values.includes("Non-toxic")
           ? ["www.aspca.org", "www.vpisglobal.com"]
           : ["www.aspca.org", "plants.ces.ncsu.edu", "www.rhs.org.uk"];
-        assert.ok(evidence[key].every(s => trusted.includes(new URL(s.source).hostname)), plant.id + " " + key);
+        const article = speciesSafetyArticles[plant.id];
+        if (article) {
+          assert.deepEqual(values, [article[0]]);
+          assert.ok(evidence[key].every(s => s.source === article[1]));
+        } else {
+          assert.ok(evidence[key].every(s => trusted.includes(new URL(s.source).hostname)), plant.id + " " + key);
+        }
       }
     }
   }
