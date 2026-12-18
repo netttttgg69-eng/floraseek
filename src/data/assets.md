@@ -1,10 +1,10 @@
 # Asset Notes
 
-The [catalogue photo register](../../docs/catalogue-photos/README.md) lists 111 photographs added on 13 December 2026. The [download records](../../docs/catalogue-photos/downloads.json) include source URLs, authors, licences, derivatives and checksums. Full and thumbnail WebPs use the original licence for each photograph. The application reads credits from `cataloguePhotos.js` and displays them on profiles and under **Image credits** on the About page.
+The [catalogue photo register](../../docs/catalogue-photos/README.md) covers 244 plants and six techniques. The [full audit](../../docs/catalogue-photos/audit-2026-12-18.csv) lists paths, sources, authors and licences. The [initial downloads](../../docs/catalogue-photos/downloads.json) and [December review](../../docs/catalogue-photos/reviewed.json) record file checksums and source revisions. Local versions retain each photograph’s licence.
+
+Use `plantPhotoCredit` for profile and About page credits. It combines data from `cataloguePhotos.js`, `reviewedPhotos.js`, `legacyPhotos.js` and the NC State credits in `indoorSpecies.js`. The latest review retained the older filenames under `public/images/new-plants/`, `plants/`, `responsive/` and `finder/`. The 111 earlier downloads use `public/images/catalogue/` and its `thumbs/` directory. The fallback image remains `public/images/plants/placeholder.png`.
 
 The Wix Git Integration export did not include the original Wix Studio canvas images or icon assets. The only image-like files available locally were dependency/template assets inside `node_modules`, which are not Floraseek content.
-
-Plant images live in `public/images/plants/` using the exact filenames listed in `src/data/plants.js`, and `public/images/plants/placeholder.png` is used as the fallback if a plant-specific image is missing.
 
 The FloraView cutout in `public/images/plant-cutouts/monstera-deliciosa.png` uses a photograph by Danna Putra, cropped and masked for use in the editor. [Original photograph](https://www.pexels.com/photo/monstera-deliciosa-plant-in-white-pot-32293880/) · [Pexels License](https://www.pexels.com/license/)
 

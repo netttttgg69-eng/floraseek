@@ -1,6 +1,74 @@
 # Floraseek catalogue photography
 
-13 December 2026 · Local review copy
+## Audit of 18 December 2026
+
+**All 244 plant profiles and six gardening techniques now have local photographs and verified commercial reuse permissions.** No image or attribution remains unresolved in the active catalogue. The [latest 50 profiles](../catalogue-additions-50/image-checklist.md) retain their original files.
+
+[Review the 115 photographs](reviewed.html) · [Full 250-entry audit](audit-2026-12-18.csv) · [Source records and file checksums](reviewed.json) · [Previous 111 photographs](gallery.html)
+
+### Decisions on the 115 outstanding photos
+
+The additional review covered 109 plants and six techniques. Searches used scientific names and synonyms for plants and the method name for techniques. We compared 843 distinct Wikimedia Commons candidates with the existing pictures, including checks for cropped versions. A matching name alone was insufficient. We checked the selected files against their descriptions, subject categories, photographers, requested attribution, licence names and licence links. The visual review excluded illustrations, visible watermarks and suspected synthetic images.
+
+- **Two matches preserved.** The existing WebPs of [Ponytail Palm](https://commons.wikimedia.org/wiki/File:Ponytail_Palm_Houseplant.jpg) by Wcedmisten and [Panda Plant](https://commons.wikimedia.org/wiki/File:Panda_Plant_(Kalanchoe_tomentosa)_1.jpg) by Mokkie match crops of the source photographs. Both retain CC BY-SA 4.0. Their bytes are unchanged.
+- **107 plant photos replaced.** The previous images lacked a reliable source match. Each replacement has a separate Commons file record and a local WebP.
+- **Six technique photos replaced.** The [technique gallery](reviewed.html#techniques) shows Bonsai, Espalier, Hydroponics, Kokedama, Terrarium Gardening and Topiary.
+- **135 previously credited images preserved.** Those files and the two matched WebPs account for 288 unchanged files. The 113 replacements account for 157 files and 41,093,039 bytes, including 22 JPEGs used by existing references and 22 smaller WebPs for responsive layouts.
+
+The [audit CSV](audit-2026-12-18.csv) lists the photographer, attribution, original title or caption, source page and image ID, licence, local paths, total bytes and full WebP checksum for every entry. Filter **Image status** by **Replaced** for all successful installations. **Source recovered** covers the two new matches and four identified in the initial audit.
+
+The [review register](reviewed.json) records 115 original media URLs, Commons page IDs, original revision timestamps and SHA-1 values, actual download URLs, download SHA-256 values and local file details. The source checks used 28 original files and 87 Wikimedia renditions requested at 1,920 pixels wide. The two preserved files were compared to the downloads. All other versions were generated from those downloads without upscaling. The site serves only local images. The card and profile crops use CSS to keep the original proportions.
+
+### Storage
+
+| Group | Credited photos | Local files | Bytes |
+| --- | ---: | ---: | ---: |
+| Recent 50 | 50 | 100 | 21,373,300 |
+| Earlier 60 | 60 | 120 | 24,481,398 |
+| Water Lily | 1 | 2 | 308,376 |
+| NC State indoor plants | 20 | 60 | 8,079,578 |
+| Other earlier plants | 113 | 155 | 39,938,631 |
+| Gardening techniques | 6 | 8 | 2,427,446 |
+| **Total** | **250** | **445** | **96,608,729** |
+
+The 403 WebPs use 84,074,408 bytes and the 42 JPEGs use 12,534,321 bytes. The previous total was 113,691,859 bytes. This saves 17,083,130 bytes overall. The totals exclude unused files, unrelated site images, FloraView cutouts, temporary downloads and duplicate copies in the production build.
+
+### Verified licences
+
+The [Creative Commons licence guide](https://creativecommons.org/cc-licenses/) describes commercial use, attribution and ShareAlike. The website links the source and licence on each profile. The searchable **Image credits** section on the About page lists the titles, photographers and licences. All image versions retain the licence shown for the original. The credits describe WebP conversion, sizing and cropping.
+
+| Licence | New replacements | Preserved in this review | Entire catalogue |
+| --- | ---: | ---: | ---: |
+| [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 6 | 0 | 8 |
+| [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | 5 | 0 | 17 |
+| [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | 1 | 0 | 1 |
+| [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 2 | 0 | 4 |
+| [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 9 | 0 | 18 |
+| [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | 3 | 0 | 8 |
+| [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | 2 | 0 | 4 |
+| [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 32 | 0 | 60 |
+| [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 53 | 2 | 130 |
+| **Total** | **113** | **2** | **250** |
+
+### Validation
+
+- Lint, 77 tests, the production build and both build validators passed. The 801 indexable URLs include 750 localised catalogue profiles. Every profile has a photo, a matching credit and a corresponding entry in its language’s credit index.
+- All 445 image files decoded and matched the production files byte for byte. The checks covered each local format, the responsive sizes, source paths, share images and file hashes. No broken images or placeholders remained.
+- Chrome checked all 250 Finder cards in each of English, French and Simplified Chinese and 30 profile views from 320 to 1,920 pixels wide. Credit searches by scientific name and photographer worked in all three languages. The 115 gallery images were also reviewed visually.
+- The application retains the missing-image fallback. The work made no changes to FloraView availability, cutouts or plant records.
+
+### Initial source checks
+
+The first audit verified all 111 registered Commons file descriptions, photographers, requested attributions, licences and original file hashes against the Commons API. It also matched 20 photos against [NC State Plant Toolbox](https://plants.ces.ncsu.edu/) galleries and recovered the following four earlier sources.
+
+| Existing image | Photographer and original | Licence |
+| --- | --- | --- |
+| Peperomia | [Kittykittymaomao](https://commons.wikimedia.org/wiki/File:Peperomia_Obtusifolia.jpg) | CC BY-SA 4.0 |
+| Yucca Cane | [Agnieszka Kwiecień, Nova](https://commons.wikimedia.org/wiki/File:Yucca_gigantea_Jukka_gwatemalska_2023-10-31_01.jpg) | CC BY-SA 4.0 |
+| Burro’s Tail | [Paradoxurus](<https://commons.wikimedia.org/wiki/File:Sedum_morganianum_(donkey%27s_tail).jpg>) | CC0 |
+| Sage | [H. Zell](https://commons.wikimedia.org/wiki/File:Salvia_officinalis_001.JPG) | CC BY-SA 3.0 |
+
+## Original installation on 13 December 2026
 
 **111 photographs installed, 0 unresolved.** All 244 botanical profiles now have photographs. Six gardening techniques retain their existing images. None of the 139 previously working entries had an image file replaced.
 

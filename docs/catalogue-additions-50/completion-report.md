@@ -17,7 +17,7 @@ The additions cover houseplants, outdoor flowering plants, tropical foliage, suc
 
 ## All 50 plants and image checklist
 
-The [image checklist](image-checklist.md) contains all 50 common names, scientific names, IDs and required JPEG paths, with a checkbox for each asset. A [JSON version](image-checklist.json) is also supplied.
+The [current checklist](image-checklist.md) links all 50 WebPs and their thumbnails. The [original JPEG list](image-checklist.json) records the fallback paths used at the time of this expansion.
 
 | Group | New plants |
 | --- | --- |
@@ -41,11 +41,11 @@ Three research documents record source choices and important taxonomic or care d
 
 Sources include RHS, NC State Extension, ASPCA, VPIS, Australian Native Plants Society, Australian National Botanic Gardens, Australian Plants Society NSW, SANBI, NParks and university extension publications. The [source-link audit](source-link-audit.json) checked 137 unique reference URLs: 128 returned HTTP 200 and nine rejected automated HEAD requests with HTTP 403. No reference returned 404 or a server error in the final audit. A 403 is an automated-access limitation, not a successful live availability check.
 
-## Images and FloraView check
+## Images and FloraView check on 8 December
 
 No plant images were searched for, downloaded or generated. Every new record uses the established pending-photo convention at `public/images/catalogue/<plant-id>.jpg`. The existing placeholder appears in cards, profiles, comparisons and quiz results without requesting nonexistent photos. No files under `public` were changed.
 
-Add the JPEGs at the checklist paths, then restart the development server or rebuild to refresh image discovery. Stable IDs prepare the profiles for FloraView, but no new cutout registry entries are enabled until suitable transparent assets are supplied. Catalogue JPEGs do not substitute for FloraView cutouts.
+**Update on 18 December.** All 50 profiles now have local, credited WebPs. No additional JPEGs are needed. The FloraView registry still requires separate transparent cutouts.
 
 ## Feature compatibility check
 

@@ -40,7 +40,7 @@ The language selector retains the current route, query and fragment, and saves a
 
 Each localized URL determines its language. The language selector switches explicitly between equivalent URLs; browser language and saved preferences do not redirect incoming search links.
 
-The [catalogue photo report](docs/catalogue-photos/README.md) and [review gallery](docs/catalogue-photos/gallery.html) cover all 111 previously missing photographs. Full WebPs live in `public/images/catalogue/` and their smaller versions in `public/images/catalogue/thumbs/`. The file stem matches the plant ID. The browser selects the resolution and uses a cover crop. The older JPEG thumbnail script applies only to the existing JPEG sources.
+The [photo audit](docs/catalogue-photos/README.md) covers all 250 catalogue entries. The [December review gallery](docs/catalogue-photos/reviewed.html) shows 113 replacements and two preserved photos. The [earlier gallery](docs/catalogue-photos/gallery.html) shows the 111 previously missing photographs. Use `plantPhotoUrl` and `plantPhotoCredit` in `src/utils/plantImages.js` to resolve images and credits. The older records retain their original paths. The 111 additions use `public/images/catalogue/` and `public/images/catalogue/thumbs/`. A record’s `imagePending` flag applies to its optional JPEG fallback.
 
 ## Catalogue expansion to 250 entries
 

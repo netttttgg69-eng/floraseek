@@ -4,19 +4,21 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { plants } from "../src/data/plants.js";
 import { cataloguePhotos } from "../src/data/cataloguePhotos.js";
-import { cataloguePhoto, hasPlantPhoto, pendingPlantImage, plantPhotoUrl } from "../src/utils/plantImages.js";
+import { indoorPhotoDetails, legacyPhotoCredits } from "../src/data/legacyPhotos.js";
+import { reviewedPhotos } from "../src/data/reviewedPhotos.js";
+import { cataloguePhoto, hasPlantPhoto, pendingPlantImage, plantPhotoCredit, plantPhotoUrl } from "../src/utils/plantImages.js";
 
 const downloads = JSON.parse(readFileSync(new URL("../docs/catalogue-photos/downloads.json", import.meta.url)));
 const local = path => new URL("../public" + path, import.meta.url);
 
-test("the 111 missing photos have distinct local WebP pairs and commercially reusable credits", () => {
-  const missing = plants.filter(p => p.imagePending || p.image === pendingPlantImage);
-  assert.equal(missing.length, 111);
-  assert.deepEqual(new Set(Object.keys(cataloguePhotos)), new Set(missing.map(p => p.id)));
-  assert.equal(downloads.length, missing.length);
-  assert.equal(new Set(downloads.map(d => d.webpSha256)).size, missing.length);
-  assert.equal(new Set(downloads.map(d => d.commonsPageId)).size, missing.length);
-  for (const plant of missing) {
+test("the 111 Commons photos have distinct local WebP pairs and commercially reusable credits", () => {
+  const registered = plants.filter(p => p.imagePending || p.image === pendingPlantImage);
+  assert.equal(registered.length, 111);
+  assert.deepEqual(new Set(Object.keys(cataloguePhotos)), new Set(registered.map(p => p.id)));
+  assert.equal(downloads.length, registered.length);
+  assert.equal(new Set(downloads.map(d => d.webpSha256)).size, registered.length);
+  assert.equal(new Set(downloads.map(d => d.commonsPageId)).size, registered.length);
+  for (const plant of registered) {
     const photo = cataloguePhoto(plant);
     const entry = downloads.find(item => item.id === plant.id);
     for (const key of ["author", "source", "title", "license", "licenseUrl", "width", "height", "thumbnailWidth", "thumbnailHeight"]) {
@@ -42,9 +44,98 @@ test("the 111 missing photos have distinct local WebP pairs and commercially reu
   }
 });
 
+test("NC State credits identify individual gallery photos and preserve their attribution", () => {
+  const indoor = plants.filter(p => p.photoCredit?.source.startsWith("https://plants.ces.ncsu.edu/"));
+  assert.equal(indoor.length, 20);
+  assert.deepEqual(new Set(Object.keys(indoorPhotoDetails)), new Set(indoor.map(p => p.id)));
+  assert.equal(new Set(indoor.map(p => plantPhotoCredit(p).galleryId)).size, indoor.length);
+  for (const plant of indoor) {
+    const credit = plantPhotoCredit(plant);
+    assert.ok(Number.isInteger(credit.galleryId) && credit.galleryId > 0 && credit.title.trim(), plant.id);
+    for (const field of ["author", "license", "licenseUrl"]) assert.equal(credit[field], plant.photoCredit[field]);
+    assert.match(credit.source, /^https:\/\/plants\.ces\.ncsu\.edu\/plants\/[a-z-]+\/$/);
+    assert.match(credit.license, /^(?:CC0|CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0))$/);
+  }
+});
+
+const reviewed = JSON.parse(readFileSync(new URL("../docs/catalogue-photos/reviewed.json", import.meta.url)));
+const responsive = JSON.parse(readFileSync(new URL("../src/data/plantImageSources.json", import.meta.url)));
+
+test("the 109 earlier plants and six techniques have distinct, commercially reusable Commons sources", () => {
+  assert.equal(reviewed.length, 115);
+  assert.equal(reviewed.filter(r => r.technique).length, 6);
+  assert.deepEqual(new Set(reviewed.filter(r => r.action === "preserved").map(r => r.id)), new Set(["ponytail-palm", "panda-plant"]));
+  assert.equal(reviewed.filter(r => r.action === "replaced").length, 113);
+  assert.deepEqual(new Set(Object.keys(reviewedPhotos)), new Set(reviewed.map(r => r.id)));
+  assert.equal(new Set([...downloads, ...reviewed].map(r => r.commonsPageId)).size, downloads.length + reviewed.length);
+  for (const entry of reviewed) {
+    const { id } = entry;
+    const plant = plants.find(p => p.id === id);
+    assert.equal(plant.type === "technique", Boolean(entry.technique), id);
+    assert.ok(entry.technique || entry.taxon.trim(), id);
+    const credit = plantPhotoCredit(plant);
+    assert.equal(credit, reviewedPhotos[id]);
+    for (const key of ["title", "author", "attribution", "source", "license", "licenseUrl", "taxon", "cropped", "position", "heroAspectRatio"]) {
+      assert.equal(credit[key], entry[key], id + " " + key);
+    }
+    assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.equal(decodeURIComponent(credit.source.split("File:")[1]).replaceAll("_", " "), credit.title);
+    assert.match(credit.license, /^(?:CC0|CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0))$/);
+    const [, type, version] = credit.license.split(" ");
+    const path = type ? `licenses/${type.toLowerCase()}/${version}` : "publicdomain/zero/1.0";
+    assert.equal(credit.licenseUrl, `https://creativecommons.org/${path}/`);
+    assert.match(entry.originalUrl, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
+    assert.match(entry.downloadUrl, /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//);
+    assert.match(entry.originalSha1, /^[a-f0-9]{40}$/);
+    assert.match(entry.downloadSha256, /^[a-f0-9]{64}$/);
+    if (credit.position) assert.match(credit.position, /^(?:100|\d{1,2})% (?:100|\d{1,2})%$/);
+    if (credit.heroAspectRatio) assert.match(credit.heroAspectRatio, /^[1-9]\d* \/ [1-9]\d*$/);
+  }
+});
+
+test("all reviewed image variants match the recorded paths, checksums and responsive sizes", () => {
+  for (const { id, files } of reviewed) {
+    const plant = plants.find(p => p.id === id);
+    const source = responsive[id];
+    const paths = [plant.image, plant.thumbnail, source?.src].filter(Boolean);
+    assert.deepEqual(files.map(f => f.file), paths.map(path => "public" + path));
+    for (const { file, width, height, bytes, sha256 } of files) {
+      const buffer = readFileSync(new URL("../" + file, import.meta.url));
+      assert.equal(buffer.length, bytes, file);
+      assert.equal(createHash("sha256").update(buffer).digest("hex"), sha256, file);
+      if (file.endsWith(".webp")) {
+        assert.equal(buffer.toString("ascii", 0, 4), "RIFF", file);
+        assert.equal(buffer.toString("ascii", 8, 12), "WEBP", file);
+      } else {
+        assert.match(file, /\.jpe?g$/);
+        assert.equal(buffer.readUInt16BE(), 0xffd8, file);
+      }
+      if (source) {
+        const small = file === "public" + plant.thumbnail;
+        assert.equal(width, small ? source.thumbnailWidth : source.width, file);
+        assert.equal(height, small ? source.thumbnailHeight : source.height, file);
+      }
+    }
+  }
+});
+
+test("recovered credits refer to the preserved WebPs and identify their Commons sources", () => {
+  for (const [id, credit] of Object.entries(legacyPhotoCredits)) {
+    const plant = plants.find(p => p.id === id);
+    assert.equal(plantPhotoUrl(plant), `/images/new-plants/${id}.webp`);
+    assert.equal(plantPhotoCredit(plant), credit);
+    assert.ok(credit.author.trim() && credit.title.trim(), id);
+    assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.equal(decodeURIComponent(credit.source.split("File:")[1]).replaceAll("_", " "), credit.title);
+    assert.match(credit.license, /^(?:CC0|CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0))$/);
+  }
+});
+
 test("catalogue coverage includes Water Lily, preserves working images and retains the missing-photo fallback", () => {
   for (const plant of plants) {
     const src = plantPhotoUrl(plant);
+    const credit = plantPhotoCredit(plant);
+    assert.ok(credit?.author.trim() && credit.title.trim() && credit.source && credit.licenseUrl, plant.id);
     assert.ok(src && src !== pendingPlantImage && existsSync(local(src)), plant.id);
     if (!plant.imagePending && plant.image !== pendingPlantImage) assert.equal(src, plant.image);
   }

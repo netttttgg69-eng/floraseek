@@ -57,9 +57,9 @@ The build generates **645 indexable URLs**, up from 465: 215 per language. All *
 
 Prerendering resolves the same lazy guide loader used by browser navigation, so complete care information is available in HTML. Existing aliases, noindex exclusions, robots behavior and SEO tests remain intact. The generated-page audit validated 2,160 localized guide steps and **6,498 internal links** with no missing internal targets.
 
-## Images: filenames and full paths
+## Original image plan from 7 December
 
-No plant images were searched, downloaded, generated or reused. All 60 expected files are currently absent by design. Add each JPEG at the exact path below, then restart the development server or rebuild production. File detection automatically replaces the corresponding placeholder. These JPEGs do not enable FloraView; that feature still requires its separate registered transparent cutout.
+This expansion originally shipped with placeholders. All 60 profiles now use [credited WebPs](../catalogue-photos/README.md#earlier-60-additions). The JPEG paths and pending status below are historical. No additional JPEGs are needed. FloraView still requires separate transparent cutouts.
 
 The same list, translated names and all profile URLs are available in [image-manifest.json](image-manifest.json).
 

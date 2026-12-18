@@ -9,7 +9,7 @@ import PlantCard from "../components/PlantCard.jsx";
 import PlantGuides from "../components/PlantGuides.jsx";
 import PlantImage from "../components/PlantImage.jsx";
 import PhotoCredit from "../components/PhotoCredit.jsx";
-import { cataloguePhoto } from "../utils/plantImages.js";
+import { plantPhotoCredit } from "../utils/plantImages.js";
 import PlantGrowingFacts from "../components/PlantGrowingFacts.jsx";
 import SavePlantButton from "../components/SavePlantButton.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
@@ -31,7 +31,7 @@ export default function PlantPage({ guide }) {
   }
 
   const relatedPlants = getRelatedPlants(plant);
-  const photoCredit = cataloguePhoto(plant) || plant.photoCredit;
+  const photoCredit = plantPhotoCredit(plant);
   const shopUrl = (plant.shopUrl || "").trim();
   const description = plant.shortDescription || plant.summary;
   const isTechniqueProfile = plant.category === "Techniques" || plant.type === "technique";

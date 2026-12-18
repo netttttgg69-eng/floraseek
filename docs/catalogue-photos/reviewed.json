@@ -1,0 +1,3570 @@
+[
+  {
+    "id": "sunflower",
+    "name": "Sunflower",
+    "taxon": "Helianthus annuus",
+    "action": "replaced",
+    "title": "Sonnenblume Helianthus 1.JPG",
+    "author": "böhringer friedrich",
+    "source": "https://commons.wikimedia.org/wiki/File:Sonnenblume_Helianthus_1.JPG",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "commonsPageId": 4677469,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Sonnenblume_Helianthus_1.JPG",
+    "originalTimestamp": "2008-09-01T19:51:48Z",
+    "originalSha1": "321255b9d5c706dce32251404992f891b9a12f87",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sonnenblume_Helianthus_1.JPG/1920px-Sonnenblume_Helianthus_1.JPG",
+    "downloadSha256": "dd5d729a0aaa51d4dc708e1dbcf2c899162ea74ab02bcce2b041d34709efbf7b",
+    "downloadWidth": 1920,
+    "downloadHeight": 1920,
+    "files": [
+      {
+        "file": "public/images/new-plants/sunflower.webp",
+        "width": 1440,
+        "height": 1440,
+        "bytes": 373060,
+        "sha256": "f64b2607707148bdcb300fcbcb6b75e8d7b6f1b13af717b69581faa896cf2fac"
+      }
+    ],
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "rose",
+    "name": "Rose",
+    "taxon": "Rosa",
+    "action": "replaced",
+    "title": "Rosa Exularia.jpg",
+    "author": "Houstička",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosa_Exularia.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 90884207,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Rosa_Exularia.jpg",
+    "originalTimestamp": "2020-06-02T07:36:57Z",
+    "originalSha1": "7cb9dd4d6116e77b847510ad91afda358c35c5ad",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Rosa_Exularia.jpg",
+    "downloadSha256": "bb1829e56280ccc6315673adea5af172777f8f61f78357a44e108a2557e6c817",
+    "downloadWidth": 1280,
+    "downloadHeight": 960,
+    "files": [
+      {
+        "file": "public/images/plants/rose.jpg",
+        "width": 1280,
+        "height": 960,
+        "bytes": 178454,
+        "sha256": "548197736cf3d6cec344f7d00176968bd1de0e33d71ee7fc1647bf8999fae953"
+      },
+      {
+        "file": "public/images/finder/rose.webp",
+        "width": 680,
+        "height": 510,
+        "bytes": 37764,
+        "sha256": "44aa1e02fe0e3661d277d6bf14474bef77a8b0b096aab47d3484ce09b0022f84"
+      },
+      {
+        "file": "public/images/responsive/rose.webp",
+        "width": 1280,
+        "height": 960,
+        "bytes": 119708,
+        "sha256": "c75ca2251c0fdf0b561a823734cd313d423944af7258e98195752c138094e52b"
+      }
+    ]
+  },
+  {
+    "id": "tulip",
+    "name": "Tulip",
+    "taxon": "Tulipa",
+    "action": "replaced",
+    "title": "Garden tulip – top view.jpg",
+    "author": "Nefronus",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_tulip_%E2%80%93_top_view.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 78127337,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Garden_tulip_%E2%80%93_top_view.jpg",
+    "originalTimestamp": "2019-04-18T10:48:38Z",
+    "originalSha1": "7aecf5e03e058a6eb9d4f7e6325c8e49181086f5",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Garden_tulip_%E2%80%93_top_view.jpg/1920px-Garden_tulip_%E2%80%93_top_view.jpg",
+    "downloadSha256": "6ac89e1c38ea7c37ca78ea5419a638d14031a29eeb27e49bea666bcf95ccaa54",
+    "downloadWidth": 1920,
+    "downloadHeight": 1920,
+    "files": [
+      {
+        "file": "public/images/plants/tulip.jpg",
+        "width": 1600,
+        "height": 1600,
+        "bytes": 282776,
+        "sha256": "3c453d186de3d7995aeb3355b3fb4c9acc7b0bad44f594aefad348f56c960b03"
+      },
+      {
+        "file": "public/images/finder/tulip.webp",
+        "width": 680,
+        "height": 680,
+        "bytes": 29964,
+        "sha256": "aa091a54d3fcbee8ba7704d1ed8489655daae0f3efcfef436368569f7fc3b245"
+      },
+      {
+        "file": "public/images/responsive/tulip.webp",
+        "width": 1600,
+        "height": 1600,
+        "bytes": 173140,
+        "sha256": "5aed509a22beed39a013fc0d772eae80e4f74e21d14d267b02ccfb2338fffa0a"
+      }
+    ],
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "lavender",
+    "name": "Lavender",
+    "taxon": "Lavandula angustifolia",
+    "action": "replaced",
+    "title": "Atlas roslin pl Lawenda wąskolistna 5290 8775.jpg",
+    "author": "Joanna Boisse",
+    "source": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Lawenda_w%C4%85skolistna_5290_8775.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 81820447,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Atlas_roslin_pl_Lawenda_w%C4%85skolistna_5290_8775.jpg",
+    "originalTimestamp": "2019-09-02T20:24:39Z",
+    "originalSha1": "4b56661b350f2c8b3f15a2aec1d1de778c20d094",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Atlas_roslin_pl_Lawenda_w%C4%85skolistna_5290_8775.jpg",
+    "downloadSha256": "755b1d86c5e523b23f3318a47ad221bedafd2aaf862f9ff1c35013964e6f73a0",
+    "downloadWidth": 1800,
+    "downloadHeight": 1200,
+    "files": [
+      {
+        "file": "public/images/plants/Lavendar.jpg",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 388909,
+        "sha256": "4df67650e9eb8fe1baedef2a992d8419e8513dc92048ffbd00f43cd313cdc1a8"
+      },
+      {
+        "file": "public/images/finder/lavender.webp",
+        "width": 680,
+        "height": 453,
+        "bytes": 79444,
+        "sha256": "7869033f763ae3daea1a4ba89d1408def0e6665f35f2552dd5c873d67e63047f"
+      },
+      {
+        "file": "public/images/responsive/lavender.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 288870,
+        "sha256": "5dd03f7a7b3a84b12154c84bf5de40309b9de54d29780f2c23f19f0185d4b33a"
+      }
+    ]
+  },
+  {
+    "id": "cactus",
+    "name": "Cactus",
+    "taxon": "Echinopsis oxygona",
+    "action": "replaced",
+    "title": "20200809 EchinopsisOxygona DSC03184-2 PtrQs.jpg",
+    "author": "PtrQs",
+    "source": "https://commons.wikimedia.org/wiki/File:20200809_EchinopsisOxygona_DSC03184-2_PtrQs.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 93004592,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/20200809_EchinopsisOxygona_DSC03184-2_PtrQs.jpg",
+    "originalTimestamp": "2020-08-09T22:09:33Z",
+    "originalSha1": "ada3bb019b75c84ed623bd9b1cad07b1c76bd2d3",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/20200809_EchinopsisOxygona_DSC03184-2_PtrQs.jpg/1920px-20200809_EchinopsisOxygona_DSC03184-2_PtrQs.jpg",
+    "downloadSha256": "3218c3c01ebbaa1c5cb5ab17f4ab9b486118c5586fefb71b93f1c45ffbcdddf6",
+    "downloadWidth": 1920,
+    "downloadHeight": 1080,
+    "files": [
+      {
+        "file": "public/images/plants/cactus.jpg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 295828,
+        "sha256": "0acca79ffa89956ec76e1ba9030e10c59b845ea04b48cad881717226f8f2501b"
+      },
+      {
+        "file": "public/images/finder/cactus.webp",
+        "width": 680,
+        "height": 383,
+        "bytes": 57544,
+        "sha256": "e7af710522c52e5735f58360bf853d3226ef6a200559b07913cc222aaf4ec2b0"
+      },
+      {
+        "file": "public/images/responsive/cactus.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 217124,
+        "sha256": "14274517852f6f15b7370293aba5c9c536a6ef12fd94ea401c2fd538659c9065"
+      }
+    ],
+    "attribution": "Photo by PtrQs",
+    "position": "25% 50%"
+  },
+  {
+    "id": "aloe-vera",
+    "name": "Aloe Vera",
+    "taxon": "Aloe vera",
+    "action": "replaced",
+    "title": "Aloe vera plant in flower pot.jpg",
+    "author": "Praneethpjv",
+    "source": "https://commons.wikimedia.org/wiki/File:Aloe_vera_plant_in_flower_pot.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 59819535,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Aloe_vera_plant_in_flower_pot.jpg",
+    "originalTimestamp": "2017-06-11T05:41:18Z",
+    "originalSha1": "113885d7b93ed9c7fc0859b83ace939e39e84586",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Aloe_vera_plant_in_flower_pot.jpg/1920px-Aloe_vera_plant_in_flower_pot.jpg",
+    "downloadSha256": "7b000521b34f97aade14b2ce58e625e3d9c7961491497c483c607a5b4151e6d5",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/plants/aloevera.jpg",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 412792,
+        "sha256": "d1862b5c904dbc0318dab43d084fa554d7bfaa9ec86bc477ec2fa2c7cfc0941b"
+      },
+      {
+        "file": "public/images/finder/aloe-vera.webp",
+        "width": 680,
+        "height": 510,
+        "bytes": 57846,
+        "sha256": "3db770049e8404d7147e7f063ad8356ac9f65b339ad8fee3d6465db4c7121a2f"
+      },
+      {
+        "file": "public/images/responsive/aloe-vera.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 343650,
+        "sha256": "9417f9a683e57533d5ab123a6986cab4a1708ae7a5ae1563dd8ed49faa8faab1"
+      }
+    ]
+  },
+  {
+    "id": "snake-plant",
+    "name": "Snake Plant",
+    "taxon": "Dracaena trifasciata",
+    "action": "replaced",
+    "title": "Snake Plant (Sansevieria trifasciata 'Laurentii').jpg",
+    "author": "Mokkie",
+    "source": "https://commons.wikimedia.org/wiki/File:Snake_Plant_(Sansevieria_trifasciata_%27Laurentii%27).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 32807562,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Snake_Plant_%28Sansevieria_trifasciata_%27Laurentii%27%29.jpg",
+    "originalTimestamp": "2014-05-16T14:22:07Z",
+    "originalSha1": "a1a9962395fc00279f19f0305742558bf079337e",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Snake_Plant_%28Sansevieria_trifasciata_%27Laurentii%27%29.jpg/1920px-Snake_Plant_%28Sansevieria_trifasciata_%27Laurentii%27%29.jpg",
+    "downloadSha256": "e3b90465f963b541a639312b4b9fa5ac91f811165deb0fcf1566b73fc7120317",
+    "downloadWidth": 1920,
+    "downloadHeight": 1080,
+    "files": [
+      {
+        "file": "public/images/plants/snakeplant.jpg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 466034,
+        "sha256": "200f12b65b6887a86071770086ea15b4ecccae41c401e486314a795386578c24"
+      },
+      {
+        "file": "public/images/finder/snake-plant.webp",
+        "width": 680,
+        "height": 383,
+        "bytes": 87598,
+        "sha256": "f3a1f75c258102b8fdec80337ce240d8918860ef2d5cc0ebcf3109923cb26e5f"
+      },
+      {
+        "file": "public/images/responsive/snake-plant.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 400672,
+        "sha256": "e4a3f58c3e9b26bf5d289de3c5630b6b676e71d8aa40abc6d15cf73654ef6e38"
+      }
+    ]
+  },
+  {
+    "id": "peace-lily",
+    "name": "Peace Lily",
+    "taxon": "Spathiphyllum",
+    "action": "replaced",
+    "title": "Spathiphyllum cochlearispathum RTBG.jpg",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "source": "https://commons.wikimedia.org/wiki/File:Spathiphyllum_cochlearispathum_RTBG.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 7268669,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Spathiphyllum_cochlearispathum_RTBG.jpg",
+    "originalTimestamp": "2009-07-10T12:05:51Z",
+    "originalSha1": "d0ac1512761e99c1f890f6d23acf89adeb67f500",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Spathiphyllum_cochlearispathum_RTBG.jpg",
+    "downloadSha256": "00b10add2b28f32772f8cb5af75057eb30552af717db3268c205705fee93e90d",
+    "downloadWidth": 1224,
+    "downloadHeight": 1835,
+    "files": [
+      {
+        "file": "public/images/plants/peacelily.jpg",
+        "width": 1067,
+        "height": 1600,
+        "bytes": 138745,
+        "sha256": "97b7c89a9b3ef4df2af4dbcb93d8f1451512c53d44e02c0a5e81650dade32a35"
+      },
+      {
+        "file": "public/images/finder/peace-lily.webp",
+        "width": 560,
+        "height": 840,
+        "bytes": 26726,
+        "sha256": "b7dc993c28e1a1ed471d9a974e2c41b8b86b4b2cd450e4d02c2e80e8e579dd25"
+      },
+      {
+        "file": "public/images/responsive/peace-lily.webp",
+        "width": 1067,
+        "height": 1600,
+        "bytes": 73858,
+        "sha256": "d7e8593c216ef53e5c001feaf5a35bb34a003284ba3e922ab1dc6f87bf3eafd4"
+      }
+    ],
+    "position": "50% 36%",
+    "heroAspectRatio": "4 / 5"
+  },
+  {
+    "id": "spider-plant",
+    "name": "Spider Plant",
+    "taxon": "Chlorophytum comosum",
+    "action": "replaced",
+    "title": "Malamadre (Chlorophytum comosum).jpg",
+    "author": "Juan Carlos Fonseca Mata",
+    "source": "https://commons.wikimedia.org/wiki/File:Malamadre_(Chlorophytum_comosum).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 110936736,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Malamadre_%28Chlorophytum_comosum%29.jpg",
+    "originalTimestamp": "2021-10-13T00:46:25Z",
+    "originalSha1": "5b9cc07440d5b81ee57c91c11a7272367de03a83",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Malamadre_%28Chlorophytum_comosum%29.jpg",
+    "downloadSha256": "2bc3904fc86af76b9b94c92769ae35f43278d5a6d5b2cde833450512c2e29fc2",
+    "downloadWidth": 1732,
+    "downloadHeight": 1299,
+    "files": [
+      {
+        "file": "public/images/plants/spiderplant.jpg",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 232312,
+        "sha256": "9812845e9172bf182445e11f3f56f130111dceb48ee04a50b27fb347bfe738b4"
+      },
+      {
+        "file": "public/images/finder/spider-plant.webp",
+        "width": 680,
+        "height": 510,
+        "bytes": 34970,
+        "sha256": "d2d20cbaaa423bf55d7966e158bb34a64399f91d15eb9d4ce2ffc705ae493fbc"
+      },
+      {
+        "file": "public/images/responsive/spider-plant.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 125972,
+        "sha256": "ec4c1ac03202ed6443145677641bdeee7e80f0a2908c6b721b73e0dd817bb9a4"
+      }
+    ]
+  },
+  {
+    "id": "zz-plant",
+    "name": "ZZ Plant",
+    "taxon": "Zamioculcas zamiifolia",
+    "action": "replaced",
+    "title": "ZZ Plant (Zamioculcas zamiifolia) 1.jpg",
+    "author": "Mokkie",
+    "source": "https://commons.wikimedia.org/wiki/File:ZZ_Plant_(Zamioculcas_zamiifolia)_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 31210196,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/ZZ_Plant_%28Zamioculcas_zamiifolia%29_1.jpg",
+    "originalTimestamp": "2014-02-17T09:21:44Z",
+    "originalSha1": "a345d477b2cbabab6a41a081035d8b7f6fb854a3",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ZZ_Plant_%28Zamioculcas_zamiifolia%29_1.jpg/1920px-ZZ_Plant_%28Zamioculcas_zamiifolia%29_1.jpg",
+    "downloadSha256": "53c21fc8643e86f32cd5a4ab25e80fb6f5a0f56dd739cd7143503e666fbb06fb",
+    "downloadWidth": 1920,
+    "downloadHeight": 1080,
+    "files": [
+      {
+        "file": "public/images/plants/zzplant.jpg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 535167,
+        "sha256": "1917aba4f7ada1c764e2e2ea46452323452299aa915628e22b1434a5d224e152"
+      },
+      {
+        "file": "public/images/finder/zz-plant.webp",
+        "width": 680,
+        "height": 383,
+        "bytes": 94858,
+        "sha256": "7982a6dcc679f85e8afd670c170933f5dfdff667a3f81358f83dcb1380ee4851"
+      },
+      {
+        "file": "public/images/responsive/zz-plant.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 491936,
+        "sha256": "ebd73a24e514233632879c01cfb0bfb5a584cc804653301ef8b69a6e21911b8d"
+      }
+    ]
+  },
+  {
+    "id": "chinese-evergreen",
+    "name": "Chinese Evergreen",
+    "taxon": "Aglaonema",
+    "action": "replaced",
+    "title": "Aglaonema Brilliant 1zz.jpg",
+    "author": "David J. Stang",
+    "source": "https://commons.wikimedia.org/wiki/File:Aglaonema_Brilliant_1zz.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 63157266,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Aglaonema_Brilliant_1zz.jpg",
+    "originalTimestamp": "2017-10-04T18:47:35Z",
+    "originalSha1": "b907b2b65798accd0e6ce9a8c4db45de65ecbec7",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Aglaonema_Brilliant_1zz.jpg",
+    "downloadSha256": "d5d85e217f6816d8a70973c8d6d4184d3e00c7f819bd190aebda904affa6988b",
+    "downloadWidth": 1000,
+    "downloadHeight": 667,
+    "files": [
+      {
+        "file": "public/images/plants/chineseevergreen.jpg",
+        "width": 1000,
+        "height": 667,
+        "bytes": 159984,
+        "sha256": "3404f3ce6bf71fa6985b5785d374d784acb62ae86d0ede7cf5c27599a199b88f"
+      },
+      {
+        "file": "public/images/finder/chinese-evergreen.webp",
+        "width": 680,
+        "height": 454,
+        "bytes": 74266,
+        "sha256": "54c4a4367f938975b094d4be269913a382415151084118aa780e091e045e152e"
+      },
+      {
+        "file": "public/images/responsive/chinese-evergreen.webp",
+        "width": 1000,
+        "height": 667,
+        "bytes": 142282,
+        "sha256": "d2cba6622fa0d19f6bf80ef6350481d002b95e155572ca44e0542264e63e99b4"
+      }
+    ]
+  },
+  {
+    "id": "monstera-deliciosa",
+    "name": "Monstera Deliciosa",
+    "taxon": "Monstera deliciosa",
+    "action": "replaced",
+    "title": "Monstera deliciosa kz04.jpg",
+    "author": "Krzysztof Ziarnek, Kenraiz",
+    "source": "https://commons.wikimedia.org/wiki/File:Monstera_deliciosa_kz04.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 135316151,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Monstera_deliciosa_kz04.jpg",
+    "originalTimestamp": "2023-07-31T05:08:36Z",
+    "originalSha1": "7992e6815a4c2c3548d3ff99ab339aaaff09e99d",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Monstera_deliciosa_kz04.jpg/1920px-Monstera_deliciosa_kz04.jpg",
+    "downloadSha256": "0bfb28793baa2e22e1969423a1ca3e7f9d0ba481157d98ade3e31eec1022a3c7",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/plants/monsteradelicous.jpg",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 771100,
+        "sha256": "592d8368c78c9f98057bee34002d89e7270bd7b56c1aee1625afee1183d7e532"
+      },
+      {
+        "file": "public/images/finder/monstera-deliciosa.webp",
+        "width": 680,
+        "height": 510,
+        "bytes": 141222,
+        "sha256": "8f4172d118fe997ccfe8d37721dc40204aebbfd575a3b6b81e9e1d58cc4324ba"
+      },
+      {
+        "file": "public/images/responsive/monstera-deliciosa.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 728580,
+        "sha256": "239ba8e5bba37fbd68add264f02133dde3e612f1fc5b90452192fcc499d8b7d0"
+      }
+    ]
+  },
+  {
+    "id": "fiddle-leaf-fig",
+    "name": "Fiddle Leaf Fig",
+    "taxon": "Ficus lyrata",
+    "action": "replaced",
+    "title": "Ficus lyrata 393081768.jpg",
+    "author": "Djibo Zanzot",
+    "source": "https://commons.wikimedia.org/wiki/File:Ficus_lyrata_393081768.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 157401617,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Ficus_lyrata_393081768.jpg",
+    "originalTimestamp": "2025-01-01T06:44:58Z",
+    "originalSha1": "25da5d94038fe898e66c055dca23dc030e118270",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Ficus_lyrata_393081768.jpg",
+    "downloadSha256": "3ffd6abb7edda284d5ad72eeb8da3b3dfdc7d9fd35881e9d05e19f5c03898447",
+    "downloadWidth": 1536,
+    "downloadHeight": 2048,
+    "files": [
+      {
+        "file": "public/images/plants/fiddle leaf fig.jpg",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 477189,
+        "sha256": "f50cdb567ed826e419e15f465ef8bc2e28343da8bf408d295a2637ca3361a6d8"
+      },
+      {
+        "file": "public/images/finder/fiddle-leaf-fig.webp",
+        "width": 630,
+        "height": 840,
+        "bytes": 132076,
+        "sha256": "3520a955541f7c31346907719f2b90529acd4af3ab12faf307843564c3e74a29"
+      },
+      {
+        "file": "public/images/responsive/fiddle-leaf-fig.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 370752,
+        "sha256": "019c9de77f51991bec56b9b0c762a6a5623bb5578d238d3247c7971c1d1e0f78"
+      }
+    ]
+  },
+  {
+    "id": "orchid",
+    "name": "Orchid",
+    "taxon": "Phalaenopsis",
+    "action": "replaced",
+    "title": "Phalaenopsis amabilis (Java type) (L.) Blume, Bijdr. Fl. Ned. Ind. 294 (1825) (47062404321).jpg",
+    "author": "sunoochi from Sapporo, Hokkaido, Japan",
+    "source": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_amabilis_(Java_type)_(L.)_Blume,_Bijdr._Fl._Ned._Ind._294_(1825)_(47062404321).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "commonsPageId": 76510275,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Phalaenopsis_amabilis_%28Java_type%29_%28L.%29_Blume%2C_Bijdr._Fl._Ned._Ind._294_%281825%29_%2847062404321%29.jpg",
+    "originalTimestamp": "2019-02-11T19:04:53Z",
+    "originalSha1": "b7b0e8a6bdeebee800b20f920517f756658fc5c7",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Phalaenopsis_amabilis_%28Java_type%29_%28L.%29_Blume%2C_Bijdr._Fl._Ned._Ind._294_%281825%29_%2847062404321%29.jpg/1920px-Phalaenopsis_amabilis_%28Java_type%29_%28L.%29_Blume%2C_Bijdr._Fl._Ned._Ind._294_%281825%29_%2847062404321%29.jpg",
+    "downloadSha256": "cd32698148fb8a715bfa7c7ca3772c29023d86c39d36704abd1a81e66f54c6f3",
+    "downloadWidth": 1920,
+    "downloadHeight": 1281,
+    "files": [
+      {
+        "file": "public/images/plants/orchid.jpg",
+        "width": 1600,
+        "height": 1068,
+        "bytes": 136313,
+        "sha256": "156352ef251fe11f39483f0df358164d44e952d2cfb16bf29ccaf77374214927"
+      },
+      {
+        "file": "public/images/finder/orchid.webp",
+        "width": 680,
+        "height": 454,
+        "bytes": 16416,
+        "sha256": "bd2c05c85b8d6acaf1db3f1a9a17f5b1943b2f0e7655d06305567bef28d99351"
+      },
+      {
+        "file": "public/images/responsive/orchid.webp",
+        "width": 1600,
+        "height": 1068,
+        "bytes": 82878,
+        "sha256": "06beb0e709fc25ecbbb81af90090f6623ded777101190253443c66faad138e48"
+      }
+    ]
+  },
+  {
+    "id": "pitcher-plant",
+    "name": "Pitcher Plant",
+    "taxon": "Nepenthes",
+    "action": "replaced",
+    "title": "Растения с Тропического маршрута Ботанического сада Петра Великого 184.jpg",
+    "author": "Anastasiya Lvova",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%A2%D1%80%D0%BE%D0%BF%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%B0%D0%B4%D0%B0_%D0%9F%D0%B5%D1%82%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE_184.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 167589891,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%A2%D1%80%D0%BE%D0%BF%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%B0%D0%B4%D0%B0_%D0%9F%D0%B5%D1%82%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE_184.jpg",
+    "originalTimestamp": "2025-06-13T20:00:19Z",
+    "originalSha1": "6de9ea351426fb188f77ad70d6d0606641fe9b28",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%A2%D1%80%D0%BE%D0%BF%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%B0%D0%B4%D0%B0_%D0%9F%D0%B5%D1%82%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE_184.jpg/1920px-%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%A2%D1%80%D0%BE%D0%BF%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%B0%D0%B4%D0%B0_%D0%9F%D0%B5%D1%82%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE_184.jpg",
+    "downloadSha256": "46122ea7c302483e2e9bf31f802ef72d08814684fb70942fe90f70dfb57fa24f",
+    "downloadWidth": 1920,
+    "downloadHeight": 2560,
+    "files": [
+      {
+        "file": "public/images/plants/pitcherplant.jpg",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 193176,
+        "sha256": "dc7d9451125674c48596a0a45975aa1f59ae96b4ce4ddb10f3f9fb83f376e424"
+      },
+      {
+        "file": "public/images/finder/pitcher-plant.webp",
+        "width": 630,
+        "height": 840,
+        "bytes": 39772,
+        "sha256": "a724485d7d26abc9ce7289b5ee4c20628ccd10f8b62d9336681611bd098eabb1"
+      },
+      {
+        "file": "public/images/responsive/pitcher-plant.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 106146,
+        "sha256": "d40b71d9fcf31b9918b687db18171cc5d0f99101d5131a49389ad205b4e8d682"
+      }
+    ],
+    "position": "50% 55%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "welwitschia",
+    "name": "Welwitschia",
+    "taxon": "Welwitschia mirabilis",
+    "action": "replaced",
+    "title": "Welwitschia mirabilis(2).jpg",
+    "author": "Thomas Schoch",
+    "source": "https://commons.wikimedia.org/wiki/File:Welwitschia_mirabilis(2).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 650590,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Welwitschia_mirabilis%282%29.jpg",
+    "originalTimestamp": "2006-03-21T19:21:23Z",
+    "originalSha1": "724439f8d53d5b92565139ecf2da8c61e93266b9",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Welwitschia_mirabilis%282%29.jpg",
+    "downloadSha256": "d4bfe69a4619cf86c18d952cccd919e06a588eac980654e0724ab73a455352ab",
+    "downloadWidth": 1600,
+    "downloadHeight": 1200,
+    "files": [
+      {
+        "file": "public/images/plants/welwitchia.jpeg",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 388526,
+        "sha256": "e7fcf05c887e9b7a2b95ed04a7f2f38685748762ba4a720b929e40ff5659ba56"
+      },
+      {
+        "file": "public/images/finder/welwitschia.webp",
+        "width": 680,
+        "height": 510,
+        "bytes": 67944,
+        "sha256": "9768e77a25e199fa4013a853f39602b924d26b2bfe0e55a86066f6008d566443"
+      },
+      {
+        "file": "public/images/responsive/welwitschia.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 332448,
+        "sha256": "abdce94e52e6168badceb19553c5993f144c5fa563887da282b5e430418308e5"
+      }
+    ]
+  },
+  {
+    "id": "corpse-flower",
+    "name": "Corpse Flower",
+    "taxon": "Amorphophallus titanum",
+    "action": "replaced",
+    "title": "Amorphophallus titanum (corpse flower) - 2.jpg",
+    "author": "Sailing moose",
+    "source": "https://commons.wikimedia.org/wiki/File:Amorphophallus_titanum_(corpse_flower)_-_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 70296828,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Amorphophallus_titanum_%28corpse_flower%29_-_2.jpg",
+    "originalTimestamp": "2018-07-12T21:52:38Z",
+    "originalSha1": "ddcb2eb62717f118ce4224c9dae9682a8f11de3f",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Amorphophallus_titanum_%28corpse_flower%29_-_2.jpg/1920px-Amorphophallus_titanum_%28corpse_flower%29_-_2.jpg",
+    "downloadSha256": "bb6fe849a5797daff44989c5627c2bfe597b99c067684074959e5386743f32d0",
+    "downloadWidth": 1920,
+    "downloadHeight": 2743,
+    "files": [
+      {
+        "file": "public/images/plants/corsepeflower.jpg",
+        "width": 1120,
+        "height": 1600,
+        "bytes": 680301,
+        "sha256": "00b0bd817035426b67ad810d06047acf38e2c408b544c7cddc93a4dc75a8d54f"
+      },
+      {
+        "file": "public/images/finder/corpse-flower.webp",
+        "width": 588,
+        "height": 840,
+        "bytes": 189342,
+        "sha256": "f5d7deead6425c2269a98c595c20868c92f7d9851136a275d1359622a4607436"
+      },
+      {
+        "file": "public/images/responsive/corpse-flower.webp",
+        "width": 1120,
+        "height": 1600,
+        "bytes": 654106,
+        "sha256": "f99724172a411648ff3f00e2652ca833412e78d3077d962387f4eaba75de4a18"
+      }
+    ],
+    "position": "50% 61%",
+    "heroAspectRatio": "3 / 4"
+  },
+  {
+    "id": "pothos",
+    "name": "Pothos",
+    "taxon": "Epipremnum aureum",
+    "action": "replaced",
+    "title": "Epipremnum aureum(Money Plant).jpg",
+    "author": "Prathvi Acharya",
+    "source": "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum(Money_Plant).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 196948579,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Epipremnum_aureum%28Money_Plant%29.jpg",
+    "originalTimestamp": "2026-08-07T06:29:49Z",
+    "originalSha1": "1d9dc99da86280f6ebc35320acfc839cc9067103",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Epipremnum_aureum%28Money_Plant%29.jpg/1920px-Epipremnum_aureum%28Money_Plant%29.jpg",
+    "downloadSha256": "47809e5061b0d9a6b3fba6a9b4844c4583b0d1fd60260f71a13f6fac98addde1",
+    "downloadWidth": 1920,
+    "downloadHeight": 4156,
+    "files": [
+      {
+        "file": "public/images/plants/pothos.jpg",
+        "width": 739,
+        "height": 1600,
+        "bytes": 274364,
+        "sha256": "37871a4ba4f03b906c3beebe2b618629a71b1192a69d6f2114d80cdb7d9a3bdc"
+      },
+      {
+        "file": "public/images/finder/pothos.webp",
+        "width": 388,
+        "height": 840,
+        "bytes": 70994,
+        "sha256": "2e4e449f232236a6999ede5ab19523f65591f09e9bf557ea913a48fdd20bd268"
+      },
+      {
+        "file": "public/images/responsive/pothos.webp",
+        "width": 739,
+        "height": 1600,
+        "bytes": 202680,
+        "sha256": "704ae6cc6f9a398bc35d2e6cd2ecee2e9a391d0e6e990768b6e032a882c455cd"
+      }
+    ],
+    "position": "50% 65%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "anthurium",
+    "name": "Anthurium",
+    "taxon": "Anthurium andraeanum",
+    "action": "replaced",
+    "title": "Anthurium andraeanum - fruits.jpg",
+    "author": "Sciencia58",
+    "source": "https://commons.wikimedia.org/wiki/File:Anthurium_andraeanum_-_fruits.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commonsPageId": 130625840,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Anthurium_andraeanum_-_fruits.jpg",
+    "originalTimestamp": "2023-04-11T15:37:19Z",
+    "originalSha1": "2644565c136972bc08effaf36f50e66249c5532b",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Anthurium_andraeanum_-_fruits.jpg/1920px-Anthurium_andraeanum_-_fruits.jpg",
+    "downloadSha256": "e92efee71492193fa0249d53af1db509cfd5d35f06ac39d0bd730f7cc4fef984",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/plants/anthurium.jpg",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 318361,
+        "sha256": "f87bfafef0c61abe338f03dfd2d4cf705eaeee039542ec3f346aad8d01987daf"
+      },
+      {
+        "file": "public/images/finder/anthurium.webp",
+        "width": 680,
+        "height": 510,
+        "bytes": 45228,
+        "sha256": "274f4e8761c2548fe2dfe01d2604d666e656480550cbac4dc6a2d1f1e4b1bc10"
+      },
+      {
+        "file": "public/images/responsive/anthurium.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 251320,
+        "sha256": "8b8beb67ff1a6d6938d04329e6836c8596bafc076b732c6bed60329e086fe480"
+      }
+    ]
+  },
+  {
+    "id": "kalanchoe",
+    "name": "Kalanchoe",
+    "taxon": "Kalanchoe blossfeldiana",
+    "action": "replaced",
+    "title": "2025 Kalanchoe blossfeldiana Poelin. Santiago de Compostela. Galiza.jpg",
+    "author": "Luis Miguel Bugallo Sánchez",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Kalanchoe_blossfeldiana_Poelin._Santiago_de_Compostela._Galiza.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 179444887,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/2025_Kalanchoe_blossfeldiana_Poelin._Santiago_de_Compostela._Galiza.jpg",
+    "originalTimestamp": "2025-12-05T14:37:51Z",
+    "originalSha1": "a7179b83c3e1c39c5eb923f909a06f4bbe3bc74e",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/2025_Kalanchoe_blossfeldiana_Poelin._Santiago_de_Compostela._Galiza.jpg/1920px-2025_Kalanchoe_blossfeldiana_Poelin._Santiago_de_Compostela._Galiza.jpg",
+    "downloadSha256": "c01e6be375047d8d4a98fe13e0fc101a98295c6e618c61d34a165c77606c03de",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/plants/kalanchoe.jpg",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 299756,
+        "sha256": "c92a2b6187e29ce231c9ed45b865304a4b0b0e5cf2898d4cac7ca6ce45be544e"
+      },
+      {
+        "file": "public/images/finder/kalanchoe.webp",
+        "width": 680,
+        "height": 453,
+        "bytes": 41994,
+        "sha256": "b26e778ffe04a802a833f30e5a80016d4b9a36061ec5a087af53c7e0db3472a1"
+      },
+      {
+        "file": "public/images/responsive/kalanchoe.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 235790,
+        "sha256": "74a99b194690c4f52fa92a802637540ca4d573f8d9ca020914b8871b97ab5b99"
+      }
+    ]
+  },
+  {
+    "id": "jade-plant",
+    "name": "Jade Plant",
+    "taxon": "Crassula ovata",
+    "action": "replaced",
+    "title": "Crassula portulacea, jardín botánico de Tallinn, Estonia, 2012-08-13, DD 01.JPG",
+    "author": "Diego Delso",
+    "source": "https://commons.wikimedia.org/wiki/File:Crassula_portulacea,_jard%C3%ADn_bot%C3%A1nico_de_Tallinn,_Estonia,_2012-08-13,_DD_01.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 20758037,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Crassula_portulacea%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_01.JPG",
+    "originalTimestamp": "2014-12-05T20:14:51Z",
+    "originalSha1": "2131f6f7896aef0ebff2344b1e890c9ed603d3a6",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Crassula_portulacea%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_01.JPG/1920px-Crassula_portulacea%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_01.JPG",
+    "downloadSha256": "09bbfa5a5adddb5d5e608c08fa0399027fcfd63c85901084107925f66e5c1aee",
+    "downloadWidth": 1920,
+    "downloadHeight": 1325,
+    "files": [
+      {
+        "file": "public/images/plants/jadeplant.jpg",
+        "width": 1600,
+        "height": 1104,
+        "bytes": 274010,
+        "sha256": "dd3e4d4df267cea4c62aafe4511fb51424fe45d71b26c8b94c5c83054d3003e0"
+      },
+      {
+        "file": "public/images/finder/jade-plant.webp",
+        "width": 680,
+        "height": 469,
+        "bytes": 40844,
+        "sha256": "e8151bd6d2483bf4c6c9c69394f23de66e6fb258f9610b7cd0634ec57d92ebd1"
+      },
+      {
+        "file": "public/images/responsive/jade-plant.webp",
+        "width": 1600,
+        "height": 1104,
+        "bytes": 189450,
+        "sha256": "fe7ee01092be5aa9763164c7b3d2b492439e38ea06533944893155f786a03a6b"
+      }
+    ]
+  },
+  {
+    "id": "croton",
+    "name": "Croton",
+    "taxon": "Codiaeum variegatum",
+    "action": "replaced",
+    "title": "Croton (Codiaeum variegatum), jardín botánico de Tallinn, Estonia, 2012-08-13, DD 01.JPG",
+    "author": "Diego Delso",
+    "source": "https://commons.wikimedia.org/wiki/File:Croton_(Codiaeum_variegatum),_jard%C3%ADn_bot%C3%A1nico_de_Tallinn,_Estonia,_2012-08-13,_DD_01.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 20758039,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Croton_%28Codiaeum_variegatum%29%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_01.JPG",
+    "originalTimestamp": "2012-08-20T22:01:08Z",
+    "originalSha1": "6c491856f35bf0e417bd10279f96d3f490497e89",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Croton_%28Codiaeum_variegatum%29%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_01.JPG/1920px-Croton_%28Codiaeum_variegatum%29%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_01.JPG",
+    "downloadSha256": "8442e57f1ae2a166e41faf715558b6f89263f98ce6f7b0b23ab2e27174960337",
+    "downloadWidth": 1920,
+    "downloadHeight": 2211,
+    "files": [
+      {
+        "file": "public/images/plants/croton.jpg",
+        "width": 1389,
+        "height": 1600,
+        "bytes": 476324,
+        "sha256": "353837237c939ce432b746df4dc2b9368caf3d996401c1fbdc6b58c7d26da236"
+      },
+      {
+        "file": "public/images/finder/croton.webp",
+        "width": 680,
+        "height": 783,
+        "bytes": 104652,
+        "sha256": "beef2f1d1f8701b428834314bc5cdadb768f38375fb551f5ddc13d9242c2a547"
+      },
+      {
+        "file": "public/images/responsive/croton.webp",
+        "width": 1389,
+        "height": 1600,
+        "bytes": 371524,
+        "sha256": "f7d4a1ee1a0262dcca12ebf3524a493a99a8e85dbe8dab97dc290c2f3157e1e9"
+      }
+    ]
+  },
+  {
+    "id": "bonsai",
+    "name": "Bonsai",
+    "technique": true,
+    "action": "replaced",
+    "title": "Bonsai Mandala Krida.jpg",
+    "author": "Candramawa99",
+    "source": "https://commons.wikimedia.org/wiki/File:Bonsai_Mandala_Krida.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 166261720,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Bonsai_Mandala_Krida.jpg",
+    "originalTimestamp": "2025-05-29T07:37:58Z",
+    "originalSha1": "74f564dc01ddcde498adf1dfd5ac668a8e5f8e2d",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bonsai_Mandala_Krida.jpg/1920px-Bonsai_Mandala_Krida.jpg",
+    "downloadSha256": "81dfeff1e10e5bb7ab90bfc7d214bf90f05634ab334f11e3eec5ed2c1bd419fc",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/plants/bonsai.jpg",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 500048,
+        "sha256": "c3ac99d2b04b54e0bd5530a7d51da437769cdce51b744a0a46e709275c1c4d76"
+      },
+      {
+        "file": "public/images/finder/bonsai.webp",
+        "width": 680,
+        "height": 510,
+        "bytes": 77306,
+        "sha256": "f04233ee31c4ef7292a8f2aff647f8c4d685e07cb0aa5697cc53b813119f79eb"
+      },
+      {
+        "file": "public/images/responsive/bonsai.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 445146,
+        "sha256": "15ab7bb27e97335477d61cd258b89db48515fabeac64eb16d9747e025c8595ec"
+      }
+    ]
+  },
+  {
+    "id": "boston-fern",
+    "name": "Boston Fern",
+    "taxon": "Nephrolepis exaltata",
+    "action": "replaced",
+    "title": "Nephrolepis exaltata at the campus of Ramakrishna Mission Shikshanamandira.jpg",
+    "author": "Billjones94",
+    "source": "https://commons.wikimedia.org/wiki/File:Nephrolepis_exaltata_at_the_campus_of_Ramakrishna_Mission_Shikshanamandira.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 121548040,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Nephrolepis_exaltata_at_the_campus_of_Ramakrishna_Mission_Shikshanamandira.jpg",
+    "originalTimestamp": "2022-08-09T16:44:54Z",
+    "originalSha1": "17030a3583299bd2d7e1dfdda3c9fe4717011c2f",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Nephrolepis_exaltata_at_the_campus_of_Ramakrishna_Mission_Shikshanamandira.jpg/1920px-Nephrolepis_exaltata_at_the_campus_of_Ramakrishna_Mission_Shikshanamandira.jpg",
+    "downloadSha256": "15ba98108485dbfdbb3ab235ecc01ea88f51c465a7891c8e8b40a2896ac3d72f",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/boston-fern.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 342354,
+        "sha256": "49bff7390e38628cc73b241ab810e873f87e480bae7f8bc4283f54c5534a095e"
+      }
+    ]
+  },
+  {
+    "id": "basil",
+    "name": "Basil",
+    "taxon": "Ocimum basilicum",
+    "action": "replaced",
+    "title": "Basil-Basilico-Ocimum basilicum-albahaca.jpg",
+    "author": "Castielli",
+    "source": "https://commons.wikimedia.org/wiki/File:Basil-Basilico-Ocimum_basilicum-albahaca.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 7133704,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Basil-Basilico-Ocimum_basilicum-albahaca.jpg",
+    "originalTimestamp": "2009-06-26T22:58:08Z",
+    "originalSha1": "4aae1e9b29391ab88f4adb317857c4a664ea2c09",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Basil-Basilico-Ocimum_basilicum-albahaca.jpg/1920px-Basil-Basilico-Ocimum_basilicum-albahaca.jpg",
+    "downloadSha256": "191356679e9c8f447425861b4f26adef3a3386fa4dbaa1c93e9196ab5a0b4a9b",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/basil.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 386118,
+        "sha256": "e578a5ca94f4e14adbdac17c2d256efd78400cbdfe6c44e6313b9a7df890c41a"
+      }
+    ]
+  },
+  {
+    "id": "areca-palm",
+    "name": "Areca Palm",
+    "taxon": "Chrysalidocarpus lutescens",
+    "action": "replaced",
+    "title": "Areca palm 1.jpg",
+    "author": "Mokkie",
+    "source": "https://commons.wikimedia.org/wiki/File:Areca_palm_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 31492655,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Areca_palm_1.jpg",
+    "originalTimestamp": "2014-03-07T18:13:37Z",
+    "originalSha1": "8caf667fe4c1d008e8ace78545d09fcdcf344518",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Areca_palm_1.jpg/1920px-Areca_palm_1.jpg",
+    "downloadSha256": "07844301cfe196ca54712e0fae246b11ff128a67fcce34dfad4bb3b553eb2c2e",
+    "downloadWidth": 1920,
+    "downloadHeight": 1080,
+    "files": [
+      {
+        "file": "public/images/new-plants/areca-palm.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 484984,
+        "sha256": "8b0c887c1a6fb59d7ee7549a85df56f522f45dffc5de04f9b0d1f26c7bb48041"
+      }
+    ]
+  },
+  {
+    "id": "strawberry-plant",
+    "name": "Strawberry Plant",
+    "taxon": "Fragaria × ananassa",
+    "action": "replaced",
+    "title": "Fruits of Fragaria × ananassa.JPG",
+    "author": "Alpsdake",
+    "source": "https://commons.wikimedia.org/wiki/File:Fruits_of_Fragaria_%C3%97_ananassa.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 26169165,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Fruits_of_Fragaria_%C3%97_ananassa.JPG",
+    "originalTimestamp": "2013-05-19T10:22:32Z",
+    "originalSha1": "0667f085d6acfa19242d017547f766bb0b2a73f8",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Fruits_of_Fragaria_%C3%97_ananassa.JPG/1920px-Fruits_of_Fragaria_%C3%97_ananassa.JPG",
+    "downloadSha256": "c3865c1141b473e0046b0b06279459452281560424d4aa274761adfaa7435d7f",
+    "downloadWidth": 1920,
+    "downloadHeight": 1800,
+    "files": [
+      {
+        "file": "public/images/new-plants/strawberry-plant.webp",
+        "width": 1440,
+        "height": 1350,
+        "bytes": 283766,
+        "sha256": "700e60f2a35c9f3718621e3b6928c88919ffd90445ebca2e3f2a0d46a0fa0715"
+      }
+    ],
+    "position": "50% 86%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "hibiscus",
+    "name": "Hibiscus",
+    "taxon": "Hibiscus rosa-sinensis",
+    "action": "replaced",
+    "title": "Hibiscus Brilliant.jpg",
+    "author": "Andy / Andrew Fogg from near Cambridge, UK",
+    "source": "https://commons.wikimedia.org/wiki/File:Hibiscus_Brilliant.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "commonsPageId": 9470239,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Hibiscus_Brilliant.jpg",
+    "originalTimestamp": "2010-02-13T18:38:55Z",
+    "originalSha1": "e64bd3e216cc3e9aa9619daaf380a211126b408b",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Hibiscus_Brilliant.jpg/1920px-Hibiscus_Brilliant.jpg",
+    "downloadSha256": "e8178bede5e2462d42a78e69b8f549a09dac1dad37d267b51b1f026ecfc68787",
+    "downloadWidth": 1920,
+    "downloadHeight": 1405,
+    "files": [
+      {
+        "file": "public/images/new-plants/hibiscus.webp",
+        "width": 1440,
+        "height": 1054,
+        "bytes": 158816,
+        "sha256": "bd73b7c7f813be85a8c86146bcf6700b4c4ce570916e9450dd6b1c016f10afbe"
+      }
+    ]
+  },
+  {
+    "id": "marigold",
+    "name": "Marigold",
+    "taxon": "Tagetes patula",
+    "action": "replaced",
+    "title": "Tagetes Patula, French Marigold.jpg",
+    "author": "The Fun Chronicles",
+    "source": "https://commons.wikimedia.org/wiki/File:Tagetes_Patula,_French_Marigold.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commonsPageId": 150973482,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Tagetes_Patula%2C_French_Marigold.jpg",
+    "originalTimestamp": "2024-07-29T18:21:58Z",
+    "originalSha1": "37a46bf99c12a8d987bcddc576ce0c583d75e81a",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Tagetes_Patula%2C_French_Marigold.jpg/1920px-Tagetes_Patula%2C_French_Marigold.jpg",
+    "downloadSha256": "6ed007516dd31d3e8a7c5dd7d344715a1b7d06740c3ea7318d076d4351a0a929",
+    "downloadWidth": 1920,
+    "downloadHeight": 1275,
+    "files": [
+      {
+        "file": "public/images/new-plants/marigold.webp",
+        "width": 1440,
+        "height": 956,
+        "bytes": 169490,
+        "sha256": "765fddb8ceb2bee814c876cc135d12d57c074b506bfd188de36a0d9e083070a1"
+      }
+    ]
+  },
+  {
+    "id": "hydrangea",
+    "name": "Hydrangea",
+    "taxon": "Hydrangea macrophylla",
+    "action": "replaced",
+    "title": "(Natural) Hydrangea macrophylla, Hiraizumi-Cho, Nishiiwai-Gun, Iwate, Japan 2.jpg",
+    "author": "pavlaki1968",
+    "source": "https://commons.wikimedia.org/wiki/File:(Natural)_Hydrangea_macrophylla,_Hiraizumi-Cho,_Nishiiwai-Gun,_Iwate,_Japan_2.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 164107214,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%28Natural%29_Hydrangea_macrophylla%2C_Hiraizumi-Cho%2C_Nishiiwai-Gun%2C_Iwate%2C_Japan_2.jpg",
+    "originalTimestamp": "2025-04-25T00:38:11Z",
+    "originalSha1": "bc728ab56458ae335e08eec22b069d6619cb735b",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/%28Natural%29_Hydrangea_macrophylla%2C_Hiraizumi-Cho%2C_Nishiiwai-Gun%2C_Iwate%2C_Japan_2.jpg/1920px-%28Natural%29_Hydrangea_macrophylla%2C_Hiraizumi-Cho%2C_Nishiiwai-Gun%2C_Iwate%2C_Japan_2.jpg",
+    "downloadSha256": "855ebd17753b90f35273f1da9ec43fd43bcaf128bd2883f96ee438f6e8293870",
+    "downloadWidth": 1920,
+    "downloadHeight": 1920,
+    "files": [
+      {
+        "file": "public/images/new-plants/hydrangea.webp",
+        "width": 1440,
+        "height": 1440,
+        "bytes": 266400,
+        "sha256": "9423e1f539bcacca14e1e2100d5baa701cdba46ea6df2d2dcb4157ca4b79f1ca"
+      }
+    ]
+  },
+  {
+    "id": "dahlia",
+    "name": "Dahlia",
+    "taxon": "Dahlia",
+    "action": "replaced",
+    "title": "Dahlia01.jpg",
+    "author": "Hjemt",
+    "source": "https://commons.wikimedia.org/wiki/File:Dahlia01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 144705260,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Dahlia01.jpg",
+    "originalTimestamp": "2024-01-29T02:10:04Z",
+    "originalSha1": "b30d5e045698a4825dac945fd793c88d44b6be26",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Dahlia01.jpg/1920px-Dahlia01.jpg",
+    "downloadSha256": "20b6b0f32d3ecc38f18a473e82f8368c981c94af2851198d301d438ea3b5064e",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/dahlia.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 116338,
+        "sha256": "e04dfbff656e2407f413985b57f87ff1f3eff2d2df3f896c44ef21d0b24b4dd1"
+      }
+    ]
+  },
+  {
+    "id": "geranium",
+    "name": "Geranium",
+    "taxon": "Pelargonium",
+    "action": "replaced",
+    "title": "'Hortorum' pelargonium Gibberd Garden Essex England.jpg",
+    "author": "Acabashi",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Hortorum%27_pelargonium_Gibberd_Garden_Essex_England.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 41532888,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/%27Hortorum%27_pelargonium_Gibberd_Garden_Essex_England.jpg",
+    "originalTimestamp": "2015-07-12T15:54:09Z",
+    "originalSha1": "5be3153211023d0943c98e29961bdc3513c1b53d",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/%27Hortorum%27_pelargonium_Gibberd_Garden_Essex_England.jpg/1920px-%27Hortorum%27_pelargonium_Gibberd_Garden_Essex_England.jpg",
+    "downloadSha256": "4aeae562ca2bd78020960a0b802d993bb23bd9b8327f7194c840447d77940766",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/geranium.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 110336,
+        "sha256": "8b0c1e4563009cb48826b8aa68a91187864af7c34b13a3897afae5adab53b932"
+      }
+    ]
+  },
+  {
+    "id": "rubber-plant",
+    "name": "Rubber Plant",
+    "taxon": "Ficus elastica",
+    "action": "replaced",
+    "title": "Ficus elastica leaves 02.JPG",
+    "author": "B.navez",
+    "source": "https://commons.wikimedia.org/wiki/File:Ficus_elastica_leaves_02.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 2754867,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Ficus_elastica_leaves_02.JPG",
+    "originalTimestamp": "2007-09-15T14:43:41Z",
+    "originalSha1": "5674a7838d8c7a7a969f75e55bd95e5b0f3307bd",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ficus_elastica_leaves_02.JPG/1920px-Ficus_elastica_leaves_02.JPG",
+    "downloadSha256": "af0d40fcce90bdedffc8d989af504a298f3684e991367db7aa9b2c86999c4582",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/rubber-plant.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 317766,
+        "sha256": "ac98bee3da3b87809ef25bbd602a2769e7469d19a36e0bb0e70bc18b28790099"
+      }
+    ]
+  },
+  {
+    "id": "calathea",
+    "name": "Calathea",
+    "taxon": "Goeppertia orbifolia",
+    "action": "replaced",
+    "title": "Calathea orbifolia 2.jpg",
+    "author": "Fregisseur",
+    "source": "https://commons.wikimedia.org/wiki/File:Calathea_orbifolia_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 68313913,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Calathea_orbifolia_2.jpg",
+    "originalTimestamp": "2018-04-13T20:27:45Z",
+    "originalSha1": "fca8ca688535922e80c505b55f4295310bfe3504",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Calathea_orbifolia_2.jpg/1920px-Calathea_orbifolia_2.jpg",
+    "downloadSha256": "6e612e330a5292f0b135dfe94df029d3b54ad65f9689f4002dc261c5d60466c0",
+    "downloadWidth": 1920,
+    "downloadHeight": 2560,
+    "files": [
+      {
+        "file": "public/images/new-plants/calathea.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 300098,
+        "sha256": "75387289ae89ecfd200646f33bf53fc70e5f088a668fea3b67131aaf04cdeeb7"
+      }
+    ],
+    "position": "50% 38%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "prayer-plant",
+    "name": "Prayer Plant",
+    "taxon": "Maranta leuconeura",
+    "action": "replaced",
+    "title": "Maranta leuconeura 10zz.jpg",
+    "author": "David J. Stang",
+    "source": "https://commons.wikimedia.org/wiki/File:Maranta_leuconeura_10zz.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 61235262,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Maranta_leuconeura_10zz.jpg",
+    "originalTimestamp": "2017-07-21T23:43:23Z",
+    "originalSha1": "276363a1ed019b7170f3d61250c4470be222dbbd",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Maranta_leuconeura_10zz.jpg/1920px-Maranta_leuconeura_10zz.jpg",
+    "downloadSha256": "8450c2aaebc654739d23be225b398b23b0d7ce2292a6ad3e0f1dc5b6f49d816c",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/prayer-plant.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 209550,
+        "sha256": "e46c72247534803c2c3d877c7bb0c519e25fa5ef2e5830ca637b61cebf46a3a7"
+      }
+    ]
+  },
+  {
+    "id": "dracaena",
+    "name": "Dracaena",
+    "taxon": "Dracaena fragrans",
+    "action": "replaced",
+    "title": "Dracaena fragrans a1.jpg",
+    "author": "Jerzy Opioła",
+    "source": "https://commons.wikimedia.org/wiki/File:Dracaena_fragrans_a1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 6477390,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Dracaena_fragrans_a1.jpg",
+    "originalTimestamp": "2009-04-10T11:06:28Z",
+    "originalSha1": "1d2bae9f8741581888e7914c5b4be0232454265c",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Dracaena_fragrans_a1.jpg",
+    "downloadSha256": "2b72824a9cf83cec7abfa597eff9090b560f388c1a63e897d84f4e36ca550570",
+    "downloadWidth": 1280,
+    "downloadHeight": 1100,
+    "files": [
+      {
+        "file": "public/images/new-plants/dracaena.webp",
+        "width": 1280,
+        "height": 1100,
+        "bytes": 170298,
+        "sha256": "c9670b1011ce0f440f37410c52b8cba9e1c74e12b085290dd510b969b85bffcc"
+      }
+    ]
+  },
+  {
+    "id": "heartleaf-philodendron",
+    "name": "Heartleaf Philodendron",
+    "taxon": "Philodendron hederaceum",
+    "action": "replaced",
+    "title": "Feuille Cordée.jpg",
+    "author": "Filo gèn' at French Wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:Feuille_Cord%C3%A9e.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 69409830,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Feuille_Cord%C3%A9e.jpg",
+    "originalTimestamp": "2018-05-24T01:34:15Z",
+    "originalSha1": "af36655b1663223f989f69f18e82a165d49a88e9",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Feuille_Cord%C3%A9e.jpg/1920px-Feuille_Cord%C3%A9e.jpg",
+    "downloadSha256": "b700e500edd8297eb83a22bedc0c59a17c69bcbe6423a73aec02d72b2f8049f1",
+    "downloadWidth": 1920,
+    "downloadHeight": 1734,
+    "files": [
+      {
+        "file": "public/images/new-plants/heartleaf-philodendron.webp",
+        "width": 1440,
+        "height": 1301,
+        "bytes": 465472,
+        "sha256": "5950f1937c18b7b4cb9e79ecacd435f3130697927f793c5dc3157a0e8c834193"
+      }
+    ]
+  },
+  {
+    "id": "echeveria",
+    "name": "Echeveria",
+    "taxon": "Echeveria elegans",
+    "action": "replaced",
+    "title": "003 2017 08 05 Rotationssymmetrie.jpg",
+    "author": "Friedrich Haag",
+    "source": "https://commons.wikimedia.org/wiki/File:003_2017_08_05_Rotationssymmetrie.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 76590742,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/003_2017_08_05_Rotationssymmetrie.jpg",
+    "originalTimestamp": "2019-02-15T09:37:43Z",
+    "originalSha1": "a66a3eca0a04f4e438129fd3788437af43e87178",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/003_2017_08_05_Rotationssymmetrie.jpg/1920px-003_2017_08_05_Rotationssymmetrie.jpg",
+    "downloadSha256": "d9f1acfad136ad5efda279da6e7696c4f961def5a70633386899a23c1e9a125a",
+    "downloadWidth": 1920,
+    "downloadHeight": 1920,
+    "files": [
+      {
+        "file": "public/images/new-plants/echeveria.webp",
+        "width": 1440,
+        "height": 1440,
+        "bytes": 189348,
+        "sha256": "8a924e2904a2c62500930901e74bbf27fbb4ab89b915f902f3e6bb4d1dbc332c"
+      }
+    ],
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "haworthia",
+    "name": "Haworthia",
+    "taxon": "Haworthiopsis attenuata",
+    "action": "replaced",
+    "title": "Ab plant 886.jpg",
+    "author": "Andrew Butko",
+    "source": "https://commons.wikimedia.org/wiki/File:Ab_plant_886.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 25685571,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ab_plant_886.jpg",
+    "originalTimestamp": "2013-04-20T20:31:29Z",
+    "originalSha1": "c7d7751f3653fd59a8010a06838970143a02b18c",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ab_plant_886.jpg/1920px-Ab_plant_886.jpg",
+    "downloadSha256": "5c37ce34e9cdfe6ed7f8b206f3b0fc8b003375ee05cab2c661cc11279aaa508f",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/haworthia.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 228302,
+        "sha256": "dd912141c762143fbd56c77e6affebffdf3895850825dcfeea463319291c061e"
+      }
+    ]
+  },
+  {
+    "id": "string-of-pearls",
+    "name": "String of Pearls",
+    "taxon": "Curio rowleyanus",
+    "action": "replaced",
+    "title": "Erbse am Band (Senecio rowleyanus) (31772262164).jpg",
+    "author": "Maja Dumat from Deutschland (Germany)",
+    "source": "https://commons.wikimedia.org/wiki/File:Erbse_am_Band_(Senecio_rowleyanus)_(31772262164).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "commonsPageId": 74747436,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Erbse_am_Band_%28Senecio_rowleyanus%29_%2831772262164%29.jpg",
+    "originalTimestamp": "2018-11-29T13:33:47Z",
+    "originalSha1": "55b02083961a4cd63fcd45991654d8f76c210893",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Erbse_am_Band_%28Senecio_rowleyanus%29_%2831772262164%29.jpg/1920px-Erbse_am_Band_%28Senecio_rowleyanus%29_%2831772262164%29.jpg",
+    "downloadSha256": "91f66c8894ad01e2d705be643e2a822eccbd24cb81f6e4d5ecef0792118ba0a2",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/string-of-pearls.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 146728,
+        "sha256": "d162e599faf80ec8c3012324d443b820ae5ce182cda2d50ec67d6c41f50ddea3"
+      }
+    ]
+  },
+  {
+    "id": "agave",
+    "name": "Agave",
+    "taxon": "Agave americana",
+    "action": "replaced",
+    "title": "1Agaveamericana.jpg",
+    "author": "ブルースパイダー",
+    "source": "https://commons.wikimedia.org/wiki/File:1Agaveamericana.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 141907771,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/1Agaveamericana.jpg",
+    "originalTimestamp": "2023-12-08T18:59:53Z",
+    "originalSha1": "b50254e968bb36f9286a6f35da9ca04146e0bdad",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/1Agaveamericana.jpg/1920px-1Agaveamericana.jpg",
+    "downloadSha256": "dd0317ddf7b7501e310bee69a76e411d394d09fa39ba736becbcf67f33f11db7",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/agave.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 515312,
+        "sha256": "e4de75c8f781ad41b1fae50c050e44980e893e45b1a0e0ebf13f6eae59205c37"
+      }
+    ]
+  },
+  {
+    "id": "sedum",
+    "name": "Sedum",
+    "taxon": "Phedimus spurius",
+    "action": "replaced",
+    "title": "Phedimus spurius kz01.jpg",
+    "author": "Krzysztof Ziarnek, Kenraiz",
+    "source": "https://commons.wikimedia.org/wiki/File:Phedimus_spurius_kz01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 91150985,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Phedimus_spurius_kz01.jpg",
+    "originalTimestamp": "2020-06-12T13:23:52Z",
+    "originalSha1": "88cd7c2b25c8b7222e0387002f94fae63fc65aef",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Phedimus_spurius_kz01.jpg/1920px-Phedimus_spurius_kz01.jpg",
+    "downloadSha256": "ec936e139bda1a6544fb7c33c1b418c4a9760a886e5e0d64fa441c67b5c2f92c",
+    "downloadWidth": 1920,
+    "downloadHeight": 1371,
+    "files": [
+      {
+        "file": "public/images/new-plants/sedum.webp",
+        "width": 1440,
+        "height": 1028,
+        "bytes": 204208,
+        "sha256": "b6ae63a1933d6aec565e7ef8b032bedc272cd44dd7310ab5486dacb4ec0f126f"
+      }
+    ]
+  },
+  {
+    "id": "japanese-maple",
+    "name": "Japanese Maple",
+    "taxon": "Acer palmatum",
+    "action": "replaced",
+    "title": "Hortus Haren. 06-05-2020 (actm.) 10.jpg",
+    "author": "Agnes Monkelbaan",
+    "source": "https://commons.wikimedia.org/wiki/File:Hortus_Haren._06-05-2020_(actm.)_10.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 90617626,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Hortus_Haren._06-05-2020_%28actm.%29_10.jpg",
+    "originalTimestamp": "2020-05-25T05:01:05Z",
+    "originalSha1": "2f6fe0cca17c3da1ee861c3cef6d325a5a3d0f2c",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hortus_Haren._06-05-2020_%28actm.%29_10.jpg/1920px-Hortus_Haren._06-05-2020_%28actm.%29_10.jpg",
+    "downloadSha256": "ada311922c654e7b29e6d668839261979c409812c4137ed2f6547dc9615a6c11",
+    "downloadWidth": 1920,
+    "downloadHeight": 1215,
+    "files": [
+      {
+        "file": "public/images/new-plants/japanese-maple.webp",
+        "width": 1440,
+        "height": 911,
+        "bytes": 821736,
+        "sha256": "7fcefc357aecdb2ed6529a96a6173fbd749bd1b2f5910be3b6dfea4366796d9d"
+      }
+    ]
+  },
+  {
+    "id": "magnolia",
+    "name": "Magnolia",
+    "taxon": "Magnolia stellata",
+    "action": "replaced",
+    "title": "Magnolia stellata fleurs.jpg",
+    "author": "Photo: Myrabella / Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnolia_stellata_fleurs.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 14734792,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Magnolia_stellata_fleurs.jpg",
+    "originalTimestamp": "2011-03-30T14:44:14Z",
+    "originalSha1": "bd189be97a194a4a57381c5ce6302253e6f67cc0",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Magnolia_stellata_fleurs.jpg/1920px-Magnolia_stellata_fleurs.jpg",
+    "downloadSha256": "f74a6ecd2e0b3c1bc36fd5cdc3cefc7ca17b8230ab833e949e6d7dafa3eccf1c",
+    "downloadWidth": 1920,
+    "downloadHeight": 1628,
+    "files": [
+      {
+        "file": "public/images/new-plants/magnolia.webp",
+        "width": 1440,
+        "height": 1221,
+        "bytes": 169936,
+        "sha256": "78549b3195b0fbee2d640946ec04bdd1ad8656eec5839c611f56ded8dadadc04"
+      }
+    ]
+  },
+  {
+    "id": "camellia",
+    "name": "Camellia",
+    "taxon": "Camellia japonica",
+    "action": "replaced",
+    "title": "Afternoon in the garden. Camelia Japonica. (49637098847).jpg",
+    "author": "sandro bisotti",
+    "source": "https://commons.wikimedia.org/wiki/File:Afternoon_in_the_garden._Camelia_Japonica._(49637098847).jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commonsPageId": 112961183,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Afternoon_in_the_garden._Camelia_Japonica._%2849637098847%29.jpg",
+    "originalTimestamp": "2021-12-01T03:38:45Z",
+    "originalSha1": "f3d9181cfb20c2f5f3d8269129cf7ea973b72ab2",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Afternoon_in_the_garden._Camelia_Japonica._%2849637098847%29.jpg/1920px-Afternoon_in_the_garden._Camelia_Japonica._%2849637098847%29.jpg",
+    "downloadSha256": "c5f9651b84977ed13775023c91ea85055ee324d06f3ef1dd3e79f787ba6f925d",
+    "downloadWidth": 1920,
+    "downloadHeight": 1443,
+    "files": [
+      {
+        "file": "public/images/new-plants/camellia.webp",
+        "width": 1440,
+        "height": 1082,
+        "bytes": 92674,
+        "sha256": "af0ace542c40f90731ac100c8960833b4557b64723b1325caccde6dbbece23c0"
+      }
+    ]
+  },
+  {
+    "id": "olive-tree",
+    "name": "Olive Tree",
+    "taxon": "Olea europaea",
+    "action": "replaced",
+    "title": "Lun Olive-Gardens (2).jpg",
+    "author": "Palauenc05",
+    "source": "https://commons.wikimedia.org/wiki/File:Lun_Olive-Gardens_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 105645620,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Lun_Olive-Gardens_%282%29.jpg",
+    "originalTimestamp": "2021-05-22T09:41:32Z",
+    "originalSha1": "adaa6a3d444ab7cf386e901a420d3976d901808c",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Lun_Olive-Gardens_%282%29.jpg/1920px-Lun_Olive-Gardens_%282%29.jpg",
+    "downloadSha256": "de65b7b3322742888ff242eaabb51db3fcbe249287b86e011d15fb107e419120",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/olive-tree.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 507030,
+        "sha256": "78c542111712216c434e737ce25bb3ccf16abcb4a6841a66e7c0f5790dc6e718"
+      }
+    ]
+  },
+  {
+    "id": "gardenia",
+    "name": "Gardenia",
+    "taxon": "Gardenia jasminoides",
+    "action": "replaced",
+    "title": "Gardenia jasminoides flower Argentina.jpg",
+    "author": "Adriel anv00",
+    "source": "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_flower_Argentina.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 58527029,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Gardenia_jasminoides_flower_Argentina.jpg",
+    "originalTimestamp": "2017-05-05T21:49:13Z",
+    "originalSha1": "44a560228310bcec5b99695e7803b4a6f20d7306",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gardenia_jasminoides_flower_Argentina.jpg/1920px-Gardenia_jasminoides_flower_Argentina.jpg",
+    "downloadSha256": "95051917ca7d3968d5cfbcce0b346688baf5b35a74db315e9854ac6fec9da4b0",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/gardenia.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 96792,
+        "sha256": "638f079abf4656bbffcb64c942b3d87cd9885862cf6e4837bdd20ec00eecba8e"
+      }
+    ]
+  },
+  {
+    "id": "mint",
+    "name": "Mint",
+    "taxon": "Mentha spicata",
+    "action": "replaced",
+    "title": "Mint leaves (Mentha spicata).jpg",
+    "author": "Commonists",
+    "source": "https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 102444457,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Mint_leaves_%28Mentha_spicata%29.jpg",
+    "originalTimestamp": "2021-03-27T16:24:32Z",
+    "originalSha1": "c3f50591e9b175e21d9ca9b6c53151ad61060424",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Mint_leaves_%28Mentha_spicata%29.jpg/1920px-Mint_leaves_%28Mentha_spicata%29.jpg",
+    "downloadSha256": "49ae490ccc2dcea608bf1d5cb2b6308ac0a09287826a63edb6bb9bdacb3c2bcd",
+    "downloadWidth": 1920,
+    "downloadHeight": 1469,
+    "files": [
+      {
+        "file": "public/images/new-plants/mint.webp",
+        "width": 1440,
+        "height": 1102,
+        "bytes": 317134,
+        "sha256": "74438e9e4d851b1986e0bb3a0d7f8c128351c03f29634f15960154c64da9f1da"
+      }
+    ]
+  },
+  {
+    "id": "rosemary",
+    "name": "Rosemary",
+    "taxon": "Salvia rosmarinus",
+    "action": "replaced",
+    "title": "Rosemary in bloom.JPG",
+    "author": "Margalob",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosemary_in_bloom.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 47807064,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Rosemary_in_bloom.JPG",
+    "originalTimestamp": "2016-03-27T22:47:27Z",
+    "originalSha1": "c3b315e1b449ec0308a0003e39f8b0dcf470f9c0",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Rosemary_in_bloom.JPG",
+    "downloadSha256": "127696375981fc5c8b12b8cfed338879573f77e9674cf971eeb7d6e304dedd50",
+    "downloadWidth": 1600,
+    "downloadHeight": 1200,
+    "files": [
+      {
+        "file": "public/images/new-plants/rosemary.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 110494,
+        "sha256": "d4e21a14b94d2c6ab9a898f16a25a47400b094ea7298faf10a0cd01aaf8c19ee"
+      }
+    ]
+  },
+  {
+    "id": "tomato-plant",
+    "name": "Tomato Plant",
+    "taxon": "Solanum lycopersicum",
+    "action": "replaced",
+    "title": "Solanum lycopersicum 'Brandywine Red' (tomato), ripe fruits on the plant (SaatPilot).jpg",
+    "author": "Steffen Bauer Saatpilot.de",
+    "source": "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_%27Brandywine_Red%27_(tomato),_ripe_fruits_on_the_plant_(SaatPilot).jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 203585127,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Solanum_lycopersicum_%27Brandywine_Red%27_%28tomato%29%2C_ripe_fruits_on_the_plant_%28SaatPilot%29.jpg",
+    "originalTimestamp": "2026-11-22T01:23:26Z",
+    "originalSha1": "9a034e649c900d81659e73a90ba8c478757dd2c3",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Solanum_lycopersicum_%27Brandywine_Red%27_%28tomato%29%2C_ripe_fruits_on_the_plant_%28SaatPilot%29.jpg/1920px-Solanum_lycopersicum_%27Brandywine_Red%27_%28tomato%29%2C_ripe_fruits_on_the_plant_%28SaatPilot%29.jpg",
+    "downloadSha256": "fc0a3049b5b53e3bd18c6097bcd326358627f24b8735fbb62718e1f4a4191701",
+    "downloadWidth": 1920,
+    "downloadHeight": 1405,
+    "files": [
+      {
+        "file": "public/images/new-plants/tomato-plant.webp",
+        "width": 1440,
+        "height": 1054,
+        "bytes": 231300,
+        "sha256": "9a11c05f4c0be22a98a5c1523a4ebf8ffcd25c3178232909f162c6b50ea57967"
+      }
+    ]
+  },
+  {
+    "id": "blueberry-bush",
+    "name": "Blueberry Bush",
+    "taxon": "Vaccinium corymbosum",
+    "action": "replaced",
+    "title": "Vaccinium corymbosum Beeren.jpg",
+    "author": "Darkone",
+    "source": "https://commons.wikimedia.org/wiki/File:Vaccinium_corymbosum_Beeren.jpg",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "commonsPageId": 175728,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Vaccinium_corymbosum_Beeren.jpg",
+    "originalTimestamp": "2005-06-04T09:16:59Z",
+    "originalSha1": "22aedada99c1babc1b4aaf8c7049822dfa317923",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Vaccinium_corymbosum_Beeren.jpg",
+    "downloadSha256": "55b433243b6c109818a93b5b627c24b07d5cc412b03c3e3fa52410042cf217f9",
+    "downloadWidth": 1024,
+    "downloadHeight": 669,
+    "files": [
+      {
+        "file": "public/images/new-plants/blueberry-bush.webp",
+        "width": 1024,
+        "height": 669,
+        "bytes": 107702,
+        "sha256": "42b44106e956d7f9197b23dc39974166de282527a32b59222dd3cb27a52527c8"
+      }
+    ]
+  },
+  {
+    "id": "chilli-pepper-plant",
+    "name": "Chilli Pepper Plant",
+    "taxon": "Capsicum annuum",
+    "action": "replaced",
+    "title": "Capsicum annuum var. Fiesta - MHNT.jpg",
+    "author": "PierreSelim",
+    "source": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_var._Fiesta_-_MHNT.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "commonsPageId": 20664322,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Capsicum_annuum_var._Fiesta_-_MHNT.jpg",
+    "originalTimestamp": "2012-08-14T11:41:47Z",
+    "originalSha1": "6875a300c3a37e9fdd14cc5304b0f0cd8273f0b7",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Capsicum_annuum_var._Fiesta_-_MHNT.jpg/1920px-Capsicum_annuum_var._Fiesta_-_MHNT.jpg",
+    "downloadSha256": "09f6abe05dec4621d60f637c4115db6f20730b95b240080d784d1ae250a76a06",
+    "downloadWidth": 1920,
+    "downloadHeight": 2560,
+    "files": [
+      {
+        "file": "public/images/new-plants/chilli-pepper-plant.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 202458,
+        "sha256": "7405527e38048dce42eeab9752a11f674ea37711fe5a2028d91c7ec6598021d6"
+      }
+    ],
+    "position": "50% 44%"
+  },
+  {
+    "id": "venus-flytrap",
+    "name": "Venus Flytrap",
+    "taxon": "Dionaea muscipula",
+    "action": "replaced",
+    "title": "Dionaea muscipula PT 20240516 063394.jpg",
+    "author": "Philiptdotcom",
+    "source": "https://commons.wikimedia.org/wiki/File:Dionaea_muscipula_PT_20240516_063394.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 150947871,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dionaea_muscipula_PT_20240516_063394.jpg",
+    "originalTimestamp": "2024-07-28T22:11:19Z",
+    "originalSha1": "58064b343d970d6b248765fdb239d50c679db8e4",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dionaea_muscipula_PT_20240516_063394.jpg",
+    "downloadSha256": "9108c0a64ed473daf4ecdba181df99869b18802d31e13e86d8b5b7d592fba8c8",
+    "downloadWidth": 1600,
+    "downloadHeight": 1200,
+    "files": [
+      {
+        "file": "public/images/new-plants/venus-flytrap.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 222272,
+        "sha256": "a982bde4778bdac74967054b635c3428924df3c5431de5276614022a1f61f845"
+      }
+    ]
+  },
+  {
+    "id": "sundew",
+    "name": "Sundew",
+    "taxon": "Drosera capensis",
+    "action": "replaced",
+    "title": "Drosera capensis bend.JPG",
+    "author": "NoahElhardt",
+    "source": "https://commons.wikimedia.org/wiki/File:Drosera_capensis_bend.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 702006,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Drosera_capensis_bend.JPG",
+    "originalTimestamp": "2006-04-13T17:56:05Z",
+    "originalSha1": "7679bb6b2fac1d91e6f3876006504a3d29db21a3",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Drosera_capensis_bend.JPG",
+    "downloadSha256": "e42687e3a2a77cf04a3e1a9a6a81ebe0568a1671e559cfb3595eb40ac7b6f520",
+    "downloadWidth": 786,
+    "downloadHeight": 1067,
+    "files": [
+      {
+        "file": "public/images/new-plants/sundew.webp",
+        "width": 786,
+        "height": 1067,
+        "bytes": 100586,
+        "sha256": "aff66832e1eeb04ccaf2041d050fe0d91b9f2effabb30fae932aeb3fcb496076"
+      }
+    ],
+    "position": "50% 12%",
+    "heroAspectRatio": "4 / 5"
+  },
+  {
+    "id": "sensitive-plant",
+    "name": "Sensitive Plant",
+    "taxon": "Mimosa pudica",
+    "action": "replaced",
+    "title": "Mimosa pudica in September month.jpg",
+    "author": "Suyash.dwivedi",
+    "source": "https://commons.wikimedia.org/wiki/File:Mimosa_pudica_in_September_month.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 82784027,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Mimosa_pudica_in_September_month.jpg",
+    "originalTimestamp": "2019-10-02T10:02:51Z",
+    "originalSha1": "3480b63ae378195a64fec9f2c40c30b746bc5d95",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Mimosa_pudica_in_September_month.jpg/1920px-Mimosa_pudica_in_September_month.jpg",
+    "downloadSha256": "8c6c13d61ecb85c7613fc4c44a07748acd806851ce345d40abc2c9e7e2bdbf39",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/sensitive-plant.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 250706,
+        "sha256": "41dedad8f86281e8f9f416e2b3123534765bcc96b838057d07abfe37ca8260b9"
+      }
+    ]
+  },
+  {
+    "id": "resurrection-plant",
+    "name": "Resurrection Plant",
+    "taxon": "Selaginella lepidophylla",
+    "action": "replaced",
+    "title": "Selaginella lepidophylla - Turner Brockman - 708163835.jpeg",
+    "author": "Turner Brockman",
+    "source": "https://commons.wikimedia.org/wiki/File:Selaginella_lepidophylla_-_Turner_Brockman_-_708163835.jpeg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 203857538,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Selaginella_lepidophylla_-_Turner_Brockman_-_708163835.jpeg",
+    "originalTimestamp": "2026-11-27T04:45:20Z",
+    "originalSha1": "e16906daa65831120a45d7e982137c9aa2509cea",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Selaginella_lepidophylla_-_Turner_Brockman_-_708163835.jpeg/1920px-Selaginella_lepidophylla_-_Turner_Brockman_-_708163835.jpeg",
+    "downloadSha256": "ba1fb7f779bcd33543d1ae18643dd4ead7fd92ae370c216f070849cce939b618",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/resurrection-plant.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 424834,
+        "sha256": "f843467582e9253417cb548cf035fbd2556b01cdb675dd7140733dccd6cc5456"
+      }
+    ]
+  },
+  {
+    "id": "butterwort",
+    "name": "Butterwort",
+    "taxon": "Pinguicula primuliflora",
+    "action": "replaced",
+    "title": "Pinguicula primuliflora 2 RBGK.JPG",
+    "author": "Dryas",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinguicula_primuliflora_2_RBGK.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 25466311,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Pinguicula_primuliflora_2_RBGK.JPG",
+    "originalTimestamp": "2013-04-05T22:20:57Z",
+    "originalSha1": "ec3c15f7cf0d701e9c1746440b5429c9c8e4982e",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Pinguicula_primuliflora_2_RBGK.JPG/1920px-Pinguicula_primuliflora_2_RBGK.JPG",
+    "downloadSha256": "85f003ecb8bd57786052e2ace443a757b727e88ef39029cc08dd92efb8d847e5",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/butterwort.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 283678,
+        "sha256": "eb89ea0fb298e9cbc3258dd23bf590ea4ca6c83d8dba3892f5d427e47fee672f"
+      }
+    ]
+  },
+  {
+    "id": "kokedama",
+    "name": "Kokedama",
+    "technique": true,
+    "action": "replaced",
+    "title": "Kokedama Olea europaea.JPG",
+    "author": "La Florida studio",
+    "source": "https://commons.wikimedia.org/wiki/File:Kokedama_Olea_europaea.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 32844518,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Kokedama_Olea_europaea.JPG",
+    "originalTimestamp": "2014-05-18T18:20:32Z",
+    "originalSha1": "762533e7a718092dfbd7b1d6b8f29109aa93b174",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kokedama_Olea_europaea.JPG/1920px-Kokedama_Olea_europaea.JPG",
+    "downloadSha256": "8ba7c5bd086c34f979994f1881500bea23d0855ad643bb088acd6cf608844e5d",
+    "downloadWidth": 1920,
+    "downloadHeight": 1448,
+    "files": [
+      {
+        "file": "public/images/new-plants/kokedama.webp",
+        "width": 1440,
+        "height": 1086,
+        "bytes": 262306,
+        "sha256": "fa1f88203a4cc0877db745d080f2408637a5d5fb6973ec6a778260da9e387b59"
+      }
+    ],
+    "position": "72% 50%"
+  },
+  {
+    "id": "topiary",
+    "name": "Topiary",
+    "technique": true,
+    "action": "replaced",
+    "title": "Balls (8688191395).jpg",
+    "author": "Lisa Risager from Denmark",
+    "source": "https://commons.wikimedia.org/wiki/File:Balls_(8688191395).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "commonsPageId": 26752858,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Balls_%288688191395%29.jpg",
+    "originalTimestamp": "2013-06-19T09:17:38Z",
+    "originalSha1": "e17dc3501203fcfba5f8dbe484d8c91da14fc85c",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Balls_%288688191395%29.jpg/1920px-Balls_%288688191395%29.jpg",
+    "downloadSha256": "a762d4fdddba69a405b7ebfffb9184de292132e8ab73328c9eeaa18b5d89f6a8",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/topiary.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 528616,
+        "sha256": "5d1b9a0abd4f2afbe4760e9929ac6a09bda306004d85e4e177df230ae1555f6c"
+      }
+    ]
+  },
+  {
+    "id": "espalier",
+    "name": "Espalier",
+    "technique": true,
+    "action": "replaced",
+    "title": "Espalier and fan trained apple trees - RHS Bridgewater - geograph.org.uk - 7966911.jpg",
+    "author": "Anthony Parkes",
+    "source": "https://commons.wikimedia.org/wiki/File:Espalier_and_fan_trained_apple_trees_-_RHS_Bridgewater_-_geograph.org.uk_-_7966911.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "commonsPageId": 170907666,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Espalier_and_fan_trained_apple_trees_-_RHS_Bridgewater_-_geograph.org.uk_-_7966911.jpg",
+    "originalTimestamp": "2025-07-29T07:26:33Z",
+    "originalSha1": "f7ea1995f8ed1494ed372eac0f42333d1041258f",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Espalier_and_fan_trained_apple_trees_-_RHS_Bridgewater_-_geograph.org.uk_-_7966911.jpg/1920px-Espalier_and_fan_trained_apple_trees_-_RHS_Bridgewater_-_geograph.org.uk_-_7966911.jpg",
+    "downloadSha256": "d26a0492ced327b9f813f08509795798b8f42145fba36f46069952aa18d9d81f",
+    "downloadWidth": 1920,
+    "downloadHeight": 887,
+    "files": [
+      {
+        "file": "public/images/new-plants/espalier.webp",
+        "width": 1440,
+        "height": 665,
+        "bytes": 424742,
+        "sha256": "54bc6dd294ca7fa35c2dcb5d232e5d519bca00e546213dbd1a97ccfd5af1d3a4"
+      }
+    ],
+    "attribution": "Espalier and fan trained apple trees - RHS Bridgewater by Anthony Parkes",
+    "position": "22% 50%"
+  },
+  {
+    "id": "hydroponics",
+    "name": "Hydroponics",
+    "technique": true,
+    "action": "replaced",
+    "title": "2009-03-30 Rix Dobbs planting 4th plant in a tube.jpg",
+    "author": "Ildar Sagdejev (Specious)",
+    "source": "https://commons.wikimedia.org/wiki/File:2009-03-30_Rix_Dobbs_planting_4th_plant_in_a_tube.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 6442455,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/2009-03-30_Rix_Dobbs_planting_4th_plant_in_a_tube.jpg",
+    "originalTimestamp": "2009-04-08T06:22:40Z",
+    "originalSha1": "0b7e5f20e8f3a27fb79df75ca8caa1dd81c333a8",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2009-03-30_Rix_Dobbs_planting_4th_plant_in_a_tube.jpg/1920px-2009-03-30_Rix_Dobbs_planting_4th_plant_in_a_tube.jpg",
+    "downloadSha256": "ce82a50fceea82d78efaa3e610de3c22fded60581ed42263653c2bc7aecc30b8",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/hydroponics.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 111388,
+        "sha256": "cc329b44ec1a7a68425c461aab50e95b0c5e7e8e380d419afd9628d59edc83d4"
+      }
+    ]
+  },
+  {
+    "id": "terrarium-gardening",
+    "name": "Terrarium Gardening",
+    "technique": true,
+    "action": "replaced",
+    "title": "Terrarium-vase.jpg",
+    "author": "Cherus",
+    "source": "https://commons.wikimedia.org/wiki/File:Terrarium-vase.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 21776777,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Terrarium-vase.jpg",
+    "originalTimestamp": "2012-09-30T01:13:01Z",
+    "originalSha1": "d3320ab16d06fb885d4fa9f94345d2bc3583d92e",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Terrarium-vase.jpg",
+    "downloadSha256": "33021707e5835bd1edbb32c28abf2813125f99202ee5c7d41a3689d5d6b7f5b6",
+    "downloadWidth": 1000,
+    "downloadHeight": 1100,
+    "files": [
+      {
+        "file": "public/images/new-plants/terrarium-gardening.webp",
+        "width": 1000,
+        "height": 1100,
+        "bytes": 77894,
+        "sha256": "6f609cce9373284c1f4cd0501298d2f5a7f7f3ab7ed61260a407bbc7b7777fe3"
+      }
+    ],
+    "heroAspectRatio": "10 / 11"
+  },
+  {
+    "id": "peony",
+    "name": "Peony",
+    "taxon": "Paeonia (herbaceous peonies)",
+    "action": "replaced",
+    "title": "Lactiflora1b.UME.jpg",
+    "author": "Ulf Eliasson",
+    "source": "https://commons.wikimedia.org/wiki/File:Lactiflora1b.UME.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 1385608,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Lactiflora1b.UME.jpg",
+    "originalTimestamp": "2006-11-19T21:36:15Z",
+    "originalSha1": "ea22c358ac845d1f61a88c121be423247e7c8969",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Lactiflora1b.UME.jpg",
+    "downloadSha256": "46ab52fb93d9f799c12c2a2a6c827fc0acd892d8ee78e99b10ed4d5b8e9813aa",
+    "downloadWidth": 1536,
+    "downloadHeight": 2048,
+    "files": [
+      {
+        "file": "public/images/new-plants/peony.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 154432,
+        "sha256": "38b338f4d89c42342e2670a5e057606a5da29893e1b494c0dc89a852364d7d20"
+      }
+    ],
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "zinnia",
+    "name": "Zinnia",
+    "taxon": "Zinnia elegans",
+    "action": "replaced",
+    "title": "Zinnienblüte Zinnia elegans stack15 20190722-RM-7222254.jpg",
+    "author": "Reinhold Möller",
+    "source": "https://commons.wikimedia.org/wiki/File:Zinnienbl%C3%BCte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 83296074,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Zinnienbl%C3%BCte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg",
+    "originalTimestamp": "2019-11-05T09:19:50Z",
+    "originalSha1": "45b030cf91d39a721e6d1dffcb22728f29f736c0",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Zinnienbl%C3%BCte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg/1920px-Zinnienbl%C3%BCte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg",
+    "downloadSha256": "0aca696a8bff181f18d42603af09f9bef8d5c0a9cc5d37367e3bd2efc84a1302",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/zinnia.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 143842,
+        "sha256": "9e1de6211fb4b13ad8ce3c7d88e652c6bd37cdea112b06c78e9303ae706bd3d8"
+      }
+    ]
+  },
+  {
+    "id": "daffodil",
+    "name": "Daffodil",
+    "taxon": "Narcissus",
+    "action": "replaced",
+    "title": "Yellow daffodils - floriade canberra.jpg",
+    "author": "John O'Neill",
+    "source": "https://commons.wikimedia.org/wiki/File:Yellow_daffodils_-_floriade_canberra.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 767416,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Yellow_daffodils_-_floriade_canberra.jpg",
+    "originalTimestamp": "2006-05-08T06:58:21Z",
+    "originalSha1": "f57bed5029dfb1de51ad572d35a2ae10fb5aca0c",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Yellow_daffodils_-_floriade_canberra.jpg",
+    "downloadSha256": "61e0156332fc8de31e0f8bcaba17df990c67c74890e05374afea9f6628e80867",
+    "downloadWidth": 1200,
+    "downloadHeight": 1600,
+    "files": [
+      {
+        "file": "public/images/new-plants/daffodil.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 148922,
+        "sha256": "297f9aa39461bd15a5da31d9577753cef1f6701daf84f818d69972831756185f"
+      }
+    ],
+    "position": "50% 14%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "iris",
+    "name": "Iris",
+    "taxon": "Iris × germanica",
+    "action": "replaced",
+    "title": "Iris Germanica 2012-2.jpg",
+    "author": "User:GinoMM",
+    "source": "https://commons.wikimedia.org/wiki/File:Iris_Germanica_2012-2.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 30003077,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Iris_Germanica_2012-2.jpg",
+    "originalTimestamp": "2013-12-04T16:44:47Z",
+    "originalSha1": "11ac16604345d3bc85add6e42a219c475114e289",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Iris_Germanica_2012-2.jpg/1920px-Iris_Germanica_2012-2.jpg",
+    "downloadSha256": "b8420918ba6cf76b34ada902812b10e66ba6255ee489e957ae7a43291cb3ba59",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/iris.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 258638,
+        "sha256": "91372101dce9e0087ec163584aa980813df419be9e5ecd62699013264998cf6e"
+      }
+    ]
+  },
+  {
+    "id": "petunia",
+    "name": "Petunia",
+    "taxon": "Petunia × hybrida",
+    "action": "replaced",
+    "title": "PetuniaFlower.JPG",
+    "author": "Rocksmoker 007",
+    "source": "https://commons.wikimedia.org/wiki/File:PetuniaFlower.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 30710383,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/PetuniaFlower.JPG",
+    "originalTimestamp": "2014-01-20T14:07:54Z",
+    "originalSha1": "42a84162bbc3c429d005effa1a106cee3fc73faf",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/PetuniaFlower.JPG/1920px-PetuniaFlower.JPG",
+    "downloadSha256": "d956bca47c9a4e52019394f69df04aa16bbe484f7ffbcf1bfb09a1b3a6947be5",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/petunia.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 183918,
+        "sha256": "944046554022e2fca0faddaa5d7f9c8d33d90aa80d5ba36c0d9d315b28d1c102"
+      }
+    ]
+  },
+  {
+    "id": "snapdragon",
+    "name": "Snapdragon",
+    "taxon": "Antirrhinum majus",
+    "action": "replaced",
+    "title": "Amboise, fleur d'un parterre 4.jpg",
+    "author": "Crochet.david",
+    "source": "https://commons.wikimedia.org/wiki/File:Amboise,_fleur_d%27un_parterre_4.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 16286099,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Amboise%2C_fleur_d%27un_parterre_4.jpg",
+    "originalTimestamp": "2011-08-31T17:49:18Z",
+    "originalSha1": "96292f2163d469fffe997f07a5d1cef10c326405",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Amboise%2C_fleur_d%27un_parterre_4.jpg/1920px-Amboise%2C_fleur_d%27un_parterre_4.jpg",
+    "downloadSha256": "f9bfb19ee1cfe3ace6e72130ea89ebd781ce717341ac2c5f8d1e313754a741f1",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/snapdragon.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 269202,
+        "sha256": "2c54016f2d614233bd93bac51723dcb4b7e6c0f2e8714f5fe9d0d72228944660"
+      }
+    ]
+  },
+  {
+    "id": "cosmos",
+    "name": "Cosmos",
+    "taxon": "Cosmos bipinnatus",
+    "action": "replaced",
+    "title": "Cosmos bipinnatus pink, Burdwan, West Bengal, India 10 01 2013.jpg",
+    "author": "Joydeep",
+    "source": "https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_pink,_Burdwan,_West_Bengal,_India_10_01_2013.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 23763201,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cosmos_bipinnatus_pink%2C_Burdwan%2C_West_Bengal%2C_India_10_01_2013.jpg",
+    "originalTimestamp": "2013-01-11T06:52:06Z",
+    "originalSha1": "56cfe717759cfaf48aea058c5a690a2a9be83b64",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Cosmos_bipinnatus_pink%2C_Burdwan%2C_West_Bengal%2C_India_10_01_2013.jpg/1920px-Cosmos_bipinnatus_pink%2C_Burdwan%2C_West_Bengal%2C_India_10_01_2013.jpg",
+    "downloadSha256": "16543e60d2267507c772863c690e75491fc9c8ca422b17abcbd0364bd3dd7e71",
+    "downloadWidth": 1920,
+    "downloadHeight": 1427,
+    "files": [
+      {
+        "file": "public/images/new-plants/cosmos.webp",
+        "width": 1440,
+        "height": 1070,
+        "bytes": 155242,
+        "sha256": "434e0995f760b8087eea57c5e7a95cad9144c7e6fd32cf91ba2377181be261ee"
+      }
+    ]
+  },
+  {
+    "id": "chrysanthemum",
+    "name": "Chrysanthemum",
+    "taxon": "Chrysanthemum × morifolium",
+    "action": "replaced",
+    "title": "Chrysanthemum morifolium (1).jpg",
+    "author": "Dolon Prova",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysanthemum_morifolium_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 88001021,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Chrysanthemum_morifolium_%281%29.jpg",
+    "originalTimestamp": "2020-03-13T04:45:04Z",
+    "originalSha1": "cb15a4e1561e6bd1116dffe6e559903e45eac5ef",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Chrysanthemum_morifolium_%281%29.jpg/1920px-Chrysanthemum_morifolium_%281%29.jpg",
+    "downloadSha256": "875911dc4e36c212345e116e7959b62133f7cfe55c2a5753aacf81bf533872fc",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/chrysanthemum.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 126398,
+        "sha256": "b35ec57f9ce886e466417a730fe93a92250f7574f75b76702953861bc067a333"
+      }
+    ]
+  },
+  {
+    "id": "poppy",
+    "name": "Poppy",
+    "taxon": "Papaver rhoeas",
+    "action": "replaced",
+    "title": "Papaver rhoeas Lincolnshire 2026.jpg",
+    "author": "Kieran Roy Powell",
+    "source": "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_Lincolnshire_2026.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 199209523,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Papaver_rhoeas_Lincolnshire_2026.jpg",
+    "originalTimestamp": "2026-09-09T17:34:02Z",
+    "originalSha1": "67b0702c39766b1562b8211d0ff762e95791d010",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Papaver_rhoeas_Lincolnshire_2026.jpg/1920px-Papaver_rhoeas_Lincolnshire_2026.jpg",
+    "downloadSha256": "e44c7f007e58c99c1fc4cfa88ecdcfa0c3a14522000772f016be96906157b826",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/poppy.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 283822,
+        "sha256": "5651ce0966b4cac83387e0934b806b6ae839b61705f0668131bff7b704c35cab"
+      }
+    ]
+  },
+  {
+    "id": "foxglove",
+    "name": "Foxglove",
+    "taxon": "Digitalis purpurea",
+    "action": "replaced",
+    "title": "Digitale pourpre20.jpg",
+    "author": "René Hourdry",
+    "source": "https://commons.wikimedia.org/wiki/File:Digitale_pourpre20.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 63893756,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Digitale_pourpre20.jpg",
+    "originalTimestamp": "2017-11-06T06:48:19Z",
+    "originalSha1": "1c36deff86bdf903e53639ccfa2f6b520eb8ac75",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Digitale_pourpre20.jpg",
+    "downloadSha256": "7732666d43b24bc6e4f0d7c6f330b2e4950680267d6e1fc97f930e82180c3796",
+    "downloadWidth": 1024,
+    "downloadHeight": 768,
+    "files": [
+      {
+        "file": "public/images/new-plants/foxglove.webp",
+        "width": 1024,
+        "height": 768,
+        "bytes": 194988,
+        "sha256": "1b4d61342729f3d98b2c4fdd654e94718d24293af998a06c0c8e9f3905729915"
+      }
+    ]
+  },
+  {
+    "id": "bird-of-paradise",
+    "name": "Bird of Paradise",
+    "taxon": "Strelitzia reginae",
+    "action": "replaced",
+    "title": "Ave-do-paraíso, Strelitzia reginae, em Bagé, Rio Grande do Sul, Brasil - 55211233712.jpg",
+    "author": "Gabriel Collares",
+    "source": "https://commons.wikimedia.org/wiki/File:Ave-do-para%C3%ADso,_Strelitzia_reginae,_em_Bag%C3%A9,_Rio_Grande_do_Sul,_Brasil_-_55211233712.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 189470465,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Ave-do-para%C3%ADso%2C_Strelitzia_reginae%2C_em_Bag%C3%A9%2C_Rio_Grande_do_Sul%2C_Brasil_-_55211233712.jpg",
+    "originalTimestamp": "2026-04-17T00:02:20Z",
+    "originalSha1": "420437f0dd719dc8ba3969918ebea5d8a9bc416f",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ave-do-para%C3%ADso%2C_Strelitzia_reginae%2C_em_Bag%C3%A9%2C_Rio_Grande_do_Sul%2C_Brasil_-_55211233712.jpg/1920px-Ave-do-para%C3%ADso%2C_Strelitzia_reginae%2C_em_Bag%C3%A9%2C_Rio_Grande_do_Sul%2C_Brasil_-_55211233712.jpg",
+    "downloadSha256": "08472ed1e014d23b8ec7aede2abb0b554a572777a3f9c92b025c935cbf7295e7",
+    "downloadWidth": 1920,
+    "downloadHeight": 2560,
+    "files": [
+      {
+        "file": "public/images/new-plants/bird-of-paradise.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 118214,
+        "sha256": "c2d418163cc4a3c69a4fb833c2ddd38c1bc86fde591fa133a2eb8549948db954"
+      }
+    ],
+    "position": "50% 32%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "dieffenbachia",
+    "name": "Dieffenbachia",
+    "taxon": "Dieffenbachia seguine",
+    "action": "replaced",
+    "title": "Starr 061212-2331 Dieffenbachia seguine.jpg",
+    "author": "Forest & Kim Starr",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_061212-2331_Dieffenbachia_seguine.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "commonsPageId": 6178632,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Starr_061212-2331_Dieffenbachia_seguine.jpg",
+    "originalTimestamp": "2009-03-09T12:59:07Z",
+    "originalSha1": "6d9f791f23f64c9f647865dc5bcda0ebb4a4676d",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Starr_061212-2331_Dieffenbachia_seguine.jpg/1920px-Starr_061212-2331_Dieffenbachia_seguine.jpg",
+    "downloadSha256": "46eb75eeece9bcd96d832b4370e833a11df8d879f443fd247072d54e42e49d1e",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/dieffenbachia.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 515348,
+        "sha256": "03f94e3cb7b1d4723634dacc20d147f93bc17330e1f611e667bac6b45f3bb9ba"
+      }
+    ]
+  },
+  {
+    "id": "cast-iron-plant",
+    "name": "Cast Iron Plant",
+    "taxon": "Aspidistra elatior",
+    "action": "replaced",
+    "title": "Aspidistra elatior Blume cv.jpg",
+    "author": "小石川人晃",
+    "source": "https://commons.wikimedia.org/wiki/File:Aspidistra_elatior_Blume_cv.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 123628421,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Aspidistra_elatior_Blume_cv.jpg",
+    "originalTimestamp": "2022-10-01T18:12:05Z",
+    "originalSha1": "42273afa724f9a5038219146672bdb0d9fb3ec01",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Aspidistra_elatior_Blume_cv.jpg/1920px-Aspidistra_elatior_Blume_cv.jpg",
+    "downloadSha256": "9385e8f1354f59d83f78073d7a0b1b5369f7e9c23984ead37e53282116494f67",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/cast-iron-plant.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 413358,
+        "sha256": "a616faee9ca890a25d98ccc20bb23475ad708884f4737cd67a62fb528c5b9326"
+      }
+    ]
+  },
+  {
+    "id": "schefflera",
+    "name": "Schefflera",
+    "taxon": "Heptapleurum arboricola",
+    "action": "replaced",
+    "title": "Dwarf umbrella tree (Schefflera arboricola).jpg",
+    "author": "Dandy1022",
+    "source": "https://commons.wikimedia.org/wiki/File:Dwarf_umbrella_tree_(Schefflera_arboricola).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 104638572,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Dwarf_umbrella_tree_%28Schefflera_arboricola%29.jpg",
+    "originalTimestamp": "2021-04-29T22:19:04Z",
+    "originalSha1": "f47942868c61efdff3fc7f670f9a4691e159557e",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Dwarf_umbrella_tree_%28Schefflera_arboricola%29.jpg/1920px-Dwarf_umbrella_tree_%28Schefflera_arboricola%29.jpg",
+    "downloadSha256": "70901fa2cd64e136b31671165d3f0f3bdcf0e9129e373cee9149b9cc80774f4e",
+    "downloadWidth": 1920,
+    "downloadHeight": 2314,
+    "files": [
+      {
+        "file": "public/images/new-plants/schefflera.webp",
+        "width": 1195,
+        "height": 1440,
+        "bytes": 514352,
+        "sha256": "8560db3477a527ac8930f113c0e6332f79c7fcc925819100f0e67eaa78463794"
+      }
+    ],
+    "position": "50% 12%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "parlor-palm",
+    "name": "Parlor Palm",
+    "taxon": "Chamaedorea elegans",
+    "action": "replaced",
+    "title": "Chamaedorea elegans Mart.JPG",
+    "author": "Bachelot Pierre J-P",
+    "source": "https://commons.wikimedia.org/wiki/File:Chamaedorea_elegans_Mart.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 28859185,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Chamaedorea_elegans_Mart.JPG",
+    "originalTimestamp": "2013-10-05T15:06:21Z",
+    "originalSha1": "bdfb1642e1f614e27fa7b318982042695be3e5f7",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Chamaedorea_elegans_Mart.JPG/1920px-Chamaedorea_elegans_Mart.JPG",
+    "downloadSha256": "0ca0a86f7ba0bd72ce85f6432c716a3e368b6313329e54f9ddb7a20ac83829a7",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/parlor-palm.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 471536,
+        "sha256": "46890e6dfbe809ee9819b547fb00bba0efc5d288a4186e856e11c5e730f4c36d"
+      }
+    ]
+  },
+  {
+    "id": "pilea",
+    "name": "Pilea",
+    "taxon": "Pilea peperomioides",
+    "action": "replaced",
+    "title": "Pilea peperomioides Chinese money plant.jpg",
+    "author": "Husky",
+    "source": "https://commons.wikimedia.org/wiki/File:Pilea_peperomioides_Chinese_money_plant.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commonsPageId": 39402683,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Pilea_peperomioides_Chinese_money_plant.jpg",
+    "originalTimestamp": "2015-04-05T10:00:58Z",
+    "originalSha1": "94dfbe546a5b6c61dfa3dc263614388cce3d5fee",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Pilea_peperomioides_Chinese_money_plant.jpg/1920px-Pilea_peperomioides_Chinese_money_plant.jpg",
+    "downloadSha256": "919af55c808593004e189a4f0608a2a6956ec9beb3b8562d75a25a5ea8012542",
+    "downloadWidth": 1920,
+    "downloadHeight": 2560,
+    "files": [
+      {
+        "file": "public/images/new-plants/pilea.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 177546,
+        "sha256": "dcd60ca713e52b11e8712e253a389e4a27710c8753f6d91b1cffa63897c3a131"
+      }
+    ],
+    "position": "50% 25%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "ponytail-palm",
+    "name": "Ponytail Palm",
+    "taxon": "Beaucarnea recurvata",
+    "action": "preserved",
+    "title": "Ponytail Palm Houseplant.jpg",
+    "author": "Wcedmisten",
+    "source": "https://commons.wikimedia.org/wiki/File:Ponytail_Palm_Houseplant.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 99647850,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ponytail_Palm_Houseplant.jpg",
+    "originalTimestamp": "2021-02-07T14:39:18Z",
+    "originalSha1": "daef8a2953a670c6ad8542f5662d9f6b659cf4dd",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ponytail_Palm_Houseplant.jpg/1920px-Ponytail_Palm_Houseplant.jpg",
+    "downloadSha256": "40c56b5d43185238f75e55ea2d1f54c94d47b4a14fd57d5d4bcf539c71d59810",
+    "downloadWidth": 1920,
+    "downloadHeight": 2479,
+    "files": [
+      {
+        "file": "public/images/new-plants/ponytail-palm.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 179268,
+        "sha256": "e6647fbaa01a6b86b27c210fb93fe69fb2b566f45feb183cedc23e0e9a8b0dd8"
+      }
+    ],
+    "cropped": true
+  },
+  {
+    "id": "english-ivy",
+    "name": "English Ivy",
+    "taxon": "Hedera helix",
+    "action": "replaced",
+    "title": "Hedera helix Dover.jpg",
+    "author": "kallerna",
+    "source": "https://commons.wikimedia.org/wiki/File:Hedera_helix_Dover.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 128844239,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Hedera_helix_Dover.jpg",
+    "originalTimestamp": "2023-02-18T19:14:15Z",
+    "originalSha1": "b257b6bf17fe58bf3008c2598f086a3bf4ef25e0",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hedera_helix_Dover.jpg/1920px-Hedera_helix_Dover.jpg",
+    "downloadSha256": "79bf1f9afa09860252afe4f63d415e35610a31cc36fe8d866c07ee5d3a28b6bd",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/english-ivy.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 516922,
+        "sha256": "b2c3bb3e95e44f74b52f800b9fb46c24906f663516c3af0922225589671967fe"
+      }
+    ]
+  },
+  {
+    "id": "lithops",
+    "name": "Lithops",
+    "taxon": "Lithops",
+    "action": "replaced",
+    "title": "Lithops 2.jpg",
+    "author": "yellowcloud",
+    "source": "https://commons.wikimedia.org/wiki/File:Lithops_2.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "commonsPageId": 32835887,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Lithops_2.jpg",
+    "originalTimestamp": "2026-08-19T06:38:46Z",
+    "originalSha1": "2113e707be3f90305d6b3ca387f2c09d2d039faf",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Lithops_2.jpg/1920px-Lithops_2.jpg",
+    "downloadSha256": "f6e8063f92fa0f52abb9c48c0e0d4d6234b86e3d5b4de77196fefa64ee81ea6e",
+    "downloadWidth": 1920,
+    "downloadHeight": 1412,
+    "files": [
+      {
+        "file": "public/images/new-plants/lithops.webp",
+        "width": 1440,
+        "height": 1059,
+        "bytes": 292264,
+        "sha256": "42170a34ac7b6dfacd935237550401e3a2b813af89b27bdea0889daaddc9f8ca"
+      }
+    ]
+  },
+  {
+    "id": "panda-plant",
+    "name": "Panda Plant",
+    "taxon": "Kalanchoe tomentosa",
+    "action": "preserved",
+    "title": "Panda Plant (Kalanchoe tomentosa) 1.jpg",
+    "author": "Mokkie",
+    "source": "https://commons.wikimedia.org/wiki/File:Panda_Plant_(Kalanchoe_tomentosa)_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 36291969,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Panda_Plant_%28Kalanchoe_tomentosa%29_1.jpg",
+    "originalTimestamp": "2014-10-21T13:57:39Z",
+    "originalSha1": "28836ed3251c4e82e3e1ffad33c5fb738fbe720e",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Panda_Plant_%28Kalanchoe_tomentosa%29_1.jpg/1920px-Panda_Plant_%28Kalanchoe_tomentosa%29_1.jpg",
+    "downloadSha256": "6d4eb10648cdae1a6719c04823dabdf7c40f91d9427efc21c88df4ffdb2c9234",
+    "downloadWidth": 1920,
+    "downloadHeight": 1080,
+    "files": [
+      {
+        "file": "public/images/new-plants/panda-plant.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 135264,
+        "sha256": "9fbd9ac36106d1b229706397ab6d867c4ace900d080d0d50c64cf3437241723f"
+      }
+    ],
+    "cropped": true
+  },
+  {
+    "id": "flapjack-plant",
+    "name": "Flapjack Plant",
+    "taxon": "Kalanchoe luciae",
+    "action": "replaced",
+    "title": "San Bartolomé - LZ-20 - Casa Museo del Campesino 03 ies.jpg",
+    "author": "Frank Vincentz",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Bartolom%C3%A9_-_LZ-20_-_Casa_Museo_del_Campesino_03_ies.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 16989355,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/San_Bartolom%C3%A9_-_LZ-20_-_Casa_Museo_del_Campesino_03_ies.jpg",
+    "originalTimestamp": "2011-10-15T10:22:58Z",
+    "originalSha1": "a4c1fd380a7fece792b30d7287b2a4cae05e38b9",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/San_Bartolom%C3%A9_-_LZ-20_-_Casa_Museo_del_Campesino_03_ies.jpg/1920px-San_Bartolom%C3%A9_-_LZ-20_-_Casa_Museo_del_Campesino_03_ies.jpg",
+    "downloadSha256": "ec9d33946cdeca2b1ffc20e9eb47e5fc27af7d1a74042facb190aa5376d4cb5f",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/flapjack-plant.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 282458,
+        "sha256": "5408cf0b195755c443c066cdef74bbc89b8393b49bdde4dee60a091de59ffb3d"
+      }
+    ]
+  },
+  {
+    "id": "aeonium",
+    "name": "Aeonium",
+    "taxon": "Aeonium arboreum",
+    "action": "replaced",
+    "title": "Madeira, Palheiro Gardens - Aeonium arboreum (Marokko) IMG 2310.JPG",
+    "author": "Hedwig Storch",
+    "source": "https://commons.wikimedia.org/wiki/File:Madeira,_Palheiro_Gardens_-_Aeonium_arboreum_(Marokko)_IMG_2310.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 3890702,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Madeira%2C_Palheiro_Gardens_-_Aeonium_arboreum_%28Marokko%29_IMG_2310.JPG",
+    "originalTimestamp": "2008-04-16T11:59:49Z",
+    "originalSha1": "6b68e1a60941598b57151a4436454c1101b0892f",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Madeira%2C_Palheiro_Gardens_-_Aeonium_arboreum_%28Marokko%29_IMG_2310.JPG/1920px-Madeira%2C_Palheiro_Gardens_-_Aeonium_arboreum_%28Marokko%29_IMG_2310.JPG",
+    "downloadSha256": "6dcc127ed72fe825a243d3ea2b8952fc4c353eed415f6b07968ab11187c10f0f",
+    "downloadWidth": 1920,
+    "downloadHeight": 1808,
+    "files": [
+      {
+        "file": "public/images/new-plants/aeonium.webp",
+        "width": 1440,
+        "height": 1356,
+        "bytes": 359812,
+        "sha256": "e8bb01ccd8dc06621593e8a63e0ed8c9253bbbf7086c55ac15a78ca172a0511c"
+      }
+    ]
+  },
+  {
+    "id": "hens-and-chicks",
+    "name": "Hens and Chicks",
+    "taxon": "Sempervivum tectorum",
+    "action": "replaced",
+    "title": "Common Houseleek - Sempervivum tectorum (15791219649).jpg",
+    "author": "Björn S...",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_Houseleek_-_Sempervivum_tectorum_(15791219649).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "commonsPageId": 40037140,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Common_Houseleek_-_Sempervivum_tectorum_%2815791219649%29.jpg",
+    "originalTimestamp": "2015-05-07T11:32:32Z",
+    "originalSha1": "f442abf3aa98dea16107303ea325aab0d0a4457e",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Common_Houseleek_-_Sempervivum_tectorum_%2815791219649%29.jpg/1920px-Common_Houseleek_-_Sempervivum_tectorum_%2815791219649%29.jpg",
+    "downloadSha256": "248a3a56205cf5fbe20368b43f4dda8394fe22f27fb1e769648862663abeef9b",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/hens-and-chicks.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 354638,
+        "sha256": "9f4b2281a18599473f4bdc11a704926e7e8ebf5622529bc722a9be8f8cd8abc9"
+      }
+    ]
+  },
+  {
+    "id": "gasteria",
+    "name": "Gasteria",
+    "taxon": "Gasteria bicolor var. liliputana",
+    "action": "replaced",
+    "title": "Gasteria bicolor var. liliputana 2019-12-13 5989.jpg",
+    "author": "Salicyna",
+    "source": "https://commons.wikimedia.org/wiki/File:Gasteria_bicolor_var._liliputana_2019-12-13_5989.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 85718377,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Gasteria_bicolor_var._liliputana_2019-12-13_5989.jpg",
+    "originalTimestamp": "2020-01-08T08:55:12Z",
+    "originalSha1": "b7ad967a9fe3b98db685d7631f721a91866f9532",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gasteria_bicolor_var._liliputana_2019-12-13_5989.jpg/1920px-Gasteria_bicolor_var._liliputana_2019-12-13_5989.jpg",
+    "downloadSha256": "aac093e7cd49c1d87a308a9826751f515eb0978bf52696c93475c7840af1f632",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/gasteria.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 237960,
+        "sha256": "d6437d894cc8122b61bbb4135c21d4b7a76a419b21d9f6f17a59979424d1c9ae"
+      }
+    ]
+  },
+  {
+    "id": "elephant-bush",
+    "name": "Elephant Bush",
+    "taxon": "Portulacaria afra",
+    "action": "replaced",
+    "title": "Portulacaria afra 02.JPG",
+    "author": "Dinkum",
+    "source": "https://commons.wikimedia.org/wiki/File:Portulacaria_afra_02.JPG",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commonsPageId": 21438509,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Portulacaria_afra_02.JPG",
+    "originalTimestamp": "2012-09-18T19:06:53Z",
+    "originalSha1": "16dbaa387735a68f5c375bbf68953a15ea459aa8",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Portulacaria_afra_02.JPG/1920px-Portulacaria_afra_02.JPG",
+    "downloadSha256": "6cf09536530061902649f76659c9ade4912c65ed19f9c22cca1f2724275dd837",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/elephant-bush.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 303418,
+        "sha256": "156b31c6094f2a93c4946f852f40feca999ff2b58b6099c5df0256072c6f826a"
+      }
+    ]
+  },
+  {
+    "id": "christmas-cactus",
+    "name": "Christmas Cactus",
+    "taxon": "Schlumbergera × buckleyi",
+    "action": "replaced",
+    "title": "Schlumbergera × buckleyi (16946879165).jpg",
+    "author": "Joe deSousa",
+    "source": "https://commons.wikimedia.org/wiki/File:Schlumbergera_%C3%97_buckleyi_(16946879165).jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commonsPageId": 39529849,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Schlumbergera_%C3%97_buckleyi_%2816946879165%29.jpg",
+    "originalTimestamp": "2015-04-12T06:01:36Z",
+    "originalSha1": "b3876b359dcb63354f16e836c729faa00a07a2f3",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Schlumbergera_%C3%97_buckleyi_%2816946879165%29.jpg/1920px-Schlumbergera_%C3%97_buckleyi_%2816946879165%29.jpg",
+    "downloadSha256": "070912b0851d805a7f1532f317c2f4bf2a46629dbb9be75995ad57ec6678c0ca",
+    "downloadWidth": 1920,
+    "downloadHeight": 1936,
+    "files": [
+      {
+        "file": "public/images/new-plants/christmas-cactus.webp",
+        "width": 1428,
+        "height": 1440,
+        "bytes": 91418,
+        "sha256": "7ef0d6802593a8a4f300e78e49f7188d1391f9a2a39d00fcf60699c829713704"
+      }
+    ],
+    "position": "50% 51%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "prickly-pear-cactus",
+    "name": "Prickly Pear Cactus",
+    "taxon": "Opuntia humifusa",
+    "action": "replaced",
+    "title": "Opuntia humifusa 211753312.jpg",
+    "author": "Annie Weissman",
+    "source": "https://commons.wikimedia.org/wiki/File:Opuntia_humifusa_211753312.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 134367484,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Opuntia_humifusa_211753312.jpg",
+    "originalTimestamp": "2023-07-13T16:39:25Z",
+    "originalSha1": "ecedb65c0d6545dc3d19e6b6be593129b680f545",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Opuntia_humifusa_211753312.jpg",
+    "downloadSha256": "7c8d5530e31f2ec9695b1d7e9ff659c541a66fdaf008b0cb405cbbb90af05e18",
+    "downloadWidth": 1536,
+    "downloadHeight": 2048,
+    "files": [
+      {
+        "file": "public/images/new-plants/prickly-pear-cactus.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 353062,
+        "sha256": "a28a47419706d1c3c610c92c45e5e8b7f6778f6f8fe3786cdb6492eb601cdad6"
+      }
+    ]
+  },
+  {
+    "id": "jacaranda",
+    "name": "Jacaranda",
+    "taxon": "Jacaranda mimosifolia",
+    "action": "replaced",
+    "title": "Jacaranda mimosifolia flowers and leaves.jpg",
+    "author": "Bidgee",
+    "source": "https://commons.wikimedia.org/wiki/File:Jacaranda_mimosifolia_flowers_and_leaves.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 5627190,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Jacaranda_mimosifolia_flowers_and_leaves.jpg",
+    "originalTimestamp": "2009-01-03T07:24:07Z",
+    "originalSha1": "94355bcf0033efa07aca63e31b9ecd82d75acb39",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Jacaranda_mimosifolia_flowers_and_leaves.jpg",
+    "downloadSha256": "fdaa54da7a21a282256dbe6d619f0c0eb732bad2efddc62335bf88aebacc5e6b",
+    "downloadWidth": 1500,
+    "downloadHeight": 1187,
+    "files": [
+      {
+        "file": "public/images/new-plants/jacaranda.webp",
+        "width": 1440,
+        "height": 1140,
+        "bytes": 281074,
+        "sha256": "825c3563b6a97e418bb09525fc08fc2d1eaac6b3fcb79bc4250db03e52077b80"
+      }
+    ]
+  },
+  {
+    "id": "cherry-blossom-tree",
+    "name": "Cherry Blossom Tree",
+    "taxon": "Prunus serrulata",
+    "action": "replaced",
+    "title": "Cerisier du Japon Prunus serrulata.jpg",
+    "author": "Photo: Myrabella / Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Cerisier_du_Japon_Prunus_serrulata.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 19378062,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Cerisier_du_Japon_Prunus_serrulata.jpg",
+    "originalTimestamp": "2012-05-09T00:09:10Z",
+    "originalSha1": "dbe27ef3446c18dec9830775e1d4bae23c2f8175",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cerisier_du_Japon_Prunus_serrulata.jpg/1920px-Cerisier_du_Japon_Prunus_serrulata.jpg",
+    "downloadSha256": "f8e4c1af84f45c1c2cc67c900c921155eb400c00ea10a2cd7af63c724a72ca15",
+    "downloadWidth": 1920,
+    "downloadHeight": 1312,
+    "files": [
+      {
+        "file": "public/images/new-plants/cherry-blossom-tree.webp",
+        "width": 1440,
+        "height": 984,
+        "bytes": 625008,
+        "sha256": "c98c3c2b98b38f8a7316c68b9c431291fd8e1c6228c5d311ea7b0350aacfc35a"
+      }
+    ]
+  },
+  {
+    "id": "lilac",
+    "name": "Lilac",
+    "taxon": "Syringa vulgaris",
+    "action": "replaced",
+    "title": "Lilac Flower&Leaves, SC, Vic, 13.10.2007.jpg",
+    "author": "Jjron",
+    "source": "https://commons.wikimedia.org/wiki/File:Lilac_Flower%26Leaves,_SC,_Vic,_13.10.2007.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 2981565,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Lilac_Flower%26Leaves%2C_SC%2C_Vic%2C_13.10.2007.jpg",
+    "originalTimestamp": "2007-10-27T17:43:42Z",
+    "originalSha1": "77091ff3743d9983e0a267f4b48580ea4d1fd984",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Lilac_Flower%26Leaves%2C_SC%2C_Vic%2C_13.10.2007.jpg",
+    "downloadSha256": "afa84a88b2e90b4fcbe24cc8aced3a927578a3bf1921cc5af5fee9c5abc759f5",
+    "downloadWidth": 1600,
+    "downloadHeight": 1067,
+    "files": [
+      {
+        "file": "public/images/new-plants/lilac.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 105794,
+        "sha256": "a90533d3deb729dfc941947db9d9cf85310d4c08543a4748dc9994cbada5aae4"
+      }
+    ]
+  },
+  {
+    "id": "azalea",
+    "name": "Azalea",
+    "taxon": "Rhododendron indicum",
+    "action": "replaced",
+    "title": "Rhododendron indicum1.jpg",
+    "author": "KENPEI",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhododendron_indicum1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 838211,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Rhododendron_indicum1.jpg",
+    "originalTimestamp": "2008-05-31T12:45:01Z",
+    "originalSha1": "89ffa202e44240211afcddb10dd304dcb67d0a8a",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Rhododendron_indicum1.jpg/1920px-Rhododendron_indicum1.jpg",
+    "downloadSha256": "9ca0278a0848aa701784ab9d663faf0a96149072b9aeb06d0a4c3e7018542293",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/azalea.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 133864,
+        "sha256": "d9181652f413c8efff4729505eb55498004327990a236ee24e53650888b9d3d9"
+      }
+    ]
+  },
+  {
+    "id": "rhododendron",
+    "name": "Rhododendron",
+    "taxon": "Rhododendron catawbiense",
+    "action": "replaced",
+    "title": "Rhododendron flower in Canada (Rhododendron catawbiense).jpg",
+    "author": "Marc-Lautenbacher",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhododendron_flower_in_Canada_(Rhododendron_catawbiense).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 157378287,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Rhododendron_flower_in_Canada_%28Rhododendron_catawbiense%29.jpg",
+    "originalTimestamp": "2024-12-31T16:34:36Z",
+    "originalSha1": "4f9cfd6052657a79b2f193e641892be995d6edd4",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Rhododendron_flower_in_Canada_%28Rhododendron_catawbiense%29.jpg/1920px-Rhododendron_flower_in_Canada_%28Rhododendron_catawbiense%29.jpg",
+    "downloadSha256": "7c5fd7ad2e03c7859451e55077154edb34394882a105b4f710b37095c3f13c88",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/rhododendron.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 85500,
+        "sha256": "d4e45770fb1017b7603f6153aef6545d00b355b39d271b80f28fbcb1402caee2"
+      }
+    ]
+  },
+  {
+    "id": "bottlebrush",
+    "name": "Bottlebrush",
+    "taxon": "Melaleuca citrina",
+    "action": "replaced",
+    "title": "Red bottlebrush (Melaleuca citrina) in Mexico.jpg",
+    "author": "Juan Carlos Fonseca Mata",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_bottlebrush_(Melaleuca_citrina)_in_Mexico.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 141561721,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Red_bottlebrush_%28Melaleuca_citrina%29_in_Mexico.jpg",
+    "originalTimestamp": "2023-11-29T23:33:25Z",
+    "originalSha1": "81417178f6878d8fbe38ab37f56d9079e3fcf0bf",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Red_bottlebrush_%28Melaleuca_citrina%29_in_Mexico.jpg",
+    "downloadSha256": "e13419482337bd427a98a4c85c6b89f3423b8b372c900e283a2fa99fa2efd046",
+    "downloadWidth": 1537,
+    "downloadHeight": 1538,
+    "files": [
+      {
+        "file": "public/images/new-plants/bottlebrush.webp",
+        "width": 1439,
+        "height": 1440,
+        "bytes": 131144,
+        "sha256": "f46f5577763e60a36c0328c933dd00f82b73f7fa1d3a870da27bb8e4525866ec"
+      }
+    ]
+  },
+  {
+    "id": "frangipani",
+    "name": "Frangipani",
+    "taxon": "Plumeria",
+    "action": "replaced",
+    "title": "Plumeria rubra-4.JPG",
+    "author": "Varun Pabrai",
+    "source": "https://commons.wikimedia.org/wiki/File:Plumeria_rubra-4.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 45012377,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Plumeria_rubra-4.JPG",
+    "originalTimestamp": "2015-11-15T06:14:46Z",
+    "originalSha1": "db61a6ba1888a5ab88e989a518b863c88c67cdf8",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Plumeria_rubra-4.JPG/1920px-Plumeria_rubra-4.JPG",
+    "downloadSha256": "38bcd0b3597301d4e88fb4dc0224699d5f4870a42c8ca93ca671892b9897bf5c",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/frangipani.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 136936,
+        "sha256": "696ecebbed979be0ea225195f80b9fc8e56e082d9008b37f5164e37eb703d233"
+      }
+    ]
+  },
+  {
+    "id": "crepe-myrtle",
+    "name": "Crepe Myrtle",
+    "taxon": "Lagerstroemia indica",
+    "action": "replaced",
+    "title": "Extremosa (Lagerstroemia indica) em um fim de tarde em Bagé-RS - 55013179934.jpg",
+    "author": "Gabriel Collares",
+    "source": "https://commons.wikimedia.org/wiki/File:Extremosa_(Lagerstroemia_indica)_em_um_fim_de_tarde_em_Bag%C3%A9-RS_-_55013179934.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 180933582,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Extremosa_%28Lagerstroemia_indica%29_em_um_fim_de_tarde_em_Bag%C3%A9-RS_-_55013179934.jpg",
+    "originalTimestamp": "2025-12-30T01:48:35Z",
+    "originalSha1": "b4ae1ea4ac4ae5ab40e5984d98c02652946f71f7",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Extremosa_%28Lagerstroemia_indica%29_em_um_fim_de_tarde_em_Bag%C3%A9-RS_-_55013179934.jpg/1920px-Extremosa_%28Lagerstroemia_indica%29_em_um_fim_de_tarde_em_Bag%C3%A9-RS_-_55013179934.jpg",
+    "downloadSha256": "0a6f066e407c1b6a561de264ddff00e02c85c75e03a0ee6844cfc4d25bb93543",
+    "downloadWidth": 1920,
+    "downloadHeight": 2560,
+    "files": [
+      {
+        "file": "public/images/new-plants/crepe-myrtle.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 593988,
+        "sha256": "31cea07c9ca4c1905d7260eab5c14f21bb11915a4f4a4fd4fa5df7ab2616f759"
+      }
+    ],
+    "position": "50% 41%"
+  },
+  {
+    "id": "dogwood",
+    "name": "Dogwood",
+    "taxon": "Cornus florida",
+    "action": "replaced",
+    "title": "Cornus florida Arkansas.jpg",
+    "author": "Eric Hunt",
+    "source": "https://commons.wikimedia.org/wiki/File:Cornus_florida_Arkansas.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 102564221,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Cornus_florida_Arkansas.jpg",
+    "originalTimestamp": "2021-03-29T10:12:13Z",
+    "originalSha1": "f29c3a80639d7ed194dc254d7dca28d598c3d615",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Cornus_florida_Arkansas.jpg/1920px-Cornus_florida_Arkansas.jpg",
+    "downloadSha256": "beafa5be7fea8665d6c70ee569efdf425af4b490bc70edfc3de4217bbe68465d",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/dogwood.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 316666,
+        "sha256": "ffa85e891ad7a0296f80b147728ca0c2fb355e6d83c7bf32f067b4db241eb845"
+      }
+    ]
+  },
+  {
+    "id": "juniper",
+    "name": "Juniper",
+    "taxon": "Juniperus horizontalis",
+    "action": "replaced",
+    "title": "Juniperus horizontalis 15-p.bot-junip.hori-02.jpg",
+    "author": "Ayotte, Gilles, 1948-",
+    "source": "https://commons.wikimedia.org/wiki/File:Juniperus_horizontalis_15-p.bot-junip.hori-02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 127864267,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Juniperus_horizontalis_15-p.bot-junip.hori-02.jpg",
+    "originalTimestamp": "2023-01-17T21:02:17Z",
+    "originalSha1": "8ebfabd4df561fb2047d143129f26cab20d59ccd",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Juniperus_horizontalis_15-p.bot-junip.hori-02.jpg",
+    "downloadSha256": "0e96b0cd4ebe95460a5ac18efb69276bcde17de6cbf6404bac4b0705efca558b",
+    "downloadWidth": 1708,
+    "downloadHeight": 1359,
+    "files": [
+      {
+        "file": "public/images/new-plants/juniper.webp",
+        "width": 1440,
+        "height": 1146,
+        "bytes": 228372,
+        "sha256": "507feaf847ee282cf131c85b6bbaa29d015edc72333cd5ed7b365d1594937d62"
+      }
+    ]
+  },
+  {
+    "id": "boxwood",
+    "name": "Boxwood",
+    "taxon": "Buxus sempervirens",
+    "action": "replaced",
+    "title": "Buxus sempervirens Marginata kz1.jpg",
+    "author": "Krzysztof Ziarnek, Kenraiz",
+    "source": "https://commons.wikimedia.org/wiki/File:Buxus_sempervirens_Marginata_kz1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 52390975,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Buxus_sempervirens_Marginata_kz1.jpg",
+    "originalTimestamp": "2016-10-20T07:58:58Z",
+    "originalSha1": "2ec9fcb499471210ee6940992fa1f7a8a0ecdb5e",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Buxus_sempervirens_Marginata_kz1.jpg/1920px-Buxus_sempervirens_Marginata_kz1.jpg",
+    "downloadSha256": "6c9ee1d869b898af6fc3a8f21cf9aad35307b227b0c31c1ea59453f81ca12fb9",
+    "downloadWidth": 1920,
+    "downloadHeight": 1234,
+    "files": [
+      {
+        "file": "public/images/new-plants/boxwood.webp",
+        "width": 1440,
+        "height": 926,
+        "bytes": 623168,
+        "sha256": "d3dddfbbce94251f8ed24226c6e7e4b5c5999824288e5fe44c619b8ab31fe423"
+      }
+    ]
+  },
+  {
+    "id": "holly",
+    "name": "Holly",
+    "taxon": "Ilex aquifolium",
+    "action": "replaced",
+    "title": "Ilex aquifolium 163250782.jpg",
+    "author": "Peter Andersen",
+    "source": "https://commons.wikimedia.org/wiki/File:Ilex_aquifolium_163250782.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commonsPageId": 111725197,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Ilex_aquifolium_163250782.jpg",
+    "originalTimestamp": "2021-10-25T18:45:58Z",
+    "originalSha1": "4541917f33070e89d635355e499de808e275c971",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Ilex_aquifolium_163250782.jpg",
+    "downloadSha256": "8eca8754a8e5057e51885db66ececd1474de0c828225432e49e826eb88cf5b7b",
+    "downloadWidth": 1536,
+    "downloadHeight": 2048,
+    "files": [
+      {
+        "file": "public/images/new-plants/holly.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 149708,
+        "sha256": "9835728baf7214f3d9f23ad5d4a37e73fe1470da4650b38bfa692855a5bb23c8"
+      }
+    ]
+  },
+  {
+    "id": "oleander",
+    "name": "Oleander",
+    "taxon": "Nerium oleander",
+    "action": "replaced",
+    "title": "Nerium oleander flowers leaves.jpg",
+    "author": "Alvesgaspar",
+    "source": "https://commons.wikimedia.org/wiki/File:Nerium_oleander_flowers_leaves.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "commonsPageId": 2190478,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Nerium_oleander_flowers_leaves.jpg",
+    "originalTimestamp": "2007-08-26T19:10:54Z",
+    "originalSha1": "115c6e853aa5ea6861685e011256d416aedcbe34",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Nerium_oleander_flowers_leaves.jpg/1920px-Nerium_oleander_flowers_leaves.jpg",
+    "downloadSha256": "68ecdd3ddf57cdb343c59816c8d591653ffd2d5b1cb04409967652884cf1ea94",
+    "downloadWidth": 1920,
+    "downloadHeight": 1402,
+    "files": [
+      {
+        "file": "public/images/new-plants/oleander.webp",
+        "width": 1440,
+        "height": 1052,
+        "bytes": 209834,
+        "sha256": "ea1a487919027c1378be430392dc1e5c21fdc627f32d5a46ea2b74a654b5f45d"
+      }
+    ]
+  },
+  {
+    "id": "weeping-willow",
+    "name": "Weeping Willow",
+    "taxon": "Salix babylonica",
+    "action": "replaced",
+    "title": "Salix babylonica (190208-1758).jpg",
+    "author": "Wee Hong",
+    "source": "https://commons.wikimedia.org/wiki/File:Salix_babylonica_(190208-1758).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 129446417,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Salix_babylonica_%28190208-1758%29.jpg",
+    "originalTimestamp": "2023-03-09T10:28:18Z",
+    "originalSha1": "98eee4bc857ee3c5a6f0463922beca28d48cc3c7",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Salix_babylonica_%28190208-1758%29.jpg/1920px-Salix_babylonica_%28190208-1758%29.jpg",
+    "downloadSha256": "8f4e346dba4bf8605646d6286f0e2d8c354f02a366a8b9fd8a80c069698db312",
+    "downloadWidth": 1920,
+    "downloadHeight": 2560,
+    "files": [
+      {
+        "file": "public/images/new-plants/weeping-willow.webp",
+        "width": 1080,
+        "height": 1440,
+        "bytes": 449066,
+        "sha256": "3b8b18a87311bbfad1ec4ef934ba2d712b2d39c9c4cea893195e7feece971b13"
+      }
+    ],
+    "position": "50% 40%",
+    "heroAspectRatio": "1 / 1"
+  },
+  {
+    "id": "forsythia",
+    "name": "Forsythia",
+    "taxon": "Forsythia × intermedia",
+    "action": "replaced",
+    "title": "Forsythia intermedia a1.jpg",
+    "author": "Jerzy Opioła",
+    "source": "https://commons.wikimedia.org/wiki/File:Forsythia_intermedia_a1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 6554197,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Forsythia_intermedia_a1.jpg",
+    "originalTimestamp": "2009-04-17T08:18:40Z",
+    "originalSha1": "cc43ac82d13eb96e25602fb09c82793298255072",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Forsythia_intermedia_a1.jpg",
+    "downloadSha256": "4a42619dca7dafa32d357980707b6dccbec1e41ec39c07a688db1172a623a854",
+    "downloadWidth": 1280,
+    "downloadHeight": 1259,
+    "files": [
+      {
+        "file": "public/images/new-plants/forsythia.webp",
+        "width": 1280,
+        "height": 1259,
+        "bytes": 538884,
+        "sha256": "67a06cb03c41d56d094fa127dc82904b8e157dcd3a7328e8b1f952bbdea7e80c"
+      }
+    ]
+  },
+  {
+    "id": "parsley",
+    "name": "Parsley",
+    "taxon": "Petroselinum crispum",
+    "action": "replaced",
+    "title": "1 maydanoz 2.JPG",
+    "author": "Vikiçizer",
+    "source": "https://commons.wikimedia.org/wiki/File:1_maydanoz_2.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 34627987,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/1_maydanoz_2.JPG",
+    "originalTimestamp": "2014-08-09T12:05:21Z",
+    "originalSha1": "cddae77b7973d3a0898fce128bf94fe54179eba8",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/1_maydanoz_2.JPG/1920px-1_maydanoz_2.JPG",
+    "downloadSha256": "e80e604804a6dacd7257aaa9b10988c8ab10404f354c6c57596e271d66bead6b",
+    "downloadWidth": 1920,
+    "downloadHeight": 1285,
+    "files": [
+      {
+        "file": "public/images/new-plants/parsley.webp",
+        "width": 1440,
+        "height": 964,
+        "bytes": 132112,
+        "sha256": "aa8829e721f2df2fcf77a2100fdd799b8a3acc969039d5ff0136f075a76b0955"
+      }
+    ]
+  },
+  {
+    "id": "coriander",
+    "name": "Coriander",
+    "taxon": "Coriandrum sativum",
+    "action": "replaced",
+    "title": "A scene of Coriander leaves.JPG",
+    "author": "Thamizhpparithi Maari",
+    "source": "https://commons.wikimedia.org/wiki/File:A_scene_of_Coriander_leaves.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 17870796,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/A_scene_of_Coriander_leaves.JPG",
+    "originalTimestamp": "2012-01-01T13:57:14Z",
+    "originalSha1": "f09d0238be2ea1a2c43e02b855b216d0259cad88",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/A_scene_of_Coriander_leaves.JPG/1920px-A_scene_of_Coriander_leaves.JPG",
+    "downloadSha256": "6e6adb548996595b74f11399923386350787f7307a81189a6f1d37054aba810b",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/coriander.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 374914,
+        "sha256": "0278dd1debc6295a375421e691d297c62d119318a54eabef1fb7de99ab5c6a69"
+      }
+    ]
+  },
+  {
+    "id": "thyme",
+    "name": "Thyme",
+    "taxon": "Thymus vulgaris",
+    "action": "replaced",
+    "title": "Fleurs de thym.JPG",
+    "author": "Isasza",
+    "source": "https://commons.wikimedia.org/wiki/File:Fleurs_de_thym.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 25835781,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Fleurs_de_thym.JPG",
+    "originalTimestamp": "2013-04-30T15:40:58Z",
+    "originalSha1": "3c46c5342541faa252f945fd317e17ccf94f9026",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Fleurs_de_thym.JPG/1920px-Fleurs_de_thym.JPG",
+    "downloadSha256": "cd8a9c5e864bc0e8feb2eaef2cd85f17b4c61b632331fce281b670f1430eaae5",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/thyme.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 221892,
+        "sha256": "d409fefae696bda6e957bf27e4e0d625e7fa80b1c84c63f47f92caad657ea5cc"
+      }
+    ]
+  },
+  {
+    "id": "oregano",
+    "name": "Oregano",
+    "taxon": "Origanum vulgare",
+    "action": "replaced",
+    "title": "Origanum vulgare inflorescence - Keila.jpg",
+    "author": "Ivar Leidus",
+    "source": "https://commons.wikimedia.org/wiki/File:Origanum_vulgare_inflorescence_-_Keila.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 109143856,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Origanum_vulgare_inflorescence_-_Keila.jpg",
+    "originalTimestamp": "2021-08-22T15:05:20Z",
+    "originalSha1": "f516a6541a685d69ffd124141ef6bff00bae6243",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Origanum_vulgare_inflorescence_-_Keila.jpg/1920px-Origanum_vulgare_inflorescence_-_Keila.jpg",
+    "downloadSha256": "008693a931d44d3ace69f9454b92d090453b3e14c3a9b95c3ea0c6ed5c528187",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/oregano.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 176624,
+        "sha256": "8bddec833df628c5366c305ddc8fcd558f52a61f48cb5c3c7177157d0f8686e9"
+      }
+    ]
+  },
+  {
+    "id": "lettuce",
+    "name": "Lettuce",
+    "taxon": "Lactuca sativa",
+    "action": "replaced",
+    "title": "2018-06-18 (109) Lactuca sativa (garden lettuce) at Bichlhäusl in Frankenfels, Austria.jpg",
+    "author": "GT1976",
+    "source": "https://commons.wikimedia.org/wiki/File:2018-06-18_(109)_Lactuca_sativa_(garden_lettuce)_at_Bichlh%C3%A4usl_in_Frankenfels,_Austria.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 70254713,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/2018-06-18_%28109%29_Lactuca_sativa_%28garden_lettuce%29_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg",
+    "originalTimestamp": "2018-06-26T04:51:58Z",
+    "originalSha1": "469e91c3a45b01a09b503e9ff7e3cbcb964a3edd",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2018-06-18_%28109%29_Lactuca_sativa_%28garden_lettuce%29_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg/1920px-2018-06-18_%28109%29_Lactuca_sativa_%28garden_lettuce%29_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg",
+    "downloadSha256": "2c312bc1f73c780ea4b7c53b52c22585e4d7c71fe05b44a5b47eae079d72aeb6",
+    "downloadWidth": 1920,
+    "downloadHeight": 1440,
+    "files": [
+      {
+        "file": "public/images/new-plants/lettuce.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 376888,
+        "sha256": "0bf7a016deb46d51506f8a7ae30c4d264c7986cd29a9d37d12c4680743a04752"
+      }
+    ]
+  },
+  {
+    "id": "cucumber-plant",
+    "name": "Cucumber Plant",
+    "taxon": "Cucumis sativus",
+    "action": "replaced",
+    "title": "AgroFidanishtja Havolli cucumbers.jpg",
+    "author": "AgroFidanishtjaHavolli",
+    "source": "https://commons.wikimedia.org/wiki/File:AgroFidanishtja_Havolli_cucumbers.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 144791954,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/AgroFidanishtja_Havolli_cucumbers.jpg",
+    "originalTimestamp": "2024-01-30T20:32:28Z",
+    "originalSha1": "210ed2663d182d50a980658b113ed8f1746b07d0",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/AgroFidanishtja_Havolli_cucumbers.jpg",
+    "downloadSha256": "787997c2d70933aad9bef91c0851e674d259f125dbb60448c0d309086a7c3982",
+    "downloadWidth": 1600,
+    "downloadHeight": 1200,
+    "files": [
+      {
+        "file": "public/images/new-plants/cucumber-plant.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 341402,
+        "sha256": "f0f790d4eda5f5eba7e7411dad07b3bd5d35b4fc630a3b65f773968b954d1a33"
+      }
+    ]
+  },
+  {
+    "id": "raspberry-bush",
+    "name": "Raspberry Bush",
+    "taxon": "Rubus idaeus",
+    "action": "replaced",
+    "title": "Fertődi kármin málna.JPG",
+    "author": "Kollányi Gábor",
+    "source": "https://commons.wikimedia.org/wiki/File:Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsPageId": 58820031,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG",
+    "originalTimestamp": "2017-05-12T17:24:45Z",
+    "originalSha1": "9a0ef884ea7f0651775c40cbd22aa2caf6d1794f",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG",
+    "downloadSha256": "872c9a26adb6a8060a522f19d74d6a2ff5eb07167c0f5145bd6fc8be75d539fd",
+    "downloadWidth": 1852,
+    "downloadHeight": 1322,
+    "files": [
+      {
+        "file": "public/images/new-plants/raspberry-bush.webp",
+        "width": 1440,
+        "height": 1028,
+        "bytes": 337004,
+        "sha256": "a00c7642d8954b79f5546ddd2b130c935e8c80f12753ace2df02294604b96023"
+      }
+    ]
+  },
+  {
+    "id": "lemon-tree",
+    "name": "Lemon Tree",
+    "taxon": "Citrus × limon",
+    "action": "replaced",
+    "title": "P1030323.JPG",
+    "author": "Elena Chochkova",
+    "source": "https://commons.wikimedia.org/wiki/File:P1030323.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 3145063,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/P1030323.JPG",
+    "originalTimestamp": "2007-11-25T17:01:30Z",
+    "originalSha1": "eb6b9eb67c1c1782dc092b9c7a76ea7d42722864",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/P1030323.JPG",
+    "downloadSha256": "765e75fdd8d648a60b6387194ac17d7a124d94159e71451754cf260f7fa49a42",
+    "downloadWidth": 1280,
+    "downloadHeight": 960,
+    "files": [
+      {
+        "file": "public/images/new-plants/lemon-tree.webp",
+        "width": 1280,
+        "height": 960,
+        "bytes": 251654,
+        "sha256": "a91cadb9aaa829b266d44d55d36a5bf7f54b113b44e4e4a93935b4dbf224ce2a"
+      }
+    ]
+  },
+  {
+    "id": "rafflesia",
+    "name": "Rafflesia",
+    "taxon": "Rafflesia speciosa",
+    "action": "replaced",
+    "title": "Rafflesia (R. speciosa) in Miagao.jpg",
+    "author": "Retdar",
+    "source": "https://commons.wikimedia.org/wiki/File:Rafflesia_(R._speciosa)_in_Miagao.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 49243905,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Rafflesia_%28R._speciosa%29_in_Miagao.jpg",
+    "originalTimestamp": "2016-06-05T03:09:35Z",
+    "originalSha1": "3c61dd339d632c64dc6258e9688a798d02374c51",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Rafflesia_%28R._speciosa%29_in_Miagao.jpg",
+    "downloadSha256": "91cf9709aae2f46de0688f19f0b373492d07b6d620a5dd97a0d9f0e73b09dbaa",
+    "downloadWidth": 781,
+    "downloadHeight": 675,
+    "files": [
+      {
+        "file": "public/images/new-plants/rafflesia.webp",
+        "width": 781,
+        "height": 675,
+        "bytes": 156752,
+        "sha256": "7777f188ae2ca96cbb8c84917c20e7af06f557c2aa4999ce72a0e71a27b6f62c"
+      }
+    ]
+  },
+  {
+    "id": "air-plant",
+    "name": "Air Plant",
+    "taxon": "Tillandsia ionantha",
+    "action": "replaced",
+    "title": "Tilandsia Ionantha flower.jpg",
+    "author": "scott.zona",
+    "source": "https://commons.wikimedia.org/wiki/File:Tilandsia_Ionantha_flower.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "commonsPageId": 26968610,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Tilandsia_Ionantha_flower.jpg",
+    "originalTimestamp": "2013-06-30T08:50:16Z",
+    "originalSha1": "1fe124d6b718be76db17825c0dcb2834e65a7d5f",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Tilandsia_Ionantha_flower.jpg",
+    "downloadSha256": "8035068b907bfc2e46ee5d3a5bdf4d9c9569b387e3b1d6b07f0d246faf6c4116",
+    "downloadWidth": 1800,
+    "downloadHeight": 1350,
+    "files": [
+      {
+        "file": "public/images/new-plants/air-plant.webp",
+        "width": 1440,
+        "height": 1080,
+        "bytes": 253118,
+        "sha256": "c089f17a41bcd333f0a5d2aaa4ea1efaec9be23ebec793201018782990e22c6e"
+      }
+    ]
+  },
+  {
+    "id": "staghorn-fern",
+    "name": "Staghorn Fern",
+    "taxon": "Platycerium bifurcatum",
+    "action": "replaced",
+    "title": "Platycerium bifurcatum kz01.jpg",
+    "author": "Krzysztof Ziarnek, Kenraiz",
+    "source": "https://commons.wikimedia.org/wiki/File:Platycerium_bifurcatum_kz01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commonsPageId": 97985503,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Platycerium_bifurcatum_kz01.jpg",
+    "originalTimestamp": "2020-12-23T13:57:57Z",
+    "originalSha1": "e4b094e8fb7476d00a1860b8b94e4475812f7f86",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Platycerium_bifurcatum_kz01.jpg/1920px-Platycerium_bifurcatum_kz01.jpg",
+    "downloadSha256": "b662401a70b87326989142fc19086a290090c13bb75ff44dc28cfacb8d23a8ab",
+    "downloadWidth": 1920,
+    "downloadHeight": 1280,
+    "files": [
+      {
+        "file": "public/images/new-plants/staghorn-fern.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 379670,
+        "sha256": "c409e980f783aebcae2ba76809be070a15513abbda9c91edd2777aea3134eacc"
+      }
+    ]
+  }
+]
