@@ -63,3 +63,21 @@ test("comparison tables link real catalogue profiles with species and source evi
     }
   }
 });
+
+test("indoor and beginner guides open Finder with working light and difficulty filters", () => {
+  const index = buildSearchIndex(value => value);
+  for (const [path, light, expected, easy] of [
+    ["/best-indoor-plants", "Bright indirect light", ["pothos", "streptocarpus-ionanthus"], false],
+    ["/blog/7-easy-houseplants-for-beginners", "Low indoor light", ["snake-plant"], true],
+  ]) {
+    const link = answerGuides[path].links.find(({ to }) => to.includes("sunlight="));
+    const filters = readSelections(new URLSearchParams(link.to.split("?")[1]));
+    const { results } = discover(filters, "", index);
+    for (const slug of expected) assert.ok(results.some(({ plant }) => plant.slug === slug), slug);
+    for (const { traits } of results) {
+      assert.ok(traits.placement.includes("Indoors"), path);
+      assert.ok(traits.sunlight.includes(light), path);
+      if (easy) assert.ok(traits.difficulty.includes("easy"), path);
+    }
+  }
+});

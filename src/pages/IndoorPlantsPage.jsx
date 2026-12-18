@@ -10,7 +10,7 @@ export default function IndoorPlantsPage() {
   return (
     <div className="page-section container">
       <header className="page-heading">
-        <h1>{t("Best indoor plants for your space")}</h1>
+        <h1>{t("6 indoor plants to match your light and space")}</h1>
         <p>{t("Look at the spot where your plant will live. Does it get gentle daylight or bright, filtered sun? Is there space for a pot on the floor, or just a shelf with room for a vine?")}</p>
       </header>
       <AnswerGuide path="/best-indoor-plants" />

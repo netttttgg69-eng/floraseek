@@ -81,10 +81,11 @@ export const answerGuides = {
     ],
   },
   "/best-indoor-plants": {
-    question: "What indoor plants should I buy?",
-    answer: "Start with the spot and your care routine. Consider spider plant for an indirectly lit shelf, cast iron plant for a shadier position, or ZZ plant if you tend to miss watering. Check mature size and pet safety before buying; a good match matters more than a popularity ranking.",
-    sources: [spider, castIron, zz],
+    question: "Which plant suits a shelf or a shady corner?",
+    answer: "On a shelf with bright indirect light, choose pothos if its vines can hang over the edge. For flowers in the same light, try an African violet in a small pot. In a dimmer corner with daylight, choose a cast iron plant and give its broad leaves room to spread. Check pet safety before buying.",
+    sources: [extension("epipremnum-aureum", "pothos"), extension("streptocarpus-ionanthus", "African violet"), castIron],
     links: [
+      { to: "/finder?placement=indoors&sunlight=bright-indirect-light", label: "Find indoor plants for bright indirect light" },
       { to: "/pet-safe-houseplants", label: "Houseplants for homes with cats and dogs" },
       { to: "/low-light-houseplants", label: "Compare plants for lower light" },
       { to: "/find-my-plant", label: "Take the plant recommendation quiz" },
@@ -110,11 +111,12 @@ export const answerGuides = {
     ],
   },
   "/blog/7-easy-houseplants-for-beginners": {
-    updatedAt: "2026-12-08",
+    updatedAt: "2026-12-18",
     question: "What are the easiest plants for beginners?",
-    answer: "Start with one plant that suits your home. Snake plant and ZZ plant tolerate drying between waterings; spider plant is an adaptable option for indirect light. Spider plant is listed as non-toxic to cats and dogs, while snake plant and ZZ plant are toxic. Check the profile before choosing.",
+    answer: "If you often forget to water, try a snake plant or ZZ plant. Let the potting mix dry between waterings. If you have cats or dogs, consider a spider plant in bright indirect light instead. The ASPCA lists it as non-toxic to both, while snake plants and ZZ plants are toxic to them.",
     sources: [snake, zz, spider, aspca("spider-plant", "spider plant")],
     links: [
+      { to: "/finder?placement=indoors&difficulty=easy&sunlight=low-indoor-light", label: "Find easy indoor plants for low light" },
       { to: "/pet-safe-houseplants", label: "Houseplants for homes with cats and dogs" },
       { to: "/low-light-houseplants", label: "Compare plants for lower light" },
     ],

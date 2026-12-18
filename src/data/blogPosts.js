@@ -11,7 +11,7 @@ export const blogPosts = [
     title: "7 Easy Houseplants for Beginners",
     slug: "7-easy-houseplants-for-beginners",
     description:
-      "A practical starter guide to seven forgiving houseplants and the simple care habits that help them thrive.",
+      "Choosing your first houseplant? Compare seven easy options, from snake plant to spider plant, by how much light they need and when to water them.",
     category: "Plant Guides",
     date: "2026-09-22",
     updatedAt: "2026-12-07",
