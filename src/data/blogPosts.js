@@ -480,6 +480,7 @@ export function getBlogPostBySlug(slug) {
 
 export function getBlogSearchText(post, translate = value => value) {
   const headings = [post.title, post.description, post.category, ...(post.topics || [])];
+  if (post.url) return headings.join(" ").toLowerCase();
   return [
     ...headings.flatMap(text => [text, translate(text)]),
     ...post.content.flatMap(block => [getTextFromBlock(block), getTextFromBlock(block, translate)]),

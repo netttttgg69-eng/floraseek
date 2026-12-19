@@ -8,6 +8,7 @@ import useComparison from "../hooks/useComparison.js";
 import FlowerBuckDisplay from "./FlowerBuckDisplay.jsx";
 import PlantSearch from "./PlantSearch.jsx";
 import { beginnerGuide } from "../data/recommendations.js";
+import { mediumProfile } from "../utils/medium.js";
 
 const mainNavLinks = [
   { to: "/", label: "Home" },
@@ -169,6 +170,7 @@ export default function Layout() {
             <Link to="/about#image-credits">{t("Image credits")}</Link>
             <NavLink to="/contact">{t("Contact")}</NavLink>
             <NavLink to="/ai-policy">{t("AI Policy")}</NavLink>
+            <a href={mediumProfile} target="_blank" rel="noopener noreferrer">{t("Follow us on Medium")}</a>
           </nav>
         </div>
       </footer>

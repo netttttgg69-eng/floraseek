@@ -10,12 +10,13 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "lint": "eslint src vite.config.js --ext .js,.jsx --max-warnings=0"
+    "lint": "eslint src api server vite.config.js --ext .js,.jsx --max-warnings=0"
   },
   "dependencies": {
     "@remix-run/router": "1.23.3",
     "@vercel/analytics": "^2.0.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "htmlparser2": "^10.1.0",
     "konva": "^10.10.0",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",

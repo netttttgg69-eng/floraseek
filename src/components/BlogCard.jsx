@@ -1,30 +1,36 @@
 import { useLanguage } from "../i18n/context.js";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
 import { Link } from "react-router-dom";
 import { formatBlogDate, getReadingTimeMinutes } from "../data/blogPosts.js";
 import BlogCoverImage from "./BlogCoverImage.jsx";
 
 export default function BlogCard({ post, variant = "default" }) {
   const { t, locale } = useLanguage();
-  const articlePath = `/blog/${post.slug}`;
+  const isMedium = Boolean(post.url);
+  const title = isMedium ? post.title : t(post.title);
+  const ArticleLink = isMedium ? "a" : Link;
+  const linkProps = isMedium
+    ? { href: post.url, target: "_blank", rel: "noopener noreferrer" }
+    : { to: `/blog/${post.slug}` };
   const isFeatured = variant === "featured";
 
   return (
-    <article className={`blog-card blog-card-${variant}`}>
-      <Link className="blog-card-media" to={articlePath} aria-label={t("Read {title}", { title: t(post.title) })}>
+    <article className={`blog-card blog-card-${isMedium ? "medium" : variant}`}>
+      <ArticleLink className="blog-card-media" {...linkProps} aria-label={t("Read {title}", { title })}>
         <BlogCoverImage
-          alt={t(post.coverImageAlt)}
-          category={post.category}
-          label={isFeatured ? t("Featured Article") : t("Floraseek Journal")}
+          alt={isMedium ? "" : t(post.coverImageAlt)}
+          category={isMedium ? undefined : post.category}
+          fallbackSrc={isMedium ? "/images/blog/floraseek-story.webp" : undefined}
+          label={isMedium ? "Medium" : isFeatured ? t("Featured Article") : t("Floraseek Journal")}
           loading={isFeatured ? "eager" : "lazy"}
           src={post.coverImage}
-          title={t(post.title)}
+          title={title}
         />
-      </Link>
+      </ArticleLink>
 
       <div className="blog-card-body">
         <div className="blog-meta-row">
-          <span>{t(post.category)}</span>
+          <span>{isMedium ? "Medium" : t(post.category)}</span>
           <time dateTime={post.date}>
             <CalendarDays size={15} aria-hidden="true" />
             {formatBlogDate(post.date, locale)}
@@ -32,16 +38,16 @@ export default function BlogCard({ post, variant = "default" }) {
         </div>
 
         <h3>
-          <Link to={articlePath}>{t(post.title)}</Link>
+          <ArticleLink {...linkProps}>{title}</ArticleLink>
         </h3>
-        <p>{t(post.description)}</p>
+        <p>{isMedium ? post.description : t(post.description)}</p>
 
         <div className="blog-card-footer">
-          <span>{t("{minutes} min read", { minutes: getReadingTimeMinutes(post) })}</span>
-          <Link className="text-link" to={articlePath}>
-            {t("Read article")}
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          <span>{t("{minutes} min read", { minutes: isMedium ? post.minutes : getReadingTimeMinutes(post) })}</span>
+          <ArticleLink className={isMedium ? "button secondary" : "text-link"} {...linkProps}>
+            {isMedium ? t("Read on Medium") : t("Read article")}
+            {isMedium ? <ArrowUpRight size={17} aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
+          </ArticleLink>
         </div>
       </div>
     </article>

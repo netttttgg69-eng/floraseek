@@ -1,25 +1,30 @@
 import { useLanguage } from "../i18n/context.js";
 import { Leaf } from "lucide-react";
+import { useState } from "react";
 
 export default function BlogCoverImage({
   alt,
   category,
   className = "",
+  fallbackSrc,
   label,
   loading = "lazy",
   src,
   title,
 }) {
   const { t } = useLanguage();
+  const [failed, setFailed] = useState([]);
   const coverClassName = ["blog-cover", className].filter(Boolean).join(" ");
+  const image = [src, fallbackSrc].find(url => url && !failed.includes(url));
 
-  if (src) {
+  if (image) {
     return (
       <img
         className={`${coverClassName} blog-cover-image`}
-        src={src}
+        src={image}
         alt={t(alt || "")}
         loading={loading}
+        onError={() => setFailed(previous => [...previous, image])}
       />
     );
   }

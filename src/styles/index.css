@@ -339,6 +339,11 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 .blog-meta-row, .blog-article-meta { gap: 1rem; color: var(--muted); }
 .blog-meta-row > span { color: var(--theme-accent); }
 .blog-card-footer { align-self: end; color: var(--muted); }
+.home-medium { padding-top: 0; }
+.medium-status { margin-bottom: 1.2rem; }
+.blog-card-medium .blog-card-body { grid-template-rows: auto auto 1fr auto; overflow-wrap: anywhere; }
+.blog-card-medium .blog-card-footer { align-items: center; }
+.blog-card-medium .button { padding-inline: .9rem; color: var(--theme-accent); }
 .blog-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; margin-block: 1.2rem 1.7rem; }
 .blog-search-control { width: min(100%, 22rem); }
 .blog-category-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -383,6 +388,10 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
   .hero-title { font-size: clamp(2.7rem, 7.9vw, 4.3rem); }
   .leaf-solid { width: min(100%, 13rem); }
   .card-grid, .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-medium .blog-grid { grid-template-columns: 1fr; }
+  .home-medium .blog-card { display: grid; grid-template-columns: 2fr 3fr; gap: 1.25rem; padding-bottom: 1.25rem; }
+  .home-medium .blog-card-body { padding: 0; }
+  .home-medium .blog-cover { aspect-ratio: 1.15; }
   .climate-tool { grid-template-columns: 1fr; }
   .comparison-table th:first-child { min-width: 6rem; width: 6rem; }
   .blog-card-featured { grid-template-columns: 1fr 1fr; }
@@ -406,6 +415,9 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
   .finder-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .8rem; gap: .65rem; }
   .reset-button { width: 100%; }
   .card-grid, .blog-grid { grid-template-columns: 1fr; }
+  .home-medium .blog-card { display: flex; gap: 0; padding-bottom: 0; }
+  .home-medium .blog-card-body { padding-block: 1.1rem; }
+  .home-medium .blog-cover { aspect-ratio: 1.7; }
   .finder-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .plant-card-compact h3 { font-size: 1.35rem; }
   .plant-card-compact .badge { font-size: .75rem; padding-inline: .3rem; }

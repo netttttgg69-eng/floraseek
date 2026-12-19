@@ -26,6 +26,14 @@ The Vite build prerenders English, French and Simplified Chinese HTML. Page meta
 
 Vercel serves the generated pages and assets first. Unrecognised paths use the localised 404 page with a 404 status.
 
+## Medium journal
+
+The homepage and Blog request `/api/medium` after React mounts. The same Node handler runs on Vercel, `npm run dev` and `npm run preview`. It reads [Floraseek’s public RSS feed](https://medium.com/feed/@netttttgg69) without a key. The profile and feed share the handle in `src/utils/medium.js`.
+
+The handler parses text and image links on the server, estimates reading time at 220 words per minute and returns up to ten previews. Story bodies stay out of the API, static pages and sitemap. The homepage shows the latest three. The Blog merges the previews with published journal posts by date and includes Medium tags in search.
+
+The CDN and warm function cache share a one-hour expiry. Open pages request fresh data at expiry. With no visitors, the first request after expiry refreshes the feed. During an outage the server can reuse the previous feed for up to a day, and open pages retry after a minute. Missing or inaccessible covers use `public/images/blog/floraseek-story.webp`. Run `node --test tests/medium.test.js` to exercise parsing, caching and failures offline.
+
 ## Continuing development on another device
 
 Fetch GitHub before editing. The 300-entry catalogue is on `codex/catalogue-300`, based on `1755eba` from `codex/organic-search-improvements`. Check `git status` and compare remote tips before switching. As of 18 December 2026, `main` still contains the original Wix scaffold. GitHub lists production deployments for recent commits on `codex/organic-search-improvements`. Keep work on a development branch until release is approved.

@@ -128,10 +128,11 @@ test("unfinished articles are not indexable or included in the sitemap route set
   }
 });
 
-test("global navigation keeps the quiz and evergreen guides discoverable in both languages", async () => {
+test("global navigation includes the quiz, evergreen guides and Medium profile in every language", async () => {
   for (const { code } of site.languages) {
     const { body } = await site.renderPage("/about", code);
     const footer = body.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer.includes('href="https://medium.com/@netttttgg69" target="_blank" rel="noopener noreferrer"'));
     for (const path of ["/find-my-plant", "/best-indoor-plants", "/low-maintenance-plants", "/blog/7-easy-houseplants-for-beginners"]) {
       assert.ok(footer?.includes('href="' + site.localizedPath(code, path) + '"'), code + path);
     }

@@ -2,6 +2,8 @@ import { useLanguage } from "../i18n/context.js";
 import { BookOpen, Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import BlogCard from "../components/BlogCard.jsx";
+import MediumFeedStatus from "../components/MediumFeedStatus.jsx";
+import useMediumFeed from "../hooks/useMediumFeed.js";
 import {
   blogCategories,
   getBlogSearchText,
@@ -17,17 +19,20 @@ export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const posts = useMemo(() => getPublishedBlogPosts(), []);
   const featuredPost = getFeaturedBlogPost(posts);
+  const { articles, status } = useMediumFeed();
+  const showMedium = activeCategory === allCategory || activeCategory === "Medium";
+  const waitingForArticles = (showMedium && status === "loading") || (activeCategory === "Medium" && status === "error");
 
   const filteredPosts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return posts.filter((post) => {
+    return [...articles, ...posts].filter((post) => {
       const matchesCategory = activeCategory === allCategory || post.category === activeCategory;
       const matchesSearch = !query || getBlogSearchText(post, t).includes(query);
 
       return matchesCategory && matchesSearch;
-    });
-  }, [activeCategory, posts, searchQuery, t]);
+    }).sort((a, b) => b.date.localeCompare(a.date));
+  }, [activeCategory, articles, posts, searchQuery, t]);
 
   function resetFilters() {
     setActiveCategory(allCategory);
@@ -82,7 +87,7 @@ export default function BlogPage() {
             </label>
 
             <div className="blog-category-filters" aria-label={t("Filter articles by category")}>
-              {[allCategory, ...blogCategories].map((category) => (
+              {[allCategory, ...blogCategories, "Medium"].map((category) => (
                 <button
                   key={category}
                   type="button"
@@ -95,13 +100,14 @@ export default function BlogPage() {
             </div>
           </form>
 
+          {showMedium && <MediumFeedStatus status={status} />}
           {filteredPosts.length > 0 ? (
             <div className="blog-grid">
               {filteredPosts.map((post) => (
-                <BlogCard key={post.slug} post={post} />
+                <BlogCard key={post.url || post.slug} post={post} />
               ))}
             </div>
-          ) : (
+          ) : !waitingForArticles && (
             <div className="blog-empty-state">
               <h3>{t("No journal articles match that search.")}</h3>
               <p>{t("Try a different topic or reset the filters to view every article.")}</p>

@@ -1,7 +1,11 @@
 import { useLanguage } from "../i18n/context.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { beginnerGuide, choosingGuide } from "../data/recommendations.js";
+import BlogCard from "../components/BlogCard.jsx";
+import MediumFeedStatus from "../components/MediumFeedStatus.jsx";
+import useMediumFeed from "../hooks/useMediumFeed.js";
 import ClimateFinder from "../components/ClimateFinder.jsx";
 import ExplorePlants from "../components/ExplorePlants.jsx";
 import PlantOfWeek from "../components/PlantOfWeek.jsx";
@@ -27,6 +31,29 @@ function Headline({ playing }) {
         <em className={step ? "word-in" : ""}>{t(words[step % words.length])}</em>
       </span>
     </h1>
+  );
+}
+
+function LatestOnMedium() {
+  const { t } = useLanguage();
+  const { articles, status } = useMediumFeed();
+  if (status === "idle" || (status === "ready" && !articles.length)) return null;
+
+  return (
+    <section className="section container home-medium" aria-labelledby="medium-title">
+      <div className="section-header blog-browser-heading">
+        <h2 id="medium-title">{t("Latest on Medium")}</h2>
+        <Link className="text-link" to="/blog">
+          {t("All articles")} <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+      </div>
+      <MediumFeedStatus status={status} />
+      {articles.length > 0 && (
+        <div className="blog-grid">
+          {articles.slice(0, 3).map(article => <BlogCard key={article.url} post={article} />)}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -84,6 +111,7 @@ export default function HomePage() {
       <section className="section container climate-section">
         <ClimateFinder />
       </section>
+      <LatestOnMedium />
     </div>
   );
 }
