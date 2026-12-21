@@ -183,7 +183,9 @@ export const cultivationById = {
   "zz-plant": {
     "taxon": "Zamioculcas zamiifolia",
     "source": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/",
+    "sourceByTrait": { "sunlight": "https://ask.ifas.ufl.edu/publication/EP480" },
     "traits": {
+      "sunlight": ["Low indoor light"],
       "plantType": ["Herbaceous perennial", "Houseplant", "Succulent"],
       "maintenance": ["Low maintenance"],
       "nativeRegion": ["Africa"]

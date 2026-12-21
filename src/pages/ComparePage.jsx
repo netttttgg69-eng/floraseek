@@ -73,6 +73,7 @@ export default function ComparePage() {
               <ul className="guide-links">
                 <li><Link to="/plants/cast-iron-plant">{t("Cast Iron Plant")}</Link></li>
                 <li><Link to="/plants/parlor-palm">{t("Parlor Palm")}</Link></li>
+                <li><Link to="/low-light-houseplants#answer--low-light-houseplants-comparison">{t("See how they compare with a ZZ plant")}</Link></li>
               </ul>
             </section>
           </div>

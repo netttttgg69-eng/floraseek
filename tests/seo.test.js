@@ -223,3 +223,23 @@ test("comparison examples and indoor Finder shortcuts work in every published la
     }
   }
 });
+
+test("localized guide links reach the Compare example, its full table and low-light results", async () => {
+  for (const { code } of site.languages) {
+    const low = await site.renderPage("/low-light-houseplants", code);
+    const beginner = await site.renderPage("/blog/7-easy-houseplants-for-beginners", code);
+    const compare = await site.renderPage("/compare", code);
+    const href = path => 'href="' + site.localizedPath(code, path).replaceAll("&", "&amp;") + '"';
+    for (const page of [low, beginner]) {
+      assert.ok(page.body.match(/class="answer-guide[\s\S]*?<\/main>/)?.[0].includes(href("/compare")), code);
+    }
+    const id = "answer--low-light-houseplants-comparison";
+    assert.ok(compare.body.includes(href("/low-light-houseplants#" + id)));
+    assert.ok(low.body.includes('id="' + id + '"'));
+    assert.ok(low.body.includes(href("/finder?placement=indoors&sunlight=low-indoor-light#finder-results")));
+    if (code !== "en") {
+      assert.doesNotMatch(compare.body, /See how they compare with a ZZ plant/);
+      assert.doesNotMatch(low.body, /Compare houseplants by light|Find houseplants for low indoor light/);
+    }
+  }
+});

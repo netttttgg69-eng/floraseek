@@ -81,3 +81,20 @@ test("indoor and beginner guides open Finder with working light and difficulty f
     }
   }
 });
+
+test("the low-light Finder includes every featured species and keeps the pet filter separate", () => {
+  const guide = answerGuides["/low-light-houseplants"];
+  const index = buildSearchIndex(value => value);
+  const find = link => discover(readSelections(new URL(link.to, "https://www.floraseek.org").searchParams), "", index).results;
+  const indoor = find(guide.links.find(({ to }) => to.startsWith("/finder?") && !to.includes("catSafety")));
+  for (const { slug } of guide.table.rows) assert.ok(indoor.some(p => p.plant.slug === slug), slug);
+  for (const { traits } of indoor) {
+    assert.ok(traits.placement.includes("Indoors") && traits.sunlight.includes("Low indoor light"));
+  }
+  const zz = indoor.find(p => p.plant.slug === "zz-plant");
+  assert.ok(zz.evidence.sunlight.some(record => record.source === "https://ask.ifas.ufl.edu/publication/EP480"
+    && record.values.includes("Low indoor light")));
+  const petMatches = find(guide.links.find(({ to }) => to.includes("catSafety")));
+  assert.ok(petMatches.some(p => p.plant.slug === "parlor-palm"));
+  assert.ok(!petMatches.some(p => p.plant.slug === "zz-plant"));
+});

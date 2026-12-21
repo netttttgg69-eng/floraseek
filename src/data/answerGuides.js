@@ -73,8 +73,9 @@ export const answerGuides = {
       },
     ],
     links: [
-      { to: "/finder?placement=indoors", label: "Filter indoor plants by light and watering" },
+      { to: "/finder?placement=indoors&sunlight=low-indoor-light#finder-results", label: "Find houseplants for low indoor light" },
       { to: "/finder?placement=indoors&sunlight=low-indoor-light&catSafety=non-toxic&dogSafety=non-toxic", label: "Find low-light houseplants non-toxic to cats and dogs" },
+      { to: "/compare", label: "Compare houseplants by light, watering and size" },
       { to: "/pet-safe-houseplants", label: "Houseplants for homes with cats and dogs" },
       { to: "/low-maintenance-plants", label: "Low-maintenance plants" },
       { to: "/find-my-plant", label: "Take the plant recommendation quiz" },
@@ -117,6 +118,7 @@ export const answerGuides = {
     sources: [snake, zz, spider, aspca("spider-plant", "spider plant")],
     links: [
       { to: "/finder?placement=indoors&difficulty=easy&sunlight=low-indoor-light", label: "Find easy indoor plants for low light" },
+      { to: "/compare", label: "Compare houseplants by light, watering and size" },
       { to: "/pet-safe-houseplants", label: "Houseplants for homes with cats and dogs" },
       { to: "/low-light-houseplants", label: "Compare plants for lower light" },
     ],
