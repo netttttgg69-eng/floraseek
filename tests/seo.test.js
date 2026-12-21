@@ -188,3 +188,38 @@ test("recommendation guides link to the profiles and Finder presets they describ
     }
   }
 });
+
+test("comparison examples and indoor Finder shortcuts work in every published language", async () => {
+  const { buildSearchIndex, discover, readSelections } = await server.ssrLoadModule("/src/data/discovery.js");
+  const { loadLanguage } = await server.ssrLoadModule("/src/i18n/resources.js");
+  for (const { code } of site.languages) {
+    const compare = await site.renderPage("/compare", code);
+    const example = compare.body.match(/class="empty-state"([\s\S]*?)<\/section>/)?.[1];
+    for (const slug of ["cast-iron-plant", "parlor-palm"]) {
+      assert.ok(example?.includes('href="' + site.localizedPath(code, "/plants/" + slug) + '"'), code + slug);
+    }
+
+    const { body, meta } = await site.renderPage("/finder", code);
+    const t = await loadLanguage(code, "/finder");
+    const index = buildSearchIndex(t);
+    const links = [...body.matchAll(/href="([^"]+\?[^"]+#finder-results)"/g)];
+    assert.equal(links.length, 2);
+    assert.ok(body.includes('id="finder-results"'));
+    for (const [, href] of links) {
+      const url = new URL(href.replaceAll("&amp;", "&"), site.origin);
+      assert.equal(url.origin + url.pathname, meta.canonical);
+      const { results } = discover(readSelections(url.searchParams), "", index);
+      const lowLight = url.searchParams.has("sunlight");
+      assert.ok(results.some(({ plant }) => plant.slug === (lowLight ? "cast-iron-plant" : "zz-plant")));
+      for (const { traits } of results) {
+        assert.ok(traits.placement.includes("Indoors"));
+        if (lowLight) {
+          assert.ok(traits.difficulty.includes("easy"));
+          assert.ok(traits.sunlight.includes("Low indoor light"));
+        } else {
+          assert.ok(traits.water.includes("Allow to dry between waterings"));
+        }
+      }
+    }
+  }
+});

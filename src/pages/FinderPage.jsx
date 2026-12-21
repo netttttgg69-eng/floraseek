@@ -71,7 +71,7 @@ export default function FinderPage() {
       <div className="container discovery-hero-inner">
         <div className="discovery-intro">
           <h1>{t("Plant Finder for home and garden")}</h1>
-          <p>{t("Start with indoor or outdoor plants. Narrow the results by sunlight, watering needs or mature size, then open a profile to see how to grow it.")}</p>
+          <p>{t("For a houseplant, start with the light where the pot will sit. For a garden or balcony, check your climate and sun exposure first. Then filter by watering needs and size.")}</p>
           <div className="discovery-links">
             <Link to="/find-my-plant"><BookOpen size={16} />{t("Take the Plant Quiz")}</Link>
             <Link to="/finder?placement=indoors">{t("Open the indoor plant finder")}</Link>
@@ -86,7 +86,7 @@ export default function FinderPage() {
     </header>
     <div className="container discovery-layout">
       <FilterPanel {...panelProps} />
-      <section className="discovery-results" aria-label={t("Plant Finder")}>
+      <section id="finder-results" className="discovery-results" aria-label={t("Plant Finder")}>
         <label className="discovery-search">
           <span className="sr-only">{t("Search plants")}</span><Search size={19} aria-hidden="true" />
           <input type="search" value={query} placeholder={t("Search by plant name or trait")}
@@ -111,6 +111,10 @@ export default function FinderPage() {
     <div className="container">
       <h2>{t("Help choosing between plants")}</h2>
       <ul className="guide-links">
+        {chips.length === 0 && <>
+          <li><Link to="/finder?placement=indoors&difficulty=easy&sunlight=low-indoor-light#finder-results">{t("Find easy houseplants for low light")}</Link></li>
+          <li><Link to="/finder?placement=indoors&water=allow-to-dry-between-waterings#finder-results">{t("Find houseplants that can dry out between waterings")}</Link></li>
+        </>}
         <li><Link to={choosingGuide}>{t("How to choose a plant")}</Link></li>
         <li><Link to="/best-indoor-plants">{t("Best indoor plants for your space")}</Link></li>
         <li><Link to="/low-maintenance-plants">{t("Low-maintenance plants")}</Link></li>

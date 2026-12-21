@@ -40,7 +40,7 @@ export default function ComparePage() {
           </p>
           <h1>{t("Compare plants side by side")}</h1>
           <p>
-            {t("Review plant characteristics side by side. Highlighted rows show where your plants differ.")}
+            {t("Compare light, watering needs and mature size. Highlighted rows show what differs. If a detail is unknown, check the plant profile before choosing.")}
           </p>
           <div className="page-heading-actions">
             <Link className="button secondary" to="/finder">
@@ -61,12 +61,20 @@ export default function ComparePage() {
             <GitCompareArrows size={42} aria-hidden="true" />
             <h2>{t("No plants selected yet")}</h2>
             <p>
-              {t("Use Compare on plant cards or profile pages to build a side-by-side shortlist.")}
+              {t("Select Compare on two plant cards or profiles, then return here to see the differences.")}
             </p>
             <Link className="button primary" to="/finder">
               {t("Open Plant Finder")}
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
+            <section className="page-heading">
+              <h2>{t("Cast iron plant or parlor palm?")}</h2>
+              <p>{t("For a shady corner with daylight, try a cast iron plant. A parlor palm tolerates low light but prefers bright indirect light. Let its soil dry slightly between waterings.")}</p>
+              <ul className="guide-links">
+                <li><Link to="/plants/cast-iron-plant">{t("Cast Iron Plant")}</Link></li>
+                <li><Link to="/plants/parlor-palm">{t("Parlor Palm")}</Link></li>
+              </ul>
+            </section>
           </div>
         ) : (
           <>
