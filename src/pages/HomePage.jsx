@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { beginnerGuide, choosingGuide } from "../data/recommendations.js";
+import { plants } from "../data/plants.js";
 import BlogCard from "../components/BlogCard.jsx";
 import MediumFeedStatus from "../components/MediumFeedStatus.jsx";
 import useMediumFeed from "../hooks/useMediumFeed.js";
@@ -12,6 +13,34 @@ import PlantOfWeek from "../components/PlantOfWeek.jsx";
 
 const words = ["Plant", "Houseplant", "Flower", "Succulent", "Tree", "Herb", "Fern", "Cactus", "Shrub"];
 const reducedMotion = "(prefers-reduced-motion: reduce)";
+const techniqueCount = plants.filter(plant => plant.type === "technique").length;
+
+function DiscoveryGuide() {
+  const { t } = useLanguage();
+  return (
+    <section className="section container home-discovery" aria-labelledby="discovery-title">
+      <h2 id="discovery-title">{t("How to use Floraseek")}</h2>
+      <p>{t("The catalogue has {total} entries, including {profiles} plant profiles and {techniques} growing techniques. Browse in English, French or Simplified Chinese.", {
+        total: plants.length, profiles: plants.length - techniqueCount, techniques: techniqueCount,
+      })}</p>
+      <div className="discovery-steps">
+        <div>
+          <h3><Link to="/finder">{t("Filter the catalogue")}</Link></h3>
+          <p>{t("Search by common or scientific name. Combine advanced filters for light, watering, mature size and pet safety.")}</p>
+        </div>
+        <div>
+          <h3><Link to="/compare">{t("Compare your shortlist")}</Link></h3>
+          <p>{t("Select Compare on two profiles to see their needs side by side. Open each care guide for planting and watering advice.")}</p>
+        </div>
+        <div>
+          <h3><Link to="/floraview">{t("Try FloraView")}</Link></h3>
+          <p>{t("Place cutouts of selected plants in a photo of your room or garden. Move and resize them to try different arrangements.")}</p>
+        </div>
+      </div>
+      <Link className="text-link" to="/about">{t("About Floraseek")} <ArrowRight size={17} aria-hidden="true" /></Link>
+    </section>
+  );
+}
 
 function Headline({ playing }) {
   const { t } = useLanguage();
@@ -76,7 +105,7 @@ export default function HomePage() {
       <section className="home-hero container">
         <div className="hero-copy">
           <Headline playing={playing} />
-          <p>{t("Take the plant quiz for a personal shortlist, or use the Plant Finder to match a plant to the light and space you have.")}</p>
+          <p>{t("Floraseek is an independent plant finder for your home or garden. Take the quiz for a personal shortlist or filter by climate, light and care needs.")}</p>
           <div className="hero-actions">
             <Link className="button primary" to="/find-my-plant">{t("Take the plant quiz")}</Link>
             <Link className="button secondary" to="/finder">{t("Open Plant Finder")}</Link>
@@ -96,6 +125,7 @@ export default function HomePage() {
         <h2 className="section-title">{t("Plant of the Week")}</h2>
         <PlantOfWeek />
       </section>
+      <DiscoveryGuide />
       <section className="section container">
         <h2>{t("What plant should I get?")}</h2>
         <p>{t("Choose a spot first. A trailing pothos can grow down from a shelf, while a rubber plant needs room to grow upwards. Then consider how often you want to check the soil.")}</p>

@@ -7,7 +7,7 @@ import { languages, localizedPath, splitLanguage } from "../src/i18n/languages.j
 import { standaloneAnswerPaths } from "../src/data/answerGuides.js";
 
 // Read-only validation of the actual generated documents; no browser or network.
-const origin = "https://www.floraseek.org";
+const origin = "https://floraseek.org";
 const dist = resolve("dist");
 const pages = JSON.parse(await readFile("src/i18n/pages.json", "utf8"));
 const sourcePaths = [
@@ -83,7 +83,11 @@ const referencedDocuments = new Set();
 function checkLocalReference(raw, pageUrl, label) {
   if (!raw || raw.startsWith("#")) return;
   const url = new URL(raw, pageUrl);
+  assert.ok(!["www.floraseek.org", "floraseek.vercel.app"].includes(url.hostname), label + " old host: " + raw);
   if (!["http:", "https:"].includes(url.protocol) || url.origin !== origin) return;
+  if (["/fr", "/zh-hans"].includes(url.pathname) || (url.pathname.endsWith("/") && !["/", "/fr/", "/zh-hans/"].includes(url.pathname))) {
+    assert.fail(label + " noncanonical slash: " + raw);
+  }
   const file = toFile(url);
   assert.ok(files.has(file), `${label}: missing local target ${raw} (${relative(dist, file)})`);
   localReferences++;
@@ -123,6 +127,9 @@ for (const entry of entries) {
   const titles = [...html.matchAll(/<title>([\s\S]*?)<\/title>/gi)];
   assert.equal(titles.length, 1, entry.url + " single title");
   const title = decode(titles[0][1]).trim();
+  for (const [key, value] of [["og:title", title], ["og:url", entry.url], ["og:site_name", "Floraseek"]]) {
+    assert.deepEqual(metas.filter(meta => meta.property === key).map(meta => meta.content), [value], entry.url + " " + key);
+  }
   assert.ok(title.length > 5 && title.includes("Floraseek"), entry.url + " descriptive branded title");
   assert.ok(!titlesByLanguage.get(locale).has(title), entry.url + " duplicate title");
   titlesByLanguage.get(locale).add(title);
@@ -149,6 +156,18 @@ for (const entry of entries) {
     .filter(([, attributes]) => attrs(attributes).type === "application/ld+json")
     .map(([, , json]) => JSON.parse(json));
   assert.ok(schemas.length, entry.url + " JSON-LD");
+  const entities = schemas.flatMap(schema => schema["@graph"] || [schema]);
+  const byType = type => entities.filter(entity => entity["@type"] === type);
+  for (const type of ["WebSite", "Organization", "Person"]) {
+    assert.equal(byType(type).length, 1, entry.url + " unique " + type);
+  }
+  const [website] = byType("WebSite"), [organization] = byType("Organization");
+  assert.equal(website.name, "Floraseek");
+  assert.equal(website.url, origin + localizedPath(locale, "/"));
+  assert.equal(website.publisher["@id"], organization["@id"]);
+  assert.equal(organization.url, origin + "/");
+  assert.equal(organization.founder["@id"], byType("Person")[0]["@id"]);
+  assert.equal(organization.logo.url, origin + "/favicon-512x512.png");
   for (const schema of schemas) {
     assert.ok(schema && typeof schema === "object", entry.url + " structured data must be an object");
     checkStructuredUrls(schema, entry.url);

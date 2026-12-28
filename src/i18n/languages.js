@@ -13,11 +13,10 @@ export function localizedPath(locale, path) {
   return (languages.find(({ code }) => code === locale)?.prefix || "") + path;
 }
 
-// Static hosts may expose a prerendered document by its filename.
+// Locale roots end in a slash. Other prerendered pages use extensionless paths.
 export function cleanDocumentPath(pathname) {
-  if (!pathname.endsWith("/index.html")) return pathname;
   const { locale, path } = splitLanguage(pathname);
-  return localizedPath(locale, path.slice(0, -"/index.html".length) || "/");
+  return localizedPath(locale, path.replace(/\/index\.html$|\/+$/, "") || "/");
 }
 
 export function browserLanguage(tags = []) {

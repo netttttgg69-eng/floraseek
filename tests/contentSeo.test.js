@@ -27,7 +27,7 @@ test("published article links resolve to current pages, profiles or published gu
     for (const block of post.content) {
       const links = [block.to, ...(block.children || []).map(child => child.to)].filter(Boolean);
       for (const link of links) {
-        const url = new URL(link, "https://www.floraseek.org");
+        const url = new URL(link, "https://floraseek.org");
         assert.ok(paths.has(url.pathname), post.slug + ": " + link);
       }
       for (const slug of block.plantSlugs || []) {

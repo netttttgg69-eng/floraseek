@@ -21,7 +21,7 @@ const mainNavLinks = [
 
 const mobileNavLinks = [
   ...mainNavLinks,
-  { to: "/about", label: "About the Creator" },
+  { to: "/about", label: "About Floraseek" },
   { to: "/contact", label: "Contact" },
 ];
 

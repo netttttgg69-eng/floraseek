@@ -4,13 +4,19 @@ import test from "node:test";
 import {
   buildSearchIndex, clearSelections, discover, facets, profiles, readSelections, sections, toggleSelection,
 } from "../src/data/discovery.js";
-import { plants } from "../src/data/plants.js";
+import { plants, searchPlants } from "../src/data/plants.js";
 
 const index = buildSearchIndex();
 function find(query = "", text = "") {
   return discover(readSelections(new URLSearchParams(query)), text, index);
 }
 const ids = result => result.results.map(p => p.plant.id);
+
+test("Enter selects an exact profile name before a partial name in header search", () => {
+  assert.deepEqual(searchPlants("Potato").map(plant => plant.slug), ["solanum-tuberosum", "ipomoea-batatas"]);
+  const translate = name => name === "Potato" ? "Pomme de terre" : name;
+  assert.equal(searchPlants("pomme de terre", plants, translate)[0].slug, "solanum-tuberosum");
+});
 
 // These university extension articles identify the exact species. Other
 // portulacas and holiday cacti can have very similar common names.

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "test:visibility": "node scripts/test-visibility.mjs",
     "test:build": "node scripts/validate-catalogue-build.mjs && node scripts/validate-search-build.mjs",
     "audit:crawlers": "node scripts/audit-crawler-access.mjs",
     "dev": "vite",
@@ -29,6 +30,7 @@
     "eslint": "^8.57.1",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.16"
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "playwright-core": "^1.66.0"
   }
 }

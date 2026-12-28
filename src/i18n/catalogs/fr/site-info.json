@@ -3,7 +3,7 @@
   "Low-light houseplants": "Plantes d’intérieur pour faible luminosité",
   "Browse plant profiles": "Parcourir les fiches de plantes",
   "Browse flower profiles": "Parcourir les fiches de fleurs",
-  "Floraseek helps you choose and grow plants with a searchable catalogue, practical care guides and tools for comparing plants and planning your space.": "Floraseek vous aide à choisir et à cultiver des plantes grâce à un catalogue consultable, des guides pratiques et des outils pour comparer les plantes et aménager votre espace.",
+  "Floraseek is an independent plant discovery website for home gardeners. It helps you choose plants for your climate, space and daily routine, then learn how to care for them.": "Floraseek est un site indépendant de découverte des plantes pour les jardiniers amateurs. Il vous aide à choisir des plantes adaptées à votre climat, à votre espace et à vos habitudes, puis à apprendre à les entretenir.",
   "How the advanced Plant Finder works": "Comment utiliser les filtres avancés du chercheur de plantes",
   "Search common or scientific names, then combine indoor or outdoor placement, light, watering, mature size and pet-safety filters. Open a profile to check its growing guide and the sources behind its traits.": "Recherchez un nom commun ou scientifique, puis combinez les filtres d’emplacement intérieur ou extérieur, de lumière, d’arrosage, de taille adulte et de toxicité pour les animaux. Ouvrez une fiche pour consulter son guide de culture et les sources de ses caractéristiques.",
   "How Floraseek recommends plants": "Comment Floraseek recommande des plantes",
@@ -29,5 +29,15 @@
   "Compare low-maintenance houseplants and outdoor plants by light and care needs. Check watering priorities, pet-safety limits and growing guides.": "Comparez des plantes d’intérieur et d’extérieur faciles d’entretien selon la lumière et les soins. Vérifiez l’arrosage, les limites pour les animaux et les guides de culture.",
   "Shopping links, when available, are marked as sponsored and may be affiliate links. Check the retailer's botanical name, size and care information before purchasing.": "Les liens d’achat, lorsqu’ils sont disponibles, sont signalés comme sponsorisés et peuvent être affiliés. Avant d’acheter, vérifiez le nom botanique, la taille et les conseils d’entretien fournis par le vendeur.",
   "Sponsored shopping link; may be an affiliate link.": "Lien d’achat sponsorisé ; il peut s’agir d’un lien affilié.",
-  "Updated": "Mis à jour le"
+  "Updated": "Mis à jour le",
+  "How to use Floraseek": "Comment utiliser Floraseek",
+  "The catalogue has {total} entries, including {profiles} plant profiles and {techniques} growing techniques. Browse in English, French or Simplified Chinese.": "Le catalogue compte {total} fiches, dont {profiles} sur les plantes et {techniques} sur les techniques de culture. Consultez-les en français, en anglais ou en chinois simplifié.",
+  "Filter the catalogue": "Filtrer le catalogue",
+  "Search by common or scientific name. Combine advanced filters for light, watering, mature size and pet safety.": "Recherchez une plante par son nom courant ou scientifique. Combinez les filtres de lumière, d’arrosage, de taille adulte et de toxicité pour les animaux.",
+  "Compare your shortlist": "Comparer vos favoris",
+  "Select Compare on two profiles to see their needs side by side. Open each care guide for planting and watering advice.": "Cliquez sur « Comparer » sur deux fiches pour voir les besoins des plantes côte à côte. Consultez les guides pour savoir comment les planter et les arroser.",
+  "Try FloraView": "Essayer FloraView",
+  "Place cutouts of selected plants in a photo of your room or garden. Move and resize them to try different arrangements.": "Ajoutez des images détourées de certaines plantes à une photo de votre pièce ou de votre jardin. Déplacez-les et ajustez leur taille pour tester plusieurs agencements.",
+  "Start with the spot where the plant will grow. A sunny balcony and a shelf across the room from a window can call for very different plants, even in the same home.": "Commencez par choisir un emplacement. Dans un même logement, un balcon ensoleillé et une étagère éloignée de la fenêtre peuvent convenir à des plantes très différentes.",
+  "Floraseek on {platform}": "Floraseek sur {platform}"
 }

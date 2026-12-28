@@ -1,4 +1,10 @@
-export const siteDescription = "Floraseek helps you choose and grow plants with a searchable catalogue, practical care guides and tools for comparing plants and planning your space.";
+import { mediumProfile } from "../utils/medium.js";
+
+export const siteDescription = "Floraseek is an independent plant discovery website for home gardeners. It helps you choose plants for your climate, space and daily routine, then learn how to care for them.";
+export const officialProfiles = {
+  YouTube: "https://www.youtube.com/@Floraseekplants",
+  Medium: mediumProfile,
+};
 
 export const toolInfo = {
   "/finder": {

@@ -9,6 +9,9 @@ dist/
 /Floraseek Instagram Reel.mp4
 /Floraseek Interface Tour.mp4
 
+# Property reports contain private Search Console performance data.
+/docs/seo-brand-visibility/private/
+
 # local settings and logs
 .env
 .env.*

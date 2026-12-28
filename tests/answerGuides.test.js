@@ -85,7 +85,7 @@ test("indoor and beginner guides open Finder with working light and difficulty f
 test("the low-light Finder includes every featured species and keeps the pet filter separate", () => {
   const guide = answerGuides["/low-light-houseplants"];
   const index = buildSearchIndex(value => value);
-  const find = link => discover(readSelections(new URL(link.to, "https://www.floraseek.org").searchParams), "", index).results;
+  const find = link => discover(readSelections(new URL(link.to, "https://floraseek.org").searchParams), "", index).results;
   const indoor = find(guide.links.find(({ to }) => to.startsWith("/finder?") && !to.includes("catSafety")));
   for (const { slug } of guide.table.rows) assert.ok(indoor.some(p => p.plant.slug === slug), slug);
   for (const { traits } of indoor) {

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Floraseek preferences</title>
+  </head>
+  <body>
+    <script>
+      // Only the canonical site's frame can receive this one-time local copy.
+      if (location.origin === "https://www.floraseek.org" && parent !== window) {
+        try {
+          parent.postMessage({
+            type: "floraseek-preferences",
+            saved: localStorage.getItem("floraseek-saved-plants"),
+            compared: localStorage.getItem("floraseek-comparison"),
+            language: localStorage.getItem("floraseek.language"),
+            theme: localStorage.getItem("floraseek-flowerbucks-state-v1")
+          }, "https://floraseek.org");
+        } catch { /* The browser may block storage. */ }
+      }
+    </script>
+  </body>
+</html>

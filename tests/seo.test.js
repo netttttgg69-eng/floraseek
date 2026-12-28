@@ -16,6 +16,51 @@ before(async () => {
 });
 after(() => server?.close());
 
+test("home and About connect the real catalogue, official accounts and localized tools", async () => {
+  const profiles = plants.filter(plant => plant.type !== "technique").length;
+  const accounts = ["https://www.youtube.com/@Floraseekplants", "https://medium.com/@netttttgg69"];
+  assert.equal(site.origin, "https://floraseek.org");
+  for (const { code, prefix } of site.languages) {
+    const { body, meta } = await site.renderPage("/", code);
+    const about = await site.renderPage("/about", code);
+    assert.ok(meta.title.startsWith("Floraseek | "));
+    if (code === "en") assert.equal(meta.title, "Floraseek | Find the Perfect Plants for You");
+    assert.equal(meta.schema["@type"], "WebSite");
+    assert.equal(meta.schema.url, site.origin + prefix + "/");
+    assert.ok(!meta.identitySchema["@graph"].some(node => node["@type"] === "WebSite"));
+    const org = meta.identitySchema["@graph"].find(node => node["@type"] === "Organization");
+    assert.equal(org.url, site.origin + "/");
+    assert.deepEqual(org.sameAs, accounts);
+    for (const link of accounts) assert.ok(about.body.includes('href="' + link + '"'));
+    const main = body.match(/<main>([\s\S]*?)<\/main>/)[1];
+    const guide = main.match(/id="discovery-title"([\s\S]*?)<\/section>/)[1];
+    for (const count of [plants.length, profiles, plants.length - profiles]) assert.ok(guide.includes(String(count)));
+    assert.doesNotMatch(guide, /\{(?:profiles|total|techniques)\}/);
+    assert.ok(about.body.includes('href="' + prefix + '/"'));
+    for (const path of ["/about", "/finder", "/find-my-plant", "/compare", "/floraview"]) {
+      assert.ok(main.includes('href="' + prefix + path + '"'), code + path);
+    }
+  }
+});
+
+test("only former production hosts redirect, with a single nonindexable www helper", () => {
+  const { routes } = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url)));
+  function redirect(host, path) {
+    const rule = routes.find(route => route.status === 308 && route.has?.some(test => test.type === "host" && test.value === host)
+      && new RegExp("^" + route.src).test(path));
+    return rule && path.replace(new RegExp("^" + rule.src), rule.headers.Location);
+  }
+  for (const path of ["/", "/fr/", "/zh-hans/plants/pothos", "/finder", "/sitemap.xml"]) {
+    for (const host of ["www.floraseek.org", "floraseek.vercel.app"]) assert.equal(redirect(host, path), site.origin + path);
+    for (const host of ["floraseek.org", "floraseek-preview.vercel.app"]) assert.equal(redirect(host, path), undefined);
+  }
+  assert.equal(redirect("www.floraseek.org", "/www-preferences.html"), undefined);
+  assert.ok(redirect("www.floraseek.org", "/www-preferences.html/other"));
+  const helper = readFileSync(new URL("../public/www-preferences.html", import.meta.url), "utf8");
+  assert.match(helper, /name="robots" content="noindex"/);
+  assert.doesNotMatch(helper, /fetch\(|document.cookie|\.clear\(|\.removeItem\(/);
+});
+
 test("a new profile exposes a sponsored action only when a merchant URL is supplied", async () => {
   const { getPlantBySlug } = await server.ssrLoadModule("/src/data/plants.js");
   const plant = getPlantBySlug("ananas-comosus");
@@ -154,7 +199,7 @@ test("Vercel and the browser agree on the URL for every prerendered index docume
   const { routes } = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url)));
   const filesystem = routes.findIndex(route => route.handle === "filesystem");
   assert.ok(filesystem > 0);
-  const redirects = routes.slice(0, filesystem).filter(route => route.status === 308);
+  const redirects = routes.slice(0, filesystem).filter(route => route.status === 308 && !route.has);
   for (const { code } of site.languages) {
     for (const path of [...site.canonicalPaths, ...site.legacyPaths]) {
       const url = site.localizedPath(code, path);
@@ -164,6 +209,14 @@ test("Vercel and the browser agree on the URL for every prerendered index docume
       assert.equal(file.replace(new RegExp("^" + route.src), route.headers.Location), url);
       assert.equal(cleanDocumentPath(file), url);
       assert.equal(cleanDocumentPath(url), url);
+      assert.ok(!redirects.some(rule => new RegExp("^" + rule.src).test(url)), url + " should resolve directly");
+      if (url !== "/") {
+        const alternate = url.endsWith("/") ? url.slice(0, -1) : url + "/";
+        const slashRule = redirects.find(rule => new RegExp("^" + rule.src).test(alternate));
+        assert.ok(slashRule, alternate);
+        assert.equal(alternate.replace(new RegExp("^" + slashRule.src), slashRule.headers.Location), url);
+        assert.equal(cleanDocumentPath(alternate), url);
+      }
     }
   }
 });

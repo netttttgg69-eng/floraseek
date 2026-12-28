@@ -1,4 +1,5 @@
-import { applyPageMetadata, pageMetadata } from "./utils/meta.js";
+import { applyPageMetadata, origin, pageMetadata } from "./utils/meta.js";
+import { restorePreferences } from "./utils/restorePreferences.js";
 import React, { startTransition, useSyncExternalStore } from "react";
 import ReactDOM from "react-dom/client";
 import { Router } from "react-router-dom";
@@ -12,6 +13,7 @@ import "./styles/index.css";
 import "./styles/finder.css";
 import "./styles/floraview.css";
 
+restorePreferences(origin);
 const history = createBrowserHistory({ v5Compat: true });
 const initial = history.location;
 let entryPath = cleanDocumentPath(initial.pathname);
@@ -34,6 +36,13 @@ let revision = 0;
 async function update() {
   const request = ++revision;
   const { action, location } = history;
+  // Finder inputs read their current value from the query string. Update that
+  // value before the next keystroke without rebuilding unchanged page metadata.
+  if (snapshot?.location.pathname === location.pathname) {
+    snapshot = { ...snapshot, action, location };
+    subscribers.forEach(fn => fn());
+    return;
+  }
   const { locale, path } = splitLanguage(location.pathname);
   const [t, ToolPage, plantGuide] = await Promise.all([loadLanguage(locale, path), loadToolPage(path), loadPlantGuide(path)]);
   if (request !== revision) return;
@@ -50,7 +59,7 @@ export default function Website() {
   const { action, location, language, ToolPage, plantGuide } = useSyncExternalStore(subscribe, () => snapshot);
   return (
     <LanguageContext.Provider value={language}>
-      <Router basename={localizedPath(language.locale, "") || "/"} location={location} navigator={history} navigationType={action}>
+      <Router basename={localizedPath(language.locale, "/")} location={location} navigator={history} navigationType={action}>
         <App ToolPage={ToolPage} plantGuide={plantGuide} />
       </Router>
     </LanguageContext.Provider>

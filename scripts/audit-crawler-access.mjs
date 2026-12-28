@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 // These are diagnostic requests from the operator's IP, not verified bot visits.
 // Google-Extended is a robots product token, not an HTTP crawler user agent.
 export const agents = {
-  baseline: "FloraseekPublicAccessAudit/1.0 (+https://www.floraseek.org/about)",
+  baseline: "FloraseekPublicAccessAudit/1.0 (+https://floraseek.org/about)",
   "OAI-SearchBot": "Mozilla/5.0 (compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot)",
   "ChatGPT-User": "Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)",
   PerplexityBot: "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
@@ -14,7 +14,7 @@ export const agents = {
 };
 
 export const publicPaths = [
-  "/", "/plants/pothos", "/plants/howea-forsteriana", "/finder", "/find-my-plant",
+  "/", "/fr/", "/zh-hans/", "/about", "/plants/pothos", "/plants/howea-forsteriana", "/finder", "/find-my-plant",
   "/compare", "/floraview", "/best-indoor-plants", "/low-maintenance-plants",
   "/blog/7-easy-houseplants-for-beginners", "/fr/plants/pothos", "/zh-hans/plants/pothos",
 ];
@@ -38,6 +38,7 @@ export function inspectHtml(html) {
   return {
     lang: html.match(/<html\b[^>]*lang=["']([^"']*)/i)?.[1] || null,
     canonical: links.find(link => link.rel === "canonical")?.href || null,
+    ogUrl: metas.find(meta => meta.property === "og:url")?.content || null,
     alternateLanguages: links.filter(link => link.rel === "alternate" && link.hreflang).map(link => link.hreflang),
     robots: metas.filter(meta => /^(robots|googlebot|bingbot)$/i.test(meta.name || "")).map(meta => meta.content),
     h1Count: (html.match(/<h1(?:\s|>)/gi) || []).length,
@@ -81,7 +82,7 @@ async function request(url, agent, redirect = "follow") {
   }
 }
 
-export async function audit(origin = "https://www.floraseek.org", previewOrigin) {
+export async function audit(origin = "https://floraseek.org", previewOrigin) {
   const site = new URL(origin);
   if (!["https:", "http:"].includes(site.protocol)) throw new Error("Use an HTTP(S) origin");
   const tasks = [];
@@ -92,8 +93,20 @@ export async function audit(origin = "https://www.floraseek.org", previewOrigin)
   for (const prefix of ["", "/fr", "/zh-hans"]) {
     tasks.push({ url: new URL(prefix + "/__floraseek_crawler_audit_missing__", site).href, agent: "baseline", expected: 404 });
   }
-  if (site.origin === "https://www.floraseek.org") {
-    tasks.push({ url: "https://floraseek.org/", agent: "baseline", expected: 308, redirect: "manual" });
+  if (site.origin === "https://floraseek.org") {
+    const redirects = [
+      ["http://floraseek.org/", "/"], ["/index.html", "/"], ["/fr", "/fr/"], ["/zh-hans", "/zh-hans/"],
+      ["/about/", "/about"], ["/zh-hans/plants/pothos/", "/zh-hans/plants/pothos"],
+    ];
+    for (const host of ["www.floraseek.org", "floraseek.vercel.app"]) {
+      for (const path of ["/", "/fr/finder?placement=indoors", "/zh-hans/plants/pothos"]) {
+        redirects.push(["https://" + host + path, path]);
+      }
+    }
+    for (const [from, to] of redirects) {
+      tasks.push({ url: new URL(from, site).href, agent: "baseline", expected: 308,
+        redirect: "manual", destination: new URL(to, site).href });
+    }
   }
   if (previewOrigin) tasks.push({ url: new URL("/", previewOrigin).href, agent: "baseline", expected: 200, preview: true });
   const results = new Array(tasks.length);
@@ -107,11 +120,17 @@ export async function audit(origin = "https://www.floraseek.org", previewOrigin)
       const problems = [];
       if (result.error) problems.push(result.error);
       if (result.status !== task.expected) problems.push(`Expected HTTP ${task.expected}`);
+      if (task.destination && (!result.headers?.location || new URL(result.headers.location, task.url).href !== task.destination)) {
+        problems.push("Expected redirect to " + task.destination);
+      }
+      if (task.expected === 200 && result.finalUrl !== task.url) problems.push("Unexpected redirect");
+      if (task.expected === 200 && !task.url.endsWith("/robots.txt") && !task.url.endsWith("/sitemap.xml") && !result.html) problems.push("Expected HTML");
       if (result.html?.challengeSuspected || result.headers?.["x-vercel-mitigated"] === "challenge" || result.headers?.["cf-mitigated"] === "challenge") problems.push("Possible bot challenge");
       if (task.expected === 200 && result.html && !task.preview) {
         if (result.html.h1Count !== 1 || result.html.mainTextCharacters < 200) problems.push("Missing substantial prerendered main content");
         if (!result.html.canonical) problems.push("Missing canonical");
         else if (result.html.canonical !== task.url) problems.push("Unexpected canonical URL");
+        if (result.html.ogUrl !== task.url) problems.push("Unexpected Open Graph URL");
         if (!["en", "fr", "zh-Hans", "x-default"].every(lang => result.html.alternateLanguages.includes(lang))) problems.push("Missing language alternates");
         if (/noindex/i.test([result.headers["x-robots-tag"], ...result.html.robots].join(" "))) problems.push("Public page is noindex");
         if (!result.html.jsonLdCount || result.html.invalidJsonLd) problems.push("Missing or invalid JSON-LD");
@@ -136,7 +155,7 @@ async function main() {
   const options = Object.fromEntries(process.argv.slice(2).map(value => {
     const at = value.indexOf("=");
     if (at === -1 || !["--origin", "--json", "--preview-origin"].includes(value.slice(0, at))) {
-      throw new Error("Usage: node scripts/audit-crawler-access.mjs [--origin=https://www.floraseek.org] [--json=/tmp/crawler-audit.json] [--preview-origin=https://example.vercel.app]");
+      throw new Error("Usage: node scripts/audit-crawler-access.mjs [--origin=https://floraseek.org] [--json=/tmp/crawler-audit.json] [--preview-origin=https://example.vercel.app]");
     }
     return [value.slice(2, at), value.slice(at + 1)];
   }));

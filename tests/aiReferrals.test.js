@@ -69,7 +69,7 @@ test("collector is only safe for absent referrers or bare HTTP(S) origins", () =
     assert.equal(isSafeAnalyticsReferrer(url), true, url);
   }
   for (const url of ["https://chatgpt.com/c/secret", "https://gemini.google.com/?prompt=secret",
-    "https://www.floraseek.org/finder?q=home", "https://example.org/#secret",
+    "https://floraseek.org/finder?q=home", "https://example.org/#secret",
     "https://username:password@example.org/", "https://example.org/?", "https://example.org/#",
     "file:///private/photo.jpg", "invalid", " https://example.org/"]) {
     assert.equal(isSafeAnalyticsReferrer(url), false, url);
@@ -77,7 +77,7 @@ test("collector is only safe for absent referrers or bare HTTP(S) origins", () =
 });
 
 const paths = new Set(["/", "/finder", "/floraview", "/plants/pothos", "/saved-plants"]);
-const origin = "https://www.floraseek.org";
+const origin = "https://floraseek.org";
 test("pageviews and custom events keep only canonical public paths in all languages", () => {
   for (const type of ["pageview", "event"]) {
     assert.deepEqual(sanitiseAnalyticsEvent({ type, url: origin + "/finder?q=address&utm_source=chatgpt&googsrc=ai-uk#room", extra: "private" }, paths, origin),
@@ -92,8 +92,8 @@ test("pageviews and custom events keep only canonical public paths in all langua
 test("unknown, private, preview and malformed destinations produce no telemetry", () => {
   for (const url of [origin + "/private-token", origin + "/plants/private-token",
     origin + "/saved-plants", origin + "/fr/saved-plants", origin + "/es/finder",
-    "https://preview.vercel.app/finder", "https://www.floraseek.org.evil.org/finder",
-    "https://user:password@www.floraseek.org/finder", "file:///finder"]) {
+    "https://preview.vercel.app/finder", "https://floraseek.org.evil.org/finder",
+    "https://user:password@floraseek.org/finder", "file:///finder"]) {
     assert.equal(sanitiseAnalyticsEvent({ type: "pageview", url }, paths, origin), null, url);
   }
   assert.equal(sanitiseAnalyticsEvent({ type: "secret", url: origin }, paths, origin), null);

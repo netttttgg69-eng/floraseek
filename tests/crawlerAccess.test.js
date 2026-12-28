@@ -3,13 +3,13 @@ import { test } from "node:test";
 import { inspectHtml, agents } from "../scripts/audit-crawler-access.mjs";
 
 test("crawler audit extracts HTML without executing JavaScript and flags challenges", () => {
-  const html = `<html lang="fr"><head><link href="https://www.floraseek.org/fr/finder" rel="canonical">
-    <link rel="alternate" hreflang="zh-Hans" href="https://www.floraseek.org/zh-hans/finder">
+  const html = `<html lang="fr"><head><link href="https://floraseek.org/fr/finder" rel="canonical">
+    <link rel="alternate" hreflang="zh-Hans" href="https://floraseek.org/zh-hans/finder">
     <meta content="index, follow" name="robots"><script type="application/ld+json">{"@type":"WebPage"}</script>
     </head><body><main><h1>Recherche</h1><p>Une plante pour votre maison.</p><script>throw new Error("Not executed")</script></main></body></html>`;
   const result = inspectHtml(html);
   assert.equal(result.lang, "fr");
-  assert.equal(result.canonical, "https://www.floraseek.org/fr/finder");
+  assert.equal(result.canonical, "https://floraseek.org/fr/finder");
   assert.deepEqual(result.alternateLanguages, ["zh-Hans"]);
   assert.deepEqual(result.robots, ["index, follow"]);
   assert.equal(result.h1Count, 1);

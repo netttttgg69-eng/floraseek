@@ -10,7 +10,7 @@ import { getPublishedBlogPosts } from "../src/data/blogPosts.js";
 import { cataloguePhoto, plantPhotoCredit, plantPhotoUrl } from "../src/utils/plantImages.js";
 import { reviewedPhotos } from "../src/data/reviewedPhotos.js";
 
-const origin = "https://www.floraseek.org";
+const origin = "https://floraseek.org";
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);

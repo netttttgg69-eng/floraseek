@@ -3,6 +3,26 @@
   "outputDirectory": "dist",
   "routes": [
     {
+      "src": "/((?!www-preferences\\.html$).*)$",
+      "has": [{ "type": "host", "value": "www.floraseek.org" }],
+      "headers": { "Location": "https://floraseek.org/$1" },
+      "status": 308
+    },
+    {
+      "src": "/(.*)$",
+      "has": [{ "type": "host", "value": "floraseek.vercel.app" }],
+      "headers": { "Location": "https://floraseek.org/$1" },
+      "status": 308
+    },
+    {
+      "src": "/www-preferences\\.html$",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; frame-ancestors https://floraseek.org",
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
       "src": "/.*",
       "missing": [
         { "type": "host", "value": "www.floraseek.org" },
@@ -15,6 +35,8 @@
     { "src": "/fr/index\\.html$", "headers": { "Location": "/fr/" }, "status": 308 },
     { "src": "/zh-hans/index\\.html$", "headers": { "Location": "/zh-hans/" }, "status": 308 },
     { "src": "/([a-z0-9-]+(?:/[a-z0-9-]+)*)/index\\.html$", "headers": { "Location": "/$1" }, "status": 308 },
+    { "src": "/(fr|zh-hans)$", "headers": { "Location": "/$1/" }, "status": 308 },
+    { "src": "/((?!(?:fr|zh-hans)/$)[a-z0-9-]+(?:/[a-z0-9-]+)*)/$", "headers": { "Location": "/$1" }, "status": 308 },
     { "handle": "filesystem" },
     { "src": "/fr(?:/.*)?", "dest": "/fr/404/index.html", "status": 404 },
     { "src": "/zh-hans(?:/.*)?", "dest": "/zh-hans/404/index.html", "status": 404 },

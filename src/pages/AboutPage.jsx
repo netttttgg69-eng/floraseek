@@ -1,7 +1,7 @@
 import { useLanguage } from "../i18n/context.js";
 import { Sprout } from "lucide-react";
 import { Link } from "react-router-dom";
-import { siteDescription } from "../data/siteInfo.js";
+import { officialProfiles, siteDescription } from "../data/siteInfo.js";
 import PhotoCredits from "../components/PhotoCredits.jsx";
 
 export default function AboutPage() {
@@ -10,13 +10,19 @@ export default function AboutPage() {
   return (
     <section className="page-section">
       <div className="container">
-        <div className="page-heading">
+        <div className="page-heading about-intro">
           <p className="eyebrow">
             <Sprout size={16} aria-hidden="true" />
-            {t("About Floraseek")}
+            <Link to="/">{t("Floraseek homepage")}</Link>
           </p>
           <h1>{t("About Floraseek")}</h1>
           <p>{t(siteDescription)}</p>
+          <p>{t("Start with the spot where the plant will grow. A sunny balcony and a shelf across the room from a window can call for very different plants, even in the same home.")}</p>
+          <ul className="guide-links">
+            {Object.entries(officialProfiles).map(([name, href]) => (
+              <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{t("Floraseek on {platform}", { platform: name })}</a></li>
+            ))}
+          </ul>
           <h2>{t("About the Creator")}</h2>
           <p>
             {t("Floraseek was created by Lincoln Zhang as a personal project to make choosing plants simpler and more accessible.")}
@@ -33,6 +39,8 @@ export default function AboutPage() {
             <h2>{t("From choosing a plant to planning its place")}</h2>
             <ul className="guide-links">
               <li><Link to="/plants">{t("Browse plant profiles")}</Link></li>
+              <li><Link to="/flowers">{t("Browse flower profiles")}</Link></li>
+              <li><Link to="/blog">{t("Plant care and selection guides")}</Link></li>
               <li><Link to="/finder">{t("Open Plant Finder")}</Link></li>
               <li><Link to="/find-my-plant">{t("Plant recommendation quiz")}</Link></li>
               <li><Link to="/compare">{t("Compare your plants")}</Link></li>

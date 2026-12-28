@@ -3,7 +3,7 @@
   "Low-light houseplants": "耐弱光室内植物",
   "Browse plant profiles": "浏览植物档案",
   "Browse flower profiles": "浏览花卉档案",
-  "Floraseek helps you choose and grow plants with a searchable catalogue, practical care guides and tools for comparing plants and planning your space.": "Floraseek 提供可搜索的植物目录、实用养护指南，以及植物比较和空间布置工具，帮助你挑选和种植植物。",
+  "Floraseek is an independent plant discovery website for home gardeners. It helps you choose plants for your climate, space and daily routine, then learn how to care for them.": "Floraseek 是一个面向家庭园艺爱好者的独立植物探索网站，帮助你根据当地气候、空间和生活习惯选出合适的植物，并学习如何养护它们。",
   "How the advanced Plant Finder works": "如何使用高级植物筛选器",
   "Search common or scientific names, then combine indoor or outdoor placement, light, watering, mature size and pet-safety filters. Open a profile to check its growing guide and the sources behind its traits.": "搜索植物俗名或学名，然后组合室内外位置、光照、浇水、成熟尺寸和宠物安全筛选条件。打开植物档案，查看种植指南及特征信息的来源。",
   "How Floraseek recommends plants": "Floraseek 如何推荐植物",
@@ -29,5 +29,15 @@
   "Compare low-maintenance houseplants and outdoor plants by light and care needs. Check watering priorities, pet-safety limits and growing guides.": "按光照和养护需求比较省心的室内外植物。了解浇水要点、宠物安全限制和种植指南。",
   "Shopping links, when available, are marked as sponsored and may be affiliate links. Check the retailer's botanical name, size and care information before purchasing.": "购物链接在提供时会标注为赞助链接，并可能为联盟链接。购买前，请核对商家提供的学名、尺寸及养护信息。",
   "Sponsored shopping link; may be an affiliate link.": "赞助购物链接，可能为联盟链接。",
-  "Updated": "更新于"
+  "Updated": "更新于",
+  "How to use Floraseek": "如何使用 Floraseek",
+  "The catalogue has {total} entries, including {profiles} plant profiles and {techniques} growing techniques. Browse in English, French or Simplified Chinese.": "目录共收录 {total} 个条目，包括 {profiles} 份植物档案和 {techniques} 种种植技巧。你可以使用简体中文、英语或法语浏览。",
+  "Filter the catalogue": "筛选植物目录",
+  "Search by common or scientific name. Combine advanced filters for light, watering, mature size and pet safety.": "输入常用名或学名搜索。组合使用光照、浇水、成株大小和宠物安全性等高级筛选条件。",
+  "Compare your shortlist": "对比候选植物",
+  "Select Compare on two profiles to see their needs side by side. Open each care guide for planting and watering advice.": "在两份植物档案中分别选择“对比”，并排查看它们的生长需求。打开养护指南，了解种植和浇水方法。",
+  "Try FloraView": "试用 FloraView",
+  "Place cutouts of selected plants in a photo of your room or garden. Move and resize them to try different arrangements.": "将可用的植物剪影放入房间或花园的照片中，移动植物并调整大小，尝试不同的布置。",
+  "Start with the spot where the plant will grow. A sunny balcony and a shelf across the room from a window can call for very different plants, even in the same home.": "先想好种植位置。即使在同一个家里，阳光充足的阳台和远离窗户的架子适合的植物也可能截然不同。",
+  "Floraseek on {platform}": "在 {platform} 上关注 Floraseek"
 }

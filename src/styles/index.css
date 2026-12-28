@@ -175,6 +175,16 @@ input::placeholder { color: var(--muted); }
 @keyframes depart { to { opacity: 0; transform: translateY(-48%); } }
 .hero-copy > p { max-width: 33rem; margin: .85rem 0 1.6rem; font-size: clamp(1.03rem, 1.45vw, 1.24rem); line-height: 1.55; }
 .hero-actions .button { min-height: 2.9rem; padding-inline: 1.4rem; }
+.home-discovery { border-block: 1px solid var(--line); }
+.home-discovery p, .about-intro h2 + p { margin-top: .75rem; }
+.discovery-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+  margin-block: 2rem;
+}
+.discovery-steps a { color: var(--theme-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.discovery-steps a:hover { color: var(--ink); }
 .hero-emblem { display: grid; place-items: center; perspective: 65rem; }
 .leaf-solid {
   position: relative; width: clamp(12rem, 26vw, 25rem); aspect-ratio: 1;

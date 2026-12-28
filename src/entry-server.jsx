@@ -19,7 +19,7 @@ export async function renderPage(path, locale) {
   if (legacyPaths.includes(path)) return { meta, redirect: new URL(meta.canonical).pathname };
   const body = renderToString(
     <LanguageContext.Provider value={{ locale, t }}>
-      <StaticRouter location={location} basename={localizedPath(locale, "") || "/"}>
+      <StaticRouter location={location} basename={localizedPath(locale, "/")}>
         <App ToolPage={ToolPage} plantGuide={plantGuide} />
       </StaticRouter>
     </LanguageContext.Provider>

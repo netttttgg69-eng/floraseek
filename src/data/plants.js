@@ -1943,7 +1943,7 @@ export function getPlantSearchText(plant, translate = value => value) {
   ].flatMap(value => [value, translate(value)]).map(normalizeSearchQuery).join(" ");
 }
 
-export function searchPlants(query, sourcePlants = plants, translate) {
+export function searchPlants(query, sourcePlants = plants, translate = value => value) {
   const normalizedQuery = normalizeSearchQuery(query);
 
   if (!normalizedQuery) {
@@ -1952,10 +1952,19 @@ export function searchPlants(query, sourcePlants = plants, translate) {
 
   const terms = normalizedQuery.split(/\s+/).filter(Boolean);
 
-  return sourcePlants.filter((plant) => {
+  // The header opens the first result on Enter. Keep exact names ahead of
+  // descriptions and partial matches, preserving catalogue order within each.
+  const exact = [], partial = [];
+  for (const plant of sourcePlants) {
+    if ([plant.name, translate(plant.name), plant.scientificName].some(name =>
+      name && normalizeSearchQuery(name) === normalizedQuery)) {
+      exact.push(plant);
+      continue;
+    }
     const searchableText = getPlantSearchText(plant, translate);
-    return terms.every((term) => searchableText.includes(term));
-  });
+    if (terms.every(term => searchableText.includes(term))) partial.push(plant);
+  }
+  return [...exact, ...partial];
 }
 
 export function normalizeFilter(value) {

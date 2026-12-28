@@ -6,9 +6,9 @@ import pages from "../i18n/pages.json";
 import { articleBreadcrumbs, plantBreadcrumbs } from "./breadcrumbs.js";
 import { plantPhotoUrl } from "./plantImages.js";
 import { answerGuides, standaloneAnswerPaths } from "../data/answerGuides.js";
-import { siteDescription, toolInfo } from "../data/siteInfo.js";
+import { officialProfiles, siteDescription, toolInfo } from "../data/siteInfo.js";
 
-export const origin = "https://www.floraseek.org";
+export const origin = "https://floraseek.org";
 const absolute = path => new URL(path, origin).href;
 export const canonicalPaths = [
   ...Object.keys(pages).filter(path => path !== "404"),
@@ -43,6 +43,7 @@ export function pageMetadata(pathname, locale, t) {
   const organization = {
     "@type": "Organization", "@id": organizationId, name: "Floraseek", url: origin + "/",
     logo: { "@type": "ImageObject", url: absolute("/favicon-512x512.png"), width: 512, height: 512 },
+    sameAs: Object.values(officialProfiles),
     description: t(siteDescription), founder: { "@id": origin + "/#creator" },
   };
   const website = { "@type": "WebSite", "@id": websiteId, name: "Floraseek", url: pageUrl("/"), inLanguage: locale, publisher };
@@ -71,7 +72,7 @@ export function pageMetadata(pathname, locale, t) {
       articleSection: t(post.category), keywords: post.topics?.map(topic => t(topic)),
       timeRequired: "PT" + getReadingTimeMinutes(post) + "M", mainEntityOfPage: pageUrl(path),
       image: post.coverImage ? absolute(post.coverImage) : undefined,
-      author: { "@type": "Organization", "@id": organizationId, name: "Floraseek" }, publisher, isPartOf: { "@id": websiteId } };
+      author: publisher, publisher, isPartOf: { "@id": websiteId } };
   } else if (path === "/blog") {
     schema = { "@context": "https://schema.org", "@type": "Blog", inLanguage: locale, name: title,
       description, url, blogPost: getPublishedBlogPosts().map(article) };
@@ -120,11 +121,12 @@ export function pageMetadata(pathname, locale, t) {
       "@type": "ListItem", position: index + 1, name: t(label), item: pageUrl(route),
     })),
   } : undefined;
+  const pageTitle = path === "/" ? "Floraseek | " + title : title + " | Floraseek";
   return {
-    title: title + " | Floraseek", description, schema, indexable,
+    title: pageTitle, description, schema, indexable,
     breadcrumbSchema, identitySchema,
     social: known ? [
-      ["property", "og:site_name", "Floraseek"], ["property", "og:title", title + " | Floraseek"],
+      ["property", "og:site_name", "Floraseek"], ["property", "og:title", pageTitle],
       ["property", "og:description", description], ["property", "og:url", url],
       ["property", "og:type", post ? "article" : "website"],
       ["property", "og:image", absolute(post?.coverImage || photoUrl || "/favicon-512x512.png")],
