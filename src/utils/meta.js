@@ -22,9 +22,11 @@ export function pageMetadata(pathname, locale, t) {
   const photoUrl = plant && plantPhotoUrl(plant);
   const post = path.startsWith("/blog/") && getBlogPostBySlug(path.slice(6));
   const canonicalPath = plant ? "/plants/" + plant.slug : path;
-  const known = Boolean(pages[path] || plant || post);
-  const indexable = known && path !== "/saved-plants";
-  const [heading, summary] = post ? [post.title, post.description] : pages[path] || pages["404"];
+  const garden = path === "/my-garden";
+  const known = Boolean(garden || pages[path] || plant || post);
+  const indexable = known && !garden && path !== "/saved-plants";
+  const [heading, summary] = garden ? ["My Garden", "Manage your own plants in this browser."]
+    : post ? [post.title, post.description] : pages[path] || pages["404"];
   let title = t(heading);
   let description = t(summary);
   if (plant) {

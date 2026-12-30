@@ -1,5 +1,6 @@
 import PrivacyAnalytics from "./components/PrivacyAnalytics.jsx";
 import { Route, Routes } from "react-router-dom";
+import GardenRoute from "./garden/GardenRoute.jsx";
 import Layout from "./components/Layout.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
@@ -37,6 +38,7 @@ export default function App({ ToolPage, plantGuide }) {
           {standaloneAnswerPaths.map(path => <Route key={path} path={path} element={<AnswerGuide path={path} standalone />} />)}
           <Route path="best-indoor-plants" element={<IndoorPlantsPage />} />
           <Route path="low-maintenance-plants" element={<LowMaintenancePlantsPage />} />
+          <Route path="my-garden" element={<GardenRoute />} />
           <Route path="saved-plants" element={<SavedPlantsPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogArticlePage />} />

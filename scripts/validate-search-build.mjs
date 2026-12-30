@@ -191,7 +191,7 @@ for (const entry of entries) {
 assert.equal(profilePages, plants.length * languages.length, "Every plant profile must be present in every published language");
 
 for (const { code } of languages) {
-  for (const path of ["/saved-plants", "/404"]) {
+  for (const path of ["/saved-plants", "/my-garden", "/404"]) {
     const url = origin + localizedPath(code, path);
     assert.ok(!expectedUrls.has(url), url + " excluded from sitemap");
     const html = await readFile(toFile(url), "utf8");
@@ -218,5 +218,5 @@ assert.equal(robots, `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\
 console.log(JSON.stringify({
   sitemapUrls: locations.length, localizedProfiles: profilePages, languages: languages.map(({ code }) => code),
   jsonLdDocuments, localReferences, referencedDocuments: referencedDocuments.size, cssReferences, sourceCitations,
-  nonIndexableDocumentsChecked: languages.length * 2, robotsPolicy: "unchanged universal allow",
+  nonIndexableDocumentsChecked: languages.length * 3, robotsPolicy: "unchanged universal allow",
 }, null, 2));

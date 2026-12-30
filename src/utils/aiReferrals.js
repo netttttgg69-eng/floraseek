@@ -75,7 +75,7 @@ export function sanitiseAnalyticsEvent(event, publicPaths, origin) {
   if (!url || url.origin !== origin) return null;
   const { locale, path } = splitLanguage(url.pathname);
   const canonicalPath = path.replace(/\/+$/, "") || "/";
-  if (canonicalPath === "/saved-plants" || !publicPaths.has(canonicalPath)) return null;
+  if (canonicalPath === "/saved-plants" || canonicalPath === "/my-garden" || !publicPaths.has(canonicalPath)) return null;
   return { type: event.type, url: origin + localizedPath(locale, canonicalPath) };
 }
 

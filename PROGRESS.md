@@ -4,7 +4,7 @@ Approved scope is milestone 2 only. Work locally on `floraseek-2.0/my-garden`. D
 
 - [x] Started from foundation `df98b7d`. Verified the original 34 modified and 151 untracked files match the Phase 1 checksums. No staged changes. Retained the diff, paths, checksums and generated SEO baseline under local scratch `/private/tmp/flora-phase2/before`. Baseline lint and all 106 tests passed. Commit only our hunks in shared files and verify that replaying the original diff yields the same final tree.
 - [x] Data contract, local export and atomic restore. One implicit home garden, UUID specimens, date-only fields, strict versioned JSON and an insert-only transaction that preserves existing IDs and tombstones. Nine focused tests, lint and isolated Chrome IndexedDB tests passed, including an injected mid-batch quota failure. No legacy migration.
-- [ ] Private route, catalogue entry points and translated navigation
+- [x] Private route, catalogue entry points and translated navigation. Created a localized, lazy /my-garden route excluded from analytics and the sitemap. Public navigation and private route shell are in place. Add actions on catalogue profiles and saved cards follow with the editor. All 110 tests, lint, build and both validators passed, with nine non-indexable documents.
 - [ ] Garden view, specimen editor and archive
 - [ ] Browser coverage, recovery and interaction checks
 - [ ] Final regression, preservation and handoff

@@ -18,6 +18,7 @@ const mainNavLinks = [
   { to: "/blog", label: "Blog" },
   { to: "/compare", label: "Compare", showCount: true },
   { to: "/saved-plants", label: "Saved Plants" },
+  { to: "/my-garden", label: "My Garden" },
 ];
 
 const mobileNavLinks = [
@@ -160,6 +161,7 @@ export default function Layout() {
             <img className="brand-logo" src="/images/floraseek-logo.svg" alt="Floraseek" width="224" height="48" />
           </NavLink>
           <nav className="footer-links" aria-label={t("Footer navigation")}>
+            <NavLink to="/my-garden">{t("My Garden")}</NavLink>
             <NavLink to="/find-my-plant">{t("Plant recommendation quiz")}</NavLink>
             <NavLink to="/best-indoor-plants">{t("Best indoor plants for your space")}</NavLink>
             <NavLink to={beginnerGuide}>{t("Plants for beginners")}</NavLink>

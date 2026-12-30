@@ -25,7 +25,7 @@ try {
   const { renderPage, canonicalPaths, legacyPaths, localizedPath, languages, origin } = await server.ssrLoadModule("/src/entry-server.jsx");
   const urls = new Map();
   for (const { code } of languages) {
-    for (const path of [...canonicalPaths, ...legacyPaths, "/404"]) {
+    for (const path of [...canonicalPaths, ...legacyPaths, "/my-garden", "/404"]) {
       const { body, meta, redirect } = await renderPage(path, code);
       const dir = join("dist", localizedPath(code, path));
       await mkdir(dir, { recursive: true });

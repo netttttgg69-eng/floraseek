@@ -101,3 +101,12 @@
   .fs-modal .theme-card-copy { grid-column: 1 / -1; }
   .fs-modal .theme-swatches { margin-left: 0; }
 }
+
+/* Leave room for the garden link and longer translated navigation labels. */
+@media (min-width: 66.001rem) and (max-width: 82rem) {
+  .site-header .nav, .site-header .nav-links { gap: .7rem; }
+  .site-header .nav-contact { padding-left: .65rem; }
+}
+@media (max-width: 38rem) {
+  .site-header .mobile-menu-panel a { white-space: normal; overflow-wrap: anywhere; }
+}
