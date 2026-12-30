@@ -2,7 +2,7 @@ import { useLanguage } from "../i18n/context.js";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { searchPlants } from "../data/plants.js";
+import { createPlantSearch } from "../data/plants.js";
 
 export default function PlantSearch({
   className = "",
@@ -21,9 +21,10 @@ export default function PlantSearch({
   const query = value ?? internalValue;
   const trimmedQuery = query.trim();
 
+  const search = useMemo(() => createPlantSearch(t), [t]);
   const results = useMemo(() => (
-    trimmedQuery ? searchPlants(trimmedQuery, undefined, t).slice(0, 6) : []
-  ), [trimmedQuery, t]);
+    trimmedQuery ? search(trimmedQuery).slice(0, 6) : []
+  ), [trimmedQuery, search]);
 
   function updateQuery(nextValue) {
     if (value === undefined) {

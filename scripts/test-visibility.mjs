@@ -79,6 +79,11 @@ async function home(page, { prefix, code }) {
   await page.locator(".gallery-tile img").first().evaluate(img => img.decode());
   await page.locator('.home-discovery a[href$="/about"]').click();
   await page.waitForSelector(".about-intro");
+  const credits = page.locator("#image-credits");
+  await credits.locator("input").fill("no-such-author-xyz123");
+  await credits.getByRole("status").waitFor();
+  await credits.locator("input").fill("");
+  assert.ok(await credits.locator("li").count() > 100);
   await checkMetadata(page, prefix + "/about");
   await page.locator(".about-intro .eyebrow a").click();
   await page.waitForSelector(".home-page");
@@ -215,6 +220,36 @@ async function foundation({ prefix, code }) {
   await page.close();
 }
 
+async function climateLookup() {
+  const page = await newPage(390);
+  let requested = 0;
+  page.on("request", request => {
+    if (request.url().includes("/assets/openMeteo-")) requested++;
+  });
+  await page.route("https://geocoding-api.open-meteo.com/**", route => route.fulfill({
+    headers: { "access-control-allow-origin": "*" },
+    json: { results: [1, 2].map(id => ({ id, name: "City " + id, latitude: id, longitude: 3 })) },
+  }));
+  await page.route("https://archive-api.open-meteo.com/**", route => route.fulfill({
+    headers: { "access-control-allow-origin": "*" },
+    json: { daily: { time: ["2025-01-01"], temperature_2m_mean: [20], precipitation_sum: [1] } },
+  }));
+  await visit(page, "/");
+  assert.equal(requested, 0);
+  await page.locator(".climate-search input").fill("City");
+  await page.locator(".climate-search button").click();
+  await page.locator(".location-picker select").selectOption("2");
+  await page.locator(".location-picker button").click();
+  await page.locator(".climate-result").waitFor();
+  assert.equal(requested, 1);
+  assert.equal(await page.locator(".climate-result span").innerText(), "City 2");
+  await page.locator(".climate-result button").click();
+  await page.waitForURL("**/finder?climate=desert");
+  await page.waitForSelector(".discovery-chips");
+  await fits(page);
+  await page.close();
+}
+
 async function restrictedStorage() {
   const page = await newPage(390);
   await page.addInitScript(() => {
@@ -240,6 +275,7 @@ async function restrictedStorage() {
 try {
   await migration();
   await restrictedStorage();
+  await climateLookup();
   for (const language of languages) await foundation(language);
   console.log("Blog, themes, keyboard focus and restricted storage passed.");
   for (const [i, language] of languages.entries()) {

@@ -20,6 +20,9 @@ export default function PlantImage({ plant, size = "card", src, sizes }) {
   const thumbnail = photo?.thumbnail || plant.thumbnail;
   const hasLargerSource = source && thumbnail && source.thumbnailWidth < source.width;
   const image = src || photo?.src || (source && (hasLargerSource ? source.src : thumbnail)) || plant.image || fallbackPlantImage;
+  // Lazy images have a concrete layout width. Keep the existing breakpoints
+  // for older browsers and eager hero photos.
+  const fallbackSizes = sizes || (hero ? featureSizes : cardSizes);
   const candidates = hasLargerSource
     ? `${thumbnail} ${source.thumbnailWidth}w, ${source.src} ${source.width}w`
     : undefined;
@@ -39,7 +42,7 @@ export default function PlantImage({ plant, size = "card", src, sizes }) {
       } : undefined}
       src={image}
       srcSet={candidates}
-      sizes={candidates ? sizes || (hero ? featureSizes : cardSizes) : undefined}
+      sizes={candidates ? (hero ? fallbackSizes : "auto, " + fallbackSizes) : undefined}
       alt={image === fallbackPlantImage ? "" : t(framing?.alt || plant.imageAlt || plant.name)}
       loading={hero ? "eager" : "lazy"}
       decoding="async"

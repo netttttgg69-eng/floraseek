@@ -2,7 +2,7 @@ import { getPlantBySlug } from "../data/plants.js";
 import { answerGuides } from "../data/answerGuides.js";
 
 const cache = new Map();
-const identity = makeTranslator({});
+const identity = makeTranslator([]);
 const profileLists = new Set(["/", "/finder", "/saved-plants", "/compare", "/flowers", "/plants", "/find-my-plant"]);
 
 export async function loadLanguage(locale, pathname) {
@@ -18,7 +18,7 @@ export async function loadLanguage(locale, pathname) {
   const key = [locale, ...sections].join("/");
   if (!cache.has(key)) {
     const pending = import("./catalogs.js").then(({ loadSections }) => loadSections(locale, sections));
-    cache.set(key, pending.then(parts => makeTranslator(Object.assign({}, ...parts), locale)).catch(error => {
+    cache.set(key, pending.then(parts => makeTranslator(parts.reverse(), locale)).catch(error => {
       cache.delete(key);
       throw error;
     }));
@@ -26,11 +26,19 @@ export async function loadLanguage(locale, pathname) {
   return cache.get(key);
 }
 
-function makeTranslator(messages, locale) {
+// Keep references to shared dictionaries. Later sections override earlier ones,
+// so look up the guide first without copying every message for every plant.
+function makeTranslator(sections, locale) {
   return function translate(value, variables) {
     if (typeof value !== "string") return value;
     const key = value.trim();
-    const template = Object.hasOwn(messages, key) ? messages[key] : key;
+    let template = key;
+    for (const messages of sections) {
+      if (Object.hasOwn(messages, key)) {
+        template = messages[key];
+        break;
+      }
+    }
     const result = variables ? template.replace(/\{(\w+)\}/g, (token, name) => variables[name] ?? token) : template;
     // English inline article fragments carry word-boundary spaces. Chinese
     // fragments supply their own punctuation and should join without those gaps.

@@ -1943,28 +1943,31 @@ export function getPlantSearchText(plant, translate = value => value) {
   ].flatMap(value => [value, translate(value)]).map(normalizeSearchQuery).join(" ");
 }
 
-export function searchPlants(query, sourcePlants = plants, translate = value => value) {
-  const normalizedQuery = normalizeSearchQuery(query);
-
-  if (!normalizedQuery) {
-    return sourcePlants;
-  }
-
-  const terms = normalizedQuery.split(/\s+/).filter(Boolean);
-
-  // The header opens the first result on Enter. Keep exact names ahead of
-  // descriptions and partial matches, preserving catalogue order within each.
-  const exact = [], partial = [];
-  for (const plant of sourcePlants) {
-    if ([plant.name, translate(plant.name), plant.scientificName].some(name =>
-      name && normalizeSearchQuery(name) === normalizedQuery)) {
-      exact.push(plant);
-      continue;
+// Scoped to a mounted search field and its translator. Build on first input
+// so visiting a page does not pay to normalize the whole catalogue.
+export function createPlantSearch(translate = value => value, sourcePlants = plants) {
+  let index;
+  return query => {
+    const normalized = normalizeSearchQuery(query);
+    if (!normalized) return sourcePlants;
+    index ??= sourcePlants.map(plant => ({
+      plant,
+      names: [plant.name, translate(plant.name), plant.scientificName].filter(Boolean).map(normalizeSearchQuery),
+      text: getPlantSearchText(plant, translate),
+    }));
+    const terms = normalized.split(/\s+/);
+    // Enter opens the first match. Preserve catalogue order within each group.
+    const exact = [], partial = [];
+    for (const { plant, names, text } of index) {
+      if (names.includes(normalized)) exact.push(plant);
+      else if (terms.every(term => text.includes(term))) partial.push(plant);
     }
-    const searchableText = getPlantSearchText(plant, translate);
-    if (terms.every(term => searchableText.includes(term))) partial.push(plant);
-  }
-  return [...exact, ...partial];
+    return [...exact, ...partial];
+  };
+}
+
+export function searchPlants(query, sourcePlants, translate) {
+  return createPlantSearch(translate, sourcePlants)(query);
 }
 
 export function normalizeFilter(value) {

@@ -3,7 +3,15 @@ import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { labelFor } from "../data/plants.js";
-import { estimateClimateForLocation, formatLocationName, searchCities } from "../utils/openMeteo.js";
+import { Button } from "./ui.jsx";
+
+async function climateTools() {
+  try {
+    return await import("../utils/openMeteo.js");
+  } catch {
+    throw new Error("City search failed. Please try again.");
+  }
+}
 
 export default function ClimateFinder({ onApplyClimate }) {
   const { t, locale } = useLanguage();
@@ -24,6 +32,7 @@ export default function ClimateFinder({ onApplyClimate }) {
     setError("");
 
     try {
+      const { estimateClimateForLocation } = await climateTools();
       setResult(await estimateClimateForLocation(location));
     } catch (climateError) {
       setResult(null);
@@ -41,13 +50,14 @@ export default function ClimateFinder({ onApplyClimate }) {
     setLocations([]);
 
     try {
+      const { searchCities, formatLocationName } = await climateTools();
       const matches = await searchCities(city, locale);
 
       if (!matches.length) {
         throw new Error("No matching cities were found. Try a nearby larger city.");
       }
 
-      setLocations(matches);
+      setLocations(matches.map(location => ({ ...location, label: formatLocationName(location) })));
       setSelectedLocationId(String(matches[0].id));
 
       if (matches.length === 1) {
@@ -91,10 +101,10 @@ export default function ClimateFinder({ onApplyClimate }) {
             onChange={(event) => setCity(event.target.value)}
           />
         </label>
-        <button className="button primary" type="submit" disabled={isLoading}>
+        <Button variant="primary" type="submit" aria-busy={isLoading} disabled={isLoading}>
           {isLoading ? t("Searching...") : t("Search")}
           <Search size={17} aria-hidden="true" />
-        </button>
+        </Button>
       </form>
 
       {locations.length > 1 && !result && (
@@ -107,7 +117,7 @@ export default function ClimateFinder({ onApplyClimate }) {
             >
               {locations.map((location) => (
                 <option key={location.id} value={location.id}>
-                  {formatLocationName(location)}
+                  {location.label}
                 </option>
               ))}
             </select>
@@ -123,7 +133,7 @@ export default function ClimateFinder({ onApplyClimate }) {
         </div>
       )}
 
-      {error && <p className="climate-error">{t(error)}</p>}
+      {error && <p className="climate-error" role="alert">{t(error)}</p>}
 
       {result && (
         <div className="climate-result" aria-live="polite">

@@ -10,7 +10,7 @@ Resume by reading this log, checking `git status -sb` and `git log -6 --oneline`
 - [x] Guarded legacy preference and climate storage. Failed changes keep the last saved state and manual failures show a translated notice. Failed imports can retry. Shared two native listeners per active list with per-ID snapshots. Lint and 100 tests passed, including six new storage cases.
 - [x] Prepared dormant IndexedDB v1 records for eight collections, revision checks, paged reads and a read-only legacy inspector. Five contract tests, lint and the isolated Chrome transaction suite passed. [Storage and rollback](docs/companion-storage.md) covers future approval gates. No migration ran.
 - [x] Integrated [shared design primitives](docs/foundation-design.md), native theme dialog, translated loading and error feedback, quiz arrow keys, heading focus and results-only ranking. Lint, build and expanded Chrome checks passed. The interim entry reached 500.16 kB, triggering the default Vite warning. Address during the performance step.
-- [ ] Measure and verify performance changes.
+- [x] Measured translator reuse and lazy search indexing, deferred climate lookup, optimized photo credit filtering and added responsive lazy sizes. 106 tests, lint, production build, build validators and expanded Chrome suite passed. Entry 497,561 bytes, no size warning. Initial gzip across scripts and CSS grew 766 bytes. All 1,381 HTML heads matched after excluding generated asset references, plus identical sitemap and robots files.
 - [ ] Define the eight milestones and remaining decisions.
 - [ ] Run final checks, verify preservation and commit the handoff.
 
