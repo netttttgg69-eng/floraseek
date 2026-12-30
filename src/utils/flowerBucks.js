@@ -118,7 +118,7 @@ function normalizeState(state = {}) {
 
 // Accept partial v1 imports, but never normalize a newer or damaged record
 // back into storage during an automatic activity tick.
-function isV1(value) {
+export function isFlowerBuckV1(value) {
   const object = item => item !== null && typeof item === "object" && !Array.isArray(item);
   const knownTheme = id => FLOWERBUCK_THEMES.some(theme => theme.id === id);
   function validFields(record, template) {
@@ -144,8 +144,8 @@ export function readFlowerBuckState() {
 }
 
 export function writeFlowerBuckState(state, options) {
-  if (!isV1(state)) return null;
-  return writePreference(FLOWERBUCKS_STORAGE_KEY, FLOWERBUCKS_EVENT, () => normalizeState(state), isV1, options);
+  if (!isFlowerBuckV1(state)) return null;
+  return writePreference(FLOWERBUCKS_STORAGE_KEY, FLOWERBUCKS_EVENT, () => normalizeState(state), isFlowerBuckV1, options);
 }
 
 export function updateFlowerBuckState(updater, options) {
@@ -153,7 +153,7 @@ export function updateFlowerBuckState(updater, options) {
     const current = normalizeState(previous);
     const next = updater(current);
     return next === current && previous ? previous : normalizeState(next);
-  }, isV1, options);
+  }, isFlowerBuckV1, options);
   return result ? normalizeState(result) : readFlowerBuckState();
 }
 

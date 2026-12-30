@@ -8,7 +8,7 @@ Resume by reading this log, checking `git status -sb` and `git log -6 --oneline`
 - [x] Baseline on Node 24.18.0 and npm 11.16.0. All 94 tests, zero-warning lint, production build, both build validators and Chrome visibility tests passed. Chrome needed sandbox permission to launch. The offline suite uses isolated synthetic preferences and local files. 981 indexable URLs, 930 localized profiles, 2,904 JSON-LD documents. Entry 497,921 bytes (129,826 gzip). Saved local head, sitemap and robots fingerprints for comparison.
 - [x] Recorded the architecture, dependencies, feature findings and performance baseline in [the audit](docs/foundation-audit.md). Found unsafe storage access, per-card subscriptions, eager quiz ranking and repeated dictionary copies. No dependency upgrades needed.
 - [x] Guarded legacy preference and climate storage. Failed changes keep the last saved state and manual failures show a translated notice. Failed imports can retry. Shared two native listeners per active list with per-ID snapshots. Lint and 100 tests passed, including six new storage cases.
-- [ ] Prepare versioned local-first data contracts and migration tests.
+- [x] Prepared dormant IndexedDB v1 records for eight collections, revision checks, paged reads and a read-only legacy inspector. Five contract tests, lint and the isolated Chrome transaction suite passed. [Storage and rollback](docs/companion-storage.md) covers future approval gates. No migration ran.
 - [ ] Integrate theme-aware design primitives and accessibility checks.
 - [ ] Measure and verify performance changes.
 - [ ] Define the eight milestones and remaining decisions.
