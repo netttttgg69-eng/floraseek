@@ -35,10 +35,10 @@ Run `node --expose-gc scripts/measure-foundation.mjs` after building. The compar
 
 | Check | At intake | After foundation |
 | --- | ---: | ---: |
-| Entry JS, bytes | 497,921 | 497,561 |
-| Entry JS, gzip bytes | 129,826 | 129,986 |
-| Initial HTML-linked JS and CSS, bytes | 1,047,448 | 1,049,879 |
-| Initial HTML-linked JS and CSS, gzip bytes | 259,973 | 260,739 |
+| Entry JS, bytes | 497,921 | 497,612 |
+| Entry JS, gzip bytes | 129,826 | 129,998 |
+| Initial HTML-linked JS and CSS, bytes | 1,047,448 | 1,050,141 |
+| Initial HTML-linked JS and CSS, gzip bytes | 259,973 | 260,787 |
 | One pass through all prefixes of “Dracaena trifasciata” | 28–33 ms | 3–6 ms |
 | Additional heap after creating 620 warm profile translators | ~111 MB | within 1 MB of zero |
 
@@ -46,5 +46,5 @@ Run `node --expose-gc scripts/measure-foundation.mjs` after building. The compar
 - A search field builds its index on first non-empty input and rebuilds it when its translator changes. Both prefix runs returned 460 aggregate matches. Photo credits now resolve, sort and normalize on the About page once per locale. The quiz runs ranking at the results step only.
 - One active list now uses two native listeners for 100 subscribers instead of 200. Membership snapshots allow React to skip unrelated button updates. The category DOM is still potentially large. Measure scrolling on lower-end devices before virtualizing crawlable links.
 - Lazy images use the rendered slot size where supported with the existing sizes list as fallback. The Calathea Finder hero has one 300,098-byte source and no registered alternate. Keep the existing crop. Generate and review smaller licensed variants separately. Original photo files are unchanged.
-- Open-Meteo logic moved into a 3.39 kB on-demand module. The Chrome test observes zero requests before a city search and one during a mocked lookup. The final entry is below the original Vite warning threshold. The combined gzip increase of 766 bytes (0.3%) includes the new accessible controls and feedback styles. There is no claim of a smaller total payload.
+- Open-Meteo logic moved into a 3.39 kB on-demand module. The Chrome test observes zero requests before a city search and one during a mocked lookup. The final entry is below the original Vite warning threshold. The combined gzip increase of 814 bytes (0.3%) includes the new accessible controls and feedback styles. There is no claim of a smaller total payload.
 - Original guide bodies still feed synchronous catalogue records, botanical search aliases and discovery evidence. Further splitting would require separating those references from guide prose and checking the catalogue fingerprints. Leave this for a dedicated compatibility change.

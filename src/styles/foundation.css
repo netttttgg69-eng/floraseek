@@ -90,3 +90,14 @@
 .preference-notice { font: var(--type-label); }
 .preference-notice .icon-button { min-width: var(--control-size); min-height: var(--control-size); }
 .fs-modal .preference-notice { position: static; width: 100%; margin-block: var(--space-2); }
+
+/* Give long translations the full line before the swatches and action. */
+@media (max-width: 26rem) {
+  .fs-modal .flowerbuck-theme-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: var(--space-1);
+  }
+  .fs-modal .theme-card-copy { grid-column: 1 / -1; }
+  .fs-modal .theme-swatches { margin-left: 0; }
+}

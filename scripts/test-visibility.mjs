@@ -250,6 +250,40 @@ async function climateLookup() {
   await page.close();
 }
 
+async function storageChanges() {
+  const page = await newPage(390, [storage(origin, {
+    [SAVED_PLANTS_KEY]: '["snake-plant"]', [FLOWERBUCKS_STORAGE_KEY]: '{"balance":500}',
+    "floraseek.importedFromWww": "1",
+  })]);
+  await visit(page, "/plants/snake-plant");
+  const save = page.locator(".profile-save-button");
+  assert.equal(await save.getAttribute("aria-pressed"), "true");
+  // A separate same-origin document emits real storage events, like another tab.
+  await page.evaluate(key => {
+    const frame = document.createElement("iframe");
+    frame.hidden = true;
+    document.body.appendChild(frame);
+    frame.contentWindow.localStorage.setItem(key, '["pothos"]');
+    frame.remove();
+  }, SAVED_PLANTS_KEY);
+  await page.waitForSelector('.profile-save-button[aria-pressed="false"]');
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => { throw new DOMException("Full", "QuotaExceededError"); };
+  });
+  await save.click();
+  await page.getByRole("alert").waitFor();
+  assert.equal(await save.getAttribute("aria-pressed"), "false");
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), SAVED_PLANTS_KEY), '["pothos"]');
+  await page.getByRole("alert").locator("button").click();
+  await page.locator(".flowerbuck-balance-button").click();
+  await page.locator(".flowerbuck-theme-card").nth(1).click();
+  await page.locator("dialog [role=alert]").waitFor();
+  assert.equal(await page.locator("html").getAttribute("data-flower-theme"), "meadow");
+  await page.mouse.click(3, 3);
+  await page.locator("dialog").waitFor({ state: "detached" });
+  await page.close();
+}
+
 async function restrictedStorage() {
   const page = await newPage(390);
   await page.addInitScript(() => {
@@ -275,6 +309,7 @@ async function restrictedStorage() {
 try {
   await migration();
   await restrictedStorage();
+  await storageChanges();
   await climateLookup();
   for (const language of languages) await foundation(language);
   console.log("Blog, themes, keyboard focus and restricted storage passed.");

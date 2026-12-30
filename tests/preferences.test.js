@@ -47,8 +47,9 @@ test("quota failure cannot publish an unsaved change or discard stored IDs", t =
 
 test("unknown, damaged or newer data is never silently replaced", t => {
   const values = browser(t);
-  for (const raw of ["{", "null", '{"version":2}', '{"dailyRewards":{"future":42}}', '["fern",1]']) {
+  for (const raw of ["{", "null", '{"balance":{"toString":1}}', '{"version":2}', '{"dailyRewards":{"future":42}}', '["fern",1]']) {
     for (const key of [SAVED_PLANTS_KEY, COMPARISON_KEY, FLOWERBUCKS_STORAGE_KEY]) values.set(key, raw);
+    assert.equal(readFlowerBuckState().balance, 0);
     toggleSavedPlantId("fern");
     clearComparisonPlantIds();
     claimAvailableDailyFlowerBuckReward();

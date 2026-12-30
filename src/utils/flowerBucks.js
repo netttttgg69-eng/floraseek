@@ -64,6 +64,7 @@ const DEFAULT_FLOWERBUCK_STATE = {
 };
 
 function toSafeInteger(value, fallback = 0) {
+  if (typeof value !== "number" && typeof value !== "string") return fallback;
   const number = Number(value);
   return Number.isFinite(number) && number >= 0 ? Math.floor(number) : fallback;
 }
