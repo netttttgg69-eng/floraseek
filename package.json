@@ -7,6 +7,7 @@
     "test": "node --test tests/*.test.js",
     "test:visibility": "node scripts/test-visibility.mjs",
     "test:companion": "node scripts/test-companion.mjs",
+    "test:garden": "node scripts/test-garden.mjs",
     "test:build": "node scripts/validate-catalogue-build.mjs && node scripts/validate-search-build.mjs",
     "audit:crawlers": "node scripts/audit-crawler-access.mjs",
     "dev": "vite",

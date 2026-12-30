@@ -6,7 +6,7 @@ Approved scope is milestone 2 only. Work locally on `floraseek-2.0/my-garden`. D
 - [x] Data contract, local export and atomic restore. One implicit home garden, UUID specimens, date-only fields, strict versioned JSON and an insert-only transaction that preserves existing IDs and tombstones. Nine focused tests, lint and isolated Chrome IndexedDB tests passed, including an injected mid-batch quota failure. No legacy migration.
 - [x] Private route, catalogue entry points and translated navigation. Created a localized, lazy /my-garden route excluded from analytics and the sitemap. Public navigation and private route shell are in place. Add actions on catalogue profiles and saved cards follow with the editor. All 110 tests, lint, build and both validators passed, with nine non-indexable documents.
 - [x] Garden view, specimen editor and archive. Connected profile and saved-card actions to a searchable plant chooser and localized editor. Added individual notes, dates, archive/restore and file preview/download controls. Checked desktop and narrow screenshots, fixed a delayed focus race and header collision. Lint, build, 111 tests and initial isolated Chrome flows passed in all three languages.
-- [ ] Browser coverage, recovery and interaction checks
+- [x] Browser coverage, recovery and interaction checks. Added npm run test:garden. Isolated Chrome profiles passed real browser restarts, two-tab draft protection, backup round trips, repeated imports, recovery of unknown species, storage denial/retry, quota failures and responsive navigation in English, French and Simplified Chinese. Verified the three localized layouts at 320–1440 CSS pixels across the suite.
 - [ ] Final regression, preservation and handoff
 
 ## Phase 1 history
