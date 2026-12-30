@@ -17,7 +17,7 @@ const compactCategoryLabels = {
   Techniques: "Technique",
 };
 
-export default function PlantCard({ plant, variant = "default", eyebrow, description }) {
+export default function PlantCard({ plant, variant = "default", eyebrow, description, actions }) {
   const { t } = useLanguage();
   const compact = variant === "finder";
   return (
@@ -45,7 +45,7 @@ export default function PlantCard({ plant, variant = "default", eyebrow, descrip
             </dl>
           </>
         )}
-        <div className="plant-card-actions"><ComparePlantButton plant={plant} /></div>
+        <div className="plant-card-actions"><ComparePlantButton plant={plant} />{actions}</div>
       </div>
     </Card>
   );

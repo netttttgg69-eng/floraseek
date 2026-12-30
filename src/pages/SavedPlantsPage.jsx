@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import AddToGarden from "../garden/AddToGarden.jsx";
 import { CardGrid } from "../components/ui.jsx";
 import { useLanguage } from "../i18n/context.js";
 import { Heart } from "lucide-react";
@@ -25,12 +27,13 @@ export default function SavedPlantsPage() {
           <p>
             {t("Keep a short list of plants you want to revisit. Saved plants stay in this browser and do not require an account.")}
           </p>
+          <Link className="text-link" to="/my-garden">{t("My Garden")} →</Link>
         </div>
 
         {savedPlants.length > 0 ? (
           <CardGrid>
             {savedPlants.map((plant) => (
-              <PlantCard key={plant.id} plant={plant} />
+              <PlantCard key={plant.id} plant={plant} actions={<AddToGarden plant={plant} />} />
             ))}
           </CardGrid>
         ) : (

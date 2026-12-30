@@ -63,3 +63,25 @@ test("reject invalid backups as a whole before writing, including duplicate IDs 
   assert.throws(() => restoreGarden({ insertMissing() { called = true; } }, [...source.specimens, {}]));
   assert.equal(called, false);
 });
+
+test("garden translations cover all controls and preserve interpolation slots", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const read = path => readFile(new URL("../src/" + path, import.meta.url), "utf8");
+  const sources = await Promise.all(["GardenRoute", "Workspace", "SpecimenEditor", "BackupDialog", "AddToGarden"]
+    .map(name => read("garden/" + name + ".jsx")));
+  const slots = text => [...text.matchAll(/\{\w+\}/g)].map(match => match[0]).sort();
+  for (const locale of ["fr", "zh-Hans"]) {
+    const catalog = JSON.parse(await read("i18n/catalogs/" + locale + "/garden.json"));
+    const common = JSON.parse(await read("i18n/catalogs/" + locale + "/site-info.json"));
+    const translated = { ...common, ...catalog };
+    for (const [key, value] of Object.entries(catalog)) {
+      assert.ok(value.trim());
+      assert.deepEqual(slots(value), slots(key), locale + " " + key);
+    }
+    for (const source of sources) {
+      for (const [, key] of source.matchAll(/"([A-Z][^"\n]*)"/g)) {
+        if (!["UTC", "VersionError"].includes(key)) assert.ok(translated[key], locale + " " + key);
+      }
+    }
+  }
+});

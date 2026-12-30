@@ -1,18 +1,180 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Archive, ArchiveRestore, CalendarDays, Download, Leaf, MapPin, Pencil, Plus, Sprout } from "lucide-react";
 import { useLanguage } from "../i18n/context.js";
-import { Button, LoadingStatus } from "../components/ui.jsx";
+import { Button, Card, CardGrid, LoadingStatus } from "../components/ui.jsx";
+import PlantImage from "../components/PlantImage.jsx";
+import { newSpecimen } from "./records.js";
+import { byId } from "./catalogue.js";
 import useGarden from "./useGarden.js";
+import SpecimenEditor from "./SpecimenEditor.jsx";
+import BackupDialog from "./BackupDialog.jsx";
+import "./garden.css";
+
+function SpecimenCard({ record, onEdit, onMove, busy }) {
+  const { t, locale } = useLanguage();
+  const { catalogueId, nickname, location, acquiredOn, notes, archived } = record.payload;
+  const plant = byId.get(catalogueId);
+  const name = plant ? t(plant.name) : catalogueId;
+  const title = nickname.trim() || name;
+  const details = plant ? <Link className="text-link" to={"/plants/" + plant.slug}>{name}</Link> :
+    <span>{t("Unavailable in this catalogue")} · {catalogueId}</span>;
+  const MoveIcon = archived ? ArchiveRestore : Archive;
+  return (
+    <Card className="garden-card">
+      {plant ? <PlantImage plant={plant} /> :
+        <div className="plant-image plant-image-placeholder"><Leaf size={40} aria-hidden="true" /></div>}
+      <div className="plant-card-body">
+        <div>
+          <h2>{nickname.trim() ? title : plant ? details : name}</h2>
+          {(nickname.trim() || !plant) && <p>{details}</p>}
+        </div>
+        {location && <p><MapPin aria-hidden="true" size={16} />{location}</p>}
+        {acquiredOn && <p>
+          <CalendarDays aria-hidden="true" size={16} />
+          <time dateTime={acquiredOn}>{t("Acquired {date}", {
+            date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(acquiredOn)),
+          })}</time>
+        </p>}
+        {notes && <details><summary>{t("Notes")}</summary><p>{notes}</p></details>}
+        <div className="plant-card-actions">
+          <Button onClick={onEdit} disabled={busy} aria-label={t("Edit {plant}", { plant: title })}>
+            <Pencil size={16} aria-hidden="true" />{t("Edit")}
+          </Button>
+          <Button onClick={onMove} disabled={busy} aria-label={t(archived ? "Restore {plant}" : "Archive {plant}", { plant: title })}>
+            <MoveIcon size={16} aria-hidden="true" />{t(archived ? "Restore" : "Archive")}
+          </Button>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function EmptyGarden({ onAdd }) {
+  const { t } = useLanguage();
+  return (
+    <div className="garden-empty">
+      <div>
+        <h2>{t("Start with one plant")}</h2>
+        <p>{t("Choose a plant you grow, give it a nickname and record where it lives. You can add the same species more than once.")}</p>
+        <div className="garden-actions">
+          <Button variant="primary" onClick={onAdd}><Plus size={18} aria-hidden="true" />{t("Add a plant")}</Button>
+          <Link className="text-link" to="/saved-plants">{t("View saved plants")} →</Link>
+        </div>
+      </div>
+      <div className="garden-still" aria-hidden="true">
+        {["boston-fern", "parlor-palm", "aloe-vera"].map(id => (
+          <img key={id} src={"/images/plant-cutouts/" + id + ".webp"} alt="" decoding="async" />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Workspace() {
   const { t } = useLanguage();
-  const { records, unavailable, retry } = useGarden();
+  const { records, save, restore, snapshot, unavailable, retry, refresh } = useGarden();
+  const [archived, setArchived] = useState(false);
+  const [editor, setEditor] = useState(null);
+  const [backup, setBackup] = useState(false);
+  const [moving, setMoving] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  const tabs = useRef(null);
+
+  useEffect(() => {
+    if (records && byId.has(state?.addPlantId)) {
+      setEditor(newSpecimen(state.addPlantId));
+      // Consume the intent once. Reload and back navigation must not reopen it.
+      navigate("/my-garden", { replace: true, state: null });
+    }
+  }, [records, state, navigate]);
+
+  function announce(text) {
+    setMessage(text);
+    setError("");
+  }
+
+  function selectTab(next) {
+    setArchived(next);
+    announce("");
+  }
+
+  async function store(record) {
+    await save(record);
+    setEditor(null);
+    setArchived(record.payload.archived);
+    announce(t(record.revision ? "Changes saved." : "Plant added to My Garden."));
+  }
+
+  async function move(record) {
+    if (moving) return;
+    setMoving(true);
+    try {
+      await save({ ...record, payload: { ...record.payload, archived: !record.payload.archived } });
+      announce(t(record.payload.archived ? "Plant restored." : "Plant archived. You can restore it from Archived."));
+      tabs.current?.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    } catch (reason) {
+      await refresh();
+      setMessage("");
+      setError(reason.name === "VersionError" ? "This plant changed in another tab. Review it and try again."
+        : "Could not save this plant. Check browser storage and try again.");
+    } finally {
+      setMoving(false);
+    }
+  }
+
+  async function importBackup(entries) {
+    const count = await restore(entries);
+    setBackup(false);
+    announce(t("Plants restored: {count}.", { count }));
+  }
+
+  const active = records?.filter(record => !record.payload.archived) ?? [];
+  const visible = archived ? records?.filter(record => record.payload.archived) : active;
+  const hasRecords = Boolean(records?.length);
+  const add = () => setEditor(newSpecimen(""));
   return (
-    <section className="page-section container">
-      <h1>{t("My Garden")}</h1>
-      {unavailable ? <div role="alert">
+    <section className="garden page-section container">
+      <header>
+        <div>
+          <p className="eyebrow"><Sprout size={18} aria-hidden="true" />{t("On this device")}</p>
+          <h1>{t("My Garden")}</h1>
+          <p>{t("Plants and notes stay in this browser. Download a backup before clearing its data.")}</p>
+        </div>
+        {records && <div className="garden-actions">
+          <Button disabled={unavailable} onClick={() => setBackup(true)}><Download size={17} aria-hidden="true" />{t("Garden backup")}</Button>
+          {hasRecords && <Button variant="primary" disabled={unavailable} onClick={add}>
+            <Plus size={18} aria-hidden="true" />{t("Add a plant")}
+          </Button>}
+        </div>}
+      </header>
+      {unavailable ? <div className="empty-state" role="alert">
         <p>{t("Garden storage is unavailable. Check your browser settings or close older Floraseek tabs.")}</p>
         <Button onClick={retry}>{t("Try again")}</Button>
-      </div> : records === null ? <LoadingStatus>{t("Opening your garden…")}</LoadingStatus> :
-        <p>{t("Manage your own plants in this browser.")}</p>}
+      </div> : !records && <LoadingStatus>{t("Opening your garden…")}</LoadingStatus>}
+      {records && !hasRecords && !unavailable && <EmptyGarden onAdd={add} />}
+      {hasRecords && <>
+        <div ref={tabs} className="garden-tabs" role="group" aria-label={t("Show plants")}>
+          <button type="button" aria-pressed={!archived} onClick={() => selectTab(false)}>
+            {t("Growing")} <span>{active.length}</span>
+          </button>
+          <button type="button" aria-pressed={archived} onClick={() => selectTab(true)}>
+            {t("Archived")} <span>{records.length - active.length}</span>
+          </button>
+        </div>
+        <p className="garden-result" role="status">{message}</p>
+        {error && <p role="alert">{t(error)}</p>}
+        {visible.length ? <CardGrid>
+          {visible.map(record => <SpecimenCard key={record.id} record={record} busy={moving || unavailable}
+            onEdit={() => setEditor(record)} onMove={() => move(record)} />)}
+        </CardGrid> : <p>{t(archived ? "No archived plants yet." : "All your plants are archived. Restore a plant or add a new one.")}</p>}
+      </>}
+      {editor && <SpecimenEditor initial={editor} latest={records.find(row => row.id === editor.id)}
+        onSave={store} refresh={refresh} onDismiss={() => setEditor(null)} />}
+      {backup && <BackupDialog records={records} snapshot={snapshot} onRestore={importBackup} onDismiss={() => setBackup(false)} />}
     </section>
   );
 }

@@ -11,6 +11,7 @@ import PlantImage from "../components/PlantImage.jsx";
 import PhotoCredit from "../components/PhotoCredit.jsx";
 import { plantPhotoCredit } from "../utils/plantImages.js";
 import PlantGrowingFacts from "../components/PlantGrowingFacts.jsx";
+import AddToGarden from "../garden/AddToGarden.jsx";
 import SavePlantButton from "../components/SavePlantButton.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
 import { formatList, getPlantBySlug, getRelatedPlants, labelFor } from "../data/plants.js";
@@ -62,6 +63,7 @@ export default function PlantPage({ guide }) {
               <span>{t(labelFor("type", plant.type))}</span>
             </div>
             <div className="profile-actions">
+              {!isTechniqueProfile && <AddToGarden plant={plant} />}
               <SavePlantButton plant={plant} className="profile-save-button" />
               <ComparePlantButton plant={plant} className="profile-compare-button" />
               {cutouts.some(asset => asset.id === plant.id) && <VisualisePlantButton plant={plant} />}

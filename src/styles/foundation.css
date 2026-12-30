@@ -110,3 +110,17 @@
 @media (max-width: 38rem) {
   .site-header .mobile-menu-panel a { white-space: normal; overflow-wrap: anywhere; }
 }
+.plant-card-actions .garden-link {
+  position: relative;
+  z-index: 1;
+  padding: .4rem .65rem;
+  font-size: .825rem;
+}
+@media (max-width: 26rem) {
+  .site-header .nav { gap: .25rem; }
+  .site-header .brand-logo { width: 5.3rem; }
+  .site-header .mobile-header-actions { gap: 0; }
+  .site-header .flowerbuck-widget { flex: none; }
+  .site-header .language-selector button { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
+  .site-header .language-selector button svg { display: none; }
+}
