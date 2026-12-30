@@ -8,6 +8,7 @@ export default function useGarden() {
   const generation = useRef(null);
   const [garden, setGarden] = useState({ records: null });
   const [unavailable, setUnavailable] = useState(false);
+  const history = useCallback(id => readHistory(db.current, id), []);
   const [attempt, setAttempt] = useState(0);
 
   const refresh = useCallback(async () => {
@@ -67,6 +68,6 @@ export default function useGarden() {
     restore: entries => write(restoreGarden, entries),
     snapshot: () => db.current.snapshotMany(backupKinds),
     saveCare: batch => write((connection, input) => connection.commitBatch(input), batch),
-    history: id => readHistory(db.current, id),
+    history,
   };
 }

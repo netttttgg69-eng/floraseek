@@ -126,3 +126,17 @@ test("v2 backups retain paused checks and history and reject malformed families 
     assert.throws(() => parseGarden(JSON.stringify(broken)), TypeError);
   }
 });
+
+test("catalogue hints retain citations and apply winter and dormancy only when chosen", async () => {
+  const { careEvidence } = await import("../src/garden/evidence.js");
+  const { profiles } = await import("../src/data/discovery.js");
+  const evidence = profiles.find(p => p.traits.wateringFrequency?.includes("Less often in winter")).evidence;
+  const winter = careEvidence(evidence, "water", { season: "winter" });
+  assert.ok(winter.some(e => e.values.includes("Less often in winter") && e.taxon && e.source.startsWith("https:")));
+  assert.ok(!careEvidence(evidence, "water", {}).some(e => e.values.includes("Less often in winter")));
+  const dormant = profiles.find(p => p.traits.wateringFrequency?.includes("Less often during dormancy")).evidence;
+  const tips = growth => careEvidence(dormant, "water", { growth }).flatMap(e => e.values);
+  assert.ok(!tips("").includes("Less often during dormancy"));
+  assert.ok(tips("dormant").includes("Less often during dormancy"));
+  assert.deepEqual(careEvidence(undefined, "feed", {}), []);
+});

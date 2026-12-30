@@ -91,3 +91,74 @@
   .garden-actions { gap: .75rem; }
   .garden-dialog .button, .garden .button { padding-inline: .75rem; }
 }
+
+/* Care stays inside the garden and uses the active FlowerBucks theme. */
+.garden-card .plant-card-actions .button { padding-inline: .7rem; }
+.care-queue {
+  margin-bottom: var(--space-4);
+  background: var(--panel-fill);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+.care-queue > summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-3);
+  padding: 1.15rem;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.care-queue > summary::-webkit-details-marker { display: none; }
+.care-queue > summary strong { font: var(--type-heading); }
+.care-queue > summary span, .care-queue svg, .care-line svg, .care-due, .care-dialog [role=status] {
+  color: var(--theme-accent);
+}
+.care-queue[open] > summary svg:last-child { transform: rotate(180deg); }
+.care-list { padding: 0 1.15rem .35rem; }
+.care-row, .care-alerts, .care-check, .care-history li {
+  padding: .95rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.care-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto auto;
+  text-align: left;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--muted);
+  background: transparent;
+}
+.care-row strong { color: var(--ink); }
+.care-row:hover strong { text-decoration: underline; text-underline-offset: .25em; }
+.care-alerts, .care-line, .care-line strong { display: flex; align-items: center; gap: .7rem; }
+.care-alerts { flex-wrap: wrap; }
+.care-alerts p { flex: 1 1 16rem; font-size: .9rem; }
+.care-dialog.fs-modal { width: min(34rem, calc(100% - 1.5rem)); overflow-wrap: anywhere; }
+.care-dialog .eyebrow { display: block; margin: .3rem 3rem .45rem 0; }
+.care-dialog h2 { min-height: 0; }
+.care-dialog .garden-actions { gap: .6rem; }
+.care-tools, .care-check .garden-actions { margin-block: .9rem; }
+.care-check .garden-actions { margin-bottom: 0; }
+.care-dialog :is([role=status]:not(:empty), [role=alert]) { margin-bottom: .85rem; }
+.care-dialog .button { padding-inline: .8rem; }
+.care-line { justify-content: space-between; margin-bottom: .4rem; }
+.care-line svg { flex: none; }
+.care-period { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .65rem; align-items: end; }
+.care-dialog select { min-height: var(--control-size); font-size: 1rem; }
+.care-dialog .care-switch { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
+.care-switch input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--theme-accent); }
+.care-evidence { padding: .8rem 1rem; border-left: 2px solid var(--theme-accent); background: var(--ground); font-size: .92rem; }
+.care-evidence a { display: inline; font-weight: 400; }
+.care-history { padding: 0; margin: 0; list-style: none; }
+@media (max-width: 40rem) {
+  .care-queue > summary, .care-row { gap: .2rem .7rem; }
+  .care-queue > summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .care-queue > summary span { grid-row: 2; grid-column: 2; }
+  .care-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .care-row svg { grid-column: 2; grid-row: 1 / 4; }
+  .care-queue time, .care-queue > summary span { font-size: .9rem; }
+}

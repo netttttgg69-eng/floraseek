@@ -9,9 +9,12 @@ import { byId } from "./catalogue.js";
 import useGarden from "./useGarden.js";
 import SpecimenEditor from "./SpecimenEditor.jsx";
 import BackupDialog from "./BackupDialog.jsx";
+import CareDialog from "./CareDialog.jsx";
+import CareQueue from "./CareQueue.jsx";
+import useToday from "./useToday.js";
 import "./garden.css";
 
-function SpecimenCard({ record, onEdit, onMove, busy }) {
+function SpecimenCard({ record, onEdit, onMove, onCare, busy }) {
   const { t, locale } = useLanguage();
   const { catalogueId, nickname, location, acquiredOn, notes, archived } = record.payload;
   const plant = byId.get(catalogueId);
@@ -41,6 +44,9 @@ function SpecimenCard({ record, onEdit, onMove, busy }) {
           <Button onClick={onEdit} disabled={busy} aria-label={t("Edit {plant}", { plant: title })}>
             <Pencil size={16} aria-hidden="true" />{t("Edit")}
           </Button>
+          {!archived && <Button className="garden-care" disabled={busy} onClick={onCare} aria-label={t("Care for {plant}", { plant: title })}>
+            <CalendarDays size={16} aria-hidden="true" />{t("Care")}
+          </Button>}
           <Button onClick={onMove} disabled={busy} aria-label={t(archived ? "Restore {plant}" : "Archive {plant}", { plant: title })}>
             <MoveIcon size={16} aria-hidden="true" />{t(archived ? "Restore" : "Archive")}
           </Button>
@@ -73,7 +79,10 @@ function EmptyGarden({ onAdd }) {
 
 export default function Workspace() {
   const { t } = useLanguage();
-  const { records, save, restore, snapshot, unavailable, retry, refresh } = useGarden();
+  const garden = useGarden();
+  const { records, save, restore, snapshot, unavailable, retry, refresh, care } = garden;
+  const [careId, setCareId] = useState(null);
+  const today = useToday();
   const [archived, setArchived] = useState(false);
   const [editor, setEditor] = useState(null);
   const [backup, setBackup] = useState(false);
@@ -166,6 +175,7 @@ export default function Workspace() {
       </div> : !records && <LoadingStatus>{t("Opening your garden…")}</LoadingStatus>}
       {records && !hasRecords && !unavailable && <EmptyGarden onAdd={add} />}
       {hasRecords && <>
+        <CareQueue care={care} today={today} open={setCareId} disabled={unavailable} />
         <div ref={tabs} className="garden-tabs" role="group" aria-label={t("Show plants")}>
           <button type="button" aria-pressed={!archived} onClick={() => selectTab(false)}>
             {t("Growing")} <span>{active.length}</span>
@@ -178,11 +188,13 @@ export default function Workspace() {
         {error && <p role="alert">{t(error)}</p>}
         {visible.length ? <CardGrid>
           {visible.map(record => <SpecimenCard key={record.id} record={record} busy={moving || unavailable}
-            onEdit={() => setEditor(record)} onMove={() => move(record)} />)}
+            onEdit={() => setEditor(record)} onCare={() => setCareId(record.id)} onMove={() => move(record)} />)}
         </CardGrid> : <p>{t(archived ? "No archived plants yet." : "All your plants are archived. Restore a plant or add a new one.")}</p>}
       </>}
       {editor && <SpecimenEditor initial={editor} latest={records.find(row => row.id === editor.id)}
         onSave={store} refresh={refresh} onDismiss={() => setEditor(null)} />}
+      {careId && care.byPlant.has(careId) && <CareDialog owner={care.byPlant.get(careId)}
+        today={today} garden={garden} onDismiss={() => setCareId(null)} />}
       {backup && <BackupDialog records={records} snapshot={snapshot} onRestore={importBackup} onDismiss={() => setBackup(false)} />}
     </section>
   );

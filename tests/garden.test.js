@@ -67,13 +67,21 @@ test("reject invalid backups as a whole before writing, including duplicate IDs 
 test("garden translations cover all controls and preserve interpolation slots", async () => {
   const { readFile } = await import("node:fs/promises");
   const read = path => readFile(new URL("../src/" + path, import.meta.url), "utf8");
-  const sources = await Promise.all(["GardenRoute", "Workspace", "SpecimenEditor", "BackupDialog", "AddToGarden"]
+  const sources = await Promise.all(["GardenRoute", "Workspace", "SpecimenEditor", "BackupDialog", "AddToGarden", "CareQueue", "CareDialog", "CareForms"]
     .map(name => read("garden/" + name + ".jsx")));
+  sources.push(await read("garden/careLabels.js"));
+  const { profiles } = await import("../src/data/discovery.js");
   const slots = text => [...text.matchAll(/\{\w+\}/g)].map(match => match[0]).sort();
   for (const locale of ["fr", "zh-Hans"]) {
     const catalog = JSON.parse(await read("i18n/catalogs/" + locale + "/garden.json"));
     const common = JSON.parse(await read("i18n/catalogs/" + locale + "/site-info.json"));
     const translated = { ...common, ...catalog };
+    const finder = JSON.parse(await read("i18n/catalogs/" + locale + "/finder.json"));
+    for (const profile of profiles) {
+      for (const key of ["water", "wateringFrequency", "fertiliser", "maintenance"]) {
+        for (const value of profile.traits[key] ?? []) assert.ok(finder[value], locale + " " + value);
+      }
+    }
     for (const [key, value] of Object.entries(catalog)) {
       assert.ok(value.trim());
       assert.deepEqual(slots(value), slots(key), locale + " " + key);
