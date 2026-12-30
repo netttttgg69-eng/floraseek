@@ -1,0 +1,14 @@
+.preference-notice {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 1rem;
+  width: min(32rem, calc(100% - 2rem));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--theme-accent);
+  color: var(--ink);
+}

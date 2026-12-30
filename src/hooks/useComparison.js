@@ -1,50 +1,25 @@
-import { useEffect, useMemo, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { createListStore } from "../storage/listStore.js";
 import {
-  addComparisonPlantId,
-  clearComparisonPlantIds,
-  COMPARISON_EVENT,
-  COMPARISON_KEY,
-  readComparisonPlantIds,
-  removeComparisonPlantId,
+  addComparisonPlantId, clearComparisonPlantIds, COMPARISON_EVENT, COMPARISON_KEY,
+  readComparisonPlantIds, removeComparisonPlantId,
 } from "../utils/comparison.js";
 
+const store = createListStore(COMPARISON_KEY, COMPARISON_EVENT, readComparisonPlantIds);
+const empty = [];
+
+export function useComparedPlant(id) {
+  return useSyncExternalStore(store.subscribe, () => store.snapshot().includes(id), () => false);
+}
+
 export default function useComparison() {
-  const [comparisonPlantIds, setComparisonPlantIds] = useState(() => readComparisonPlantIds());
-
-  useEffect(() => {
-    function syncComparison(event) {
-      setComparisonPlantIds(
-        Array.isArray(event.detail) ? event.detail : readComparisonPlantIds()
-      );
-    }
-
-    function syncFromStorage(event) {
-      if (!event.key || event.key === COMPARISON_KEY) {
-        setComparisonPlantIds(readComparisonPlantIds());
-      }
-    }
-
-    window.addEventListener(COMPARISON_EVENT, syncComparison);
-    window.addEventListener("storage", syncFromStorage);
-
-    return () => {
-      window.removeEventListener(COMPARISON_EVENT, syncComparison);
-      window.removeEventListener("storage", syncFromStorage);
-    };
-  }, []);
-
-  return useMemo(() => ({
+  const comparisonPlantIds = useSyncExternalStore(store.subscribe, store.snapshot, () => empty);
+  return {
     comparisonCount: comparisonPlantIds.length,
     comparisonPlantIds,
-    isCompared: (plantId) => comparisonPlantIds.includes(plantId),
-    addToComparison: (plantId) => {
-      setComparisonPlantIds(addComparisonPlantId(plantId));
-    },
-    removeFromComparison: (plantId) => {
-      setComparisonPlantIds(removeComparisonPlantId(plantId));
-    },
-    clearComparison: () => {
-      setComparisonPlantIds(clearComparisonPlantIds());
-    },
-  }), [comparisonPlantIds]);
+    isCompared: id => comparisonPlantIds.includes(id),
+    addToComparison: addComparisonPlantId,
+    removeFromComparison: removeComparisonPlantId,
+    clearComparison: clearComparisonPlantIds,
+  };
 }

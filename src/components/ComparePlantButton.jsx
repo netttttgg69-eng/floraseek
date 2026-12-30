@@ -1,15 +1,11 @@
 import { useLanguage } from "../i18n/context.js";
 import { GitCompareArrows } from "lucide-react";
-import useComparison from "../hooks/useComparison.js";
+import { addComparisonPlantId, removeComparisonPlantId } from "../utils/comparison.js";
+import { useComparedPlant } from "../hooks/useComparison.js";
 
 export default function ComparePlantButton({ plant, className = "" }) {
   const { t } = useLanguage();
-  const {
-    addToComparison,
-    isCompared,
-    removeFromComparison,
-  } = useComparison();
-  const compared = isCompared(plant.id);
+  const compared = useComparedPlant(plant.id);
   const label = compared ? "In comparison" : "Compare";
 
   return (
@@ -25,9 +21,9 @@ export default function ComparePlantButton({ plant, className = "" }) {
         event.stopPropagation();
 
         if (compared) {
-          removeFromComparison(plant.id);
+          removeComparisonPlantId(plant.id);
         } else {
-          addToComparison(plant.id);
+          addComparisonPlantId(plant.id);
         }
       }}
     >

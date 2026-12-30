@@ -1,28 +1,18 @@
+import { readPreference } from "../storage/preferences.js";
 import { estimateClimateCategory, summarizeHistoricalClimate } from "./climateMapping.js";
 
 const CLIMATE_CACHE_KEY = "floraseek-climate-results";
 const CLIMATE_YEARS = 15;
 
-function canUseStorage() {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
-}
-
 function readCache() {
-  if (!canUseStorage()) {
-    return {};
-  }
-
-  try {
-    return JSON.parse(window.localStorage.getItem(CLIMATE_CACHE_KEY) || "{}");
-  } catch {
-    return {};
-  }
+  const cache = readPreference(CLIMATE_CACHE_KEY, {});
+  return cache && typeof cache === "object" && !Array.isArray(cache) ? cache : {};
 }
 
 function writeCache(cache) {
-  if (canUseStorage()) {
+  try {
     window.localStorage.setItem(CLIMATE_CACHE_KEY, JSON.stringify(cache));
-  }
+  } catch { /* A cache miss must not hide a successful lookup. */ }
 }
 
 function getLocationCacheKey(location) {

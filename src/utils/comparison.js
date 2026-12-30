@@ -1,62 +1,23 @@
+import { idList, uniqueIds } from "../storage/preferences.js";
 import { plantFactFields, plantFactText } from "./plantFacts.js";
 
 export const COMPARISON_KEY = "floraseek-comparison";
 export const COMPARISON_EVENT = "floraseek-comparison-change";
 
-function hasStorage() {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
-}
-
-export function sanitizeComparisonPlantIds(ids) {
-  if (!Array.isArray(ids)) {
-    return [];
-  }
-
-  return [...new Set(ids.filter((id) => typeof id === "string"))];
-}
-
-export function readComparisonPlantIds() {
-  if (!hasStorage()) {
-    return [];
-  }
-
-  try {
-    return sanitizeComparisonPlantIds(
-      JSON.parse(window.localStorage.getItem(COMPARISON_KEY) || "[]")
-    );
-  } catch {
-    return [];
-  }
-}
-
-export function writeComparisonPlantIds(ids) {
-  if (!hasStorage()) {
-    return [];
-  }
-
-  const sanitizedIds = sanitizeComparisonPlantIds(ids);
-  window.localStorage.setItem(COMPARISON_KEY, JSON.stringify(sanitizedIds));
-  window.dispatchEvent(new CustomEvent(COMPARISON_EVENT, { detail: sanitizedIds }));
-
-  return sanitizedIds;
-}
+export const sanitizeComparisonPlantIds = uniqueIds;
+export const { read: readComparisonPlantIds, write: writeComparisonPlantIds } =
+  idList(COMPARISON_KEY, COMPARISON_EVENT);
 
 export function addComparisonPlantId(plantId) {
-  const comparedIds = readComparisonPlantIds();
-
-  if (comparedIds.includes(plantId)) {
-    return comparedIds;
-  }
-
-  return writeComparisonPlantIds([...comparedIds, plantId]);
+  return writeComparisonPlantIds(ids => [...ids, plantId]) ?? readComparisonPlantIds();
 }
 
 export function removeComparisonPlantId(plantId) {
-  return writeComparisonPlantIds(readComparisonPlantIds().filter((id) => id !== plantId));
+  return writeComparisonPlantIds(ids => ids.filter(id => id !== plantId)) ?? readComparisonPlantIds();
 }
 
 export function clearComparisonPlantIds() {
-  return writeComparisonPlantIds([]);
+  return writeComparisonPlantIds([]) ?? readComparisonPlantIds();
 }
 
 export function getComparisonRows(selectedPlants, helpers) {

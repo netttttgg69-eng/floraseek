@@ -9,6 +9,27 @@ import FlowerBuckDisplay from "./FlowerBuckDisplay.jsx";
 import PlantSearch from "./PlantSearch.jsx";
 import { beginnerGuide } from "../data/recommendations.js";
 import { mediumProfile } from "../utils/medium.js";
+import "../styles/preferences.css";
+import { PREFERENCE_ERROR } from "../storage/preferences.js";
+
+function PreferenceNotice() {
+  const { t } = useLanguage();
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const show = () => setVisible(true);
+    window.addEventListener(PREFERENCE_ERROR, show);
+    return () => window.removeEventListener(PREFERENCE_ERROR, show);
+  }, []);
+  if (!visible) return null;
+  return (
+    <div className="preference-notice" role="alert">
+      {t("Your change could not be saved. Check browser storage and try again.")}
+      <button type="button" className="icon-button" aria-label={t("Close")} onClick={() => setVisible(false)}>
+        <X size={18} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
 
 const mainNavLinks = [
   { to: "/", label: "Home" },
@@ -148,6 +169,7 @@ export default function Layout() {
         )}
       </header>
 
+      <PreferenceNotice />
       <main>
         <Outlet />
       </main>

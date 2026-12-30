@@ -1,11 +1,11 @@
 import { useLanguage } from "../i18n/context.js";
 import { Heart } from "lucide-react";
-import useSavedPlants from "../hooks/useSavedPlants.js";
+import { toggleSavedPlantId } from "../utils/savedPlants.js";
+import { useSavedPlant } from "../hooks/useSavedPlants.js";
 
 export default function SavePlantButton({ plant, className = "" }) {
   const { t } = useLanguage();
-  const { isSaved, toggleSaved } = useSavedPlants();
-  const saved = isSaved(plant.id);
+  const saved = useSavedPlant(plant.id);
 
   return (
     <button
@@ -16,7 +16,7 @@ export default function SavePlantButton({ plant, className = "" }) {
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        toggleSaved(plant.id);
+        toggleSavedPlantId(plant.id);
       }}
     >
       <Heart size={18} aria-hidden="true" fill={saved ? "currentColor" : "none"} />

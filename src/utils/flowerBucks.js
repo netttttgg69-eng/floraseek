@@ -1,3 +1,5 @@
+import { readPreference, writePreference } from "../storage/preferences.js";
+
 export const FLOWERBUCKS_STORAGE_KEY = "floraseek-flowerbucks-state-v1";
 export const FLOWERBUCKS_EVENT = "floraseek-flowerbucks-change";
 
@@ -61,10 +63,6 @@ const DEFAULT_FLOWERBUCK_STATE = {
   },
 };
 
-function hasStorage() {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
-}
-
 function toSafeInteger(value, fallback = 0) {
   const number = Number(value);
   return Number.isFinite(number) && number >= 0 ? Math.floor(number) : fallback;
@@ -118,36 +116,45 @@ function normalizeState(state = {}) {
   };
 }
 
-function dispatchFlowerBuckChange(state) {
-  window.dispatchEvent(new CustomEvent(FLOWERBUCKS_EVENT, { detail: state }));
+// Accept partial v1 imports, but never normalize a newer or damaged record
+// back into storage during an automatic activity tick.
+function isV1(value) {
+  const object = item => item !== null && typeof item === "object" && !Array.isArray(item);
+  const knownTheme = id => FLOWERBUCK_THEMES.some(theme => theme.id === id);
+  function validFields(record, template) {
+    return object(record) && Object.entries(record).every(([key, item]) => {
+      if (!Object.hasOwn(template, key)) return false;
+      if (Array.isArray(template[key])) return Array.isArray(item) && item.every(id => typeof id === "string");
+      if (typeof template[key] === "number") return Number.isSafeInteger(item) && item >= 0;
+      return typeof item === typeof template[key];
+    });
+  }
+  return object(value) && Object.keys(value).every(key => Object.hasOwn(DEFAULT_FLOWERBUCK_STATE, key))
+    && ["balance", "totalEarned", "activeMilliseconds"].every(key =>
+      !(key in value) || (Number.isSafeInteger(value[key]) && value[key] >= 0))
+    && (!("selectedTheme" in value) || knownTheme(value.selectedTheme))
+    && (!("unlockedThemes" in value) || (Array.isArray(value.unlockedThemes) && value.unlockedThemes.every(knownTheme)))
+    && (!("settings" in value) || validFields(value.settings, DEFAULT_FLOWERBUCK_STATE.settings))
+    && (!("dailyRewards" in value) || validFields(value.dailyRewards, DEFAULT_FLOWERBUCK_STATE.dailyRewards));
 }
 
 export function readFlowerBuckState() {
-  if (!hasStorage()) {
-    return normalizeState();
-  }
-
-  try {
-    return normalizeState(JSON.parse(window.localStorage.getItem(FLOWERBUCKS_STORAGE_KEY) || "{}"));
-  } catch {
-    return normalizeState();
-  }
+  const value = readPreference(FLOWERBUCKS_STORAGE_KEY, {});
+  return normalizeState(value ?? {});
 }
 
-export function writeFlowerBuckState(state) {
-  if (!hasStorage()) {
-    return normalizeState(state);
-  }
-
-  const nextState = normalizeState(state);
-  window.localStorage.setItem(FLOWERBUCKS_STORAGE_KEY, JSON.stringify(nextState));
-  dispatchFlowerBuckChange(nextState);
-  return nextState;
+export function writeFlowerBuckState(state, options) {
+  if (!isV1(state)) return null;
+  return writePreference(FLOWERBUCKS_STORAGE_KEY, FLOWERBUCKS_EVENT, () => normalizeState(state), isV1, options);
 }
 
-export function updateFlowerBuckState(updater) {
-  const currentState = readFlowerBuckState();
-  return writeFlowerBuckState(updater(currentState));
+export function updateFlowerBuckState(updater, options) {
+  const result = writePreference(FLOWERBUCKS_STORAGE_KEY, FLOWERBUCKS_EVENT, previous => {
+    const current = normalizeState(previous);
+    const next = updater(current);
+    return next === current && previous ? previous : normalizeState(next);
+  }, isV1, options);
+  return result ? normalizeState(result) : readFlowerBuckState();
 }
 
 export function recordActiveFlowerBuckTime(milliseconds) {
@@ -168,7 +175,7 @@ export function recordActiveFlowerBuckTime(milliseconds) {
       totalEarned: state.totalEarned + earnedFlowerBucks,
       activeMilliseconds: nextActiveMilliseconds % state.settings.activeRewardIntervalMs,
     };
-  });
+  }, { quiet: true });
 }
 
 export function claimAvailableDailyFlowerBuckReward(dateKey = getLocalDateKey()) {
@@ -194,7 +201,7 @@ export function claimAvailableDailyFlowerBuckReward(dateKey = getLocalDateKey())
         claimedRewardIds: [...state.dailyRewards.claimedRewardIds, dayOneReward.id],
       },
     };
-  });
+  }, { quiet: true });
 }
 
 export function unlockFlowerBuckTheme(themeId) {

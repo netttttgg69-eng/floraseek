@@ -1,7 +1,7 @@
 import { plants } from "../data/plants.js";
 import { languages, preferenceKey } from "../i18n/languages.js";
-import { readSavedPlantIds, writeSavedPlantIds } from "./savedPlants.js";
-import { readComparisonPlantIds, writeComparisonPlantIds } from "./comparison.js";
+import { writeSavedPlantIds } from "./savedPlants.js";
+import { writeComparisonPlantIds } from "./comparison.js";
 import { FLOWERBUCKS_STORAGE_KEY, writeFlowerBuckState } from "./flowerBucks.js";
 
 const previousOrigin = "https://www.floraseek.org";
@@ -37,20 +37,21 @@ export function restorePreferences(origin) {
     try {
       if (localStorage.getItem(importedKey)) return;
       const valid = new Set(plants.map(plant => plant.id));
-      const merge = (raw, read, write) => {
+      let complete = true;
+      const merge = (raw, write) => {
         const ids = parse(raw);
         if (!Array.isArray(ids)) return;
         const additions = ids.filter(id => valid.has(id));
-        if (additions.length) write([...read(), ...additions]);
+        if (additions.length && !write(current => [...current, ...additions])) complete = false;
       };
-      merge(data.saved, readSavedPlantIds, writeSavedPlantIds);
-      merge(data.compared, readComparisonPlantIds, writeComparisonPlantIds);
+      merge(data.saved, writeSavedPlantIds);
+      merge(data.compared, writeComparisonPlantIds);
       if (!localStorage.getItem(preferenceKey) && languages.some(({ code }) => code === data.language)) {
         localStorage.setItem(preferenceKey, data.language);
       }
       const theme = parse(data.theme);
-      if (!hasTheme && theme && typeof theme === "object") writeFlowerBuckState(theme);
-      localStorage.setItem(importedKey, "1");
+      if (!hasTheme && theme && typeof theme === "object" && !writeFlowerBuckState(theme)) complete = false;
+      if (complete) localStorage.setItem(importedKey, "1");
     } catch { /* Quota and privacy settings must never block rendering. */ }
   }
   window.addEventListener("message", receive);
