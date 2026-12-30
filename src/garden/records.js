@@ -50,7 +50,7 @@ export async function readHistory(db, id) {
 
 // Revisions are local concurrency tokens. Never accept them from a file.
 // Validate the complete graph, including a gap-free event stream per check.
-function validate(data, fromFile) {
+export function validateGarden(data, fromFile) {
   const hasCare = careKinds.some(key => Object.hasOwn(data, key));
   fields(data, hasCare ? backupKinds : [kind]);
   function collection(name, validateRow) {
@@ -84,7 +84,7 @@ function validate(data, fromFile) {
 }
 
 export function exportGarden(snapshot) {
-  const data = validate(snapshot, false);
+  const data = validateGarden(snapshot, false);
   const withCare = careKinds.some(key => data[key]?.length);
   const backup = withCare ? { format, version: 2, ...data } : { format, version: 1, specimens: data.specimens };
   return JSON.stringify(backup, null, 2);
@@ -94,11 +94,11 @@ export function parseGarden(text) {
   const { format: name, version, ...data } = JSON.parse(text);
   requireValid(name === format && (version === 1 || version === 2));
   fields(data, version === 1 ? [kind] : backupKinds);
-  return validate(data, true);
+  return validateGarden(data, true);
 }
 
 export function restoreGarden(db, data) {
-  const backup = validate(data, true);
+  const backup = validateGarden(data, true);
   const children = careKinds.flatMap(key => (backup[key] ?? []).map(row => ({
     kind: key, parentId: row.payload.specimenId, ...row,
   })));

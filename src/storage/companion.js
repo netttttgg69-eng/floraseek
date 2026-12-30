@@ -11,6 +11,7 @@ export const collectionKeys = Object.freeze({
   careSettings: "specimenId",
   careEvents: "scheduleId",
   journal: "specimenId",
+  journalPhotos: "type",
   designs: "name",
   achievements: "ruleId",
   seasonal: "gardenId",
@@ -69,6 +70,11 @@ function collectionRange(kind, after = "") {
   return IDBKeyRange.bound([kind, after], [kind, []], true, true);
 }
 
+function childRange(kind, parentId) {
+  checkKey(kind, parentId);
+  return IDBKeyRange.bound([kind, parentId + ":"], [kind, parentId + ";"], false, true);
+}
+
 function repository(db) {
   db.onversionchange = () => db.close();
 
@@ -113,11 +119,12 @@ function repository(db) {
       const range = collectionRange(kind);
       return transact("readonly", (store, receive) => receive(store.getAll(range), rows => rows.map(checked)));
     },
-    async snapshotMany(kinds) {
+    async snapshotMany(kinds, parents = {}) {
       const result = {};
       return transact("readonly", (store, receive) => {
         for (const kind of kinds) {
-          receive(store.getAll(collectionRange(kind)), rows => {
+          const range = parents[kind] ? childRange(kind, parents[kind]) : collectionRange(kind);
+          receive(store.getAll(range), rows => {
             result[kind] = rows.map(checked).filter(row => !row.deleted);
             return result;
           });
@@ -127,10 +134,36 @@ function repository(db) {
     // A leading parent ID and separator allow an indexed read without a
     // version upgrade. Parent IDs cannot contain the separator.
     async children(kind, parentId) {
-      checkKey(kind, parentId);
-      const range = IDBKeyRange.bound([kind, parentId + ":"], [kind, parentId + ";"], false, true);
+      const range = childRange(kind, parentId);
       return transact("readonly", (store, receive) => receive(store.getAll(range),
         rows => rows.map(checked).filter(row => !row.deleted)));
+    },
+    // Cross-record constraints such as last-photo-reference checks must
+    // observe the same transaction as the writes. The plan is synchronous.
+    async updateCollections(kinds, plan) {
+      const ranges = kinds.map(kind => collectionRange(kind));
+      if (!ranges.length) throw new TypeError("Missing collections");
+      return transact("readwrite", (store, receive) => {
+        const snapshot = {};
+        kinds.forEach((kind, index) => {
+          receive(store.getAll(ranges[index]), rows => {
+            snapshot[kind] = new Map(rows.map(row => [row.id, checked(row)]));
+            if (index !== kinds.length - 1) return;
+            const { changes, result } = plan(snapshot);
+            const keys = new Set();
+            for (const change of changes) {
+              const key = change.kind + ":" + change.id;
+              if (keys.has(key)) throw new TypeError("Duplicate write");
+              keys.add(key);
+              const previous = snapshot[change.kind].get(change.id);
+              const row = nextRecord(previous, change);
+              if (previous) store.put(row);
+              else store.add(row);
+            }
+            return result;
+          });
+        });
+      });
     },
     // Additive restore. Recheck all IDs in the same write transaction as the
     // inserts so a concurrent edit, even a tombstone, always wins.

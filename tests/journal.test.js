@@ -50,3 +50,59 @@ test("source and collection limits are bounded and rejected before decoding", as
   assert.throws(() => checkCapacity({ bytes: photoLimits.total + 1, count: 1 }), { name: "PhotoLimitError" });
   assert.throws(() => checkCapacity({ bytes: 1, count: photoLimits.count + 1 }), { name: "PhotoLimitError" });
 });
+
+import { decodeBackup, encodeBackup, restoreBackup } from "../src/garden/journalBackup.js";
+import { newSpecimen } from "../src/garden/records.js";
+import { photoChanges } from "../src/garden/journalStore.js";
+
+function fixture() {
+  const specimens = ["ivy", "fern"].map(id => ({ ...newSpecimen("pothos"), id }));
+  return { specimens, careSettings: [], schedules: [], careEvents: [],
+    journal: [entry(), entry({ heightCm: 0.5 }, "fern")], journalPhotos: [] };
+}
+
+test("per-plant and full exports strip revisions, retain observations and accept legacy formats", async () => {
+  const snapshot = fixture();
+  const text = await encodeBackup(snapshot);
+  assert.equal(JSON.parse(text).version, 3);
+  assert.ok(!text.includes("revision"));
+  assert.equal(await encodeBackup(await decodeBackup(text)), text);
+  const one = await decodeBackup(await encodeBackup(snapshot, "ivy"));
+  assert.equal(one.journal.length, 1);
+  assert.equal(one.specimens.length, 1);
+  assert.equal(one.journal[0].payload.specimenId, "ivy");
+  snapshot.journal = [];
+  assert.equal(JSON.parse(await encodeBackup(snapshot)).version, 1);
+  snapshot.careSettings.push({ id: "ivy", payload: { specimenId: "ivy", growth: "", season: "", paused: true } });
+  const legacy = await encodeBackup(snapshot);
+  assert.equal(JSON.parse(legacy).version, 2);
+  assert.equal((await decodeBackup(legacy)).careSettings[0].payload.paused, true);
+});
+
+test("reject incomplete, duplicate or foreign observations and orphan references before writing", async () => {
+  const original = JSON.parse(await encodeBackup(fixture()));
+  for (const change of [
+    b => b.journal[0].payload.photoId = "a".repeat(64), b => b.journal[0].revision = 1,
+    b => b.journal[0].payload.careEventId = "ivy:fake:1", b => b.journal[0].payload.specimenId = "fern",
+    b => b.journal.push(b.journal[0]), b => b.specimens.pop(), b => b.version = 4, b => b.version = 2,
+    b => delete b.journalPhotos, b => b.journalPhotos.push({ id: "a".repeat(64), url: "https://example.com" }),
+  ]) {
+    const broken = structuredClone(original);
+    change(broken);
+    await assert.rejects(decodeBackup(JSON.stringify(broken)));
+  }
+  let called = false;
+  const invalid = await decodeBackup(JSON.stringify(original));
+  invalid.journal[0].payload.note = "";
+  await assert.rejects(restoreBackup({ updateCollections() { called = true; } }, invalid));
+  assert.equal(called, false);
+});
+
+test("at the photo cap a replacement or a shared photo remains possible", () => {
+  const photo = id => ({ id: id.toString(16).padStart(64, "0"), revision: 1,
+    payload: { type: "image/jpeg", blob: new Blob(["test"], { type: "image/jpeg" }) } });
+  const all = new Map(Array.from({ length: photoLimits.count }, (_, i) => [photo(i).id, photo(i)]));
+  assert.deepEqual(photoChanges(all, [photo(0)]), []);
+  assert.throws(() => photoChanges(all, [photo(200)]), { name: "PhotoLimitError" });
+  assert.equal(photoChanges(all, [photo(200)], photo(0).id).length, 2);
+});
