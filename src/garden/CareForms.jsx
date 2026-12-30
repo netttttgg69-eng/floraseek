@@ -12,8 +12,8 @@ function CareReference({ catalogueId, settings, type }) {
     let active = true;
     const translations = locale === "en" ? [{}] :
       import("../i18n/catalogs.js").then(({ loadSections }) => loadSections(locale, ["finder"]));
-    Promise.all([import("../data/discovery.js"), translations]).then(([{ getProfileById }, [terms]]) => {
-      if (active) setReference({ profile: getProfileById(catalogueId), terms, locale });
+    Promise.all([import("../data/discovery.js"), translations]).then(([{ profiles }, [terms]]) => {
+      if (active) setReference({ profile: profiles.find(row => row.plant.id === catalogueId), terms, locale });
     }).catch(() => { /* The form is usable without catalogue evidence. */ });
     return () => { active = false; };
   }, [catalogueId, locale]);
