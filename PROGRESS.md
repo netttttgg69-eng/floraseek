@@ -1,4 +1,17 @@
-# Floraseek 2.0 · Phase 3 · Plant Care System
+# Floraseek 2.0 · Phase 4 · Growth Journal
+
+Approved through milestone 4 on local branch `floraseek-2.0/growth-journal`. Stop before Phase 5. No production edits, deployment, spending, accounts, uploads or irreversible migration. To recover inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 4 files.
+
+- [x] Verified the Phase 3 handoff at `3c48a4d`. Original 34 modified and 151 untracked files match Phase 3 checksums and binary diff, nothing staged. Snapshot of hashes, unstaged patch, SEO and baseline tests in `/private/tmp/flora-phase4/before`. Baseline 118 tests and lint passed. Integrated home assets measured 261,453 bytes gzip.
+- [ ] Journal model, date order and local photo preparation
+- [ ] Atomic attachment handling and compatible backups
+- [ ] Timeline, measurements, care links, editor and comparison
+- [ ] Localized recovery, privacy and browser checks
+- [ ] Final verification, preservation and handoff
+
+Use separate journal and photo collections inside the existing version 1 database to avoid locking out older clients. Check shared references before freeing a photo. No automatic uploads or migrations. No blockers.
+
+## Phase 3 history
 
 Approved through milestone 3 on local branch `floraseek-2.0/plant-care`. Stop before Phase 4. No deployment, production edits, accounts, spending or irreversible migration. For recovery inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 3 files.
 
