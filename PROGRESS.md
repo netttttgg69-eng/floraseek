@@ -3,7 +3,7 @@
 Approved through milestone 3 on local branch `floraseek-2.0/plant-care`. Stop before Phase 4. No deployment, production edits, accounts, spending or irreversible migration. For recovery inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 3 files.
 
 - [x] Verified My Garden checkpoint `d57407e` and all 185 existing changed files against original checksums. 34 modified and 151 untracked files, none staged. Saved their SHA-256 list, binary diff, generated SEO hashes and test baseline under `/private/tmp/flora-phase3/before`. All 111 tests and lint passed. Initial home assets measured 261,438 bytes gzip.
-- [ ] Calendar rules, queue indexes and care actions
+- [x] Calendar rules, queue indexes and care actions. Local date-only arithmetic preserves monthly anchors, advances past missed slots, and keeps snoozes separate. Created per-plant and date-sorted indexes, validation and guarded change plans. Ten care and garden tests plus lint passed, including DST, travel, leap days, pause, archive and overdue cases.
 - [ ] Atomic storage, history and compatible backup
 - [ ] Private garden controls, evidence and optional alerts
 - [ ] Translations and interaction checks

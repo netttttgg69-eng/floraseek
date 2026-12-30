@@ -1,26 +1,12 @@
+import { fields, idPattern, newId, requireValid, validDate } from "./validation.js";
+export { validDate };
+
 // One implicit home garden. A specimen ID identifies a particular owned plant,
 // independently of its species, language, nickname and archive status.
 const kind = "specimens";
 const format = "floraseek-garden";
 const version = 1;
 export const limits = { nickname: 100, location: 160, notes: 4000 };
-const idPattern = /^[a-zA-Z0-9_-]{1,128}$/;
-
-function requireValid(condition) {
-  if (!condition) throw new TypeError("Invalid garden data");
-}
-
-function fields(value, keys) {
-  requireValid(value && typeof value === "object" && !Array.isArray(value)
-    && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)));
-}
-
-export function validDate(value) {
-  if (value === "") return true;
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return false;
-  const date = new Date(value + "T00:00:00Z");
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
-}
 
 function checkSpecimen({ id, payload }) {
   fields(payload, ["gardenId", "catalogueId", "nickname", "location", "acquiredOn", "notes", "archived"]);
@@ -35,9 +21,7 @@ function checkSpecimen({ id, payload }) {
 
 export function newSpecimen(catalogueId) {
   return {
-    // randomUUID is unavailable on some mobile LAN previews.
-    id: crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)),
-      byte => byte.toString(16).padStart(2, "0")).join(""),
+    id: newId(),
     revision: 0,
     payload: { gardenId: "home", catalogueId, nickname: "", location: "", acquiredOn: "", notes: "", archived: false },
   };
