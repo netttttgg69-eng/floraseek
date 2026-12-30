@@ -9,9 +9,36 @@ Approved through milestone 3 on local branch `floraseek-2.0/plant-care`. Stop be
 - [x] Translations and interaction checks. Shared the local browser harness between garden and care suites. Both passed EN 1440, FR 320 and zh-Hans 390 including keyboard, touch, calendar actions, two-tab drafts, restart and v1/v2 restore. Notification permission was simulated for denied, unsupported and granted cases. Screenshot review found a focus outline near the close button and repeated source links to refine.
 - [x] Interaction and recovery refinements. Grouped shared citations, separated focus outlines from dialog controls, added keyboard focus recovery when a queue row disappears, early-action confirmation, undo snooze and strict monthly anchors. A lint finding on a nonbreaking space was fixed. Twelve focused tests, 118 total, lint, build, validators and updated care browser flows passed. Reviewed updated narrow layouts.
 - [x] First independent archive check. All 116 unit tests, lint, production build, validators, visibility, IndexedDB and My Garden passed. The care browser test exposed a reference to getProfileById, present only in the pre-existing unstaged catalogue edits. Changed the lazy evidence loader to look up the exported profiles array available in both trees. No edit to the shared catalogue. Prepared care, backup and recovery documentation.
-- [ ] Final verification, preservation and handoff
+- [x] Final verification, preservation and handoff. Rebuilt the working tree and a fresh Git archive after correcting the evidence lookup. Both passed every suite below. All source links in the care fixtures appeared. Verified all pre-existing file checksums and the unstaged binary diff against the start of Phase 3. The final commit changes documentation only.
 
-Keep the Phase 2 database version and specimen shape. Build indexes from local data and use existing ordered keys for history. The in-app queue is primary. Offer browser alerts by explicit request for the current garden session only. No location lookup or background service. No blockers.
+**Phase 3 is complete. Stop before Phase 4.** No milestone blockers remain. No live garden, production branch or external account was accessed. No deployment, push, paid service, schema upgrade or background reminder was introduced.
+
+## Phase 3 verification
+
+The code checkpoint is `a6c5d25`. The clean Git archive used installed dependencies and excluded all pre-existing local edits. Test profiles contained only synthetic data. The [care guide](docs/plant-care.md) covers interactions, recurrence examples and optional alert behavior. The [storage contract](docs/companion-storage.md) covers database compatibility, conflict protection and recovery.
+
+| Check | Integrated working tree | Clean Git archive |
+| --- | ---: | ---: |
+| npm test | 118 passed | 116 passed |
+| npm run lint | Passed | Passed |
+| npm run build | Passed | Passed |
+| npm run test:build | Both passed | Both passed |
+| npm run test:companion | Passed | Passed |
+| npm run test:visibility | Passed | Passed |
+| npm run test:garden | Passed | Passed |
+| npm run test:care | Passed | Passed |
+| Sitemap URLs | 981 | 951 |
+| Localized catalogue pages | 930 | 900 |
+| JSON-LD documents | 2,904 | 2,814 |
+| Non-indexable pages checked | 9 | 9 |
+
+**Regression coverage.** Both builds passed the Chrome suites for care, backups and My Garden, including the independent catalogue evidence check. The existing checks covered Finder, quiz, saved and compared plants, FloraView, FlowerBucks, blog, themes, translations, the www import and unavailable storage. The core visibility matrix covered all three languages at 320, 390, 768 and 1440 pixels. Per-language care checks used 1440 pixels in English, 320 in French and 390 in Simplified Chinese.
+
+**Preservation.** The integrated build retains 310 catalogue entries and zero placeholder pages. The clean branch retains 300 entries and the 150 pre-existing localized placeholder pages. The extra entries, photos and two tests are among the unstaged changes. All 1,384 generated HTML heads matched the integrated Phase 2 baseline after excluding generated asset references. Sitemap and robots content matched byte for byte. No public route, canonical or analytics behavior changed.
+
+**Performance.** Initial home assets measured 261,453 gzip bytes, up 15 bytes from Phase 2. The main entry measured 499,509 bytes before compression. The garden workspace grew from 6.98 to 14.25 kB gzip JS and 1.41 to 2.01 kB gzip CSS. The calendar and care controls load with the private workspace. The editor loads catalogue evidence on demand and reuses existing Finder terms. The garden reads history per specimen and keeps date and parent indexes in memory.
+
+**Limits.** Care uses the device calendar. There is no inferred season or mandatory climate lookup. Intervals are user choices. Browser alerts are generic, off by default and limited to an explicitly enabled open view. Browser tests simulate permission and delivery. Real system alert delivery, physical devices and other browser engines were outside the local Chrome checks. Very large gardens or backups may need paginated reads in the future. Files containing care require the Phase 3 importer. Keep them private and retain them before reverting to a Phase 2 client.
 
 ## Phase 2 history
 
