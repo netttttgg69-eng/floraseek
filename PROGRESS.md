@@ -1,0 +1,17 @@
+# Floraseek 2.0 · Phase 1
+
+Resume by reading this log, checking `git status -sb` and `git log -6 --oneline`, and continuing the first unchecked item. Stay local on `floraseek-2.0/foundation`. Never stage the pre-existing work. No deployment, paid services, account requirement, destructive migration or Phase 2.
+
+## Checkpoints
+
+- [x] Created the branch from `codex/seo-brand-visibility` at `2eb1a0d`. The original index was empty. The working tree includes 34 modified and 151 untracked files covering 310 catalogue entries, photos, translations, SEO, tests and promotional material. Kept them in place and recorded SHA-256 checksums in temporary local scratch space (`/private/tmp/flora-phase1/original.sha`). Baseline and final integration checks use this tree. Also check a separate archive of the committed tree.
+- [x] Baseline on Node 24.18.0 and npm 11.16.0. All 94 tests, zero-warning lint, production build, both build validators and Chrome visibility tests passed. Chrome needed sandbox permission to launch. The offline suite uses isolated synthetic preferences and local files. 981 indexable URLs, 930 localized profiles, 2,904 JSON-LD documents. Entry 497,921 bytes (129,826 gzip). Saved local head, sitemap and robots fingerprints for comparison.
+- [ ] Record architecture, feature and performance audit.
+- [ ] Protect existing storage, deduplicate subscriptions and test failure modes.
+- [ ] Prepare versioned local-first data contracts and migration tests.
+- [ ] Integrate theme-aware design primitives and accessibility checks.
+- [ ] Measure and verify performance changes.
+- [ ] Define the eight milestones and remaining decisions.
+- [ ] Run final checks, verify preservation and commit the handoff.
+
+Production crawler probes are outside the local regression suite. No production changes or remote operations planned.
