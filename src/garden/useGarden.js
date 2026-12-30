@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { openCompanion } from "../storage/companion.js";
-import { readGarden, restoreGarden, saveSpecimen } from "./records.js";
+import { backupKinds, readGarden, readHistory, restoreGarden, saveSpecimen } from "./records.js";
 
 export default function useGarden() {
   const db = useRef(null);
   const channel = useRef(null);
   const generation = useRef(null);
-  const [records, setRecords] = useState(null);
+  const [garden, setGarden] = useState({ records: null });
   const [unavailable, setUnavailable] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -17,7 +17,7 @@ export default function useGarden() {
     try {
       const snapshot = await readGarden(db.current);
       if (request === generation.current) {
-        setRecords(snapshot);
+        setGarden(snapshot);
         setUnavailable(false);
       }
     } catch {
@@ -61,10 +61,12 @@ export default function useGarden() {
   }
 
   return {
-    records, unavailable, refresh,
+    ...garden, unavailable, refresh,
     retry: () => setAttempt(n => n + 1),
     save: record => write(saveSpecimen, record),
     restore: entries => write(restoreGarden, entries),
-    snapshot: () => readGarden(db.current),
+    snapshot: () => db.current.snapshotMany(backupKinds),
+    saveCare: batch => write((connection, input) => connection.commitBatch(input), batch),
+    history: id => readHistory(db.current, id),
   };
 }

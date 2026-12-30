@@ -8,6 +8,8 @@ export const collectionKeys = Object.freeze({
   gardens: "name",
   specimens: "gardenId",
   schedules: "specimenId",
+  careSettings: "specimenId",
+  careEvents: "scheduleId",
   journal: "specimenId",
   designs: "name",
   achievements: "ruleId",
@@ -111,23 +113,80 @@ function repository(db) {
       const range = collectionRange(kind);
       return transact("readonly", (store, receive) => receive(store.getAll(range), rows => rows.map(checked)));
     },
+    async snapshotMany(kinds) {
+      const result = {};
+      return transact("readonly", (store, receive) => {
+        for (const kind of kinds) {
+          receive(store.getAll(collectionRange(kind)), rows => {
+            result[kind] = rows.map(checked).filter(row => !row.deleted);
+            return result;
+          });
+        }
+      });
+    },
+    // A leading parent ID and separator allow an indexed read without a
+    // version upgrade. Parent IDs cannot contain the separator.
+    async children(kind, parentId) {
+      checkKey(kind, parentId);
+      const range = IDBKeyRange.bound([kind, parentId + ":"], [kind, parentId + ";"], false, true);
+      return transact("readonly", (store, receive) => receive(store.getAll(range),
+        rows => rows.map(checked).filter(row => !row.deleted)));
+    },
     // Additive restore. Recheck all IDs in the same write transaction as the
     // inserts so a concurrent edit, even a tombstone, always wins.
-    async insertMissing(kind, entries) {
+    async insertMissing(kind, entries, dependents = []) {
       const range = collectionRange(kind);
       const records = structuredClone(entries).map(({ id, payload }) =>
         nextRecord(undefined, { kind, id, payload, expectedRevision: 0 }));
+      const children = structuredClone(dependents).map(({ parentId, ...entry }) =>
+        ({ parentId, record: nextRecord(undefined, { ...entry, expectedRevision: 0 }) }));
       return transact("readwrite", (store, receive) => {
         receive(store.getAllKeys(range), keys => {
           const existing = new Set(keys.map(key => key[1]));
-          let added = 0;
+          const added = new Set();
           for (const record of records) {
             if (existing.has(record.id)) continue;
             store.add(record);
             existing.add(record.id);
-            added++;
+            added.add(record.id);
           }
-          return added;
+          // Import a whole family or none of it. An unexpected child key
+          // collision aborts every insert instead of merging histories.
+          for (const { parentId, record } of children) {
+            if (added.has(parentId)) store.add(record);
+          }
+          return added.size;
+        });
+      });
+    },
+    // Guards check related revisions without bumping them. Queue every
+    // write inside a request callback so a synchronous error also aborts.
+    async commitBatch(batch) {
+      const { guards, changes } = structuredClone(batch);
+      const inputs = [...guards, ...changes];
+      const keys = new Set();
+      for (const { kind, id } of inputs) {
+        checkKey(kind, id);
+        keys.add(kind + ":" + id);
+      }
+      if (!changes.length || keys.size !== inputs.length) throw new TypeError("Invalid batch");
+      return transact("readwrite", (store, receive) => {
+        const writes = [];
+        inputs.forEach((input, index) => {
+          receive(store.get([input.kind, input.id]), previous => {
+            if (index < guards.length) {
+              if (checked(previous)?.deleted || (previous?.revision ?? 0) !== input.expectedRevision) {
+                throw new DOMException("Companion revision conflict", "VersionError");
+              }
+            } else {
+              writes.push(nextRecord(previous, input));
+            }
+            // IndexedDB returns request results in issue order.
+            if (index === inputs.length - 1) {
+              for (const row of writes) store.put(row);
+              return writes;
+            }
+          });
         });
       });
     },

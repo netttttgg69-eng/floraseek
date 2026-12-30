@@ -1,3 +1,4 @@
+import { checkEvent, checkSchedule, checkSettings, indexCare } from "./care.js";
 import { fields, idPattern, newId, requireValid, validDate } from "./validation.js";
 export { validDate };
 
@@ -5,7 +6,8 @@ export { validDate };
 // independently of its species, language, nickname and archive status.
 const kind = "specimens";
 const format = "floraseek-garden";
-const version = 1;
+const careKinds = ["careSettings", "schedules", "careEvents"];
+export const backupKinds = [kind, ...careKinds];
 export const limits = { nickname: 100, location: 160, notes: 4000 };
 
 function checkSpecimen({ id, payload }) {
@@ -28,9 +30,10 @@ export function newSpecimen(catalogueId) {
 }
 
 export async function readGarden(db) {
-  const records = (await db.snapshot(kind)).filter(record => !record.deleted);
+  const { specimens: records, careSettings, schedules } = await db.snapshotMany([kind, "careSettings", "schedules"]);
   records.forEach(checkSpecimen);
-  return records.sort((a, b) => b.updatedAt - a.updatedAt || a.id.localeCompare(b.id));
+  records.sort((a, b) => b.updatedAt - a.updatedAt || a.id.localeCompare(b.id));
+  return { records, care: indexCare(records, careSettings, schedules) };
 }
 
 export function saveSpecimen(db, record) {
@@ -38,26 +41,66 @@ export function saveSpecimen(db, record) {
   return db.commit({ kind, id, expectedRevision: record.revision, payload });
 }
 
-// Backups contain only this garden. Database revisions are local concurrency
-// tokens and are never accepted from a file.
-export function exportGarden(records) {
-  const specimens = records.map(checkSpecimen);
-  return JSON.stringify({ format, version, specimens }, null, 2);
+export async function readHistory(db, id) {
+  const rows = await db.children("careEvents", id);
+  rows.forEach(checkEvent);
+  return rows.sort((a, b) => b.payload.on.localeCompare(a.payload.on)
+    || b.updatedAt - a.updatedAt || b.payload.sequence - a.payload.sequence);
+}
+
+// Revisions are local concurrency tokens. Never accept them from a file.
+// Validate the complete graph, including a gap-free event stream per check.
+function validate(data, fromFile) {
+  const hasCare = careKinds.some(key => Object.hasOwn(data, key));
+  fields(data, hasCare ? backupKinds : [kind]);
+  function collection(name, validateRow) {
+    requireValid(Array.isArray(data[name]));
+    const rows = new Map();
+    for (const row of data[name]) {
+      if (fromFile) fields(row, ["id", "payload"]);
+      const entry = validateRow(row);
+      requireValid(!rows.has(entry.id));
+      rows.set(entry.id, entry);
+    }
+    return rows;
+  }
+  const plants = collection(kind, checkSpecimen);
+  const specimens = [...plants.values()];
+  if (!hasCare) return { specimens };
+  const settings = collection("careSettings", checkSettings);
+  const schedules = collection("schedules", checkSchedule);
+  const events = collection("careEvents", checkEvent);
+  for (const id of settings.keys()) requireValid(plants.has(id));
+  const counts = new Map();
+  for (const { payload } of events.values()) {
+    const parent = schedules.get(payload.scheduleId)?.payload;
+    requireValid(parent?.specimenId === payload.specimenId && payload.sequence <= parent.sequence);
+    counts.set(payload.scheduleId, (counts.get(payload.scheduleId) ?? 0) + 1);
+  }
+  for (const { id, payload } of schedules.values()) {
+    requireValid(plants.has(payload.specimenId) && (counts.get(id) ?? 0) === payload.sequence);
+  }
+  return { specimens, careSettings: [...settings.values()], schedules: [...schedules.values()], careEvents: [...events.values()] };
+}
+
+export function exportGarden(snapshot) {
+  const data = validate(snapshot, false);
+  const withCare = careKinds.some(key => data[key]?.length);
+  const backup = withCare ? { format, version: 2, ...data } : { format, version: 1, specimens: data.specimens };
+  return JSON.stringify(backup, null, 2);
 }
 
 export function parseGarden(text) {
-  const backup = JSON.parse(text);
-  fields(backup, ["format", "version", "specimens"]);
-  requireValid(backup.format === format && backup.version === version && Array.isArray(backup.specimens));
-  const seen = new Set();
-  return backup.specimens.map(entry => {
-    fields(entry, ["id", "payload"]);
-    requireValid(!seen.has(entry.id));
-    seen.add(entry.id);
-    return checkSpecimen(entry);
-  });
+  const { format: name, version, ...data } = JSON.parse(text);
+  requireValid(name === format && (version === 1 || version === 2));
+  fields(data, version === 1 ? [kind] : backupKinds);
+  return validate(data, true);
 }
 
-export function restoreGarden(db, entries) {
-  return db.insertMissing(kind, entries.map(checkSpecimen));
+export function restoreGarden(db, data) {
+  const backup = validate(data, true);
+  const children = careKinds.flatMap(key => (backup[key] ?? []).map(row => ({
+    kind: key, parentId: row.payload.specimenId, ...row,
+  })));
+  return db.insertMissing(kind, backup.specimens, children);
 }

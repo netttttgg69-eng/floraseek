@@ -91,3 +91,38 @@ test("parent and due indexes isolate specimens, dormant checks, paused plants an
   }
   assert.throws(() => careChange(other.owner, { action: "complete", record }, "2025-02-01"));
 });
+
+test("v2 backups retain paused checks and history and reject malformed families before writes", async () => {
+  const { exportGarden, parseGarden, restoreGarden } = await import("../src/garden/records.js");
+  const { owner, record } = fixture();
+  const [schedule, event] = careChange(owner, { action: "complete", record }, "2025-01-31").changes;
+  owner.settings.payload.paused = true;
+  const text = exportGarden({
+    specimens: [owner.plant], careSettings: [owner.settings], schedules: [schedule], careEvents: [event],
+  });
+  const backup = JSON.parse(text);
+  assert.equal(backup.version, 2);
+  assert.equal(exportGarden(parseGarden(text)), text);
+  assert.ok(!text.includes("revision") && !text.includes("expectedRevision"));
+  restoreGarden({ insertMissing(kind, entries, children) {
+    assert.equal(kind, "specimens");
+    assert.deepEqual(entries, backup.specimens);
+    assert.equal(children.length, 3);
+    assert.ok(children.every(child => child.parentId === owner.plant.id));
+  } }, parseGarden(text));
+  for (const corrupt of [
+    b => b.version = 3, b => b.version = 1, b => delete b.schedules,
+    b => b.schedules.push(b.schedules[0]), b => b.schedules[0].payload.every = 0,
+    b => b.schedules[0].payload.scheduledOn = "2025-02-29",
+    b => b.schedules[0].payload.specimenId = "different",
+    b => b.careSettings[0].payload.season = "unknown", b => b.careSettings[0].payload.paused = 2,
+    b => b.careEvents.push(b.careEvents[0]), b => b.careEvents.pop(),
+    b => b.careEvents[0].payload.sequence++, b => b.careEvents[0].payload.action = "snooze",
+    b => b.careEvents[0].revision = 1, b => b.careEvents[0].payload.on = "",
+    b => b.specimens.pop(), b => b.schedules.pop(),
+  ]) {
+    const broken = structuredClone(backup);
+    corrupt(broken);
+    assert.throws(() => parseGarden(JSON.stringify(broken)), TypeError);
+  }
+});

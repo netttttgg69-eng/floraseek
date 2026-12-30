@@ -12,7 +12,7 @@ export default function BackupDialog({ records, snapshot, onRestore, onDismiss }
   const [error, setError] = useState("");
   const title = t("Garden backup");
   const existing = new Set(records.map(record => record.id));
-  const missing = pending?.filter(row => !existing.has(row.id)).length;
+  const missing = pending?.specimens.filter(row => !existing.has(row.id)).length;
 
   async function download() {
     setBusy(true);
@@ -62,13 +62,13 @@ export default function BackupDialog({ records, snapshot, onRestore, onDismiss }
     <Modal className="garden-dialog" label={title} onDismiss={() => { if (!busy) onDismiss(); }}>
       <h2>{title}</h2>
       <div className="garden-backup" aria-busy={busy}>
-        <p>{t("Download a copy of your growing and archived plants. The file includes your private notes and locations. Keep it somewhere safe.")}</p>
+        <p>{t("Download a copy of your growing and archived plants. The file includes care history, schedules, private notes and locations. Keep it somewhere safe.")}</p>
         <Button disabled={busy} onClick={download}><Download size={17} aria-hidden="true" />{t("Download backup")}</Button>
         <h3>{t("Restore from a file")}</h3>
-        <p>{t("Only missing plants will be added. Existing plants and edits are kept.")}</p>
+        <p>{t("Only missing plants and their care records will be added. Existing plants and their schedules stay unchanged.")}</p>
         <input ref={file} hidden type="file" accept=".json,application/json" onChange={preview} />
         <Button disabled={busy} onClick={() => file.current.click()}><Upload size={17} aria-hidden="true" />{t("Choose backup")}</Button>
-        {pending && <p role="status">{t("Plants to add: {add}. Already here: {skip}.", { add: missing, skip: pending.length - missing })}</p>}
+        {pending && <p role="status">{t("Plants to add: {add}. Already here: {skip}.", { add: missing, skip: pending.specimens.length - missing })}</p>}
         {error && <p role="alert">{t(error)}</p>}
         {pending && missing > 0 && <Button variant="primary" disabled={busy} onClick={restore}>{t("Restore missing plants")}</Button>}
       </div>

@@ -4,7 +4,7 @@ Approved through milestone 3 on local branch `floraseek-2.0/plant-care`. Stop be
 
 - [x] Verified My Garden checkpoint `d57407e` and all 185 existing changed files against original checksums. 34 modified and 151 untracked files, none staged. Saved their SHA-256 list, binary diff, generated SEO hashes and test baseline under `/private/tmp/flora-phase3/before`. All 111 tests and lint passed. Initial home assets measured 261,438 bytes gzip.
 - [x] Calendar rules, queue indexes and care actions. Local date-only arithmetic preserves monthly anchors, advances past missed slots, and keeps snoozes separate. Created per-plant and date-sorted indexes, validation and guarded change plans. Ten care and garden tests plus lint passed, including DST, travel, leap days, pause, archive and overdue cases.
-- [ ] Atomic storage, history and compatible backup
+- [x] Atomic storage, history and compatible backup. Added revision guards and transactional multi-record writes. Read history by indexed specimen prefix and export all four collections from one snapshot. v1 remains readable and is still emitted without care. v2 restores whole missing families only. Eleven focused tests and lint passed. Isolated Chrome passed concurrent completion, replay, quota rollback, pause/archive conflicts, prefix isolation and child collision rollback.
 - [ ] Private garden controls, evidence and optional alerts
 - [ ] Translations and interaction checks
 - [ ] Final verification, preservation and handoff
