@@ -1,6 +1,7 @@
 import { useLanguage } from "../i18n/context.js";
 import { Check, ChevronDown, Flower2, Lock, Sparkles } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Modal, PreferenceNotice } from "./ui.jsx";
+import { useRef, useState } from "react";
 import useFlowerBucks from "../hooks/useFlowerBucks.js";
 import { FLOWERBUCK_THEMES, formatFlowerBucks } from "../utils/flowerBucks.js";
 
@@ -14,29 +15,7 @@ export default function FlowerBuckDisplay() {
     unlockTheme,
   } = useFlowerBucks({ trackActivity: true });
   const [isOpen, setIsOpen] = useState(false);
-  const widgetRef = useRef(null);
-
-  useEffect(() => {
-    function closeOnOutsideClick(event) {
-      if (widgetRef.current && !widgetRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    }
-
-    function closeOnEscape(event) {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", closeOnOutsideClick);
-    window.addEventListener("keydown", closeOnEscape);
-
-    return () => {
-      document.removeEventListener("mousedown", closeOnOutsideClick);
-      window.removeEventListener("keydown", closeOnEscape);
-    };
-  }, []);
+  const trigger = useRef(null);
 
   function handleThemeClick(theme) {
     if (unlockedThemes.includes(theme.id)) {
@@ -48,8 +27,9 @@ export default function FlowerBuckDisplay() {
   }
 
   return (
-    <div className="flowerbuck-widget" ref={widgetRef}>
+    <div className="flowerbuck-widget">
       <button
+        ref={trigger}
         className="flowerbuck-balance-button"
         type="button"
         aria-label={t("{balance} FlowerBucks. Open theme garden.", { balance: formatFlowerBucks(balance, locale) })}
@@ -63,7 +43,7 @@ export default function FlowerBuckDisplay() {
       </button>
 
       {isOpen && (
-        <div className="flowerbuck-panel" role="dialog" aria-label={t("FlowerBuck theme garden")}>
+        <Modal className="flowerbuck-panel" label={t("FlowerBuck theme garden")} trigger={trigger} onDismiss={() => setIsOpen(false)}>
           <div className="flowerbuck-panel-heading">
             <Sparkles size={16} aria-hidden="true" />
             <div>
@@ -83,6 +63,7 @@ export default function FlowerBuckDisplay() {
                   className={`flowerbuck-theme-card ${isSelected ? "selected" : ""}`.trim()}
                   type="button"
                   key={theme.id}
+                  aria-pressed={isSelected}
                   disabled={!isUnlocked && !canUnlock}
                   onClick={() => handleThemeClick(theme)}
                 >
@@ -117,10 +98,11 @@ export default function FlowerBuckDisplay() {
             })}
           </div>
 
+          <PreferenceNotice insideModal />
           <p className="flowerbuck-panel-note">
             {t("FlowerBucks are local cosmetic rewards only and have no real-world monetary value.")}
           </p>
-        </div>
+        </Modal>
       )}
     </div>
   );

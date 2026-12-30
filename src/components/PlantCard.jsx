@@ -1,3 +1,4 @@
+import { Card } from "./ui.jsx";
 import { useLanguage } from "../i18n/context.js";
 import { Link } from "react-router-dom";
 import { formatList, labelFor } from "../data/plants.js";
@@ -20,7 +21,7 @@ export default function PlantCard({ plant, variant = "default", eyebrow, descrip
   const { t } = useLanguage();
   const compact = variant === "finder";
   return (
-    <article className={`plant-card ${compact ? "plant-card-compact" : ""}`}>
+    <Card className={compact ? "plant-card-compact" : ""}>
       <PlantImage plant={plant} />
       <SavePlantButton plant={plant} className="plant-card-save" />
       <div className="plant-card-body">
@@ -46,6 +47,6 @@ export default function PlantCard({ plant, variant = "default", eyebrow, descrip
         )}
         <div className="plant-card-actions"><ComparePlantButton plant={plant} /></div>
       </div>
-    </article>
+    </Card>
   );
 }

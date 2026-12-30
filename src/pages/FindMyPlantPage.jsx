@@ -1,6 +1,7 @@
+import { Button, Card, CardGrid } from "../components/ui.jsx";
 import { useLanguage } from "../i18n/context.js";
 import { ArrowLeft, ArrowRight, Check, ListChecks, MapPin, RotateCcw, Sparkles } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Badge from "../components/Badge.jsx";
 import ComparePlantButton from "../components/ComparePlantButton.jsx";
@@ -24,7 +25,13 @@ export default function FindMyPlantPage() {
   const progress = isResultsStep
     ? 100
     : Math.round(((stepIndex + 1) / quizQuestions.length) * 100);
-  const recommendations = useMemo(() => getQuizRecommendations(answers), [answers]);
+  const recommendations = useMemo(() => isResultsStep ? getQuizRecommendations(answers) : [], [answers, isResultsStep]);
+  const heading = useRef(null);
+  const previousStep = useRef(stepIndex);
+  useEffect(() => {
+    if (previousStep.current !== stepIndex) heading.current?.focus();
+    previousStep.current = stepIndex;
+  }, [stepIndex]);
   const resolvedAnswers = useMemo(() => getResolvedQuizAnswers(answers), [answers]);
 
   function chooseAnswer(questionId, value) {
@@ -32,6 +39,23 @@ export default function FindMyPlantPage() {
       ...currentAnswers,
       [questionId]: value,
     }));
+  }
+
+  function navigateOptions(event, index) {
+    const { options, id } = currentQuestion;
+    const last = options.length - 1;
+    const destination = {
+      ArrowLeft: index ? index - 1 : last,
+      ArrowUp: index ? index - 1 : last,
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowDown: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (!Number.isInteger(destination)) return;
+    event.preventDefault();
+    chooseAnswer(id, options[destination].value);
+    event.currentTarget.parentElement.children[destination].focus();
   }
 
   function restartQuiz() {
@@ -60,7 +84,7 @@ export default function FindMyPlantPage() {
         </div>
 
         <div className="quiz-shell">
-          <div className="quiz-progress" aria-label={t("Quiz progress: {progress}% complete", { progress })}>
+          <div className="quiz-progress" role="progressbar" aria-valuenow={progress} aria-label={t("Quiz progress: {progress}% complete", { progress })}>
             <span>{isResultsStep ? t("Results") : t("Question {current} of {total}", { current: stepIndex + 1, total: quizQuestions.length })}</span>
             <div className="quiz-progress-track">
               <span style={{ width: `${progress}%` }} />
@@ -69,13 +93,13 @@ export default function FindMyPlantPage() {
 
           {!isResultsStep ? (
             <div className="quiz-question" key={currentQuestion.id}>
-              <h2 id={`quiz-question-${currentQuestion.id}`}>{t(currentQuestion.title)}</h2>
+              <h2 tabIndex={-1} ref={heading} id={`quiz-question-${currentQuestion.id}`}>{t(currentQuestion.title)}</h2>
               <div
                 className="quiz-options"
                 role="radiogroup"
                 aria-labelledby={`quiz-question-${currentQuestion.id}`}
               >
-                {currentQuestion.options.map((option) => {
+                {currentQuestion.options.map((option, index) => {
                   const selected = answers[currentQuestion.id] === option.value;
 
                   return (
@@ -85,6 +109,8 @@ export default function FindMyPlantPage() {
                       type="button"
                       role="radio"
                       aria-checked={selected}
+                      tabIndex={selected || (!answers[currentQuestion.id] && index === 0) ? 0 : -1}
+                      onKeyDown={event => navigateOptions(event, index)}
                       onClick={() => chooseAnswer(currentQuestion.id, option.value)}
                     >
                       <span className="quiz-option-label">{t(option.label)}</span>
@@ -97,32 +123,28 @@ export default function FindMyPlantPage() {
               </div>
 
               <div className="quiz-actions">
-                <button
-                  className="button secondary"
-                  type="button"
+                <Button
                   disabled={stepIndex === 0}
                   onClick={() => setStepIndex((currentStep) => Math.max(currentStep - 1, 0))}
                 >
                   <ArrowLeft size={18} aria-hidden="true" />
                   {t("Back")}
-                </button>
-                <button className="button secondary" type="button" onClick={restartQuiz}>
+                </Button>
+                <Button onClick={restartQuiz}>
                   <RotateCcw size={17} aria-hidden="true" />
                   {t("Restart")}
-                </button>
-                <button
-                  className="button primary"
-                  type="button"
+                </Button>
+                <Button variant="primary"
                   onClick={() => setStepIndex((currentStep) => currentStep + 1)}
                 >
                   {stepIndex === quizQuestions.length - 1 ? t("See results") : t("Next")}
                   <ArrowRight size={18} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
             </div>
           ) : (
             <div className="quiz-results">
-              <SectionHeader eyebrow={t("Recommendations")} title={t("Your top matches")}>
+              <SectionHeader headingRef={heading} eyebrow={t("Recommendations")} title={t("Your top matches")}>
                 {t("These plants are the closest matches for your answers.")}
               </SectionHeader>
 
@@ -139,10 +161,10 @@ export default function FindMyPlantPage() {
                 </div>
               )}
 
-              <div className="card-grid three">
+              <CardGrid className="three">
                 {recommendations.length === 0 && <p role="status">{t("No documented match for this combination. Retake the quiz to try a different spot or explore the Finder.")}</p>}
                 {recommendations.map(({ plant, reasons, caution }) => (
-                  <article className="quiz-result-card plant-card" key={plant.id}>
+                  <Card className="quiz-result-card" key={plant.id}>
                     <PlantImage plant={plant} />
                     <div className="plant-card-body">
                       <div>
@@ -174,16 +196,16 @@ export default function FindMyPlantPage() {
                         <ComparePlantButton plant={plant} />
                       </div>
                     </div>
-                  </article>
+                  </Card>
                 ))}
-              </div>
+              </CardGrid>
 
               <div className="quiz-actions results-actions">
                 <Link className="button secondary" to="/compare">{t("View plants added to Compare")}</Link>
-                <button className="button secondary" type="button" onClick={restartQuiz}>
+                <Button onClick={restartQuiz}>
                   <RotateCcw size={17} aria-hidden="true" />
                   {t("Retake the quiz")}
-                </button>
+                </Button>
                 <Link className="button primary" to="/finder">
                   {t("Browse all plants")}
                   <ArrowRight size={18} aria-hidden="true" />

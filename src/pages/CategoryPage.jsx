@@ -1,3 +1,4 @@
+import { CardGrid } from "../components/ui.jsx";
 import { useLanguage } from "../i18n/context.js";
 import { Flower2, Sprout } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -28,11 +29,11 @@ export default function CategoryPage({ type }) {
           {t("Open any card to view its summary, difficulty, climate, type, and related plants.")}
         </SectionHeader>
 
-        <div className="card-grid">
+        <CardGrid>
           {categoryPlants.map((plant) => (
             <PlantCard key={plant.id} plant={plant} />
           ))}
-        </div>
+        </CardGrid>
         {!isFlower && <section className="section">
           <h2>{t("Growing techniques")}</h2>
           <ul className="guide-links">

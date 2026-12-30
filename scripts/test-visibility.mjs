@@ -174,8 +174,74 @@ async function tools(page, prefix) {
   await page.waitForSelector(".empty-state");
 }
 
+async function foundation({ prefix, code }) {
+  const page = await newPage(code === "en" ? 1440 : 320, [
+    storage(origin, { [FLOWERBUCKS_STORAGE_KEY]: '{"balance":900,"totalEarned":900}' }),
+  ]);
+  await visit(page, prefix + "/blog");
+  await page.locator(".blog-search-control input").fill("no-results-xyz123");
+  await page.locator(".blog-empty-state button").click();
+  await page.locator(".blog-grid .blog-card").first().waitFor();
+  await fits(page);
+
+  const trigger = page.locator(".flowerbuck-balance-button");
+  await trigger.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await dialog.waitFor();
+  assert.equal(await dialog.evaluate(el => el.matches(":modal") && el.contains(document.activeElement)), true);
+  assert.equal(await dialog.evaluate(el => getComputedStyle(el).animationName), "none");
+  assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  await fits(page);
+  for (const [index, theme] of ["sunset-bloom", "moon-fern", "rose-glass", "meadow"].entries()) {
+    const option = dialog.locator(".flowerbuck-theme-card").nth((index + 1) % 4);
+    await option.click();
+    await page.waitForSelector(`html[data-flower-theme="${theme}"]`);
+    assert.equal(await option.getAttribute("aria-pressed"), "true");
+  }
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "detached" });
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await trigger.click();
+  await dialog.locator(".flowerbuck-theme-card").nth(2).click();
+  await dialog.locator(".fs-dismiss").click();
+  await visit(page, prefix + "/find-my-plant");
+  await page.waitForSelector('html[data-flower-theme="moon-fern"]');
+  const radios = page.getByRole("radio");
+  await radios.first().press("ArrowDown");
+  assert.equal(await radios.nth(1).getAttribute("aria-checked"), "true");
+  assert.equal(await page.locator('.quiz-option[tabindex="0"]').count(), 1);
+  await page.locator(".quiz-actions .primary").click();
+  await page.waitForSelector(".quiz-question h2:focus");
+  await page.close();
+}
+
+async function restrictedStorage() {
+  const page = await newPage(390);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Storage unavailable", "SecurityError"); },
+    });
+  });
+  await visit(page, "/fr/plants/snake-plant");
+  const save = page.locator(".profile-save-button");
+  await save.click();
+  const alert = page.getByRole("alert");
+  await alert.waitFor();
+  assert.match(await alert.innerText(), /Impossible/);
+  assert.equal(await save.getAttribute("aria-pressed"), "false");
+  await alert.locator("button").click();
+  await page.locator(".profile-compare-button").click();
+  await alert.waitFor();
+  assert.equal(await page.locator(".profile-compare-button").getAttribute("aria-pressed"), "false");
+  await fits(page);
+  await page.close();
+}
+
 try {
   await migration();
+  await restrictedStorage();
+  for (const language of languages) await foundation(language);
+  console.log("Blog, themes, keyboard focus and restricted storage passed.");
   for (const [i, language] of languages.entries()) {
     for (const width of [1440, 768, 390, 320]) {
       const page = await newPage(width);

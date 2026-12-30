@@ -1,3 +1,4 @@
+import { CardGrid } from "../components/ui.jsx";
 import { useLanguage } from "../i18n/context.js";
 import { Heart } from "lucide-react";
 import { useMemo } from "react";
@@ -27,11 +28,11 @@ export default function SavedPlantsPage() {
         </div>
 
         {savedPlants.length > 0 ? (
-          <div className="card-grid">
+          <CardGrid>
             {savedPlants.map((plant) => (
               <PlantCard key={plant.id} plant={plant} />
             ))}
-          </div>
+          </CardGrid>
         ) : (
           <div className="empty-state">
             <Heart size={42} aria-hidden="true" />

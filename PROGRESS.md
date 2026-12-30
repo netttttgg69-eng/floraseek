@@ -9,7 +9,7 @@ Resume by reading this log, checking `git status -sb` and `git log -6 --oneline`
 - [x] Recorded the architecture, dependencies, feature findings and performance baseline in [the audit](docs/foundation-audit.md). Found unsafe storage access, per-card subscriptions, eager quiz ranking and repeated dictionary copies. No dependency upgrades needed.
 - [x] Guarded legacy preference and climate storage. Failed changes keep the last saved state and manual failures show a translated notice. Failed imports can retry. Shared two native listeners per active list with per-ID snapshots. Lint and 100 tests passed, including six new storage cases.
 - [x] Prepared dormant IndexedDB v1 records for eight collections, revision checks, paged reads and a read-only legacy inspector. Five contract tests, lint and the isolated Chrome transaction suite passed. [Storage and rollback](docs/companion-storage.md) covers future approval gates. No migration ran.
-- [ ] Integrate theme-aware design primitives and accessibility checks.
+- [x] Integrated [shared design primitives](docs/foundation-design.md), native theme dialog, translated loading and error feedback, quiz arrow keys, heading focus and results-only ranking. Lint, build and expanded Chrome checks passed. The interim entry reached 500.16 kB, triggering the default Vite warning. Address during the performance step.
 - [ ] Measure and verify performance changes.
 - [ ] Define the eight milestones and remaining decisions.
 - [ ] Run final checks, verify preservation and commit the handoff.

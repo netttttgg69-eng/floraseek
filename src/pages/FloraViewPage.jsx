@@ -1,3 +1,4 @@
+import { Button, LoadingStatus } from "../components/ui.jsx";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Camera, Check, Download, Image as ImageIcon, Layers, LockKeyhole, Plus, Sprout, Upload } from "lucide-react";
@@ -187,9 +188,9 @@ export default function FloraViewPage() {
   return <section className="container fv-page">
     <header className="fv-heading">
       <div><h1>Flora<em>View</em></h1><p>{t("Arrange plants in a photo of your home or garden.")}</p></div>
-      <button className="button primary fv-download" type="button" disabled={!editing || reading || exporting || loadingPlants > 0} onClick={download}>
+      <Button variant="primary" className="fv-download" aria-busy={exporting} disabled={!editing || reading || exporting || loadingPlants > 0} onClick={download}>
         <Download size={18} aria-hidden="true" /> {t(exporting ? "Preparing PNG…" : "Download PNG")}
-      </button>
+      </Button>
     </header>
     <input type="file" ref={upload} accept={photoTypes} hidden onChange={fromInput} />
     <input type="file" ref={camera} accept="image/*" capture="environment" hidden onChange={fromInput} />
@@ -204,7 +205,7 @@ export default function FloraViewPage() {
           onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false); }}
           onDrop={e => { e.preventDefault(); setDragging(false); readPhoto(e.dataTransfer.files[0]); }}>
           {pending ? <PhotoPreview photo={pending} label={t("Your chosen photograph")} /> : editing ?
-            <Suspense fallback={<p className="fv-loading">{t("Opening canvas…")}</p>}>
+            <Suspense fallback={<LoadingStatus className="fv-loading">{t("Opening canvas…")}</LoadingStatus>}>
               <PlantCanvas photo={photo} assets={assets} items={items} selected={selected} onSelect={selectInstance}
                 onChange={change} onRemove={remove} />
             </Suspense> :
@@ -245,7 +246,7 @@ export default function FloraViewPage() {
             </span>
             <span className="fv-specimen-label"><strong>{t(asset.name)}</strong><small>{t(asset.category)}</small></span>
           </button>)}
-          {loadingPlants > 0 && <p role="status">{t("Loading plants…")}</p>}
+          {loadingPlants > 0 && <LoadingStatus>{t("Loading plants…")}</LoadingStatus>}
           {unavailable && <p role="status">{t("This plant has no FloraView cutout yet.")}</p>}
           <button className="button secondary fv-add" type="button" disabled={!editing || !plant || reading} onClick={() => addPlant(plant)}>
             <Plus size={17} />{t("Add to photo")}

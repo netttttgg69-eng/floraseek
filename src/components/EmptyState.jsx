@@ -1,3 +1,4 @@
+import { Button } from "./ui.jsx";
 import { useLanguage } from "../i18n/context.js";
 import { SearchX } from "lucide-react";
 
@@ -13,9 +14,9 @@ export default function EmptyState({
       <h2>{t(title)}</h2>
       <p>{t(message)}</p>
       {onReset && (
-        <button className="button secondary" type="button" onClick={onReset}>
+        <Button onClick={onReset}>
           {t("Show all plants")}
-        </button>
+        </Button>
       )}
     </div>
   );
