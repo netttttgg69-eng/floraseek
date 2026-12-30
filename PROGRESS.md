@@ -6,7 +6,7 @@ Resume by reading this log, checking `git status -sb` and `git log -6 --oneline`
 
 - [x] Created the branch from `codex/seo-brand-visibility` at `2eb1a0d`. The original index was empty. The working tree includes 34 modified and 151 untracked files covering 310 catalogue entries, photos, translations, SEO, tests and promotional material. Kept them in place and recorded SHA-256 checksums in temporary local scratch space (`/private/tmp/flora-phase1/original.sha`). Baseline and final integration checks use this tree. Also check a separate archive of the committed tree.
 - [x] Baseline on Node 24.18.0 and npm 11.16.0. All 94 tests, zero-warning lint, production build, both build validators and Chrome visibility tests passed. Chrome needed sandbox permission to launch. The offline suite uses isolated synthetic preferences and local files. 981 indexable URLs, 930 localized profiles, 2,904 JSON-LD documents. Entry 497,921 bytes (129,826 gzip). Saved local head, sitemap and robots fingerprints for comparison.
-- [ ] Record architecture, feature and performance audit.
+- [x] Recorded the architecture, dependencies, feature findings and performance baseline in [the audit](docs/foundation-audit.md). Found unsafe storage access, per-card subscriptions, eager quiz ranking and repeated dictionary copies. No dependency upgrades needed.
 - [ ] Protect existing storage, deduplicate subscriptions and test failure modes.
 - [ ] Prepare versioned local-first data contracts and migration tests.
 - [ ] Integrate theme-aware design primitives and accessibility checks.
