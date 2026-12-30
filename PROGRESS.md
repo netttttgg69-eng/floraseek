@@ -4,15 +4,42 @@ Resume by reading this log, checking `git status -sb` and `git log -6 --oneline`
 
 ## Checkpoints
 
-- [x] Created the branch from `codex/seo-brand-visibility` at `2eb1a0d`. The original index was empty. The working tree includes 34 modified and 151 untracked files covering 310 catalogue entries, photos, translations, SEO, tests and promotional material. Kept them in place and recorded SHA-256 checksums in temporary local scratch space (`/private/tmp/flora-phase1/original.sha`). Baseline and final integration checks use this tree. Also check a separate archive of the committed tree.
+- [x] Created the branch from `codex/seo-brand-visibility` at `2eb1a0d`. There were no staged changes. The working tree includes 34 modified and 151 untracked files covering 310 catalogue entries, photos, translations, SEO, tests and promotional material. Kept them in place and recorded SHA-256 checksums in temporary local scratch space (`/private/tmp/flora-phase1/original.sha`). Baseline and final integration checks use this tree. A separate Git archive checks the committed tree.
 - [x] Baseline on Node 24.18.0 and npm 11.16.0. All 94 tests, zero-warning lint, production build, both build validators and Chrome visibility tests passed. Chrome needed sandbox permission to launch. The offline suite uses isolated synthetic preferences and local files. 981 indexable URLs, 930 localized profiles, 2,904 JSON-LD documents. Entry 497,921 bytes (129,826 gzip). Saved local head, sitemap and robots fingerprints for comparison.
 - [x] Recorded the architecture, dependencies, feature findings and performance baseline in [the audit](docs/foundation-audit.md). Found unsafe storage access, per-card subscriptions, eager quiz ranking and repeated dictionary copies. No dependency upgrades needed.
 - [x] Guarded legacy preference and climate storage. Failed changes keep the last saved state and manual failures show a translated notice. Failed imports can retry. Shared two native listeners per active list with per-ID snapshots. Lint and 100 tests passed, including six new storage cases.
 - [x] Prepared dormant IndexedDB v1 records for eight collections, revision checks, paged reads and a read-only legacy inspector. Five contract tests, lint and the isolated Chrome transaction suite passed. [Storage and rollback](docs/companion-storage.md) covers future approval gates. No migration ran.
-- [x] Integrated [shared design primitives](docs/foundation-design.md), native theme dialog, translated loading and error feedback, quiz arrow keys, heading focus and results-only ranking. Lint, build and expanded Chrome checks passed. The interim entry reached 500.16 kB, triggering the default Vite warning. Address during the performance step.
+- [x] Integrated [shared design primitives](docs/foundation-design.md), native theme dialog, translated loading and error feedback, quiz arrow keys, heading focus and results-only ranking. Lint, build and expanded Chrome checks passed. The interim entry reached 500.16 kB, triggering the default Vite warning. Resolved in the performance step.
 - [x] Measured translator reuse and lazy search indexing, deferred climate lookup, optimized photo credit filtering and added responsive lazy sizes. 106 tests, lint, production build, build validators and expanded Chrome suite passed. Entry 497,561 bytes, no size warning. Initial gzip across scripts and CSS grew 766 bytes. All 1,381 HTML heads matched after excluding generated asset references, plus identical sitemap and robots files.
 - [x] Defined requirements, dependencies and acceptance criteria for [all eight milestones](FLORASEEK_2_ROADMAP.md). Phase 2, future synchronization and launch remain approval decisions.
 - [x] A clean Git archive passed 104 tests, lint, build, static checks and Chrome (951 URLs). Verified the French 320px Theme Garden visually and gave labels the full row before swatches and actions. Hardened malformed numeric reward values. Expanded Chrome coverage for real cross-document events, quota failures and backdrop dismissal. Lint, production build, preference tests and Chrome passed. Final integrated entry 497,612 bytes, combined initial gzip 260,787 bytes (+814).
-- [ ] Run final checks, verify preservation and commit the handoff.
+- [x] Completed the final verification below against code commit `14a6e9d`. The final checkpoint changes only this report. Phase 1 is complete. Stop here until Phase 2 is approved.
 
 Production crawler probes are outside the local regression suite. No production changes or remote operations planned.
+
+## Final verification
+
+| Check | Integrated local working tree | Clean Git archive |
+| --- | ---: | ---: |
+| npm test | 106 passed | 104 passed |
+| npm run lint | Passed, zero warnings | Passed, zero warnings |
+| npm run build | Passed | Passed |
+| npm run test:build | Both validators passed | Both validators passed |
+| npm run test:visibility | Passed | Passed |
+| Indexable URLs | 981 | 951 |
+| Localized catalogue pages | 930 | 900 |
+| JSON-LD documents | 2,904 | 2,814 |
+| Photo placeholders | 0 | 150 |
+
+The archive used the installed dependencies with a fresh extraction of committed files. The different counts are expected. The 10 additional perennials, new tests, catalogue photos and other original edits remain in the user's checkout. The committed catalogue has 300 entries and previously pending photos for 50 of them. The integrated checkout has 310 entries. No original file was included in a Phase 1 commit if it was already modified or untracked. All 185 original SHA-256 checksums matched, the staged diff was empty and `git diff --check 2eb1a0d..HEAD` passed.
+
+- `npm run test:companion` passed against isolated real IndexedDB. Checked conflicting writes, abort, paging across collections, deletion markers, reopen and legacy data preservation.
+- Chrome covered the home page, navigation, metadata, languages and quiz at 320, 390, 768 and 1440 CSS pixels in English, French and Simplified Chinese. The full tools path ran at 1440 English, 768 French and 390 Chinese. It included filters, profile search, saving, comparison and a FloraView sample-room PNG export. Additional checks covered the blog, credits, theme switching and persistence, keyboard focus, reduced motion, cross-document updates, denied and full storage, climate selection and the one-time www transfer.
+- Compared 1,381 generated HTML heads after removing generated script and stylesheet asset references. They matched the integrated baseline. The sitemap and robots files also matched byte for byte. The validator found all 930 credited profile pages and checked 6,120 guide steps.
+- Production settings, route definitions, analytics implementation, plant records, dependency versions and the lockfile were unchanged. No push, deployment, account connection, purchase or live data migration occurred.
+
+## Remaining limits and decisions
+
+No unresolved Phase 1 blocker. The browser suite uses synthetic state and local fixtures. Physical phones, Safari, Firefox, assistive technology, real provider uptime, production analytics ingestion and field performance have not been verified. Concurrent legacy localStorage modifications can still race. Use revision-checked transactions for future companion features. The migration inspector is a dry run. A future cutover requires a verified export and restore path.
+
+Keep the pre-existing catalogue work separate until its owner decides how to integrate it. Do not infer permission to begin My Garden, enable synchronization or launch from completion of this checkpoint.
