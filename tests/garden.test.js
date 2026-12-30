@@ -1,0 +1,65 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { exportGarden, newSpecimen, parseGarden, readGarden, restoreGarden, saveSpecimen, validDate } from "../src/garden/records.js";
+import { nextRecord } from "../src/storage/companion.js";
+
+test("two plants of one species keep separate identities, revisions and archives", async () => {
+  const entries = new Map();
+  const db = {
+    snapshot: () => [...entries.values()],
+    commit(change) {
+      assert.equal(change.kind, "specimens");
+      const row = nextRecord(entries.get(change.id), change);
+      entries.set(row.id, row);
+      return row;
+    },
+  };
+  const one = saveSpecimen(db, newSpecimen("pothos"));
+  const two = saveSpecimen(db, newSpecimen("pothos"));
+  assert.notEqual(one.id, two.id);
+  const archived = saveSpecimen(db, { ...one, payload: { ...one.payload, archived: true } });
+  assert.equal(archived.revision, 2);
+  assert.throws(() => saveSpecimen(db, one), { name: "VersionError" });
+  assert.equal((await readGarden(db)).filter(item => !item.payload.archived)[0].id, two.id);
+  saveSpecimen(db, { ...archived, payload: one.payload });
+  assert.equal((await readGarden(db)).filter(item => !item.payload.archived).length, 2);
+});
+
+test("acquisition dates are real calendar days independent of time zone", () => {
+  for (const date of ["", "2000-02-29", "2024-12-31"]) assert.ok(validDate(date));
+  for (const date of ["2025-02-29", "2024-04-31", "0000-12-12", "2024-1-01", "today", null, 0]) {
+    assert.equal(validDate(date), false);
+  }
+});
+
+test("a v1 backup round-trips unknown species, archive status and multilingual notes without local revisions", () => {
+  const row = newSpecimen("not-in-this-catalogue");
+  Object.assign(row.payload, { nickname: "竹", location: "Fenêtre", acquiredOn: "2024-02-29", notes: "A\n<B>", archived: true });
+  const text = exportGarden([{ ...row, revision: 45, updatedAt: 123 }]);
+  assert.deepEqual(parseGarden(text), [{ id: row.id, payload: row.payload }]);
+  assert.equal(exportGarden(parseGarden(text)), text);
+  assert.equal(text.includes("revision"), false);
+  assert.deepEqual(parseGarden(exportGarden([])), []);
+});
+
+test("reject invalid backups as a whole before writing, including duplicate IDs and future versions", () => {
+  const source = JSON.parse(exportGarden([newSpecimen("fern"), newSpecimen("fern")]));
+  assert.throws(() => parseGarden("{"));
+  for (const mutate of [
+    b => b.version++, b => b.format = "other", b => b.future = true,
+    b => b.specimens[1].id = b.specimens[0].id, b => b.specimens[1].revision = 9,
+    b => b.specimens[1].payload.notes = "n".repeat(4001),
+    b => b.specimens[1].payload.nickname = null,
+    b => b.specimens[1].payload.archived = 1,
+    b => b.specimens[1].payload.acquiredOn = "1900-02-29",
+    b => b.specimens[1].payload.catalogueId = "../../untrusted",
+    b => b.specimens[1].payload.gardenId = "foreign",
+  ]) {
+    const copy = structuredClone(source);
+    mutate(copy);
+    assert.throws(() => parseGarden(JSON.stringify(copy)), TypeError);
+  }
+  let called = false;
+  assert.throws(() => restoreGarden({ insertMissing() { called = true; } }, [...source.specimens, {}]));
+  assert.equal(called, false);
+});

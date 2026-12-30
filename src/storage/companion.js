@@ -1,4 +1,4 @@
-// No import-time database access. Only consumers of future features should open it.
+// Open only on demand. Public routes and prerendering never access IndexedDB.
 export const databaseName = "floraseek-companion";
 const databaseVersion = 1;
 const schema = 1;
@@ -53,12 +53,18 @@ export function nextRecord(previous, { kind, id, expectedRevision, payload }, no
   checked(previous);
   if ((previous && (previous.kind !== kind || previous.id !== id)) ||
       expectedRevision !== (previous?.revision ?? 0) || (!previous && payload === null)) {
-    throw new Error("Companion revision conflict");
+    throw new DOMException("Companion revision conflict", "VersionError");
   }
   return checked({
     schema, kind, id, revision: expectedRevision + 1, updatedAt: now,
     deleted: payload === null, payload,
   });
+}
+
+function collectionRange(kind, after = "") {
+  checkKey(kind, after === "" ? "start" : after);
+  // IndexedDB orders array keys after strings, so [] is above every valid ID.
+  return IDBKeyRange.bound([kind, after], [kind, []], true, true);
 }
 
 function repository(db) {
@@ -96,11 +102,34 @@ function repository(db) {
     },
     // A bounded page, including tombstones. Continue with the final ID.
     async page(kind, { after = "", limit = 50 } = {}) {
-      checkKey(kind, after === "" ? "start" : after);
       if (!Number.isInteger(limit) || limit < 1 || limit > 250) throw new RangeError("Invalid page size");
-      // IndexedDB orders array keys after strings, so [] is above every valid ID.
-      const range = IDBKeyRange.bound([kind, after], [kind, []], true, true);
+      const range = collectionRange(kind, after);
       return transact("readonly", (store, receive) => receive(store.getAll(range, limit), rows => rows.map(checked)));
+    },
+    // Export from a single consistent snapshot, even while another tab writes.
+    async snapshot(kind) {
+      const range = collectionRange(kind);
+      return transact("readonly", (store, receive) => receive(store.getAll(range), rows => rows.map(checked)));
+    },
+    // Additive restore. Recheck all IDs in the same write transaction as the
+    // inserts so a concurrent edit, even a tombstone, always wins.
+    async insertMissing(kind, entries) {
+      const range = collectionRange(kind);
+      const records = structuredClone(entries).map(({ id, payload }) =>
+        nextRecord(undefined, { kind, id, payload, expectedRevision: 0 }));
+      return transact("readwrite", (store, receive) => {
+        receive(store.getAllKeys(range), keys => {
+          const existing = new Set(keys.map(key => key[1]));
+          let added = 0;
+          for (const record of records) {
+            if (existing.has(record.id)) continue;
+            store.add(record);
+            existing.add(record.id);
+            added++;
+          }
+          return added;
+        });
+      });
     },
     async commit(change) {
       const input = structuredClone(change);

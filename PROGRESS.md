@@ -3,7 +3,7 @@
 Approved scope is milestone 2 only. Work locally on `floraseek-2.0/my-garden`. Do not deploy, switch production branches, introduce accounts, change existing user data or start Phase 3. On recovery check `git status -sb`, `git log -8 --oneline`, the progress below and [the roadmap](FLORASEEK_2_ROADMAP.md). Continue from the first unchecked step.
 
 - [x] Started from foundation `df98b7d`. Verified the original 34 modified and 151 untracked files match the Phase 1 checksums. No staged changes. Retained the diff, paths, checksums and generated SEO baseline under local scratch `/private/tmp/flora-phase2/before`. Baseline lint and all 106 tests passed. Commit only our hunks in shared files and verify that replaying the original diff yields the same final tree.
-- [ ] Data contract, local export and atomic restore
+- [x] Data contract, local export and atomic restore. One implicit home garden, UUID specimens, date-only fields, strict versioned JSON and an insert-only transaction that preserves existing IDs and tombstones. Nine focused tests, lint and isolated Chrome IndexedDB tests passed, including an injected mid-batch quota failure. No legacy migration.
 - [ ] Private route, catalogue entry points and translated navigation
 - [ ] Garden view, specimen editor and archive
 - [ ] Browser coverage, recovery and interaction checks

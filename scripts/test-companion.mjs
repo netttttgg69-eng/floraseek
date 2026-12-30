@@ -30,17 +30,33 @@ try {
     second.close();
     const reopened = await openCompanion();
     const saved = await reopened.get("journal", "a");
+    const batch = [create, { ...create, id: "b" }, { ...create, id: "c" }];
+    const added = await reopened.insertMissing("journal", batch);
+    const repeated = await reopened.insertMissing("journal", batch);
+    const rows = await reopened.snapshot("journal");
+    // Force a failure after the first insert is queued, before the second.
+    const original = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (record) {
+      if (record.id === "e") throw new DOMException("Quota", "QuotaExceededError");
+      return original.call(this, record);
+    };
+    const failed = await reopened.insertMissing("journal", ["d", "e"].map(id => ({ ...create, id })))
+      .then(() => false, error => error.name === "QuotaExceededError");
+    IDBObjectStore.prototype.add = original;
+    const rolledBack = await reopened.get("journal", "d") === undefined;
     reopened.close();
     return {
+      added, repeated, failed, rolledBack, ids: rows.map(r => r.id), stillDeleted: rows[0].deleted,
       conflicts: concurrent.filter(r => r.status === "rejected" && r.reason.message.includes("conflict")).length,
       invalid, first: row.id, rest: rest.map(r => r.id), revision: saved.revision, deleted: saved.deleted,
       legacy: localStorage.getItem("floraseek-saved-plants"),
     };
   });
   assert.deepEqual(result, {
+    added: 1, repeated: 0, failed: true, rolledBack: true, ids: ["a", "b", "c"], stillDeleted: true,
     conflicts: 1, invalid: true, first: "a", rest: ["b"], revision: 3, deleted: true, legacy: '["fern"]',
   });
-  console.log("IndexedDB conflict, abort, pagination, reopen and legacy preservation passed.");
+  console.log("IndexedDB conflict, batch rollback, repeat restore, pagination, reopen and legacy preservation passed.");
 } finally {
   await browser.close();
 }
