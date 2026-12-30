@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phase 1 and [Phase 2, My Garden](docs/my-garden.md), are complete on local development branches. Milestones 3–8 remain proposals. **Stop before Phase 3.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phase 1 and [Phase 2, My Garden](docs/my-garden.md), are complete on local development branches. Phase 3 is approved and in progress. Milestones 4–8 remain proposals. **Stop before Phase 4.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 

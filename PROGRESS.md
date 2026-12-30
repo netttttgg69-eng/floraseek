@@ -1,4 +1,17 @@
-# Floraseek 2.0 · Phase 2 · My Garden
+# Floraseek 2.0 · Phase 3 · Plant Care System
+
+Approved through milestone 3 on local branch `floraseek-2.0/plant-care`. Stop before Phase 4. No deployment, production edits, accounts, spending or irreversible migration. For recovery inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 3 files.
+
+- [x] Verified My Garden checkpoint `d57407e` and all 185 existing changed files against original checksums. 34 modified and 151 untracked files, none staged. Saved their SHA-256 list, binary diff, generated SEO hashes and test baseline under `/private/tmp/flora-phase3/before`. All 111 tests and lint passed. Initial home assets measured 261,438 bytes gzip.
+- [ ] Calendar rules, queue indexes and care actions
+- [ ] Atomic storage, history and compatible backup
+- [ ] Private garden controls, evidence and optional alerts
+- [ ] Translations and interaction checks
+- [ ] Final verification, preservation and handoff
+
+Keep the Phase 2 database version and specimen shape. Build indexes from local data and use existing ordered keys for history. The in-app queue is primary. Offer browser alerts by explicit request for the current garden session only. No location lookup or background service. No blockers.
+
+## Phase 2 history
 
 Approved scope is milestone 2 only. Work locally on `floraseek-2.0/my-garden`. Do not deploy, switch production branches, introduce accounts, change existing user data or start Phase 3. On recovery check `git status -sb`, `git log -8 --oneline`, the progress below and [the roadmap](FLORASEEK_2_ROADMAP.md). Continue from the first unchecked step.
 
