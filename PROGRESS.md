@@ -3,7 +3,7 @@
 Approved through milestone 4 on local branch `floraseek-2.0/growth-journal`. Stop before Phase 5. No production edits, deployment, spending, accounts, uploads or irreversible migration. To recover inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 4 files.
 
 - [x] Verified the Phase 3 handoff at `3c48a4d`. Original 34 modified and 151 untracked files match Phase 3 checksums and binary diff, nothing staged. Snapshot of hashes, unstaged patch, SEO and baseline tests in `/private/tmp/flora-phase4/before`. Baseline 118 tests and lint passed. Integrated home assets measured 261,453 bytes gzip.
-- [ ] Journal model, date order and local photo preparation
+- [x] Journal model, date order and local photo preparation. Added calendar-day observations, stable ordering and measurement differences for height, spread and leaves. Reuse the FloraView decoder and flatten to a fresh JPEG up to 1,800 px and 2 MiB. Limit input to 12 MiB and storage to 128 distinct photos or 32 MiB. Four domain tests and lint passed. Real image orientation and failure handling remain for browser verification.
 - [ ] Atomic attachment handling and compatible backups
 - [ ] Timeline, measurements, care links, editor and comparison
 - [ ] Localized recovery, privacy and browser checks
