@@ -78,11 +78,18 @@ export default function Workspace() {
   const [editor, setEditor] = useState(null);
   const [backup, setBackup] = useState(false);
   const [moving, setMoving] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(null);
   const [error, setError] = useState("");
   const { state } = useLocation();
   const navigate = useNavigate();
   const tabs = useRef(null);
+  const returnToList = useRef(false);
+  useEffect(() => {
+    if (!editor && !backup && returnToList.current) {
+      tabs.current?.querySelector('[aria-pressed="true"]')?.focus();
+      returnToList.current = false;
+    }
+  }, [editor, backup]);
 
   useEffect(() => {
     if (records && byId.has(state?.addPlantId)) {
@@ -92,8 +99,8 @@ export default function Workspace() {
     }
   }, [records, state, navigate]);
 
-  function announce(text) {
-    setMessage(text);
+  function announce(text, values) {
+    setMessage(text ? { text, values } : null);
     setError("");
   }
 
@@ -104,9 +111,10 @@ export default function Workspace() {
 
   async function store(record) {
     await save(record);
+    returnToList.current = !record.revision;
     setEditor(null);
     setArchived(record.payload.archived);
-    announce(t(record.revision ? "Changes saved." : "Plant added to My Garden."));
+    announce(record.revision ? "Changes saved." : "Plant added to My Garden.");
   }
 
   async function move(record) {
@@ -114,11 +122,11 @@ export default function Workspace() {
     setMoving(true);
     try {
       await save({ ...record, payload: { ...record.payload, archived: !record.payload.archived } });
-      announce(t(record.payload.archived ? "Plant restored." : "Plant archived. You can restore it from Archived."));
+      announce(record.payload.archived ? "Plant restored." : "Plant archived. You can restore it from Archived.");
       tabs.current?.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
     } catch (reason) {
       await refresh();
-      setMessage("");
+      setMessage(null);
       setError(reason.name === "VersionError" ? "This plant changed in another tab. Review it and try again."
         : "Could not save this plant. Check browser storage and try again.");
     } finally {
@@ -128,8 +136,9 @@ export default function Workspace() {
 
   async function importBackup(entries) {
     const count = await restore(entries);
+    returnToList.current = true;
     setBackup(false);
-    announce(t("Plants restored: {count}.", { count }));
+    announce("Plants restored: {count}.", { count });
   }
 
   const active = records?.filter(record => !record.payload.archived) ?? [];
@@ -165,7 +174,7 @@ export default function Workspace() {
             {t("Archived")} <span>{records.length - active.length}</span>
           </button>
         </div>
-        <p className="garden-result" role="status">{message}</p>
+        <p className="garden-result" role="status">{message && t(message.text, message.values)}</p>
         {error && <p role="alert">{t(error)}</p>}
         {visible.length ? <CardGrid>
           {visible.map(record => <SpecimenCard key={record.id} record={record} busy={moving || unavailable}

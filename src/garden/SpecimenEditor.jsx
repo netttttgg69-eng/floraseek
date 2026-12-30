@@ -86,7 +86,12 @@ export default function SpecimenEditor({ initial, latest, onSave, onDismiss, ref
     <Modal label={title} className="garden-dialog" onDismiss={() => { if (!busy) onDismiss(); }}>
       <h2>{title}</h2>
       <div ref={section}>
-        {choosing ? <PlantPicker choose={id => { change("catalogueId", id); setChoosing(false); }} /> :
+        {choosing ? <>
+          {draft.payload.catalogueId && <Button className="garden-return" onClick={() => setChoosing(false)}>
+            {t("Back to details")}
+          </Button>}
+          <PlantPicker choose={id => { change("catalogueId", id); setChoosing(false); }} />
+        </> :
           <form autoComplete="off" onSubmit={submit} className="garden-form">
             <div className="garden-choice">
               {plant && <PlantImage plant={plant} sizes="60px" />}
@@ -96,7 +101,7 @@ export default function SpecimenEditor({ initial, latest, onSave, onDismiss, ref
             <label>{t("Nickname")}<input {...field("nickname")} /></label>
             <label>{t("Location")}<input {...field("location")} /></label>
             <label>{t("Date acquired")}<input type="date" {...field("acquiredOn")} max="9999-12-31" /></label>
-            <label>{t("Notes")}<textarea rows={4} {...field("notes")} /></label>
+            <label>{t("Notes")}<textarea spellCheck={false} rows={4} {...field("notes")} /></label>
             {stale && <div role="alert">
               <p>{t("This plant changed in another tab. Your draft is still here. Load the saved version to discard your draft.")}</p>
               {latest && <Button onClick={() => { setDraft(latest); setError(""); }}>{t("Load saved version")}</Button>}

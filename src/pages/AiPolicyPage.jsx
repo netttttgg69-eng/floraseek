@@ -21,6 +21,7 @@ const policySections = [
   {
     icon: Shield,
     title: "Privacy and user data",
+    extra: "My Garden stores your plants, locations and notes in this browser. Anyone using this browser profile can see them. Garden pages are excluded from analytics. Downloaded backups are plain text.",
     body: "Saved plants and cached climate lookups are stored in the browser. Floraseek does not currently implement sign-in, user accounts, or server-side profiles.",
   },
 ];
@@ -45,11 +46,12 @@ export default function AiPolicyPage() {
             <p>{t(analyticsNotice)}</p>
             <p>{t("Referral counts are incomplete when browsers or apps hide the source. Google AI Overviews cannot be distinguished reliably from other Google visits by the referring URL alone.")}</p>
           </article>
-          {policySections.map(({ body, icon: Icon, title }) => (
+          {policySections.map(({ body, extra, icon: Icon, title }) => (
             <article className="detail-card" key={title}>
               <Icon size={24} aria-hidden="true" />
               <h2>{t(title)}</h2>
               <p>{t(body)}</p>
+              {extra && <p>{t(extra)}</p>}
             </article>
           ))}
           <article className="detail-card">

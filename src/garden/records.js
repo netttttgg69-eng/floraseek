@@ -35,7 +35,10 @@ function checkSpecimen({ id, payload }) {
 
 export function newSpecimen(catalogueId) {
   return {
-    id: crypto.randomUUID(), revision: 0,
+    // randomUUID is unavailable on some mobile LAN previews.
+    id: crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      byte => byte.toString(16).padStart(2, "0")).join(""),
+    revision: 0,
     payload: { gardenId: "home", catalogueId, nickname: "", location: "", acquiredOn: "", notes: "", archived: false },
   };
 }

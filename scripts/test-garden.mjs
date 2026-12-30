@@ -16,7 +16,7 @@ const capture = process.env.GARDEN_SCREENSHOTS;
 async function open(profile, width) {
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chrome", baseURL: origin, acceptDownloads: true, reducedMotion: "reduce",
-    viewport: { width, height: 890 }, hasTouch: width < 500, isMobile: width < 500,
+    viewport: { width, height: 890 }, hasTouch: true, isMobile: width < 500,
     serviceWorkers: "block",
   });
   context.setDefaultTimeout(7000);
@@ -266,6 +266,17 @@ async function exercise({ code, prefix }, width) {
     const merged = await download(page);
     assert.equal(merged.specimens.length, 3);
     assert.ok(merged.specimens.some(item => item.payload.catalogueId === "future-id"));
+    // Exercise touch alongside keyboard input in every locale, including the
+    // direct picker, changing species and returning to an unfinished draft.
+    await page.locator(".garden > header .primary").tap();
+    await page.locator(".garden-dialog input[type=search]").fill("snake plant");
+    await page.locator(".garden-options button").first().tap();
+    await form(page).locator('[name="nickname"]').fill("Draft name");
+    await form(page).locator(".garden-choice button").tap();
+    await page.locator(".garden-return").tap();
+    assert.equal(await form(page).locator('[name="nickname"]').inputValue(), "Draft name");
+    await save(page, "Sunrise", true);
+    await page.waitForSelector('.garden-tabs [aria-pressed="true"]:focus');
     await recovery(context, prefix, code);
     await navigation(context, prefix, code);
     console.log(code, width, "garden, restart, tabs, backups and unknown species passed");

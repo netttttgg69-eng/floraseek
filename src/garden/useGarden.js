@@ -53,7 +53,9 @@ export default function useGarden() {
 
   async function write(operation, input) {
     const result = await operation(db.current, input);
-    channel.current?.postMessage("changed");
+    // Notification is best-effort. A committed change is still successful
+    // if the browser closes its message channel during navigation.
+    try { channel.current?.postMessage("changed"); } catch { /* Refresh on focus. */ }
     await refresh();
     return result;
   }
