@@ -8,11 +8,39 @@ Approved scope is milestone 2 only. Work locally on `floraseek-2.0/my-garden`. D
 - [x] Garden view, specimen editor and archive. Connected profile and saved-card actions to a searchable plant chooser and localized editor. Added individual notes, dates, archive/restore and file preview/download controls. Checked desktop and narrow screenshots, fixed a delayed focus race and header collision. Lint, build, 111 tests and initial isolated Chrome flows passed in all three languages.
 - [x] Browser coverage, recovery and interaction checks. Added npm run test:garden. Isolated Chrome profiles passed real browser restarts, two-tab draft protection, backup round trips, repeated imports, recovery of unknown species, storage denial/retry, quota failures and responsive navigation in English, French and Simplified Chinese. Verified the three localized layouts at 320–1440 CSS pixels across the suite.
 - [x] Improved keyboard focus after saves, added a way back from the picker without losing draft fields, kept confirmations translated after language changes and clarified shared browser and backup privacy. Expanded touch checks passed in all locales, along with 111 unit tests, lint and build. Verified all original 185 paths and contents by reversing only the Phase 2 patch on copies of three shared files.
-- [ ] Final regression, preservation and handoff
+- [x] Final regression, preservation and handoff. Verified code commit `15edfa7`. The final checkpoint updates documentation only. [My Garden guide](docs/my-garden.md) and [storage contract](docs/companion-storage.md) describe use and recovery.
+
+**Phase 2 is complete. Stop before Phase 3.** No blockers remain in this milestone. No live user data was accessed, no saved entries were converted and no schema migration, push, deployment or purchase occurred.
+
+## Phase 2 verification
+
+| Check | Integrated working tree | Clean Git archive |
+| --- | ---: | ---: |
+| npm test | 111 passed | 109 passed |
+| npm run lint | Passed | Passed |
+| npm run build | Passed | Passed |
+| npm run test:build | Both passed | Both passed |
+| npm run test:visibility | Passed | Passed |
+| npm run test:companion | Passed | Passed |
+| npm run test:garden | Passed | Passed |
+| Sitemap URLs | 981 | 951 |
+| Localized catalogue pages | 930 | 900 |
+| JSON-LD documents | 2,904 | 2,814 |
+| Non-indexable pages checked | 9 | 9 |
+
+The clean archive used installed dependencies. The original uncommitted catalogue additions explain the differing counts. Local working-tree checks include all 310 catalogue entries, with no placeholder profile pages. The independent archive has the original 300 entries. Existing routes remain intact. All 1,381 original HTML heads matched the Phase 2 baseline after excluding generated build references. Sitemap and robots content matched exactly. The three new private garden pages have no indexable language alternates or structured data.
+
+Initial HTML-linked JS and CSS now total 261,438 bytes compressed, up 651 bytes from Phase 1. The lazy workspace module is 6.98 kB gzip plus 1.41 kB of CSS, excluding shared dependencies and language resources. No package installation or change to the lockfile was required.
+
+Original work remains unstaged. The files `src/App.jsx`, `src/pages/PlantPage.jsx` and `src/utils/meta.js` contain both prior work and isolated Phase 2 edits. Reversing only the committed Phase 2 hunks in temporary copies recovered their exact initial bytes. All other prior files matched directly. The 34 modified and 151 untracked paths match the original list.
+
+Chrome tests used temporary browser profiles, synthetic data and intercepted local files. They exercised keyboard and emulated touch in all three languages, restart persistence, duplicate species, saving and removing a shortlist item, editing, archiving, two-tab conflicts, plain-text backup downloads, confirmed additive restore, invalid files, unknown IDs and blocked or full storage. Existing discovery, quiz, comparison, blog, FlowerBucks and FloraView checks also passed. Physical devices, other browser engines and hosted analytics ingestion remain unverified.
+
+Backups include locations and notes. Anyone with the file or the same browser profile can read them. Clearing browser data can remove the garden. Restore deliberately skips existing specimen IDs and never rolls back a newer edit. These are documented design decisions. No care schedule, notification or later milestone was implemented.
 
 ## Phase 1 history
 
-## Checkpoints
+### Checkpoints
 
 - [x] Created the branch from `codex/seo-brand-visibility` at `2eb1a0d`. There were no staged changes. The working tree includes 34 modified and 151 untracked files covering 310 catalogue entries, photos, translations, SEO, tests and promotional material. Kept them in place and recorded SHA-256 checksums in temporary local scratch space (`/private/tmp/flora-phase1/original.sha`). Baseline and final integration checks use this tree. A separate Git archive checks the committed tree.
 - [x] Baseline on Node 24.18.0 and npm 11.16.0. All 94 tests, zero-warning lint, production build, both build validators and Chrome visibility tests passed. Chrome needed sandbox permission to launch. The offline suite uses isolated synthetic preferences and local files. 981 indexable URLs, 930 localized profiles, 2,904 JSON-LD documents. Entry 497,921 bytes (129,826 gzip). Saved local head, sitemap and robots fingerprints for comparison.
@@ -27,7 +55,7 @@ Approved scope is milestone 2 only. Work locally on `floraseek-2.0/my-garden`. D
 
 Production crawler probes are outside the local regression suite. No production changes or remote operations planned.
 
-## Final verification
+### Final verification
 
 | Check | Integrated local working tree | Clean Git archive |
 | --- | ---: | ---: |
@@ -48,7 +76,7 @@ The archive used the installed dependencies with a fresh extraction of committed
 - Compared 1,381 generated HTML heads after removing generated script and stylesheet asset references. They matched the integrated baseline. The sitemap and robots files also matched byte for byte. The validator found all 930 credited profile pages and checked 6,120 guide steps.
 - Production settings, route definitions, analytics implementation, plant records, dependency versions and the lockfile were unchanged. No push, deployment, account connection, purchase or live data migration occurred.
 
-## Remaining limits and decisions
+### Remaining limits and decisions
 
 No unresolved Phase 1 blocker. The browser suite uses synthetic state and local fixtures. Physical phones, Safari, Firefox, assistive technology, real provider uptime, production analytics ingestion and field performance have not been verified. Concurrent legacy localStorage modifications can still race. Use revision-checked transactions for future companion features. The migration inspector is a dry run. A future cutover requires a verified export and restore path.
 
