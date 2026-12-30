@@ -11,7 +11,10 @@ export function careEvidence(evidence, type, { season, growth }) {
         if (value === "Feed during active growth" || value === "Keep wet during growth") return growth === "active";
         return true;
       });
-      if (relevant.length) entries.push({ source, taxon, values: relevant });
+      if (!relevant.length) continue;
+      const same = entries.find(entry => entry.source === source && entry.taxon === taxon);
+      if (same) same.values = [...new Set([...same.values, ...relevant])];
+      else entries.push({ source, taxon, values: relevant });
     }
   }
   return entries;

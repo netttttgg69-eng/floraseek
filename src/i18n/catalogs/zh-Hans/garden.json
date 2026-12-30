@@ -132,5 +132,10 @@
   "Overdue · {date}": "已逾期 · {date}",
   "Next · {date}": "下次 · {date}",
   "Care for {plant}": "养护 {plant}",
-  "Care": "养护"
+  "Care": "养护",
+  "Snooze cleared.": "已取消推迟。",
+  "Undo snooze": "取消推迟",
+  "Complete this check early?": "要提前完成这次检查吗？",
+  "Skip this upcoming check?": "要跳过这次即将到来的检查吗？",
+  "Confirm": "确认"
 }

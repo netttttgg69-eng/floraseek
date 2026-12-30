@@ -132,5 +132,10 @@
   "Overdue · {date}": "En retard · {date}",
   "Next · {date}": "À venir · {date}",
   "Care for {plant}": "Soins de {plant}",
-  "Care": "Soins"
+  "Care": "Soins",
+  "Snooze cleared.": "Report annulé.",
+  "Undo snooze": "Annuler le report",
+  "Complete this check early?": "Effectuer cette vérification en avance ?",
+  "Skip this upcoming check?": "Passer cette prochaine vérification ?",
+  "Confirm": "Confirmer"
 }

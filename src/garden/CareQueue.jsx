@@ -74,7 +74,7 @@ export default function CareQueue({ care, today, open, disabled }) {
           const { plant } = byPlant.get(row.payload.specimenId);
           const date = dueOn(row);
           return (
-            <button type="button" className="care-row" key={row.id} disabled={disabled} onClick={() => open(plant.id)}>
+            <button type="button" className="care-row" key={row.id} disabled={disabled} onClick={event => open(plant.id, event.currentTarget)}>
               <span><strong>{plantTitle(t, plant)}</strong>{plant.payload.location && " · " + plant.payload.location}</span>
               <span>{checkTitle(t, row.payload)}</span>
               <time className={date <= today ? "care-due" : ""} dateTime={date}>{dueLabel(language, date, today)}</time>

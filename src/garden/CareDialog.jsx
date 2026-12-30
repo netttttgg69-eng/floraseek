@@ -10,7 +10,7 @@ import { ConditionsForm, ScheduleForm } from "./CareForms.jsx";
 const icons = { water: Droplets, feed: Flower2, other: Leaf };
 const messages = {
   complete: "Check completed.", skip: "Check skipped.", snooze: "Check snoozed.",
-  settings: "Changes saved.", edit: "Check saved.",
+  settings: "Changes saved.", edit: "Check saved.", unsnooze: "Snooze cleared.",
 };
 
 function History({ owner, history }) {
@@ -51,6 +51,14 @@ function CheckRow({ record, today, paused, busy, onAction, onEdit }) {
   const Icon = icons[type];
   const date = dueOn(record);
   const title = checkTitle(t, payload);
+  const [pending, setPending] = useState("");
+  const prompt = useRef(null);
+  useEffect(() => { if (pending) prompt.current?.focus(); }, [pending]);
+
+  function choose(action) {
+    if (date > today) setPending(action);
+    else onAction(action);
+  }
   return (
     <section className="care-check" aria-label={title}>
       <div className="care-line">
@@ -65,11 +73,18 @@ function CheckRow({ record, today, paused, busy, onAction, onEdit }) {
           </time>
         </>}
       </p>
-      {enabled && !paused && <div className="garden-actions">
-        <Button disabled={busy} onClick={() => onAction("complete")}><Check size={16} aria-hidden="true" />{t("Complete")}</Button>
+      {enabled && !paused && (pending ? <>
+        <p ref={prompt} tabIndex={-1}>{t(pending === "complete" ? "Complete this check early?" : "Skip this upcoming check?")}</p>
+        <div className="garden-actions">
+          <Button disabled={busy} onClick={() => setPending("")}>{t("Cancel")}</Button>
+          <Button disabled={busy} variant="primary" onClick={() => onAction(pending)}>{t("Confirm")}</Button>
+        </div>
+      </> : <div className="garden-actions">
+        <Button disabled={busy} onClick={() => choose("complete")}><Check size={16} aria-hidden="true" />{t("Complete")}</Button>
         <Button disabled={busy} onClick={() => onAction("snooze")}><Clock size={16} aria-hidden="true" />{t("Snooze 1 day")}</Button>
-        <Button disabled={busy} onClick={() => onAction("skip")}>{t("Skip")}</Button>
-      </div>}
+        <Button disabled={busy} onClick={() => choose("skip")}>{t("Skip")}</Button>
+        {snoozedUntil && <Button disabled={busy} onClick={() => onAction("unsnooze")}>{t("Undo snooze")}</Button>}
+      </div>)}
     </section>
   );
 }
@@ -81,6 +96,7 @@ export default function CareDialog({ owner, today, garden, onDismiss }) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const heading = useRef(null);
+  const feedback = useRef(null);
   const { plant, settings, checks } = owner;
   const { paused, season, growth } = settings.payload;
   const { name, record } = view;
@@ -93,6 +109,7 @@ export default function CareDialog({ owner, today, garden, onDismiss }) {
   }[name];
 
   useEffect(() => { heading.current?.focus(); }, [name]);
+  useEffect(() => { feedback.current?.focus(); }, [message, error]);
 
   function show(next, initial) {
     setView({ name: next, record: initial, owner });
@@ -127,13 +144,13 @@ export default function CareDialog({ owner, today, garden, onDismiss }) {
     cancel: () => show("list"), submit: values => run(name, record, values) };
   return (
     <Modal className="garden-dialog care-dialog" label={t(title)} onDismiss={() => { if (!busy) onDismiss(); }}>
-      <p className="eyebrow">{plantTitle(t, plant)}</p>
+      <p className="eyebrow">{plantTitle(t, plant)}{plant.payload.location && " · " + plant.payload.location}</p>
       <h2 ref={heading} tabIndex={-1}>{t(title)}</h2>
       <div aria-busy={busy}>
         {garden.unavailable && <p role="alert">{t("Garden storage is unavailable. Check your browser settings or close older Floraseek tabs.")}</p>}
         {plant.payload.archived && <p role="alert">{t("This plant is archived. Restore it to manage care.")}</p>}
-        {message && <p role="status">{t(message)}</p>}
-        {error && <p role="alert">{t(error)}</p>}
+        {message && <p role="status" ref={feedback} tabIndex={-1}>{t(message)}</p>}
+        {error && <p role="alert" ref={feedback} tabIndex={-1}>{t(error)}</p>}
         {name === "edit" && <ScheduleForm {...form} />}
         {name === "settings" && <ConditionsForm {...form} />}
         {name === "history" && <>
@@ -149,7 +166,7 @@ export default function CareDialog({ owner, today, garden, onDismiss }) {
             </Button>
             <Button disabled={busy} onClick={() => show("history")}>{t("Care history")}</Button>
           </div>
-          {checks.map(row => <CheckRow key={row.id} record={row} busy={disabled} today={today} paused={paused}
+          {checks.map(row => <CheckRow key={row.id + ":" + row.revision + ":" + paused} record={row} busy={disabled} today={today} paused={paused}
             onEdit={() => show("edit", row)} onAction={action => run(action, row)} />)}
           <div className="garden-actions care-tools">
             <Button disabled={disabled} onClick={() => show("settings")}>{t("Growing conditions")}</Button>

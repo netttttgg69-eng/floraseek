@@ -73,7 +73,8 @@ async function exercise({ code, prefix }, width) {
     await field(page, "season").selectOption("winter");
     await save(page);
     await tools(page).first().tap();
-    await page.locator(".care-evidence p").nth(1).waitFor();
+    await page.locator(".care-evidence p").filter({ hasText: " · " }).waitFor();
+    assert.equal(await page.locator(".care-evidence a").count(), 1);
     assert.equal(await field(page, "scheduledOn").inputValue(), "2025-01-31");
     await field(page, "every").fill("1");
     await field(page, "unit").selectOption("months");
@@ -95,9 +96,18 @@ async function exercise({ code, prefix }, width) {
     await tools(page).nth(1).click();
     assert.equal(await page.locator(".care-history li").count(), 0);
     await page.locator(".garden-return").click();
+    await clickAction(page, 3);
+    await page.waitForSelector('.care-check time[datetime="2025-01-31"]');
+    await clickAction(page, 1);
+    await page.waitForSelector('.care-check time[datetime="2025-02-01"]');
     await clickAction(page, 0);
+    await checks(page).locator(".primary").tap();
+    await page.waitForSelector('.care-check time[datetime="2025-02-28"]');
+    await clickAction(page, 0);
+    await checks(page).locator(".garden-actions .secondary").click();
     await page.waitForSelector('.care-check time[datetime="2025-02-28"]');
     await clickAction(page, 2);
+    await checks(page).locator(".primary").tap();
     await page.waitForSelector('.care-check time[datetime="2025-03-31"]');
     await tools(page).nth(1).click();
     await page.locator(".care-history li").nth(1).waitFor();
@@ -106,6 +116,7 @@ async function exercise({ code, prefix }, width) {
     await tools(page).last().click();
     await page.locator(".care-row").waitFor({ state: "detached" });
     await close(page);
+    await page.waitForSelector(".care-queue summary:focus");
     const paused = await download(page);
     assert.equal(paused.version, 2);
     assert.deepEqual(paused.careSettings[0].payload, { specimenId: "Ivy", paused: true, season: "winter", growth: "" });
@@ -188,6 +199,7 @@ async function exercise({ code, prefix }, width) {
     await close(page);
     await care(page).tap();
     await page.locator('.care-check:has(time[datetime="2025-03-31"]) .garden-actions button').first().tap();
+    await checks(page).locator(".primary").tap();
     await page.waitForSelector('.care-check time[datetime="2025-04-30"]');
     await close(page);
     assert.equal((await download(page)).careEvents.length, 3);

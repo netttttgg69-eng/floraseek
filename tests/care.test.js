@@ -48,6 +48,9 @@ test("snooze defers the outstanding check, skip and completion consume one slot 
   assert.equal(dueOn(snooze[0]), "2025-03-02");
   assert.equal(snooze[0].payload.scheduledOn, "2025-01-31");
   const deferred = { ...snooze[0], revision: 2 };
+  const undo = careChange(owner, { action: "unsnooze", record: deferred }, "2025-03-02").changes;
+  assert.equal(undo.length, 1);
+  assert.deepEqual(undo[0].payload, record.payload);
   for (const action of ["skip", "complete"]) {
     const { guards, changes } = careChange(owner, { action, record: deferred }, "2025-03-02");
     assert.deepEqual(guards.map(g => g.expectedRevision), [1, 0]);
@@ -114,6 +117,7 @@ test("v2 backups retain paused checks and history and reject malformed families 
     b => b.version = 3, b => b.version = 1, b => delete b.schedules,
     b => b.schedules.push(b.schedules[0]), b => b.schedules[0].payload.every = 0,
     b => b.schedules[0].payload.scheduledOn = "2025-02-29",
+    b => b.schedules[0].payload.anchor = 15,
     b => b.schedules[0].payload.specimenId = "different",
     b => b.careSettings[0].payload.season = "unknown", b => b.careSettings[0].payload.paused = 2,
     b => b.careEvents.push(b.careEvents[0]), b => b.careEvents.pop(),

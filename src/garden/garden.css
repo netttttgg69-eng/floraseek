@@ -139,7 +139,7 @@
 .care-alerts p { flex: 1 1 16rem; font-size: .9rem; }
 .care-dialog.fs-modal { width: min(34rem, calc(100% - 1.5rem)); overflow-wrap: anywhere; }
 .care-dialog .eyebrow { display: block; margin: .3rem 3rem .45rem 0; }
-.care-dialog h2 { min-height: 0; }
+.care-dialog h2 { min-height: 0; margin-inline-end: 3.3rem; }
 .care-dialog .garden-actions { gap: .6rem; }
 .care-tools, .care-check .garden-actions { margin-block: .9rem; }
 .care-check .garden-actions { margin-bottom: 0; }
@@ -152,7 +152,7 @@
 .care-dialog .care-switch { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
 .care-switch input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--theme-accent); }
 .care-evidence { padding: .8rem 1rem; border-left: 2px solid var(--theme-accent); background: var(--ground); font-size: .92rem; }
-.care-evidence a { display: inline; font-weight: 400; }
+.care-evidence a { display: block; margin-top: .25rem; font-weight: 400; }
 .care-history { padding: 0; margin: 0; list-style: none; }
 @media (max-width: 40rem) {
   .care-queue > summary, .care-row { gap: .2rem .7rem; }

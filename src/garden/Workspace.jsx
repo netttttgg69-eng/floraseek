@@ -92,6 +92,20 @@ export default function Workspace() {
   const { state } = useLocation();
   const navigate = useNavigate();
   const tabs = useRef(null);
+  const careTrigger = useRef(null);
+  useEffect(() => {
+    // Pausing a plant can remove the very queue button that opened its dialog.
+    if (!careId && careTrigger.current && !careTrigger.current.isConnected) {
+      document.querySelector(".care-queue summary")?.focus();
+    }
+    if (!careId) careTrigger.current = null;
+  }, [careId]);
+
+  function openCare(id, target) {
+    careTrigger.current = target;
+    setCareId(id);
+  }
+
   const returnToList = useRef(false);
   useEffect(() => {
     if (!editor && !backup && returnToList.current) {
@@ -175,7 +189,7 @@ export default function Workspace() {
       </div> : !records && <LoadingStatus>{t("Opening your garden…")}</LoadingStatus>}
       {records && !hasRecords && !unavailable && <EmptyGarden onAdd={add} />}
       {hasRecords && <>
-        <CareQueue care={care} today={today} open={setCareId} disabled={unavailable} />
+        <CareQueue care={care} today={today} open={openCare} disabled={unavailable} />
         <div ref={tabs} className="garden-tabs" role="group" aria-label={t("Show plants")}>
           <button type="button" aria-pressed={!archived} onClick={() => selectTab(false)}>
             {t("Growing")} <span>{active.length}</span>
@@ -188,7 +202,7 @@ export default function Workspace() {
         {error && <p role="alert">{t(error)}</p>}
         {visible.length ? <CardGrid>
           {visible.map(record => <SpecimenCard key={record.id} record={record} busy={moving || unavailable}
-            onEdit={() => setEditor(record)} onCare={() => setCareId(record.id)} onMove={() => move(record)} />)}
+            onEdit={() => setEditor(record)} onCare={event => openCare(record.id, event.currentTarget)} onMove={() => move(record)} />)}
         </CardGrid> : <p>{t(archived ? "No archived plants yet." : "All your plants are archived. Restore a plant or add a new one.")}</p>}
       </>}
       {editor && <SpecimenEditor initial={editor} latest={records.find(row => row.id === editor.id)}

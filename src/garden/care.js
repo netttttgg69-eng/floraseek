@@ -28,6 +28,12 @@ export function checkSchedule({ id, payload }) {
     && day(scheduledOn) && Number.isInteger(anchor) && anchor >= 1 && anchor <= 31
     && validDate(snoozedUntil) && (!snoozedUntil || snoozedUntil > scheduledOn)
     && Number.isSafeInteger(sequence) && sequence >= 0 && typeof enabled === "boolean");
+  // An anchor can differ from the stored day only in a short month.
+  if (unit === "months") {
+    const last = new Date(scheduledOn);
+    last.setUTCMonth(last.getUTCMonth() + 1, 0);
+    requireValid(Number(scheduledOn.slice(-2)) === Math.min(anchor, last.getUTCDate()));
+  }
   return { id, payload };
 }
 
@@ -109,6 +115,10 @@ export function careChange(owner, { action, record, values }, today) {
   if (action === "snooze") {
     const snoozedUntil = tomorrow(dueOn(record) > today ? dueOn(record) : today);
     return { guards, changes: [{ ...update, payload: { ...payload, snoozedUntil } }] };
+  }
+  if (action === "unsnooze") {
+    requireValid(payload.snoozedUntil);
+    return { guards, changes: [{ ...update, payload: { ...payload, snoozedUntil: "" } }] };
   }
   const sequence = payload.sequence + 1;
   const event = {

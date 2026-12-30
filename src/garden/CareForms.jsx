@@ -25,7 +25,7 @@ function CareReference({ catalogueId, settings, type }) {
       <strong>{t("From the catalogue")}</strong>
       {entries.map(({ source, taxon, values }, i) => (
         <p key={i}>{values.map(value => reference.terms[value] ?? value).join(" · ")}{" "}
-          <a className="text-link" href={source} target="_blank" rel="noreferrer">{taxon} ↗</a>
+          <a className="text-link" href={source} target="_blank" rel="noreferrer">{taxon}&nbsp;↗</a>
         </p>
       ))}
     </aside>
