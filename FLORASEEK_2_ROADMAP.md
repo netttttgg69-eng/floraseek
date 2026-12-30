@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phase 1 is the engineering foundation. Milestones 2–8 describe proposed future work. **My Garden requires explicit approval before implementation begins.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phase 1 is complete. My Garden is approved for Phase 2. Milestones 3–8 remain proposals. **Stop before Phase 3.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 
