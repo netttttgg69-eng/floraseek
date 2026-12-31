@@ -3,7 +3,7 @@ import { ChevronDown, Flower2 } from "lucide-react";
 import { useLanguage } from "../i18n/context.js";
 import { Modal, PreferenceNotice, LoadingStatus } from "./ui.jsx";
 import useFlowerBucks from "../hooks/useFlowerBucks.js";
-import { formatFlowerBucks } from "../utils/flowerBucks.js";
+import { formatFlowerBucks } from "../rewards/shared.js";
 
 export default function FlowerBuckDisplay() {
   const { t, locale } = useLanguage();

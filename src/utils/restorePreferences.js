@@ -2,7 +2,7 @@ import { plants } from "../data/plants.js";
 import { languages, preferenceKey } from "../i18n/languages.js";
 import { writeSavedPlantIds } from "./savedPlants.js";
 import { writeComparisonPlantIds } from "./comparison.js";
-import { FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY } from "./flowerBucks.js";
+import { FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY } from "../rewards/shared.js";
 
 const previousOrigin = "https://www.floraseek.org";
 const importedKey = "floraseek.importedFromWww";

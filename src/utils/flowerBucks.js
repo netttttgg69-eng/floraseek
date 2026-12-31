@@ -1,8 +1,7 @@
 import { readPreference, writePreference } from "../storage/preferences.js";
+import { FLOWERBUCKS_STORAGE_KEY, toSafeInteger } from "../rewards/shared.js";
 
-export const FLOWERBUCKS_STORAGE_KEY = "floraseek-flowerbucks-state-v1";
-export const LEDGER_KEY = "floraseek-flowerbucks-ledger-v2";
-export const STAGE_KEY = LEDGER_KEY + "-pending";
+export { FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY, formatFlowerBucks } from "../rewards/shared.js";
 export const FLOWERBUCKS_EVENT = "floraseek-flowerbucks-change";
 
 export const FLOWERBUCK_EARNING_SETTINGS = {
@@ -64,12 +63,6 @@ const DEFAULT_FLOWERBUCK_STATE = {
     noRealWorldValue: true,
   },
 };
-
-function toSafeInteger(value, fallback = 0) {
-  if (typeof value !== "number" && typeof value !== "string") return fallback;
-  const number = Number(value);
-  return Number.isFinite(number) && number >= 0 ? Math.floor(number) : fallback;
-}
 
 export function normalizeState(state = {}) {
   const dailyRewards = state.dailyRewards && typeof state.dailyRewards === "object"
@@ -241,10 +234,6 @@ export function selectFlowerBuckTheme(themeId) {
       ? { ...state, selectedTheme: themeId }
       : state
   ));
-}
-
-export function formatFlowerBucks(amount, locale = "en") {
-  return new Intl.NumberFormat(locale).format(toSafeInteger(amount));
 }
 
 export function getLocalDateKey(date = new Date()) {
