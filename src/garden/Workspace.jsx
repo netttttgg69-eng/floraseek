@@ -14,6 +14,7 @@ import CareDialog from "./CareDialog.jsx";
 import CareQueue from "./CareQueue.jsx";
 import useToday from "./useToday.js";
 import "./garden.css";
+import "./journal.css";
 
 function SpecimenCard({ record, onEdit, onMove, onCare, onJournal, busy }) {
   const { t, locale } = useLanguage();

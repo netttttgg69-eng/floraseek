@@ -1,4 +1,11 @@
-.journal-dialog.fs-modal { width: min(46rem, calc(100% - 1.5rem)); overflow-wrap: anywhere; }
+.garden-card .plant-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+.garden-card .plant-card-actions .button { width: 100%; }
+.garden-card .plant-card-actions .button:last-child:nth-child(3) { grid-column: 1 / -1; }
+.journal-dialog.fs-modal { width: min(45rem, calc(100% - 1.5rem)); overflow-wrap: anywhere; }
 .journal-dialog .eyebrow { margin: .3rem 3.2rem .45rem 0; display: block; }
 .journal-dialog h2 { margin-inline-end: 3.3rem; min-height: 0; }
 .journal-dialog .button { padding-inline: .85rem; }
@@ -30,19 +37,19 @@
 .journal-event, .journal-attachment p, .journal-observation .garden-actions { margin-top: .8rem; }
 .journal-zoom { padding: 0; border: 0; background: transparent; cursor: zoom-in; width: min(10rem, 100%); }
 .journal-zoom img, .journal-attachment img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
-.journal-attachment img { width: min(9rem, 100%); }
+.journal-attachment img { width: min(9rem, 100%); object-fit: contain; }
 .journal-observation > img { width: 100%; max-height: 55vh; object-fit: contain; background: var(--ground); }
 .journal-measures { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .75rem; }
 .journal-measures dt { font-size: .85rem; color: var(--muted); }
 .journal-measures dd { font: 1.45rem var(--serif); color: var(--ink); margin-top: .2rem; font-variant-numeric: tabular-nums; }
 .journal-inputs, .journal-comparison { display: grid; gap: .85rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .journal-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
-.journal-attachment .garden-actions { justify-content: flex-start; }
+.journal-form .journal-attachment .garden-actions { justify-content: flex-start; }
 .journal-comparison label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin-bottom: .9rem; }
-.journal-comparison img { aspect-ratio: 1; }
+.journal-comparison img { aspect-ratio: 4 / 3; }
 .journal-change, .journal-delete { margin-top: var(--space-3); }
 @media (max-width: 34rem) {
-  .journal-inputs { grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); }
+  .journal-inputs { grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); }
   .journal-comparison { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .journal-zoom, .journal-attachment img { width: 100%; }
   .journal-observation > img { max-height: 40vh; }

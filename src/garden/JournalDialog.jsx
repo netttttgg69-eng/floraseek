@@ -6,7 +6,6 @@ import { plantTitle } from "./careLabels.js";
 import { newEntry } from "./journal.js";
 import { downloadBackup } from "./journalBackup.js";
 import { Comparison, EntryEditor, Observation } from "./JournalEntry.jsx";
-import "./journal.css";
 
 function Timeline({ data, plant, show, disabled, download }) {
   const { t, locale } = useLanguage();
@@ -15,7 +14,8 @@ function Timeline({ data, plant, show, disabled, download }) {
   const { entries, usage } = data;
   const archived = plant.payload.archived;
   const visible = oldest ? entries.slice(0, limit) : entries.slice(-limit).reverse();
-  const used = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(usage.bytes / 1048576);
+  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const used = usage.bytes > 0 && usage.bytes < 10486 ? "<" + format.format(0.01) : format.format(usage.bytes / 1048576);
   return (
     <div className="journal-timeline">
       {archived && <p>{t("Restore this plant to add or change entries.")}</p>}

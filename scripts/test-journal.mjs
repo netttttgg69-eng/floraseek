@@ -90,7 +90,7 @@ async function exercise({ code, prefix }, width) {
     await field(page, "leafCount").fill("0");
     await field(page, "careEventId").selectOption("Ivy:water:1");
     await attach(page, photo);
-    const image = form(page).locator(".journal-attachment img");
+    const image = imageFor(page);
     await image.waitFor();
     await image.evaluate(img => img.decode());
     assert.deepEqual(await image.evaluate(img => [img.naturalWidth, img.naturalHeight]), [80, 160]);
@@ -111,6 +111,10 @@ async function exercise({ code, prefix }, width) {
     assert.deepEqual(await dates(page), ["2024-03-10", "2024-02-29"]);
     await timeline(page).locator("select").selectOption("old");
     assert.deepEqual(await dates(page), ["2024-02-29", "2024-03-10"]);
+    await page.waitForFunction(() => {
+      const photos = document.querySelectorAll(".journal-zoom img");
+      return photos.length === 2 && [...photos].every(image => image.complete && image.naturalWidth === 80);
+    });
     await fits(page, code + "-journal-timeline");
     await page.locator(".journal-zoom").first().tap();
     await dialog(page).locator(".journal-observation > img").waitFor();
@@ -119,6 +123,10 @@ async function exercise({ code, prefix }, width) {
     await tools.nth(1).click();
     assert.deepEqual(await dialog(page).locator(".journal-change dd").allTextContents(),
       [code === "fr" ? "+3,25" : "+3.25", "+3"]);
+    await page.waitForFunction(() => {
+      const photos = document.querySelectorAll(".journal-comparison img");
+      return photos.length === 2 && [...photos].every(image => image.complete && image.naturalHeight === 160);
+    });
     await fits(page, code + "-journal-compare");
     await dialog(page).locator(".garden-return").click();
     const waiting = page.waitForEvent("download");
@@ -219,6 +227,25 @@ async function exercise({ code, prefix }, width) {
     await page.locator(".garden-backup [role=status]").waitFor();
     assert.equal(await page.locator(".garden-backup .primary").count(), 0);
     await close(page);
+    // Simulate one lost blob in this disposable restore profile. The
+    // normal preview must offer repair even though no plants are missing.
+    await page.evaluate(photoId => new Promise((resolve, reject) => {
+      const request = indexedDB.open("floraseek-companion");
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction("records", "readwrite");
+        tx.objectStore("records").delete(["journalPhotos", photoId]);
+        tx.onabort = () => reject(tx.error);
+        tx.oncomplete = () => { db.close(); resolve(); };
+      };
+    }), full.journalPhotos[0].id);
+    await enter(page);
+    assert.equal(await entries(page).locator("img").count(), 0);
+    await close(page);
+    await restore(page, full);
+    await page.waitForSelector("dialog", { state: "detached" });
+    assert.deepEqual((await download(page)).journalPhotos, full.journalPhotos);
     await enter(page);
     await remove(page, "PrivateNote");
     await remove(page, "New growth");

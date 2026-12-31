@@ -8,7 +8,7 @@ import { prepareJournalPhoto } from "./journalPhotos.js";
 
 const labels = { heightCm: "Height (cm)", spreadCm: "Spread (cm)", leafCount: "Leaf count" };
 
-function Photo({ photo, date }) {
+function Photo({ photo, date, lazy = false }) {
   const { t } = useLanguage();
   const [source, setSource] = useState(null);
   const blob = photo?.payload.blob;
@@ -18,10 +18,10 @@ function Photo({ photo, date }) {
     setSource({ blob, url });
     return () => URL.revokeObjectURL(url);
   }, [blob]);
-  if (!blob || source?.failed) return <p>{t("Photo unavailable. Repair it from a garden backup or edit this entry.")}</p>;
+  if (!blob || (source?.failed && source.blob === blob)) return <p>{t("Photo unavailable. Repair it from a garden backup or edit this entry.")}</p>;
   if (blob !== source?.blob) return null;
-  return <img src={source.url} alt={t("Plant observation on {date}", { date })} loading="lazy"
-    onError={() => setSource({ failed: true })} />;
+  return <img src={source.url} alt={t("Plant observation on {date}", { date })} loading={lazy ? "lazy" : "eager"}
+    onError={() => setSource({ blob, failed: true })} />;
 }
 
 function eventLabel({ t, locale }, event) {
@@ -54,7 +54,7 @@ export function Observation({ entry, data, edit, remove, zoom, disabled }) {
     <article className="journal-observation">
       {photoId && (zoom && photo ?
         <button className="journal-zoom" type="button" onClick={zoom} aria-label={t("View photo from {date}", { date })}>
-          <Photo photo={photo} date={date} />
+          <Photo photo={photo} date={date} lazy />
         </button> : <Photo photo={photo} date={date} />)}
       <div>
         <time dateTime={on}>{date}</time>
@@ -75,8 +75,13 @@ export function Comparison({ data }) {
   const { entries } = data;
   const [start, setStart] = useState(entries[0].id);
   const [end, setEnd] = useState(entries.at(-1).id);
-  const earlier = entries.find(row => row.id === start) ?? entries[0];
-  const later = entries.find(row => row.id === end) ?? entries.at(-1);
+  // If another tab moved or removed an endpoint, keep the pair ordered.
+  const from = entries.findIndex(row => row.id === start);
+  const to = entries.findIndex(row => row.id === end);
+  const firstIndex = from >= 0 && from < to ? from : 0;
+  const lastIndex = to > firstIndex ? to : entries.length - 1;
+  const earlier = entries[firstIndex];
+  const later = entries[lastIndex];
   function side(first) {
     const entry = first ? earlier : later;
     return (
@@ -84,8 +89,8 @@ export function Comparison({ data }) {
         <label>{t(first ? "Earlier entry" : "Later entry")}
           <select value={entry.id} onChange={event => (first ? setStart : setEnd)(event.target.value)}>
             {entries.map((row, i) => <option key={row.id} value={row.id}
-              disabled={first ? i >= entries.indexOf(later) : i <= entries.indexOf(earlier)}>
-              {displayDate(locale, row.payload.on)} · {i + 1} {row.payload.note.slice(0, 32)}
+              disabled={first ? i >= lastIndex : i <= firstIndex}>
+              {displayDate(locale, row.payload.on)} · {i + 1}
             </option>)}
           </select>
         </label>
@@ -143,21 +148,21 @@ export function EntryEditor({ initial, data, stale, disabled, cancel, submit, pr
   return (
     <form className="garden-form journal-form" onSubmit={save} autoComplete="off" aria-busy={disabled}>
       <label>{t("Observation date")}
-        <input required name="on" type="date" max="9999-12-31" value={draft.on}
+        <input required name="on" type="date" disabled={disabled && !preparing} max="9999-12-31" value={draft.on}
           onChange={event => update({ on: event.target.value })} />
       </label>
       <label>{t("What changed?")}
-        <textarea name="note" maxLength={maxNote} rows={3} value={draft.note} spellCheck={false}
+        <textarea name="note" disabled={disabled && !preparing} maxLength={maxNote} rows={3} value={draft.note} spellCheck={false}
           onChange={event => update({ note: event.target.value })} />
       </label>
       <div className="journal-inputs">
         {measures.map(key => <label key={key}>{t(labels[key])}
-          <input name={key} type="number" min="0" step={key === "leafCount" ? "1" : "0.01"} max="99999"
+          <input name={key} type="number" disabled={disabled && !preparing} min="0" step={key === "leafCount" ? "1" : "0.01"} max="99999"
             value={draft[key] ?? ""} onChange={event => update({ [key]: event.target.value })} />
         </label>)}
       </div>
       {data.events.size > 0 && <label>{t("Related care check (optional)")}
-        <select name="careEventId" value={draft.careEventId} onChange={event => update({ careEventId: event.target.value })}>
+        <select name="careEventId" disabled={disabled && !preparing} value={draft.careEventId} onChange={event => update({ careEventId: event.target.value })}>
           <option value="">{t("No linked check")}</option>
           {Array.from(data.events, ([id, care]) => <option key={id} value={id}>{eventLabel(language, care)}</option>)}
         </select>
