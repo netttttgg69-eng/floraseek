@@ -2,7 +2,7 @@
 
 ## Boundary
 
-Existing preferences retain their original keys. The My Garden workspace opens IndexedDB when visited. FlowerBucks can also open it for optional achievement checks and as a transaction lock on browsers without Web Locks. FloraView opens the database on demand for the saved design library. The migration inspector stays outside the application. There is no startup migration, network transport, login, background uploader or new tracking. Nothing makes the entire site available offline. IndexedDB operations can run locally once the code is available.
+Existing preferences retain their original keys. The My Garden workspace opens IndexedDB when visited. FlowerBucks can also open it for optional achievement checks and as a transaction lock on browsers without Web Locks. FloraView opens the database on demand for the saved design library. FloraDoctor opens short-lived connections for requested journal references and history operations. The migration inspector stays outside the application. There is no startup migration, network transport, login, background uploader or new tracking. Nothing makes the entire site available offline. IndexedDB operations can run locally once the code is available.
 
 | Current key | Format and treatment |
 | --- | --- |
@@ -34,7 +34,7 @@ The garden hook calls `openCompanion()` on mount and closes its handle on teardo
 | designPhotos | type | Opt-in background PNG Blob paired to one design by its ID |
 | achievements | ruleId | Reserved. The local v2 ledger keeps receipts and balance together in one preference. |
 | seasonal | gardenId | Region or hemisphere preference, source version and expiry |
-| doctor | specimenId | User observations, local evidence and guidance version |
+| doctor | specimenId | Optional private observation, structured answers, date, note, reference IDs, media choice and guidance version |
 
 Use `get(kind, id)` for a single record. Use `page(kind, { after, limit })` for ordered ID pages of 50 by default and at most 250. Pages include tombstones. Filter them from normal UI. `commit({ kind, id, expectedRevision, payload })` inserts at revision zero or replaces the exact revision read. A null payload records a deletion with no prior content. A tombstone prevents stale resurrection but is not an undo log. A restore needs a retained copy and the current revision. The transaction checks the previous record and writes atomically, reports success only on completion, and rejects stale writes or unsupported schemas. Reload on conflict and let the person reconcile independent changes. Close handles on teardown. Older tabs close on version changes. Surface storage denial, blocked upgrades and quota errors before implying a save.
 
@@ -96,6 +96,19 @@ Phase 4 adds two collections in the existing object store. No database upgrade, 
 - A version 3 JSON document extends version 2 with `journal` and `journalPhotos`. Entries are ID and payload pairs. Each distinct photo is serialized once as an ID and a base64 `jpeg` string. Original images, file names, local revision tokens and object URLs are excluded. The importer checks the complete graph, field shapes, dates, measurements, care links, matching image IDs, decoded dimensions and count and size limits. Missing, duplicate or unreferenced attachments invalidate the file.
 - A version 3 restore adds complete missing families in one transaction. Existing specimens and deletion markers win. For a missing photo only, the importer can repair a matching local entry with the same photo ID. It checks again inside the transaction. No profile or journal content is updated during repair. Downloads containing no observations continue to emit the lowest applicable version.
 - Photo bytes and count are capped. Large text histories and JSON backups are still held in memory. A future scale-up may need a streaming format and persistent reference indexes. Current users can export individual plants separately.
+
+## FloraDoctor observations
+
+The [observation guide and review register](floradoctor.md) describe the local preview, publication restrictions and recovery. FloraDoctor uses the existing private My Garden route, the reserved `doctor` kind and the existing version 1 database and record envelope. No startup migration, service request, new public page, URL parameter, analytics event or automatic save is added.
+
+- **Draft.** Structured answers, the current plant selection, optional journal reference, note and prepared image live in component memory. Only structured choices enter the comparison function. Closing the dialog discards the draft. Reviewing a check does not write a history row. Opening an existing history row never invokes an external service.
+- **Save.** An explicit save creates a new opaque ID and a revision-checked snapshot. The version 1 payload holds `day` as a local calendar date, `specimenId`, `journalId`, `journalRevision`, `answers`, `note` and `photo`. Unlinked observations use `@standalone`, which cannot be a specimen ID. A missing journal link is represented by an empty ID and revision zero. A strict validator checks allowed selections, real dates, IDs and the 1,200-character note limit. No inferred diagnosis or free-form analysis is stored.
+- **References.** Only an explicit link request reads journal entries for one specimen. The save transaction checks the current specimen and journal revisions along with the new observation ID. A mismatch or deleted parent aborts the write. Revisit the selections, remove a stale link or retry. No journal text, photo, care event or specimen nickname is copied. A later inspection can resolve the referenced entry only when its plant and revision still match. Individual plant cards scope history to their IDs. The garden header can inspect all observations.
+- **Media.** Reuse the journal image pipeline for JPG, PNG or WebP inputs up to 12 MiB. The oriented, flattened JPEG has a longest side up to 1,800 pixels and a 2 MiB size limit. Image preparation can fail independently of the text flow. Only a separate checked option places that JPEG Blob in the observation. The original file and filename are omitted. The photo is a personal visual reference and is never analysed. A temporary object URL is revoked on change or unmount.
+- **Retention.** Garden backups, FlowerBucks files and FloraView designs do not include this collection. There is no account copy, automatic expiry or synchronization. History currently reads the collection on request. Individual image size and available browser storage limit retention. A large collection may eventually need pagination. Photos decode only for a draft or a selected observation.
+- **Deletion and recovery.** Confirmed deletion replaces the exact expected revision with a payload-free tombstone. It drops the observation and its local media together. A stale deletion cannot erase a different version. Refresh history after a conflict. Unsupported payloads are left unchanged. Storage errors and quota failures do not record partial data. A failed save leaves the draft available for another attempt. Storage denial still permits a private text check.
+
+Run `node --test tests/doctor.test.js` and, after building, `npm run test:doctor` for fixture, local history, deletion, privacy and host behavior.
 
 ## FloraView designs
 
