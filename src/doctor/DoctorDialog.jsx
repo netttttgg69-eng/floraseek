@@ -25,7 +25,7 @@ export default function DoctorDialog({ plants, specimen, dismiss, trigger }) {
   const [view, setView] = useState("edit");
   const [previous, setPrevious] = useState("edit");
   const [draft, setDraft] = useState(() => fresh(specimen));
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState(null);
   const [history, setHistory] = useState(null);
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState("");
@@ -44,7 +44,11 @@ export default function DoctorDialog({ plants, specimen, dismiss, trigger }) {
   useEffect(() => {
     if (error) alert.current?.focus();
     else if (status) success.current?.focus();
-    else title.current?.focus();
+    else {
+      title.current?.focus({ preventScroll: true });
+      const dialog = title.current?.closest("dialog");
+      if (dialog) dialog.scrollTop = 0;
+    }
   }, [view, error, status]);
 
   function show(next) {
@@ -82,7 +86,7 @@ export default function DoctorDialog({ plants, specimen, dismiss, trigger }) {
         await deleteObservation(selected);
         if (selected.id === saved) {
           setDraft(fresh(specimen));
-          setSaved(false);
+          setSaved(null);
           setPrevious("edit");
         }
         setHistory(current => ({ ...current, items: current.items.filter(row => row.id !== selected.id) }));
@@ -92,6 +96,7 @@ export default function DoctorDialog({ plants, specimen, dismiss, trigger }) {
       } else {
         const [row] = await saveObservation(draft);
         setSaved(row.id);
+        if (!draft.keep) edit({ photo: null });
         setStatus("Observation saved in this browser.");
       }
     } catch (reason) {
@@ -129,7 +134,7 @@ export default function DoctorDialog({ plants, specimen, dismiss, trigger }) {
           {!saved ? <>
             <Button className="doctor-edit" disabled={busy} onClick={editAnswers}>{t("Edit answers")}</Button>
             <Button className="doctor-save" variant="primary" disabled={busy} onClick={() => write()}>{t("Save observation")}</Button>
-          </> : <Button className="doctor-new" onClick={() => { setSaved(false); setDraft(fresh(specimen)); show("edit"); }}>{t("New check")}</Button>}
+          </> : <Button className="doctor-new" onClick={() => { setSaved(null); setDraft(fresh(specimen)); show("edit"); }}>{t("New check")}</Button>}
           {historyButton}
         </div>
       </>}

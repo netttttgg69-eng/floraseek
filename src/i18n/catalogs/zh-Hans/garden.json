@@ -203,5 +203,6 @@
   "Back to journal": "返回日记",
   "Add two entries to compare growth.": "添加两篇日记即可对比生长情况。",
   "This removes the entry and its photo unless another entry uses it. Export first if you need a copy.": "将删除此日记和照片。若其他日记也使用该照片，则会保留照片。如需副本，请先导出。",
-  "Delete entry": "删除日记"
+  "Delete entry": "删除日记",
+  "FloraDoctor observations and their photos are excluded from garden backups.": "花园备份不包含 FloraDoctor 观察记录及其照片。"
 }

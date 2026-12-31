@@ -203,5 +203,6 @@
   "Back to journal": "Retour au carnet",
   "Add two entries to compare growth.": "Ajoutez deux entrées pour comparer la croissance.",
   "This removes the entry and its photo unless another entry uses it. Export first if you need a copy.": "Cette entrée sera supprimée avec sa photo, sauf si une autre entrée utilise la même photo. Exportez d’abord le carnet pour conserver une copie.",
-  "Delete entry": "Supprimer l’entrée"
+  "Delete entry": "Supprimer l’entrée",
+  "FloraDoctor observations and their photos are excluded from garden backups.": "Les observations de FloraDoctor et leurs photos sont exclues des sauvegardes du jardin."
 }

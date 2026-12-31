@@ -21,6 +21,7 @@ const policySections = [
   {
     icon: Shield,
     title: "Privacy and user data",
+    doctor: "FloraDoctor uses the answers you select on this device. Notes and photos are optional. Saved observations stay in this browser profile, separate from garden backups. You can delete them in FloraDoctor.",
     rewards: "FlowerBucks stores your balance, themes and claims in this browser. Optional achievements use garden records. Reward backups include the IDs of qualifying records and exclude your notes and photos.",
     extra: "My Garden stores your plants, locations, notes, care records, journal entries and photos in this browser. Anyone using this browser profile can see them. Garden pages are excluded from analytics. Downloaded backups are plain text.",
     body: "Saved plants and cached climate lookups are stored in the browser. Floraseek does not currently implement sign-in, user accounts, or server-side profiles.",
@@ -47,13 +48,14 @@ export default function AiPolicyPage() {
             <p>{t(analyticsNotice)}</p>
             <p>{t("Referral counts are incomplete when browsers or apps hide the source. Google AI Overviews cannot be distinguished reliably from other Google visits by the referring URL alone.")}</p>
           </article>
-          {policySections.map(({ body, extra, rewards, icon: Icon, title }) => (
+          {policySections.map(({ body, extra, rewards, doctor, icon: Icon, title }) => (
             <article className="detail-card" key={title}>
               <Icon size={24} aria-hidden="true" />
               <h2>{t(title)}</h2>
               <p>{t(body)}</p>
               {extra && <p>{t(extra)}</p>}
               {rewards && <p>{t(rewards)}</p>}
+              {doctor && <p>{t(doctor)}</p>}
             </article>
           ))}
           <article className="detail-card">

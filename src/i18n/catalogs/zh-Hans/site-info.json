@@ -102,5 +102,6 @@
   "Save your first Growth Journal entry.": "在生长日记中保存第一条观察记录。",
   "Look back": "回顾成长",
   "Keep observations on two different dates for the same plant.": "为同一株植物保留两个不同日期的观察记录。",
-  "FlowerBucks stores your balance, themes and claims in this browser. Optional achievements use garden records. Reward backups include the IDs of qualifying records and exclude your notes and photos.": "FlowerBucks 在此浏览器中保存余额、主题和奖励领取记录。可选成就使用花园记录。奖励备份包含符合条件的记录编号，不含笔记或照片。"
+  "FlowerBucks stores your balance, themes and claims in this browser. Optional achievements use garden records. Reward backups include the IDs of qualifying records and exclude your notes and photos.": "FlowerBucks 在此浏览器中保存余额、主题和奖励领取记录。可选成就使用花园记录。奖励备份包含符合条件的记录编号，不含笔记或照片。",
+  "FloraDoctor uses the answers you select on this device. Notes and photos are optional. Saved observations stay in this browser profile, separate from garden backups. You can delete them in FloraDoctor.": "FloraDoctor 使用你在本设备上选择的回答。笔记和照片均为可选项。观察记录仅保存在此浏览器个人资料中，不包含在花园备份里。你可以在 FloraDoctor 中删除这些记录。"
 }

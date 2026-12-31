@@ -103,6 +103,8 @@ async function localized(page, { code, prefix }, width) {
   await result(page, "ambiguous");
   assert.equal(await page.locator(".doctor-pattern").count(), 2);
   assert.equal(await page.locator('.doctor-pattern a[referrerpolicy="no-referrer"]').count(), 2);
+  await panel(page).locator(".doctor-preview").waitFor();
+  assert.equal(await panel(page).evaluate(node => node.scrollTop), 0);
   await fits(page, "result-" + code);
   await edit(page);
   await field(page, "moisture").selectOption("mixed");
@@ -271,6 +273,7 @@ await isolated(768, async page => {
   await fill(page);
   await submit(page);
   await result(page, "review");
+  assert.equal(await panel(page).locator(".doctor-preview").count(), 0);
   assert.equal(await page.locator(".doctor-pattern").count(), 0);
   assert.deepEqual(await inspect(page), []);
   console.log("Public host with no sign-off shows no unapproved suggestions");

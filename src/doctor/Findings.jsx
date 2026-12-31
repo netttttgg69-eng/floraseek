@@ -43,9 +43,10 @@ export function ObservationSummary({ data, plant, saved = false }) {
 
 export default function Findings({ answers }) {
   const { t } = useLanguage();
-  const preview = import.meta.env.DEV || previewHost(window.location.hostname);
+  const preview = previewHost(window.location.hostname);
   const { code, matches, summary, escalation } = assess(answers, preview);
   return <section className="doctor-findings" data-outcome={code}>
+    {preview && <span className="doctor-preview">{t("Local preview · Observation only")}</span>}
     <h3>{t(matches.length ? "Possible explanations" : "No conclusion")}</h3>
     <p>{t(summary)}</p>
     {matches.map(rule => {
@@ -61,7 +62,7 @@ export default function Findings({ answers }) {
         </a>
       </article>;
     })}
-    {!matches.length && code !== "rapid" && <p>{t(followUp)}</p>}
+    {preview && !matches.length && code !== "rapid" && <p>{t(followUp)}</p>}
     <p className="doctor-escalation">{t(escalation)}</p>
   </section>;
 }

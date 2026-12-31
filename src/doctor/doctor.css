@@ -1,9 +1,9 @@
 .fs-modal.garden-dialog.doctor-dialog { width: min(37rem, calc(100% - 1.5rem)); overflow-wrap: anywhere; }
 .doctor-dialog .doctor-brand {
-  display: flex; align-items: center; gap: .5rem; color: var(--theme-accent);
-  font: var(--type-label); margin: .35rem 0 .55rem;
+  display: flex; clear: none; align-items: center; gap: .5rem; color: var(--theme-accent);
+  font: var(--type-label); min-height: var(--control-size);
 }
-.doctor-dialog h2 { clear: both; min-height: 0; }
+.doctor-dialog h2 { clear: both; min-height: 0; margin-top: 1rem; }
 .doctor-content, .doctor-summary, .doctor-pattern, .doctor-findings, .doctor-signs, .doctor-context {
   display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr);
 }
@@ -28,7 +28,7 @@
 .doctor-check input[type=checkbox] { flex: none; width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0; accent-color: var(--theme-accent); }
 .doctor-link .button { margin-top: .6rem; }
 .doctor-photo { width: 100%; max-height: min(18rem, 36vh); object-fit: contain; background: var(--ground); }
-.doctor-findings h3, .doctor-summary h3, .doctor-pattern h4 { font: 400 1.48rem/1.15 var(--serif); }
+.doctor-findings h3, .doctor-summary h3, .doctor-pattern h4 { margin: 0; font: 400 1.48rem/1.15 var(--serif); }
 .doctor-summary, .doctor-pattern { background: var(--ground); padding: 1rem; gap: .6rem; border: 1px solid var(--line); border-radius: 3px; }
 .doctor-pattern .doctor-evidence, .doctor-content [role=status] { color: var(--theme-accent); }
 .doctor-pattern strong { font: var(--type-label); }
@@ -44,3 +44,4 @@
 @media (min-width: 36rem) {
   .doctor-context, .doctor-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.doctor-preview { font: var(--type-label); color: var(--theme-accent); }

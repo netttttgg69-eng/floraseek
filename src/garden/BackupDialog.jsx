@@ -62,6 +62,7 @@ export default function BackupDialog({ records, snapshot, repairs, onRestore, on
     <Modal className="garden-dialog" label={title} onDismiss={() => { if (!busy) onDismiss(); }}>
       <h2>{title}</h2>
       <div className="garden-backup" aria-busy={busy}>
+        <p>{t("FloraDoctor observations and their photos are excluded from garden backups.")}</p>
         <p>{t("Download a copy of your growing and archived plants. The file includes journals, photos, care records, private notes and locations. Keep it somewhere safe.")}</p>
         <Button disabled={busy} onClick={download}><Download size={17} aria-hidden="true" />{t("Download backup")}</Button>
         <h3>{t("Restore from a file")}</h3>
