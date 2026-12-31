@@ -45,6 +45,15 @@ async function discovery(context, { prefix, code }) {
     await page.waitForSelector("html[data-flower-theme]");
     await semantics(page);
     await fits(page, code + "-" + (route.slice(1).replaceAll("/", "-") || "home"));
+    if (route === "/") {
+      for (const width of [320, 390, 608]) {
+        await page.setViewportSize({ width, height: 790 });
+        const heading = await page.locator(".hero-intro").boundingBox();
+        const leaf = await page.locator(".hero-emblem").boundingBox();
+        assert.ok(heading.x + heading.width <= leaf.x, code + " leaf overlaps headline at " + width);
+      }
+      await page.setViewportSize({ width: 320, height: 790 });
+    }
   }
   await page.close();
   console.log(code, "discovery, profile, quiz, comparison, FloraView and blog landmarks and controls passed");

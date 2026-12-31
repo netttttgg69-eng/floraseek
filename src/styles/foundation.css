@@ -122,6 +122,9 @@
 }
 @media (max-width: 38rem) {
   .site-header .mobile-menu-panel a { white-space: normal; overflow-wrap: anywhere; }
+  /* Reserve space for the leaf without narrowing longer rotating words. */
+  .home-hero .hero-emblem { width: min(18%, 3.5rem); }
+  .home-hero .hero-intro { display: block; max-width: 80%; }
 }
 .plant-card-actions .garden-link {
   position: relative;

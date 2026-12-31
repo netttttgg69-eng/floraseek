@@ -54,7 +54,7 @@ function Headline({ playing }) {
 
   return (
     <h1 className="hero-title" aria-label={t("Find your perfect plant")}>
-      {t("Find your perfect")}{" "}
+      <span className="hero-intro">{t("Find your perfect")}</span>{" "}
       <span className="hero-words" aria-hidden="true" key={step}>
         {step > 0 && <em className="word-out">{t(words[(step - 1) % words.length])}</em>}
         <em className={step ? "word-in" : ""}>{t(words[step % words.length])}</em>
