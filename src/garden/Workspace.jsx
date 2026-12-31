@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Archive, ArchiveRestore, CalendarDays, Download, Leaf, MapPin, Pencil, Plus, Sprout } from "lucide-react";
+import { Archive, ArchiveRestore, BookOpen, CalendarDays, Download, Leaf, MapPin, Pencil, Plus, Sprout } from "lucide-react";
 import { useLanguage } from "../i18n/context.js";
 import { Button, Card, CardGrid, LoadingStatus } from "../components/ui.jsx";
 import PlantImage from "../components/PlantImage.jsx";
@@ -9,12 +9,13 @@ import { byId } from "./catalogue.js";
 import useGarden from "./useGarden.js";
 import SpecimenEditor from "./SpecimenEditor.jsx";
 import BackupDialog from "./BackupDialog.jsx";
+import JournalDialog from "./JournalDialog.jsx";
 import CareDialog from "./CareDialog.jsx";
 import CareQueue from "./CareQueue.jsx";
 import useToday from "./useToday.js";
 import "./garden.css";
 
-function SpecimenCard({ record, onEdit, onMove, onCare, busy }) {
+function SpecimenCard({ record, onEdit, onMove, onCare, onJournal, busy }) {
   const { t, locale } = useLanguage();
   const { catalogueId, nickname, location, acquiredOn, notes, archived } = record.payload;
   const plant = byId.get(catalogueId);
@@ -47,6 +48,9 @@ function SpecimenCard({ record, onEdit, onMove, onCare, busy }) {
           {!archived && <Button className="garden-care" disabled={busy} onClick={onCare} aria-label={t("Care for {plant}", { plant: title })}>
             <CalendarDays size={16} aria-hidden="true" />{t("Care")}
           </Button>}
+          <Button className="garden-journal" disabled={busy} onClick={onJournal} aria-label={t("Journal for {plant}", { plant: title })}>
+            <BookOpen size={16} aria-hidden="true" />{t("Journal")}
+          </Button>
           <Button onClick={onMove} disabled={busy} aria-label={t(archived ? "Restore {plant}" : "Archive {plant}", { plant: title })}>
             <MoveIcon size={16} aria-hidden="true" />{t(archived ? "Restore" : "Archive")}
           </Button>
@@ -81,6 +85,7 @@ export default function Workspace() {
   const { t } = useLanguage();
   const garden = useGarden();
   const { records, save, restore, snapshot, unavailable, retry, refresh, care } = garden;
+  const [journalId, setJournalId] = useState(null);
   const [careId, setCareId] = useState(null);
   const today = useToday();
   const [archived, setArchived] = useState(false);
@@ -158,10 +163,10 @@ export default function Workspace() {
   }
 
   async function importBackup(entries) {
-    const count = await restore(entries);
+    const { count, repaired } = await restore(entries);
     returnToList.current = true;
     setBackup(false);
-    announce("Plants restored: {count}.", { count });
+    announce(repaired ? "Plants restored: {count}. Photos repaired: {repaired}." : "Plants restored: {count}.", { count, repaired });
   }
 
   const active = records?.filter(record => !record.payload.archived) ?? [];
@@ -202,14 +207,16 @@ export default function Workspace() {
         {error && <p role="alert">{t(error)}</p>}
         {visible.length ? <CardGrid>
           {visible.map(record => <SpecimenCard key={record.id} record={record} busy={moving || unavailable}
-            onEdit={() => setEditor(record)} onCare={event => openCare(record.id, event.currentTarget)} onMove={() => move(record)} />)}
+            onJournal={() => setJournalId(record.id)} onEdit={() => setEditor(record)} onCare={event => openCare(record.id, event.currentTarget)} onMove={() => move(record)} />)}
         </CardGrid> : <p>{t(archived ? "No archived plants yet." : "All your plants are archived. Restore a plant or add a new one.")}</p>}
       </>}
       {editor && <SpecimenEditor initial={editor} latest={records.find(row => row.id === editor.id)}
         onSave={store} refresh={refresh} onDismiss={() => setEditor(null)} />}
       {careId && care.byPlant.has(careId) && <CareDialog owner={care.byPlant.get(careId)}
         today={today} garden={garden} onDismiss={() => setCareId(null)} />}
-      {backup && <BackupDialog records={records} snapshot={snapshot} onRestore={importBackup} onDismiss={() => setBackup(false)} />}
+      {journalId && care.byPlant.has(journalId) && <JournalDialog plant={care.byPlant.get(journalId).plant}
+        garden={garden} today={today} onDismiss={() => setJournalId(null)} />}
+      {backup && <BackupDialog records={records} repairs={garden.repairs} snapshot={snapshot} onRestore={importBackup} onDismiss={() => setBackup(false)} />}
     </section>
   );
 }

@@ -2,12 +2,13 @@ import { useRef, useState } from "react";
 import { Download, Upload } from "lucide-react";
 import { Button, Modal } from "../components/ui.jsx";
 import { useLanguage } from "../i18n/context.js";
-import { exportGarden, parseGarden } from "./records.js";
+import { decodeBackup, downloadBackup } from "./journalBackup.js";
 
-export default function BackupDialog({ records, snapshot, onRestore, onDismiss }) {
+export default function BackupDialog({ records, snapshot, repairs, onRestore, onDismiss }) {
   const { t } = useLanguage();
   const file = useRef(null);
   const [pending, setPending] = useState(null);
+  const [repairable, setRepairable] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const title = t("Garden backup");
@@ -18,14 +19,10 @@ export default function BackupDialog({ records, snapshot, onRestore, onDismiss }
     setBusy(true);
     setError("");
     try {
-      const text = exportGarden(await snapshot());
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-      link.download = "floraseek-garden.json";
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-    } catch {
-      setError("Could not create a backup. Try again.");
+      await downloadBackup(snapshot);
+    } catch (reason) {
+      setError(reason.name === "MissingPhotoError" ? "A journal photo is missing. Repair it from a backup or replace it before downloading."
+        : "Could not create a backup. Try again.");
     } finally {
       setBusy(false);
     }
@@ -39,7 +36,9 @@ export default function BackupDialog({ records, snapshot, onRestore, onDismiss }
     setError("");
     setBusy(true);
     try {
-      setPending(parseGarden(await selected.text()));
+      const data = await decodeBackup(await selected.text());
+      setRepairable(await repairs(data));
+      setPending(data);
     } catch {
       setError("This file is not a valid My Garden backup. Nothing was imported.");
     } finally {
@@ -52,8 +51,9 @@ export default function BackupDialog({ records, snapshot, onRestore, onDismiss }
     setError("");
     try {
       await onRestore(pending);
-    } catch {
-      setError("Restore failed. Your garden is unchanged. Check browser storage and try again.");
+    } catch (reason) {
+      setError(reason.name === "PhotoLimitError" ? "This backup exceeds the journal photo limit. Restore it in a fresh browser profile."
+        : "Restore failed. Your garden is unchanged. Check browser storage and try again.");
       setBusy(false);
     }
   }
@@ -62,15 +62,19 @@ export default function BackupDialog({ records, snapshot, onRestore, onDismiss }
     <Modal className="garden-dialog" label={title} onDismiss={() => { if (!busy) onDismiss(); }}>
       <h2>{title}</h2>
       <div className="garden-backup" aria-busy={busy}>
-        <p>{t("Download a copy of your growing and archived plants. The file includes care history, schedules, private notes and locations. Keep it somewhere safe.")}</p>
+        <p>{t("Download a copy of your growing and archived plants. The file includes journals, photos, care records, private notes and locations. Keep it somewhere safe.")}</p>
         <Button disabled={busy} onClick={download}><Download size={17} aria-hidden="true" />{t("Download backup")}</Button>
         <h3>{t("Restore from a file")}</h3>
-        <p>{t("Only missing plants and their care records will be added. Existing plants and their schedules stay unchanged.")}</p>
+        <p>{t("Restore adds missing plants with their care and journals. Existing entries stay unchanged. Matching backups can repair missing photos.")}</p>
         <input ref={file} hidden type="file" accept=".json,application/json" onChange={preview} />
         <Button disabled={busy} onClick={() => file.current.click()}><Upload size={17} aria-hidden="true" />{t("Choose backup")}</Button>
         {pending && <p role="status">{t("Plants to add: {add}. Already here: {skip}.", { add: missing, skip: pending.specimens.length - missing })}</p>}
+        {pending?.journal && <p>{t("Journal entries in file: {entries}. Photos: {photos}. Missing photos to repair: {repairs}.", {
+          entries: pending.journal.length, photos: pending.journalPhotos.length, repairs: repairable,
+        })}</p>}
+        {busy && <p aria-live="polite">{t("Checking garden records and photos…")}</p>}
         {error && <p role="alert">{t(error)}</p>}
-        {pending && missing > 0 && <Button variant="primary" disabled={busy} onClick={restore}>{t("Restore missing plants")}</Button>}
+        {pending && (missing > 0 || repairable > 0) && <Button variant="primary" disabled={busy} onClick={restore}>{t(repairable ? "Restore and repair" : "Restore missing plants")}</Button>}
       </div>
     </Modal>
   );

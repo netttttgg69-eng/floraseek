@@ -67,7 +67,7 @@ test("reject invalid backups as a whole before writing, including duplicate IDs 
 test("garden translations cover all controls and preserve interpolation slots", async () => {
   const { readFile } = await import("node:fs/promises");
   const read = path => readFile(new URL("../src/" + path, import.meta.url), "utf8");
-  const sources = await Promise.all(["GardenRoute", "Workspace", "SpecimenEditor", "BackupDialog", "AddToGarden", "CareQueue", "CareDialog", "CareForms"]
+  const sources = await Promise.all(["GardenRoute", "Workspace", "SpecimenEditor", "BackupDialog", "AddToGarden", "CareQueue", "CareDialog", "CareForms", "JournalDialog", "JournalEntry"]
     .map(name => read("garden/" + name + ".jsx")));
   sources.push(await read("garden/careLabels.js"));
   const { profiles } = await import("../src/data/discovery.js");
@@ -87,8 +87,8 @@ test("garden translations cover all controls and preserve interpolation slots", 
       assert.deepEqual(slots(value), slots(key), locale + " " + key);
     }
     for (const source of sources) {
-      for (const [, key] of source.matchAll(/"([A-Z][^"\n]*)"/g)) {
-        if (!["UTC", "VersionError"].includes(key)) assert.ok(translated[key], locale + " " + key);
+      for (const [, key] of source.matchAll(/"((?:[A-Z]|\{check\})[^"\n]*)"/g)) {
+        if (!["UTC", "VersionError", "PhotoLimitError", "MissingPhotoError", "PhotoSizeError", "PhotoContextError", "QuotaExceededError"].includes(key)) assert.ok(translated[key], locale + " " + key);
       }
     }
   }

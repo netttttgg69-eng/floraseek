@@ -21,7 +21,7 @@ const policySections = [
   {
     icon: Shield,
     title: "Privacy and user data",
-    extra: "My Garden stores your plants, locations, notes and care records in this browser. Anyone using this browser profile can see them. Garden pages are excluded from analytics. Downloaded backups are plain text.",
+    extra: "My Garden stores your plants, locations, notes, care records, journal entries and photos in this browser. Anyone using this browser profile can see them. Garden pages are excluded from analytics. Downloaded backups are plain text.",
     body: "Saved plants and cached climate lookups are stored in the browser. Floraseek does not currently implement sign-in, user accounts, or server-side profiles.",
   },
 ];

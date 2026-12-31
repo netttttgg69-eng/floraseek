@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { openCompanion } from "../storage/companion.js";
-import { backupKinds, readGarden, readHistory, restoreGarden, saveSpecimen } from "./records.js";
+import { fullBackupKinds, repairCount, restoreBackup } from "./journalBackup.js";
+import { readJournal, saveEntry } from "./journalStore.js";
+import { readGarden, readHistory, saveSpecimen } from "./records.js";
 
 export default function useGarden() {
   const db = useRef(null);
@@ -8,6 +10,7 @@ export default function useGarden() {
   const generation = useRef(null);
   const [garden, setGarden] = useState({ records: null });
   const [unavailable, setUnavailable] = useState(false);
+  const journal = useCallback(id => readJournal(db.current, id), []);
   const history = useCallback(id => readHistory(db.current, id), []);
   const [attempt, setAttempt] = useState(0);
 
@@ -65,8 +68,11 @@ export default function useGarden() {
     ...garden, unavailable, refresh,
     retry: () => setAttempt(n => n + 1),
     save: record => write(saveSpecimen, record),
-    restore: entries => write(restoreGarden, entries),
-    snapshot: () => db.current.snapshotMany(backupKinds),
+    restore: entries => write(restoreBackup, entries),
+    repairs: entries => repairCount(db.current, entries),
+    saveEntry: input => write(saveEntry, input),
+    journal,
+    snapshot: () => db.current.snapshotMany(fullBackupKinds),
     saveCare: batch => write((connection, input) => connection.commitBatch(input), batch),
     history,
   };
