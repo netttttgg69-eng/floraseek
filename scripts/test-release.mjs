@@ -92,8 +92,10 @@ async function navigation(page, { prefix, code }) {
     if (width === 1440) continue;
 
     const search = page.locator('[aria-controls="mobile-search-panel"]');
+    const openLabel = await search.getAttribute("aria-label");
     await search.press("Enter");
     await focused(page.locator("#mobile-search-panel input"));
+    assert.notEqual(await search.getAttribute("aria-label"), openLabel);
     await page.keyboard.type("pothos");
     await page.locator(".mobile-search .search-results").waitFor();
     await page.keyboard.press("Escape");
@@ -106,6 +108,12 @@ async function navigation(page, { prefix, code }) {
     await fits(page, "menu-" + code + "-" + width);
     await page.keyboard.press("Escape");
     await focused(menu);
+    await menu.press("Enter");
+    await focused(page.locator("#mobile-navigation a").first());
+    await page.keyboard.press("Shift+Tab");
+    await focused(menu);
+    await page.keyboard.press("Escape");
+    assert.equal(await menu.getAttribute("aria-expanded"), "false");
     await backup(page).tap();
     await page.locator(".garden-backup").waitFor();
     await fits(page, "backup-" + code + "-" + width);

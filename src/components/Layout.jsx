@@ -43,18 +43,24 @@ export default function Layout() {
   }, [pathname]);
 
   useEffect(() => {
-    if (isMobileSearchOpen) document.querySelector("#mobile-search-panel input")?.focus();
-    if (isMobileMenuOpen) document.querySelector("#mobile-navigation a")?.focus();
-  }, [isMobileSearchOpen, isMobileMenuOpen]);
+    if (!isMobileSearchOpen && !isMobileMenuOpen) return;
+    const id = isMobileSearchOpen ? "mobile-search-panel" : "mobile-navigation";
+    const panel = document.getElementById(id);
+    const trigger = document.querySelector(`[aria-controls="${id}"]`);
+    panel.querySelector("input, a")?.focus();
 
-  function dismissPanel(event) {
-    if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
-    const panel = event.target.closest("#mobile-navigation, #mobile-search-panel");
-    if (!panel) return;
-    event.preventDefault();
-    closeHeaderPanels();
-    event.currentTarget.querySelector(`[aria-controls="${panel.id}"]`)?.focus();
-  }
+    function dismiss(event) {
+      if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+      if (document.querySelector("dialog[open], .language-selector [aria-expanded=true]")) return;
+      if (panel.contains(document.activeElement)) {
+        event.preventDefault();
+        trigger?.focus();
+      }
+      closeHeaderPanels();
+    }
+    window.addEventListener("keydown", dismiss);
+    return () => window.removeEventListener("keydown", dismiss);
+  }, [isMobileSearchOpen, isMobileMenuOpen]);
 
   function renderNavLink({ to, label, showCount }) {
     return (
@@ -75,7 +81,7 @@ export default function Layout() {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">{t("Skip to main content")}</a>
-      <header className="site-header" onKeyDown={dismissPanel}>
+      <header className="site-header">
         <div className="nav container">
           <NavLink to="/" className="brand" aria-label={t("Floraseek homepage")}>
             <img
@@ -105,7 +111,7 @@ export default function Layout() {
             <button
               className="header-icon-button"
               type="button"
-              aria-label={t("Open plant search")}
+              aria-label={isMobileSearchOpen ? t("Close plant search") : t("Open plant search")}
               aria-controls="mobile-search-panel"
               aria-expanded={isMobileSearchOpen}
               onClick={() => {
