@@ -9,7 +9,9 @@ Approved through milestone 4 on local branch `floraseek-2.0/growth-journal`. Sto
 - [x] Localized recovery, privacy and browser checks. Added npm run test:journal. In isolated Chrome, EN 1440, FR 320 and zh-Hans 390 passed rotated JPEG, metadata removal, oversized and invalid files, Los Angeles to Tokyo restart, conditional care links, draft conflicts, shared photos, comparison, archive, quota rollback and v3 restore. Screenshots identified narrow desktop comparison columns and previews captured before decoding.
 - [x] Refine layouts, preview checks and recovery. Widened the comparison dialog, simplified selectors, aligned card controls and added image decode checks and a missing-photo repair flow in the browser suite. EN and FR passed before an overlapping rebuild interrupted the zh-Hans run by replacing dist. Rebuilt fully and confirmed the asset was present. All 125 tests, lint, both validators and baseline SEO comparison passed. Run the full browser suites on finished builds.
 - [x] Completed integrated journal rerun against stable assets in all three locales, including the new attachment repair test. The independent archive built from `075e2ca` passed its 123 unit tests, lint and both validators. All original 185 uncommitted files and their unstaged patch matched the Phase 3 handoff. Prepared the [Growth Journal guide](docs/growth-journal.md), [storage contract](docs/companion-storage.md) and updates to garden and care instructions.
-- [ ] Final verification, preservation and handoff
+- [x] Final verification, preservation and handoff. Both completed builds passed every suite below. The interrupted browser run was repeated in full after the rebuild, including all three languages. Verified all 185 original files, their binary patch, the generated SEO snapshot and an empty Git index. Documentation is the only change since code checkpoint 075e2ca.
+
+**Phase 4 is complete. Stop before Phase 5.** No open milestone blockers. No production changes, deployment, push, live garden access or spending occurred. The 34 pre-existing modified files and 151 untracked files remain unstaged.
 
 ## Phase 4 verification
 
@@ -21,10 +23,17 @@ Code checkpoint `075e2ca`. The working tree includes the existing catalogue work
 | npm run lint | Passed | Passed |
 | npm run build | Passed | Passed |
 | npm run test:build | Both passed | Both passed |
+| npm run test:journal | Passed | Passed |
+| npm run test:care | Passed | Passed |
+| npm run test:companion | Passed | Passed |
+| npm run test:visibility | Passed | Passed |
+| npm run test:garden | Passed | Passed |
 | Sitemap URLs | 981 | 951 |
 | Localized catalogue pages | 930 | 900 |
 | JSON-LD documents | 2,904 | 2,814 |
 | Non-indexable pages checked | 9 | 9 |
+
+**Browser coverage.** Production assets ran in disposable Chrome profiles with external traffic blocked. Both copies passed keyboard, touch, private-route and storage checks. The journal suite exercised English at 1440 px, French at 320 px and Simplified Chinese at 390 px. It covered a rotated JPEG, EXIF removal, invalid and oversized files, a Los Angeles to Tokyo restart, cross-tab conflicts, care links, comparisons, scoped export, corrupt backups, repair and quota failures. The existing visibility suite also covered tablet widths and the one-time www import. Physical phones and non-Chromium engines were not tested.
 
 **Preservation.** The integrated site contains 310 entries and zero placeholder profile pages. The clean archive contains 300 entries and the existing 150 localized placeholder pages. The original unstaged catalogue additions, photographs and tests explain the differences. All 1,384 integrated HTML heads matched the Phase 3 baseline after excluding generated asset references. Sitemap and robots hashes matched exactly.
 

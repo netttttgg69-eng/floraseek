@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phase 1, [Phase 2, My Garden](docs/my-garden.md), and [Phase 3, Plant Care System](docs/plant-care.md), are complete on local development branches. Phase 4 is approved and in progress. Milestones 5–8 remain proposals. **Stop before Phase 5.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phases 1–4 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md) and [Growth Journal](docs/growth-journal.md). Milestones 5–8 remain proposals. **Stop before Phase 5.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 
@@ -42,6 +42,8 @@ Implemented on `floraseek-2.0/plant-care`. [Calendar rules and examples](docs/pl
 - A person can change or decline every suggested interval. Denied notifications and absent climate data leave the queue usable.
 
 ## 4. Growth Journal
+
+Implemented on `floraseek-2.0/growth-journal`. See [journal workflows and photo limits](docs/growth-journal.md), [version 3 backups and recovery](docs/companion-storage.md) and [verification results](PROGRESS.md). Journal and photo records share the existing database so a single transaction protects all attachment references.
 
 **Requirements.** Record dated notes, measurements and optional photos for each specimen. Provide a timeline, editing, comparison and export. Keep media local by default and explain storage use.
 
