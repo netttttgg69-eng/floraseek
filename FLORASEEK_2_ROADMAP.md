@@ -99,6 +99,8 @@ Implemented on `floraseek-2.0/growth-journal`. See [journal workflows and photo 
 
 ## 8. UX, Testing and Launch
 
+**Local verification complete. Deployment on hold.** The [release readiness report](docs/release-readiness.md) records the two catalogue baselines, workflow review, automated checks, device matrix and rollback rehearsal. See [Phase 8 verification](PROGRESS.md#phase-8-verification). Confirm the intended catalogue, physical device and screen reader results, independent content reviews, target and launch authorization before any release.
+
 **Requirements.** Review all workflows against the five [interaction principles](docs/foundation-design.md). Confirm privacy boundaries, recoverability, performance budgets, multilingual parity, SEO continuity and operational rollback.
 
 **Dependencies.** Accepted prior milestones, signed-off content, a supported device matrix, representative local backups, a release candidate, an approved deployment target and explicit launch authorization.

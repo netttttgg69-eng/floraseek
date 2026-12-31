@@ -12,8 +12,29 @@ Approved for local pre-deployment work only on `floraseek-2.0/release-candidate`
 - [x] Added handling for Escape after tabbing back to the mobile opener, a localized search close label and keyboard tests. The 149 tests and lint passed. Verify the additional interactions on the final builds.
 - [x] Application revision `37f1572` passed 147 clean and 149 integrated tests, lint, builds and validators. Both matched Phase 7 SEO, including 393 redirects each. Initial gzip deltas are +290 and +297 bytes. Extra keyboard checks passed. Offscreen Mac WebKit passed 18 route, locale and zoom combinations per build with ephemeral storage. Real phone and assistive technology tests remain open.
 - [x] Stabilize the SSR benchmark and retain repeatable WebKit checks. The short SSR-only benchmark could close during Vite client dependency discovery. Disabled that unused scan for this measurement only, then ran the identical harness on both inputs. Added optional Mac npm run test:webkit and verified 18 checks on the integrated build. All ten Chrome suites passed on both versions of application revision 37f1572.
-- [ ] Full integrated and clean candidate verification
-- [ ] Workflow review, release gates and handoff
+- [x] Full integrated and clean candidate verification. Both builds passed all ten Chrome suites, the Mac WebKit suite and the Phase 6 and 7 rollback tests. The clean archive matched all 1,498 committed files at e2452de. Extra lint on changed JS tooling passed. Five deliberate mutations to disposable comparison fixtures correctly failed. All 185 original hashes, binary diff and empty index verified.
+- [x] Workflow review, release gates and handoff. Documented the five interaction principles across the workflows, test commands, known issues, proposed owners, deployment hold and recovery plan in the [release readiness report](docs/release-readiness.md). Updated the roadmap. No release action authorized.
+
+**Stopped before deployment.** Local checks are complete on the development branch. Production, remote branches, the original 34 edits and 151 untracked files remain untouched. No live profiles, uploads, migrations, new accounts, spending or external messages. Do not promote the clean archive or the working tree without the content decision and outstanding release reviews.
+
+## Phase 8 verification
+
+Application `37f1572` and verification tools `e2452de`. The production code and build inputs stayed the same after `37f1572`. Comparison baseline `027f907`. The clean archive used a fresh offline install from the lockfile. Results below include English, French and Simplified Chinese.
+
+| Check | Clean | Integrated |
+| --- | ---: | ---: |
+| Node tests, zero skipped | 147 passed | 149 passed |
+| Lint, production build, catalogue and search validation | Passed | Passed |
+| Chrome suites including accessibility, storage and rollback | 10 passed | 10 passed |
+| WebKit checks at 100% and 200% | 18 passed | 18 passed |
+| Phase 7 HTML heads matched | 1,354 | 1,384 |
+| Redirect documents matched | 393 | 393 |
+| Sitemap URLs / JSON-LD documents | 951 / 2,814 | 981 / 2,904 |
+| Initial JS and CSS gzip | 253,667 bytes | 261,816 bytes |
+
+**Recovery.** Verified v2 import, v3 export and fresh-profile restore, failed upgrade rollback and future-version refusal. The same disposable profile retained private media, preferences and a new journal entry across separate Phase 6 and 7 fallback runs and returns. No real browser storage or live host was involved.
+
+**Remaining decisions.** The tracked catalogue has 300 entries and 150 localized placeholder pages. The checkout has 310 entries and no placeholders. Preserve the separate work until the catalogue owner selects the release inputs. Physical mobile and actual screen reader checks, independent horticultural, safety and language approvals, and product approval of a target and rollback artifact remain outstanding. Keep the FloraDoctor public guidance restriction. No comparable field data was available. Reverify any changed candidate before requesting separate launch authorization.
 
 ## Phase 7 history
 
