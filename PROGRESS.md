@@ -11,7 +11,43 @@ Approved through Phase 6 on `floraseek-2.0/floraview-expansion`. Stop before Flo
 - [x] Browser interaction, recovery and reference image comparisons. Synthetic 4800 × 3600 JPEG after a background replacement passed bounded preview, local retention, exact PNG comparison across restart, independent duplication and removal. Corrected the quota fixture to intercept IndexedDB add for new records. A forced error after writing photo bytes rolled back both records. Stale tabs, blocked storage, missing cutouts and photos, a newer scene and saving a recovered copy passed. The browser suite blocked external requests and checked for unexpected transfers.
 - [x] Review accessibility, load cost and recovery edge cases. Moved the design dialog and storage logic behind an on-demand import. Editor JS dropped from 9.48 to 5.35 kB gzip in this iteration. Added full-width labeled buttons on small screens, a date guard and a test confirming that the photo cap does not prevent layout-only duplication. Rechecked the 320 px French screenshot. Integrated 143 tests, lint, build, validators, SEO comparison and all design browser checks passed. Remaining suites in progress.
 - [x] All seven browser suites passed on the integrated build. A separate archive at `1c3002f` passed 141 unit tests, lint, production build, both validators and comparison to the Phase 5 clean SEO snapshot. Its new design suite also passed. Documented the [editor](docs/floraview.md) and [storage contract](docs/companion-storage.md#floraview-designs) while the remaining archive browser tests ran.
-- [ ] Complete regression, preservation and handoff
+- [x] Complete regression, preservation and handoff. Both final builds passed all checks below. A separate repeated-photo run verified cleanup of export canvases and temporary object URLs. The Phase 5 binary patch and 185 original file hashes match, and the index is empty. The changes after the tested code checkpoint are documentation only.
+
+**Phase 6 is complete. Stop before Phase 7.** No remaining milestone blockers. No production branch edits, push, deployment, live data access, external service, account, purchase or irreversible migration. The 34 pre-existing modified files and 151 untracked files remain unstaged. FloraDoctor requires separate approval.
+
+## Phase 6 verification
+
+Verified code at `1c3002f` on `floraseek-2.0/floraview-expansion`, based on the Phase 5 handoff `66a0c30`. The integrated workspace includes the existing catalogue changes. A clean Git archive of the code checkpoint used only committed source with the installed dependencies. Both builds were completed before starting their browser suites. The external crawler audit was outside local test scope.
+
+| Check | Integrated working tree | Clean Git archive |
+| --- | ---: | ---: |
+| npm test | 143 passed | 141 passed |
+| npm run lint | Passed | Passed |
+| npm run build | Passed | Passed |
+| npm run test:build | Both validators passed | Both validators passed |
+| npm run test:designs | Passed | Passed |
+| npm run test:rewards | Passed | Passed |
+| npm run test:journal | Passed | Passed |
+| npm run test:care | Passed | Passed |
+| npm run test:companion | Passed | Passed |
+| npm run test:visibility | Passed | Passed |
+| npm run test:garden | Passed | Passed |
+| Sitemap URLs | 981 | 951 |
+| Localized plant pages | 930 | 900 |
+| JSON-LD documents | 2,904 | 2,814 |
+| Non-indexable pages checked | 9 | 9 |
+
+**Reference images.** In disposable local Chrome profiles, sample-room designs with multiple layers, touch dragging, keyboard movements, scaling, rotation and reordering produced byte-identical PNGs before and after browser restart at a different width. English ran at 1440 and 390 px, French at 320 and 768 px and Simplified Chinese at 390 and 1440 px. Each run also checked an 844 × 390 landscape viewport. The replacement room test used a synthetic 4800 × 3600 JPEG. It retained the original plant transforms and produced an identical PNG after reopening with the optional photo enabled. The layout-only path stored no photo.
+
+**Failure handling and privacy.** Tested conflicting renames, duplicate names, independent photo copies, scoped removal, transaction rollback, exhausted photo budget, unavailable IndexedDB and session-only PNG export. A newer scene stayed read-only. A missing background and retired cutout prompted recovery. Saving the available layers as a new design preserved both original records. Browser checks used a local build with synthetic records, blocked external traffic and checks for unexpected data transfers. Existing garden, reward and journal formats remain unchanged.
+
+**Resource checks.** In an additional integrated run at 390 px, consecutive synthetic 4800 × 3600, 3888 × 5184 and 6000 × 4000 replacements and PNG downloads released all nine temporary object URLs. All three full export canvases were cleared or collected. The largest export was 16,000,216 pixels after dimension rounding. This verifies resource cleanup in Chrome. It does not measure peak device RAM. Physical phones, memory-constrained devices, Safari and Firefox remain unverified.
+
+**Performance.** Initial integrated home asset references measured 261,420 gzip bytes, up 97 from Phase 5. The primary JS entry was 498,198 bytes before compression. FloraView route JS was 5.35 kB gzip, previously 4.60 kB. The new route stylesheet was 0.88 kB gzip. The design dialog JS was 5.28 kB gzip and loads on demand. The existing canvas remains lazy. These are asset measurements, with no field speed measurements.
+
+**Preservation.** All 1,384 integrated HTML head snapshots and 1,354 clean archive head snapshots matched their respective Phase 5 baselines after excluding generated asset references. The sitemap and robots files matched exactly. The integrated catalogue has 310 entries and zero localized placeholder pages. The clean archive has 300 entries and the existing 150 localized placeholders. The two extra workspace tests and catalogue differences belong to the preserved changes. The earlier independent comparison also confirmed the contents of the three shared files across older milestones.
+
+**Local storage limits.** Each explicit save creates a new named snapshot. Room photos default to off, including when duplicating. Up to 100 designs, 128 plant instances per save, 32 MiB per retained room and 96 MiB of retained photos per library. Browser limits can be lower. Editable scenes belong to one origin and browser profile. No server recovery or cross-device transfer of editable scenes is available. PNG downloads are flattened images. See [the editor guide](docs/floraview.md) for safe use and recovery.
 
 ## Phase 5 history
 

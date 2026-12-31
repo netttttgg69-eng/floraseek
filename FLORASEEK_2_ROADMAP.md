@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phases 1–5 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md) and [FlowerBucks 2.0](docs/flowerbucks.md). Phase 6 is approved and in progress. Milestones 7–8 remain proposals. **Stop before Phase 7.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phases 1–6 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md), [FlowerBucks 2.0](docs/flowerbucks.md) and [FloraView Expansion](docs/floraview.md). Milestones 7–8 remain proposals. **Stop before Phase 7.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 
@@ -70,6 +70,8 @@ Implemented on `floraseek-2.0/growth-journal`. See [journal workflows and photo 
 - Every reward has a visible explanation. Core care and discovery remain available with no engagement, payment or account requirement.
 
 ## 6. FloraView Expansion
+
+**Complete on the local development branch.** See the [editor guide](docs/floraview.md), [storage contract](docs/companion-storage.md#floraview-designs) and [verification results](PROGRESS.md#phase-6-verification).
 
 **Requirements.** Keep sample rooms, local uploads, positioning and PNG export. Add explicit named saves, duplicate, reopen and rename. Store normalized geometry, layer order, stable asset IDs and optional background references. Let people choose whether a room photo is retained.
 
