@@ -1,4 +1,16 @@
-# Floraseek 2.0 · Phase 4 · Growth Journal
+# Floraseek 2.0 · Phase 5 · FlowerBucks 2.0
+
+Approved through milestone 5 on `floraseek-2.0/flowerbucks`. Stop before Phase 6. No production edits, deployment, spending, accounts, external messages or irreversible migration. On recovery inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open checkpoint. Stage only named Phase 5 files.
+
+- [x] Verified Growth Journal handoff `7dcd888`. All 34 tracked edits and 151 untracked files match the previous checksums and binary diff. Nothing staged. Baseline 125 unit tests and lint passed, 261,490 gzip bytes of initial assets. Preserved diff, checksums, test output and generated SEO snapshot in `/private/tmp/flora-phase5/before`.
+- [x] Reviewed v1 and the reward policy. Retain the original four themes, one welcome claim, configured active browsing rate and fractional progress. Serialize conflicting actions. Use monotonic elapsed time. Opt-in achievements are once per milestone with voluntary claims. Do not award watering, feeding, repeating or skipping care, purchases, streaks or time pressure. Core features stay independent.
+- [ ] Ledger, migration and event replay rules
+- [ ] Local transactions, consent, backup and recovery
+- [ ] Translated theme, achievement and activity controls
+- [ ] Browser verification, recovery and interaction checks
+- [ ] Final verification, preservation and handoff
+
+## Phase 4 history
 
 Approved through milestone 4 on local branch `floraseek-2.0/growth-journal`. Stop before Phase 5. No production edits, deployment, spending, accounts, uploads or irreversible migration. To recover inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 4 files.
 
