@@ -1,8 +1,7 @@
 import { useLanguage } from "../i18n/context.js";
 import LanguageSelector from "./LanguageSelector.jsx";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
 import { Menu, Search, X } from "lucide-react";
 import useComparison from "../hooks/useComparison.js";
 import FlowerBuckDisplay from "./FlowerBuckDisplay.jsx";
@@ -44,18 +43,18 @@ export default function Layout() {
   }, [pathname]);
 
   useEffect(() => {
-    function closeOnEscape(event) {
-      if (event.key === "Escape") {
-        closeHeaderPanels();
-      }
-    }
+    if (isMobileSearchOpen) document.querySelector("#mobile-search-panel input")?.focus();
+    if (isMobileMenuOpen) document.querySelector("#mobile-navigation a")?.focus();
+  }, [isMobileSearchOpen, isMobileMenuOpen]);
 
-    window.addEventListener("keydown", closeOnEscape);
-
-    return () => {
-      window.removeEventListener("keydown", closeOnEscape);
-    };
-  }, []);
+  function dismissPanel(event) {
+    if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
+    const panel = event.target.closest("#mobile-navigation, #mobile-search-panel");
+    if (!panel) return;
+    event.preventDefault();
+    closeHeaderPanels();
+    event.currentTarget.querySelector(`[aria-controls="${panel.id}"]`)?.focus();
+  }
 
   function renderNavLink({ to, label, showCount }) {
     return (
@@ -75,7 +74,8 @@ export default function Layout() {
 
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <a className="skip-link" href="#main-content">{t("Skip to main content")}</a>
+      <header className="site-header" onKeyDown={dismissPanel}>
         <div className="nav container">
           <NavLink to="/" className="brand" aria-label={t("Floraseek homepage")}>
             <img
@@ -137,7 +137,6 @@ export default function Layout() {
               className="mobile-search"
               label={t("Search plants")}
               placeholder={t("Search plants")}
-              onEscape={closeHeaderPanels}
               onSelect={closeHeaderPanels}
             />
           </div>
@@ -152,7 +151,9 @@ export default function Layout() {
 
       <PreferenceNotice />
       <main>
-        <Outlet />
+        <div id="main-content" tabIndex={-1}>
+          <Outlet />
+        </div>
       </main>
 
       <footer className="site-footer">

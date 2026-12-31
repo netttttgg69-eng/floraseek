@@ -6,7 +6,10 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "instant" });
+      // Shared links can contain escaped characters or incomplete fragments.
+      let id = hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { /* Try the literal fragment. */ }
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
       return;
     }
 

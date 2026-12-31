@@ -15,6 +15,19 @@
 :where(.button, .save-plant-button, .compare-plant-button, .quiz-option) {
   transition: background-color var(--motion-quick), border-color var(--motion-quick), color var(--motion-quick);
 }
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  inset: .5rem auto auto .5rem;
+  max-width: calc(100% - 1rem);
+  transform: translateY(calc(-100% - 1rem));
+  padding: .75rem 1rem;
+  background: var(--action-fill);
+  color: var(--action-ink);
+  border-radius: 3px;
+}
+.skip-link:focus { transform: none; }
+#main-content:focus-visible { outline-offset: -2px; }
 .button:is(.primary, .secondary) { min-height: var(--control-size); }
 .button.primary:enabled { background-color: var(--action-fill); color: var(--action-ink); }
 .button.primary:hover:enabled { background-color: var(--ink); }
