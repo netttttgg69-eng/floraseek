@@ -4,7 +4,7 @@ Approved through milestone 5 on `floraseek-2.0/flowerbucks`. Stop before Phase 6
 
 - [x] Verified Growth Journal handoff `7dcd888`. All 34 tracked edits and 151 untracked files match the previous checksums and binary diff. Nothing staged. Baseline 125 unit tests and lint passed, 261,490 gzip bytes of initial assets. Preserved diff, checksums, test output and generated SEO snapshot in `/private/tmp/flora-phase5/before`.
 - [x] Reviewed v1 and the reward policy. Retain the original four themes, one welcome claim, configured active browsing rate and fractional progress. Serialize conflicting actions. Use monotonic elapsed time. Opt-in achievements are once per milestone with voluntary claims. Do not award watering, feeding, repeating or skipping care, purchases, streaks or time pressure. Core features stay independent.
-- [ ] Ledger, migration and event replay rules
+- [x] Ledger, migration and event replay rules. Defined a v2 opening snapshot and bounded receipts for four optional milestones worth 30 each and the three theme purchases. Replay verifies available funds, unique keys and selected theme. A contiguous activity counter retains subinterval progress. Stable garden, schedule and journal IDs qualify, with no care actions or reward for repetition. Five focused tests and lint passed.
 - [ ] Local transactions, consent, backup and recovery
 - [ ] Translated theme, achievement and activity controls
 - [ ] Browser verification, recovery and interaction checks

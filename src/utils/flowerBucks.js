@@ -1,6 +1,7 @@
 import { readPreference, writePreference } from "../storage/preferences.js";
 
 export const FLOWERBUCKS_STORAGE_KEY = "floraseek-flowerbucks-state-v1";
+export const LEDGER_KEY = "floraseek-flowerbucks-ledger-v2";
 export const FLOWERBUCKS_EVENT = "floraseek-flowerbucks-change";
 
 export const FLOWERBUCK_EARNING_SETTINGS = {
@@ -69,7 +70,7 @@ function toSafeInteger(value, fallback = 0) {
   return Number.isFinite(number) && number >= 0 ? Math.floor(number) : fallback;
 }
 
-function normalizeState(state = {}) {
+export function normalizeState(state = {}) {
   const dailyRewards = state.dailyRewards && typeof state.dailyRewards === "object"
     ? state.dailyRewards
     : DEFAULT_FLOWERBUCK_STATE.dailyRewards;
