@@ -10,7 +10,42 @@ Approved through Phase 7 on `floraseek-2.0/floradoctor`. Stop before Phase 8. No
 - [x] Browser, privacy and failure checks. Added npm run test:doctor to exercise the local preview and a simulated public host in isolated Chrome profiles. All three languages passed. Covered failed image input, opt-in retention, private text, garden and journal separation, reload, plant isolation, quota, concurrent deletion and denied storage. Checked for unexpected requests, logging, navigation and analytics. The screenshots identified result spacing and scroll position improvements.
 - [x] Refine dialog navigation and final privacy controls. Restored scroll position and keyboard focus at the start of each view, tightened result spacing and added a loopback-only preview label. Updated the garden backup notice and privacy page in three languages. Verified all 149 tests, lint, build, both validators, SEO comparison and the revised doctor suite. Full browser regression in progress.
 - [x] Prepared the [evidence register and sign-off process](docs/floradoctor.md) and [storage contract](docs/companion-storage.md#floradoctor-observations). The independent Git archive of `c06e352` passed 147 tests, lint, production build, both validators and SEO comparison to its Phase 6 archive. Both browser runs are underway. Keep possible cause suggestions local pending external editorial decisions. Do not transmit observations for review.
-- [ ] Full regression, preservation and handoff
+- [x] Full regression, preservation and handoff. All eight browser suites passed on the integrated build and the clean archive. Confirmed the two Phase 6 SEO snapshots, all 185 original file hashes, the binary patch and the empty index. Updated the [roadmap](FLORASEEK_2_ROADMAP.md). Only documentation has changed since the verified code checkpoint.
+
+**Phase 7 local development is complete. Stop before Phase 8.** No deployment, push, production edits, new account, spending, live data access or external observation processing occurred. Public cause suggestions are deliberately disabled pending independent reviews. The 34 previously modified files and 151 untracked files remain unstaged.
+
+## Phase 7 verification
+
+The tested code is `c06e352` on `floraseek-2.0/floradoctor`, based on `7e09000`. The second run used a fresh Git archive of that code with the installed dependencies. All browser checks ran against completed local production builds in disposable Chrome profiles. No real observations were read and no production request or crawler probe was needed.
+
+| Check | Integrated working tree | Clean Git archive |
+| --- | ---: | ---: |
+| npm test | 149 passed | 147 passed |
+| npm run lint | Passed | Passed |
+| npm run build | Passed | Passed |
+| npm run test:build | Both validators passed | Both validators passed |
+| npm run test:doctor | Passed | Passed |
+| npm run test:designs | Passed | Passed |
+| npm run test:rewards | Passed | Passed |
+| npm run test:journal | Passed | Passed |
+| npm run test:care | Passed | Passed |
+| npm run test:companion | Passed | Passed |
+| npm run test:visibility | Passed | Passed |
+| npm run test:garden | Passed | Passed |
+| Sitemap URLs | 981 | 951 |
+| Localized plant pages | 930 | 900 |
+| JSON-LD documents | 2,904 | 2,814 |
+| Non-indexable pages checked | 9 | 9 |
+
+**Guidance and evidence.** FloraDoctor compares structured observations for indoor potted plants. It uses no automated photo interpretation or external processing. Five possible patterns cover moisture shortage, excess moisture, dim light, strong light and mineral buildup. The evidence register links each one to a university extension source. Fourteen fixtures and exhaustive combinations tested insufficient information, ambiguous observations, conflicting readings, unsupported settings and escalation. These are behavior tests and cannot establish diagnostic accuracy.
+
+**Release boundary.** Suggestions are local previews at localhost, 127.0.0.1 or IPv6 loopback. Other hosts keep the observation workflow with a review notice. The public-host check confirms that no cause suggestions are rendered. Automated translation coverage and implementation review are complete. Independent horticultural, safety and language sign-off remain outstanding before any public release of guidance. The review checklist is in [the FloraDoctor guide](docs/floradoctor.md#editorial-review-before-public-use). No approval is inferred from the automated results.
+
+**Browser coverage.** English at 1440 px, French at 320 px and Simplified Chinese at 390 px passed keyboard, touch, modal focus, layout, conflicting and ambiguous evidence, rapid decline, optional photo failure, text review, reload and deletion. The public-host simulation used 768 px. Separate scenarios checked denied storage, opt-in JPEG retention, plant isolation, linked journal entries, unchanged backup content, quota recovery and concurrent deletion. Request, console and navigation checks monitored for unexpected personal data and analytics. Physical devices and non-Chromium engines remain unverified.
+
+**Data and recovery.** Saving and retaining the photo require separate choices. Photos are capped at 12 MiB input, 1,800 pixels on the long side and 2 MiB of processed JPEG data. History is local, manually deletable and excluded from backups. It can be lost with the browser profile. There is no synchronization. The history list currently reads all local observation records on demand. Previously saved garden, journal, care, design and reward records require no conversion.
+
+**Performance and preservation.** Homepage asset references measured 261,519 gzip bytes, up 99 from Phase 6. The JS entry measured 498,464 raw bytes. The private dialog loads 7.41 kB gzip of JS and 1.03 kB of CSS on demand. Translated garden routes also load the relevant 4.31 or 4.55 kB gzip dictionary. These are bundle measurements. All 1,384 integrated and 1,354 archive HTML head snapshots matched their respective Phase 6 baselines after excluding generated asset references. Both sitemap and robots files matched. The existing catalogue changes explain the workspace's two extra tests, 310 versus 300 catalogue entries and zero versus 150 localized placeholder pages. The original file hashes and unstaged binary diff matched the previous checkpoint.
 
 ## Phase 6 history
 

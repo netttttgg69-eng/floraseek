@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phases 1–6 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md), [FlowerBucks 2.0](docs/flowerbucks.md) and [FloraView Expansion](docs/floraview.md). Phase 7 is approved and in progress. **Stop before Phase 8.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phases 1–7 are implemented on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md), [FlowerBucks 2.0](docs/flowerbucks.md), [FloraView Expansion](docs/floraview.md) and [FloraDoctor](docs/floradoctor.md). FloraDoctor guidance is restricted to local preview pending independent review. **Stop before Phase 8.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 
@@ -84,6 +84,8 @@ Implemented on `floraseek-2.0/growth-journal`. See [journal workflows and photo 
 - Test touch, keyboard, rotation, a replaced background and large valid photos. Neither a preview nor a save uploads a private image.
 
 ## 7. FloraDoctor
+
+**Local implementation and verification complete.** See the [observation workflow and evidence register](docs/floradoctor.md), [storage contract](docs/companion-storage.md#floradoctor-observations) and [test results](PROGRESS.md#phase-7-verification). Public guidance remains on hold for independent horticultural, safety and translation review. No external processing or publication has been approved.
 
 **Requirements.** Collect symptoms and growing context with optional photos. Present possible causes, uncertainty, evidence and next observations. Keep private history optional. Avoid unsupported diagnoses or treatment instructions. Establish an editorial review process before public use.
 
