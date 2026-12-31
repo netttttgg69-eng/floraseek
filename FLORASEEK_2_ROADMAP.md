@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phases 1–7 are implemented on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md), [FlowerBucks 2.0](docs/flowerbucks.md), [FloraView Expansion](docs/floraview.md) and [FloraDoctor](docs/floradoctor.md). FloraDoctor guidance is restricted to local preview pending independent review. Phase 8 is authorized for local verification and preparation only. **Stop before deployment.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phases 1–7 are implemented on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md), [FlowerBucks 2.0](docs/flowerbucks.md), [FloraView Expansion](docs/floraview.md) and [FloraDoctor](docs/floradoctor.md). FloraDoctor guidance is restricted to local preview pending independent review. Phase 8 includes the authorized [device testing preview](docs/device-testing.md). **Stop before production deployment.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 
@@ -99,7 +99,7 @@ Implemented on `floraseek-2.0/growth-journal`. See [journal workflows and photo 
 
 ## 8. UX, Testing and Launch
 
-**The approved 310-entry catalogue and additional photos are integrated. Deployment remains on hold.** See the [release readiness report](docs/release-readiness.md) and [310-entry verification](PROGRESS.md#310-entry-verification) for the comparison baseline, checks and recovery results. Physical device and screen reader testing, independent content reviews, an approved target and launch authorization remain open. Public FloraDoctor explanations remain disabled pending review.
+**The approved 310-entry catalogue and photos are available on the [verified preview](docs/device-testing.md). Production remains on hold.** See the [release readiness report](docs/release-readiness.md) and [310-entry verification](PROGRESS.md#310-entry-verification) for the comparison baseline, checks and recovery results. Physical device and screen reader testing, independent content reviews, an approved production target and launch authorization remain open. Public FloraDoctor explanations remain disabled pending review.
 
 **Requirements.** Review all workflows against the five [interaction principles](docs/foundation-design.md). Confirm privacy boundaries, recoverability, performance budgets, multilingual parity, SEO continuity and operational rollback.
 

@@ -9,9 +9,13 @@
 - [x] Vercel reported READY for `dpl_5TYokMNbD9jcLgrZ6rWW95WSszGj` with a preview target and no aliases. Build completed in 27 seconds with 981 prerendered URLs. Rechecked production deployment `dpl_BCmaC12KtRVWrbAab4xzNxqPyCFL` after testing. It is unchanged.
 - [x] Verified 42 HTTP cases on the preview without credentials. All carried noindex, including the localized 404s and redirects. The public feed returned eight articles. Checked the compiled entry, sitemap, robots, full and thumbnail photos against local bytes. The preference bridge initially differed by the exact appended Vercel feedback tag. Original bytes and restrictive CSP verified independently. The preview host cannot initiate production preference transfer.
 - [x] Hosted Chrome checks passed in three languages at 390, 320 and 1440 px using isolated contexts, with telemetry stubbed and off-host traffic blocked. Checked keyboard bypass, dialog focus and return, observation review gate, Finder, profile and image, save, compare, synthetic garden reload, export and FloraView. Ephemeral Mac WebKit passed 36 hosted checks at 100%, 200% and 400%. No error or fatal groups appeared in the deployment-specific preview log query. Actual speech and physical device results remain open.
-- [ ] Prepare the physical device and accessibility handoff
+- [x] Prepared the [device and accessibility checklist](docs/device-testing.md), test image link, local results matrix and [QR code](docs/preview-qr.png). The QR decoder returned the exact preview root. Verified all 12 unique tester destinations and anchors, local document links, Git scope and the 185 original file digests. Updated the [roadmap](FLORASEEK_2_ROADMAP.md) and [hosted verification evidence](docs/release-readiness.md#hosted-checks).
+
+**Stopped before production.** The preview accepts unauthenticated sessions and carries noindex headers. Use test data only. Physical iPhone and Android testing, real VoiceOver, TalkBack and NVDA results, independent editorial, safety, horticultural and language review and explicit production approval are outstanding. Do not promote the temporary preview build. It is restricted to the preview environment. Preserve this URL for consistent local browser storage.
 
 ## Approved 310-entry release candidate history
+
+These earlier checkpoints describe the state before preview approval. The active deployment and next manual checks are recorded above.
 
 Work locally on `floraseek-2.0/release-candidate`. **Stop before deployment.** The project owner approved the full 310-entry catalogue with additional photos. Keep unrelated changes, storage and production untouched. No push, external sharing, new accounts, purchases or migrations. On recovery inspect Git status, recent commits, this file and the [readiness report](docs/release-readiness.md). Resume at the first open checkpoint.
 

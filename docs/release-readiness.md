@@ -1,6 +1,29 @@
 # Floraseek 2.0 release readiness
 
-**Catalogue approved and integrated. Deployment remains on hold.** The project owner selected all 310 entries and the additional photos. The local branch `floraseek-2.0/release-candidate` now builds the entire catalogue from Git. [Outstanding reviews and decisions](#release-decisions-and-owners) cover real devices, independent review and launch authorization. No push, deployment, host change, live traffic, private records or paid services were involved.
+**[Device testing preview](https://floraseek-51fifoewa-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and one preview for device and accessibility testing. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
+
+## Hosted preview
+
+| Item | Evidence |
+| --- | --- |
+| Vercel | `floraseek/floraseek` · [deployment record](https://vercel.com/floraseek/floraseek/5TYokMNbD9jcLgrZ6rWW95WSszGj) · READY · preview only · no aliases |
+| Source | `9a8b1ec` on `floraseek-2.0/release-candidate` · verified application and tests from `3458b0c` with final handoff documents |
+| Build | Vite on Node 24 · 27 seconds · 981 indexable URLs generated for the catalogue and site · preview responses carry `X-Robots-Tag: noindex` |
+| Access | No Vercel login required in fresh sessions. Anyone with the link may be able to open it. No accounts, invitation messages or protection changes. |
+| Production | `dpl_BCmaC12KtRVWrbAab4xzNxqPyCFL` remained the latest production deployment before and after verification. |
+
+The preview was submitted directly to Vercel without a Git push. A temporary build step reconstructs the candidate from the project's public Git archive at `2eb1a0d16c22c950ddc0236b2702480c7c75a789` and the approved changes. The build checks SHA-256 digests for 1,471 inputs before compiling. The local rehearsal produced the same entry and sitemap. The first hosted build stopped on the project name that Vercel adds to the config. The successful attempt accepts only the expected name and checks every route and setting against the candidate, allowing the preview build command. No project setting was changed.
+
+**Do not promote this adapter.** Its environment check rejects production. A future production release requires a separately authorized build from the reviewed Git revision with its original configuration, a compatible rollback choice and renewed checks. Keep the exact preview hostname throughout a test cycle. Another deployment has a separate browser storage origin.
+
+### Hosted checks
+
+- **HTTP.** 42 cases checked without credentials. Three languages covered public pages, private pages and localized 404s. Both redirect cases stayed on the preview host. Canonicals continued to name the established site. The entry script, robots, sitemap and a new photo pair matched local bytes. The API returned eight public articles. No live analytics collector was tested.
+- **Preference bridge.** Vercel appended its optional feedback script to HTML. For the bridge, the original file matched before that exact tag. The existing CSP blocks the external script. The bridge reads preferences only in an embedded frame on the original www origin. No browser data was transferred between preview and production.
+- **Chrome.** Isolated sessions used English at 390 px, French at 320 px and Simplified Chinese at 1440 px. Synthetic tests exercised focus return, keyboard bypass, the public FloraDoctor review notice, Finder, Eastern Bluestar and its photo, saving, comparing, garden persistence, backup export and the FloraView sample selector. Requests outside the preview were blocked and telemetry stubbed. No runtime error or fatal groups appeared in the preview-specific 15-minute query.
+- **WebKit.** An ephemeral Mac web view checked four routes in three languages at three zoom levels. All 36 cases passed. Speech, hardware keyboards on phones, virtual keyboards, rotation and actual device storage still need manual testing.
+
+The remaining sections record the earlier local test runs, their reproduction steps and proposed owners.
 
 ## Candidate and evidence
 
@@ -34,7 +57,7 @@ The 310 entries cover 304 botanical profiles and six techniques. Compared with t
 - Chrome opened all ten new perennials in each language, expanded their guides by keyboard and compared all 360 instructions in order. It checked photo credits and canonicals and took one new plant per language through scientific-name search, save, compare, My Garden and backup. The test uses 1440 px in English, 320 px in French and 390 px in Simplified Chinese.
 - The transition from 300 entries retained every one of the 951 sitemap URLs with its language alternates. The 30 additions are the ten perennials in three languages. Among existing heads, 342 gained scientific names in structured aliases and keywords, 150 gained credited social and structured images, and the three localized flower lists gained ten entries each. Existing canonicals, robots, hosting rules and all 393 redirects were preserved.
 - Against the **approved 310-entry baseline**, the release comparator verified all 1,384 heads after normalizing Vite hashes, the full HTML path set, redirect documents, sitemap, robots, preference bridge and hosting rules. The validators also checked reciprocal language links, local references and exclusion of My Garden, Saved Plants and 404 pages in every language. The homepage can select different gallery images between builds.
-- Browser tests intercept analytics locally. They exercise public events, private entry and navigation, query and fragment removal, DNT and GPC. Unit tests cover referral classification, unsafe referrers, provider identities and unavailable storage. See the [analytics review](ai-referral-analytics.md) for separate provider checks. No live collector or crawler probe ran.
+- Browser tests intercept analytics locally. They exercise public events, private entry and navigation, query and fragment removal, DNT and GPC. Unit tests cover referral classification, unsafe referrers, provider identities and unavailable storage. See the [analytics review](ai-referral-analytics.md) for separate provider checks. No live collector or crawler probe ran during local testing.
 
 ### Performance
 
@@ -148,4 +171,4 @@ The catalogue decision is closed. The remaining roles are proposed. Local automa
 | Content and translations | Editorial and language reviewers | Review English, French and Simplified Chinese in context. Public FloraDoctor supports observations only. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
 | Runtime and tooling | Frontend maintainer | Track entry size, slower-device memory and dependency maintenance. Review existing ESLint 8 and transitive deprecations and npm notices for esbuild and fsevents. No dependency bump or registry audit was performed. |
 | Field performance and privacy | Performance and privacy leads | Compare equivalent authorized field samples when available. Check the real collector and host behavior separately with synthetic sessions under an approved plan. No customer data is needed in the report. |
-| Launch authorization | Release owner and project owner | Identify the exact target, approved artifact and compatible rollback artifact. Record operator, date, prior milestone acceptance, open risks and explicit authorization. Until then, keep this work local. |
+| Launch authorization | Release owner and project owner | Identify the production target, approved release artifact and compatible rollback artifact. Record operator, date, prior milestone acceptance, open risks and explicit authorization. Until then, keep the hosted candidate in preview only. |
