@@ -1,6 +1,7 @@
 // Only disposable profiles containing generated data. An older build, if supplied,
 // must be a trusted local dist directory. Never open a live site or a real backup.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,9 +13,10 @@ import { COMPARISON_KEY } from "../src/utils/comparison.js";
 import { backup, card, close, download, errors, open, origin, preview, visitGarden } from "./garden-browser.mjs";
 
 const prior = process.env.FLORASEEK_PREVIOUS_DIST;
+const perennial = "amsonia-tabernaemontana";
 const seed = {
   format: "floraseek-garden", version: 2,
-  specimens: ["Fern", "Ivy"].map(id => ({ id, payload: { ...newSpecimen("pothos").payload,
+  specimens: ["Fern", "Ivy"].map(id => ({ id, payload: { ...newSpecimen(id === "Ivy" ? perennial : "pothos").payload,
     nickname: id, archived: id === "Fern", notes: "PrivateNote · décembre · 新叶" } })),
   careSettings: [],
   schedules: [{ id: "water", payload: { specimenId: "Ivy", type: "water", label: "Soil", every: 1,
@@ -22,6 +24,20 @@ const seed = {
   careEvents: [{ id: "Ivy:water:1", payload: { specimenId: "Ivy", scheduleId: "water", sequence: 1,
     type: "water", label: "Soil", action: "complete", on: "2024-02-29", due: "2024-02-29" } }],
 };
+
+// The same specimen must stay editable on a client that predates its species.
+// Returning to a current build should resolve the original ID again.
+async function verifyPlant(page, build = "dist") {
+  const available = existsSync(join(build, "plants", perennial, "index.html"));
+  if (build === "dist") assert.ok(available, "Missing approved perennial");
+  const plant = card(page, "Ivy");
+  if (available) {
+    await plant.locator('a[href="/plants/' + perennial + '"]').waitFor();
+    await plant.locator("img").evaluate(image => image.decode());
+  } else {
+    await plant.getByText("Unavailable in this catalogue · " + perennial).waitFor();
+  }
+}
 
 async function session(profile, build, run) {
   const context = await open(profile, 1100, "America/Los_Angeles", origin, build);
@@ -72,9 +88,9 @@ async function journal(page, note, photo = false) {
 }
 
 async function extras(page) {
-  await page.evaluate(keys => {
-    for (const key of keys) localStorage.setItem(key, '["pothos","unavailable-id"]');
-  }, [SAVED_PLANTS_KEY, COMPARISON_KEY]);
+  await page.evaluate(([keys, id]) => {
+    for (const key of keys) localStorage.setItem(key, JSON.stringify(["pothos", id, "unavailable-id"]));
+  }, [[SAVED_PLANTS_KEY, COMPARISON_KEY], perennial]);
   await page.locator(".flowerbuck-balance-button").click();
   await page.locator('[data-section="achievements"]').click();
   await page.locator(".reward-enable").click();
@@ -158,6 +174,7 @@ const profile = await mkdtemp(join(tmpdir(), "floraseek-rollback-"));
 try {
   const { before, file } = await session(profile, "dist", async page => {
     await restore(page, seed);
+    await verifyPlant(page);
     await journal(page, "PrivateNote new", true);
     await extras(page);
     const before = await snapshot(page);
@@ -184,6 +201,7 @@ try {
   });
 
   const after = await session(profile, prior || "dist", async page => {
+    await verifyPlant(page, prior || "dist");
     assert.deepEqual(await snapshot(page), before);
     await journal(page, "Created during rollback");
     const saved = await snapshot(page);
@@ -193,6 +211,7 @@ try {
     return saved;
   });
   const updated = await session(profile, "dist", async page => {
+    await verifyPlant(page);
     assert.deepEqual(await snapshot(page), after);
     await backup(page).click();
     await preview(page, file);
@@ -212,6 +231,7 @@ try {
   try {
     await session(fresh, "dist", async page => {
       await restore(page, updated);
+      await verifyPlant(page);
       assert.deepEqual(await download(page), updated);
       const restored = await snapshot(page);
       assert.ok(!restored.rows.some(row => ["designs", "designPhotos", "doctor"].includes(row.kind)));

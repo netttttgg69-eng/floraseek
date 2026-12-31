@@ -32,7 +32,7 @@ func check(_ path: String, ready: String) async throws {
         }
     }
     guard loaded else { fail("Could not open " + path) }
-    for zoom in [1.0, 2.0] {
+    for zoom in [1.0, 2.0, 4.0] {
         web.pageZoom = zoom
         try await Task.sleep(nanoseconds: 180_000_000)
         let sizes = "[innerWidth, document.documentElement.scrollWidth, document.querySelectorAll('main h1').length]"
@@ -40,13 +40,20 @@ func check(_ path: String, ready: String) async throws {
               layout[0] == Int(1280 / zoom), layout[1] <= layout[0] + 1, layout[2] == 1
         else { fail("Check heading and reflow at \(zoom)x on \(path)") }
     }
+    if path.contains("/plants/") {
+        let photo = "document.querySelector('.profile-photo img')"
+        let decoded = try await web.callAsyncJavaScript(
+            "const photo = \(photo); await photo.decode(); return photo.naturalWidth > 0 && !!photo.alt;",
+            arguments: [:], in: nil, contentWorld: .page)
+        guard decoded as? Bool == true else { fail("Missing photo or label on " + path) }
+    }
     if path.hasSuffix("/my-garden") {
         _ = try await web.evaluateJavaScript("document.querySelector('.garden > header button').click(); true")
         try await Task.sleep(nanoseconds: 300_000_000)
         let opened = "!!document.querySelector('dialog[open] .garden-backup') && !window.va"
         guard try await web.evaluateJavaScript(opened) as? Bool == true else { fail("Backup or privacy at " + path) }
     }
-    print(path, "passed at 100% and 200%")
+    print(path, "passed at 100%, 200% and 400%")
 }
 
 Task { @MainActor in
@@ -55,6 +62,7 @@ Task { @MainActor in
             try await check(prefix + "/my-garden", ready: ".garden-empty")
             try await check(prefix + "/finder", ready: "html[data-flower-theme]")
             try await check(prefix + "/floraview", ready: ".fv-sample")
+            try await check(prefix + "/plants/amsonia-tabernaemontana", ready: "html[data-flower-theme] .profile-photo img")
         }
         exit(0)
     } catch { fail(String(describing: error)) }

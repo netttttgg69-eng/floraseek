@@ -14,6 +14,7 @@
     "test:designs": "node scripts/test-designs.mjs",
     "test:doctor": "node scripts/test-doctor.mjs",
     "test:release": "node scripts/test-release.mjs",
+    "test:catalogue": "node scripts/test-catalogue.mjs",
     "test:webkit": "node scripts/test-webkit.mjs",
     "test:rollback": "node scripts/test-rollback.mjs",
     "check:release": "node scripts/check-release.mjs",
