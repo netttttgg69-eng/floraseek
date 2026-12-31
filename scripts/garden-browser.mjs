@@ -9,9 +9,9 @@ const dist = resolve("dist");
 const errors = [];
 const capture = process.env.GARDEN_SCREENSHOTS;
 
-async function open(profile, width) {
+async function open(profile, width, timezoneId) {
   const context = await chromium.launchPersistentContext(profile, {
-    channel: "chrome", baseURL: origin, acceptDownloads: true, reducedMotion: "reduce",
+    channel: "chrome", baseURL: origin, timezoneId, acceptDownloads: true, reducedMotion: "reduce",
     viewport: { width, height: 890 }, hasTouch: true, isMobile: width < 500,
     serviceWorkers: "block",
   });
@@ -42,7 +42,7 @@ async function open(profile, width) {
 
 async function fits(page, label) {
   const overflow = await page.evaluate(() => {
-    const nodes = [document.documentElement, ...document.querySelectorAll("dialog[open], .garden-card, .care-queue, .care-row")];
+    const nodes = [document.documentElement, ...document.querySelectorAll("dialog[open], .garden-card, .care-queue, .care-row, .journal-form, .journal-observation")];
     return nodes.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className || el.tagName);
   });
   assert.deepEqual(overflow, [], label);
