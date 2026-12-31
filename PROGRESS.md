@@ -3,14 +3,37 @@
 Work locally on `floraseek-2.0/release-candidate`. **Stop before deployment.** The project owner approved the full 310-entry catalogue with additional photos. Keep unrelated changes, storage and production untouched. No push, external sharing, new accounts, purchases or migrations. On recovery inspect Git status, recent commits, this file and the [readiness report](docs/release-readiness.md). Resume at the first open checkpoint.
 
 - [x] Checked handoff `50f4802`, the empty index, 185 checksums, original binary diff and integrated SEO snapshot against the previous verification. Identified 178 catalogue paths covering ten perennials, 60 full WebP and thumbnail pairs, profile facts and sources, loading, metadata, translations, tests and registers. Exclude all seven files under docs/promotion. Original evidence is in `/private/tmp/flora-310/before`.
-- [x] Integrate the approved catalogue and photo files. The 149 baseline tests, lint and both existing build validators passed. Preserved the integrated release as a local comparison input. Commit the verified 178 catalogue paths together to keep profile loading, image credits, multilingual guides and validation consistent. Installed 303 locked packages offline in the clean check directory.
+- [x] Integrate the approved catalogue and photo files. The 149 baseline tests, lint and both existing build validators passed. Preserved the integrated release as a local comparison input. Committed the verified 178 catalogue paths together to keep profile loading, image credits, multilingual guides and validation consistent. Installed 303 locked packages offline in the clean check directory.
 - [x] Recorded the 310-entry baseline in `cbf91b1`. The main entry had 879 bytes of headroom under 500 kB. Kept formatting and existing reward keys in a small shared module and deferred wallet mutations to the existing wallet chunk. No change to events, key strings, state, storage or timing. The entry now measures 494,910 bytes. Initial gzip fell by 1,427 bytes and the combined entry, wallet and session gzip fell by 187 bytes. All 149 tests, lint, production build, both validators, head comparison and release checks passed.
 - [x] The independent offline build of `cbf91b1` matched every approved page head and all six initial assets. Use it for like-for-like comparison and as the 310-entry local fallback. Tested that an Eastern Bluestar retains data and a new journal entry across this build and a 300-entry fallback. Mac WebKit passed 36 cases, now including a perennial, actual WebP decoding and 400% zoom. Chrome decoded all 120 images and exercised all ten perennials in three languages. The stricter repeat also checks each guide instruction in order.
-- [ ] Reconcile all 300-entry routes, media and metadata with the approved release
-- [ ] Verify clean and working builds, device coverage and recovery
-- [ ] Update release evidence, outstanding decisions and handoff
+- [x] Reconcile all 300-entry routes, media and metadata with the approved release. The independent archive and checkout retained all 951 sitemap entries and alternates. Only 30 new localized perennial URLs were added. Older heads gained scientific name aliases and keywords on 342 pages, credited images on 150 and ten entries on each of three Flower lists. All 393 redirects, robots, hosting rules and 120 new photo digests matched. The clean archive passed the new catalogue suite and round trips via the earlier Phase 8, 7 and 6 clients.
+- [x] Verified all 1,645 Git files in the independent archive of `3458b0c`. All 185 original file digests still match. The prior 300 plant records, discovery profiles, English guides, 17,486 existing translation values and all earlier files under public/images remain unchanged. Both candidate builds passed 149 tests, lint, production builds, static validators, comparison with `cbf91b1` and 36 WebKit checks each.
+- [x] Updated the release report and roadmap to use the approved catalogue. The older three archives matched all application inputs of the phase handoffs. An extra offline Chrome check decoded all 565 image files in the clean build. Each 320 px credits list had 310 localized profile links, 310 licence links, no overflow and working scientific-name search and empty-state recovery.
+- [x] Verify clean and working builds, device coverage and recovery. Both builds finished all 11 Chrome suites in addition to the unit, lint, build, validation and WebKit checks. The three-language runs used disposable profiles. The full-catalogue fallback retained all records, including private attachments, the new plant ID and an additional journal entry written on the older build. Earlier 300-entry clients preserved the unrecognized ID through return. Aborted upgrades, future versions, duplicate imports, backups, legacy preferences and rewards passed.
+- [x] Update release evidence, outstanding decisions and handoff. All 69 local links and fragments in the roadmap, progress file and release report resolve. All package test commands are documented. Verified the index, branch, original content and whitespace checks. Only the three handoff documents changed after the test revision.
+
+## 310-entry verification
+
+The [current report](docs/release-readiness.md) records the approved baseline `cbf91b1`, runtime `8b31729`, verification revision `3458b0c`, reproducible commands and review owners. The earlier handoff `50f4802` remains a downgrade test case.
+
+| Check | Checkout | Independent archive |
+| --- | ---: | ---: |
+| Node tests, zero skipped | 149 passed | 149 passed |
+| Lint, build, catalogue, search and baseline comparison | Passed | Passed |
+| Chrome suites | 11 passed | 11 passed |
+| WebKit at 100%, 200% and 400% | 36 passed | 36 passed |
+| Credited pages / placeholder pages | 930 / 0 | 930 / 0 |
+| Sitemap URLs / JSON-LD documents | 981 / 2,904 | 981 / 2,904 |
+| Matched heads / redirect documents | 1,384 / 393 | 1,384 / 393 |
+| Initial JavaScript and CSS gzip | 260,389 bytes | 260,389 bytes |
+
+**Local checks complete. Stopped before deployment.** The catalogue decision is resolved. Seven pre-existing promotional files remain untracked. No changes to user storage, production, remote branches, hosting, analytics configuration or dependencies.
+
+**Outstanding reviews.** QA needs access to physical iPhone and Android devices and real screen readers. Independent editorial, horticultural, safety and language reviews remain open. Keep FloraDoctor explanations restricted to local preview. No comparable field measurements were available and no live collector, crawler or host rollback was tested. The release owner still needs to confirm the target, release and rollback artifacts and separate launch authorization. Recheck any changed application before promotion.
 
 ## Prior Phase 8 verification history
+
+The following notes describe the original handoff. The approval and checks above supersede the earlier catalogue decision and file counts.
 
 Approved for local pre-deployment work only on `floraseek-2.0/release-candidate`. **Stop before deployment.** No push, live changes, external processing, accounts, spending or irreversible migrations. On recovery inspect Git status, recent commits, this file and the [roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open checkpoint and stage only named Phase 8 files.
 

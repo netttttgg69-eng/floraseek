@@ -1,45 +1,53 @@
 # Floraseek 2.0 release readiness
 
-**Hold deployment.** Local verification passed on `floraseek-2.0/release-candidate`. The catalogue decision, independent review and physical device checks below are open. No target, release date or production action has been authorized. No remote configuration, live traffic, customer records or paid services were used.
+**Catalogue approved and integrated. Deployment remains on hold.** The project owner selected all 310 entries and the additional photos. The local branch `floraseek-2.0/release-candidate` now builds the entire catalogue from Git. [Outstanding reviews and decisions](#release-decisions-and-owners) cover real devices, independent review and launch authorization. No push, deployment, host change, live traffic, private records or paid services were involved.
 
 ## Candidate and evidence
 
-The application under test is `37f1572`. Checkpoint `e2452de` adds the optional WebKit test and isolates the performance measurement. The clean extraction matched all 1,498 Git files at that checkpoint. Source, production build configuration, database code, dependency versions and lockfile stayed identical between those checkpoints.
+- **Approved baseline and local fallback** — `cbf91b1` captures the 178 approved files with their original content. Its clean build matched the previously reviewed local build across all page heads and the six initial asset sizes. It includes the new routes and credits. Reverting to the earlier 300-entry client would hide ten profiles.
+- **Application** — `8b31729` keeps only the shared FlowerBucks keys and formatting helpers on the initial path. Wallet mutations load with the existing deferred wallet. Storage keys, behavior, database version and dependency versions are unchanged.
+- **Tested candidate** — `3458b0c` adds image, guide, zoom and rollback tests. The independent archive matched all 1,645 tracked files. A fresh offline install from the lockfile resolved 303 packages with Node 24.18.0 and npm 11.16.0 on macOS 27.3. Both the checkout and archive use the same catalogue. The original 185 content hashes matched, including seven unrelated promotional files left untracked.
 
-Two sets of inputs matter. **Clean** means tracked files from a Git archive and a separate offline installation from the lockfile. **Integrated** includes existing local edits. The integrated checkout contains 10 additional perennials and catalogue photo work. The 34 modified and 151 untracked files were present at intake and remain unstaged. The branch alone would omit 30 localized profile URLs relative to the checkout. Do not substitute one build for the other.
-
-Each comparison uses the same catalogue inputs on both sides of Phase 7 handoff `027f907`. The earlier clean archive used the same application as that handoff. The integrated baseline was reconstructed from that revision and the verified pre-existing build inputs. Its six initial asset sizes and complete SEO snapshot matched the saved Phase 7 measurements. These local references have no production sign-off.
-
-| Result | Clean | Integrated |
+| Check | Previous tracked release candidate | Current checkout and clean archive, each |
 | --- | ---: | ---: |
 | Node tests passed, none skipped | 147 | 149 |
-| Chrome suites passed | 10 | 10 |
-| Mac WebKit route, language and zoom combinations passed | 18 | 18 |
+| Chrome suites passed | 10 | 11 |
+| Mac WebKit route, language and zoom cases passed | 18 | 36 |
 | Catalogue entries | 300 | 310 |
 | Localized profile pages | 900 | 930 |
 | Credited photo pages / placeholder pages | 750 / 150 | 930 / 0 |
 | Image inventory in bytes | 96,608,729 | 112,492,393 |
 | Sitemap URLs | 951 | 981 |
 | JSON-LD documents validated | 2,814 | 2,904 |
-| HTML heads compared | 1,354 | 1,384 |
-| Static redirects compared | 393 | 393 |
+| HTML heads checked | 1,354 | 1,384 |
+| Static redirects checked | 393 | 393 |
 | Non-indexable documents checked | 9 | 9 |
 
-Lint with zero warnings, production build, catalogue and search validators passed for both. Additional ESLint checks covered the changed JavaScript tooling. The two extra unit tests come from the existing worktree. The original paths, binary diff and all 185 content digests matched at handoff. The archive used Node 24.18.0 and npm 11.16.0 on macOS 27.3. Offline installation resolved 303 packages with the existing deprecation and install-script notices.
+The previous column records the original Phase 8 results at handoff `50f4802`. The current runs include lint with zero warnings, production builds and both catalogue and search validators. Separate lint checks covered the changed JavaScript test tools. All browser checks use disposable profiles and generated data.
 
-### Performance and search visibility
+### Catalogue, images and search visibility
 
-| Bytes | Phase 7 clean | Candidate clean | Phase 7 integrated | Candidate integrated |
-| --- | ---: | ---: | ---: | ---: |
-| Entry JavaScript | 496,485 | 497,142 | 498,464 | 499,121 |
-| Entry JavaScript gzip | 130,101 | 130,316 | 130,620 | 130,842 |
-| HTML-linked JavaScript and CSS | 1,006,353 | 1,007,413 | 1,051,673 | 1,052,733 |
-| Sum of individually gzipped files | 253,377 | 253,667 | 261,519 | 261,816 |
+The 310 entries cover 304 botanical profiles and six techniques. Compared with the earlier 300-entry build, all existing plant records, discovery profiles, English growing guides, 17,486 translation entries and earlier files under `public/images` were preserved. The image inventory rose by 15,883,664 bytes across the site. This measures files on disk across the catalogue.
 
-- The localized bypass link, panel focus handling, fragment handling and heading layout added 657 bytes of entry code and 403 bytes of CSS before compression. The six initial assets grew by 290 and 297 gzip bytes respectively. The integrated entry has only **879 bytes** left before the existing 500 kB warning. Keep large features lazy. Finder, garden workspace, rewards panel, FloraView, canvas, designs and FloraDoctor remain separate chunks outside the initial HTML.
-- The benchmark now omits a Vite client scan that could outlive the short server-side measurement. Using the same harness on both integrated inputs, the four header search runs took 3.5–5.0 ms before and 3.9–6.8 ms after. Each returned 460 aggregate matches. The 620 warm profile translators took 27 and 30 ms respectively with retained heap deltas under 1 MB in magnitude. These small local samples vary with system load. No comparable field Core Web Vitals report was available.
-- There are zero intentional changes to public URLs, canonicals, alternates, structured data, robots, sitemap, analytics or redirects. The comparison normalizes only Vite asset hashes in HTML heads. It checks the complete document list, legacy redirect documents, hosting rules and preference bridge. Separate validators check reciprocal language links, local assets, schema and exclusion of My Garden, Saved Plants and 404 in each language. In disposable copies, the comparator rejected changes to hosting status, sitemap, private indexing, redirect script and redirect body.
-- Browser tests intercept the analytics script locally. They exercise the installed filter for public events, private entry and in-app navigation, query and fragment removal, DNT and GPC. Unit tests cover referral classification, unsafe referrers, existing provider identities and unavailable storage. The [analytics review](ai-referral-analytics.md) describes the separate provider checks. No live collector or crawler probe ran.
+- The 60 additional photos each have a full WebP and thumbnail. All 120 built files matched their original digests and decoded at their registered dimensions in Chrome. The static checks cover profile and About credits, source and licence links, responsive image markup, alt text and social images. They verified 6,120 guide steps across 510 localized expansion profiles.
+- An additional offline Chrome pass decoded all 565 files in the clean catalogue inventory, including older responsive versions. At 320 px in every language, all 310 About entries linked to the localized profile and included a licence link without overflowing their cards. Scientific-name filtering, the empty state and clearing the filter restored the expected results.
+- Chrome opened all ten new perennials in each language, expanded their guides by keyboard and compared all 360 instructions in order. It checked photo credits and canonicals and took one new plant per language through scientific-name search, save, compare, My Garden and backup. The test uses 1440 px in English, 320 px in French and 390 px in Simplified Chinese.
+- The transition from 300 entries retained every one of the 951 sitemap URLs with its language alternates. The 30 additions are the ten perennials in three languages. Among existing heads, 342 gained scientific names in structured aliases and keywords, 150 gained credited social and structured images, and the three localized flower lists gained ten entries each. Existing canonicals, robots, hosting rules and all 393 redirects were preserved.
+- Against the **approved 310-entry baseline**, the release comparator verified all 1,384 heads after normalizing Vite hashes, the full HTML path set, redirect documents, sitemap, robots, preference bridge and hosting rules. The validators also checked reciprocal language links, local references and exclusion of My Garden, Saved Plants and 404 pages in every language. The homepage can select different gallery images between builds.
+- Browser tests intercept analytics locally. They exercise public events, private entry and navigation, query and fragment removal, DNT and GPC. Unit tests cover referral classification, unsafe referrers, provider identities and unavailable storage. See the [analytics review](ai-referral-analytics.md) for separate provider checks. No live collector or crawler probe ran.
+
+### Performance
+
+| Bytes | Approved baseline | Candidate | Change |
+| --- | ---: | ---: | ---: |
+| Entry JavaScript | 499,121 | 494,910 | −4,211 |
+| Entry JavaScript gzip | 130,842 | 129,415 | −1,427 |
+| HTML-linked JavaScript and CSS | 1,052,733 | 1,048,522 | −4,211 |
+| Sum of six individually gzipped files | 261,816 | 260,389 | −1,427 |
+
+The entry has 5,090 bytes of headroom under the existing 500 kB warning. Most of the reduction moved to a later request. Together the entry, wallet and session scripts fell from 134,595 to 134,408 gzip bytes. Finder, garden workspace, rewards panel, FloraView, canvas, designs and FloraDoctor remain separate from the initial HTML.
+
+Four search runs per build took 3.2–5.4 ms in the checkout and 3.6–6.2 ms in the clean archive. Each returned 460 aggregate matches. Translating 620 warm profiles took 24 ms on each build with an absolute retained heap change below 1 MB. These are small local samples sensitive to system load. No equivalent field Core Web Vitals reports were available.
 
 ## Interaction review
 
@@ -66,7 +74,7 @@ The phone screenshots exposed a leaf overlapping the English headline despite th
 | Environment | Observed coverage | Outstanding evidence |
 | --- | --- | --- |
 | Chrome 159, Playwright Core 1.66, macOS | 320, 390, 640, 768 and 1440 CSS px, keyboard, focus return, modal isolation, reduced motion, simulated touch and 2× visual zoom. Inspected accessibility trees in English, French and Simplified Chinese. | Spoken navigation, announcements and interaction with actual assistive technology |
-| Native Mac WebKit, ephemeral WKWebView | My Garden, Finder and FloraView in all languages at 100% and 200% page zoom. Checked one main heading, reflow and garden backup dialog. | Safari browser controls, VoiceOver and device-specific behavior |
+| Native Mac WebKit, ephemeral WKWebView | My Garden, Finder, FloraView and Eastern Bluestar in all languages at 100%, 200% and 400% page zoom. Checked the main heading, reflow, garden backup dialog and profile photo decoding. | Safari browser controls, VoiceOver and device-specific behavior |
 | Proposed physical iPhone Safari and Android Chrome | Pending hardware access | Portrait, landscape, virtual keyboard, touch targets, pinch zoom, photo input, memory pressure, file recovery and browser restart |
 | Proposed desktop Safari with VoiceOver and Windows browser with NVDA | Pending independent review | Reading order, landmarks, speech, focus, live regions, errors and zoom through the main journeys |
 
@@ -79,7 +87,7 @@ The product owner and accessibility reviewer should confirm supported versions a
 
 ## Recovery and operational rollback
 
-The rehearsal used isolated Chrome profiles, generated images and synthetic multilingual entries. No production rollback ran. Both builds returned successfully from the archived Phase 7 build and from the older Phase 6 build that predates FloraDoctor.
+The rehearsal used isolated Chrome profiles, generated images and synthetic multilingual entries. No production rollback ran. The checkout and clean archive each returned successfully from the full-catalogue fallback `cbf91b1` and the earlier 300-entry Phase 8 client. The independent archive also returned from the Phase 7 and Phase 6 clients. The three older test archives matched the application files of their phase handoffs. Differences were confined to documentation. On the older clients Eastern Bluestar retained its stored identity and accepted a journal entry while its catalogue profile was unavailable. Its linked profile and decoded photograph returned on the candidate.
 
 1. Import a version 2 garden containing growing and archived plants, one schedule and one event. Add a linked journal photo. Claim a reward and pause earnings to stabilize the ledger. Retain an observation photo and a design background by explicit choice. Record all nine initial database rows, media digests, v1 and v2 reward values, and saved and comparison lists containing an unknown ID.
 2. Simulate a version upgrade. Abort after a synthetic write completes, reopen and compare the original rows and exported backup. The aborted transaction restored the original version and bytes.
@@ -97,13 +105,13 @@ See [storage contracts](companion-storage.md), [My Garden](my-garden.md), [care]
 
 ## Repeat local verification
 
-Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. The example uses the tracked application with the Phase 7 handoff as a comparison. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
+Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Compare with the full 310-entry baseline. The strict comparison intentionally rejects a 300-entry baseline with fewer routes. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
 
 ```sh
 set -e
 work=$(mktemp -d)
 mkdir "$work/baseline" "$work/candidate"
-git archive 027f907 | tar -x -C "$work/baseline"
+git archive cbf91b1 | tar -x -C "$work/baseline"
 git archive HEAD | tar -x -C "$work/candidate"
 (cd "$work/baseline" && npm ci --offline --no-audit --no-fund && npm run build)
 cd "$work/candidate"
@@ -116,6 +124,7 @@ npm run check:release -- "$work/baseline"
 node --expose-gc scripts/measure-foundation.mjs
 FLORASEEK_PREVIOUS_DIST="$work/baseline/dist" npm run test:rollback
 npm run test:release
+npm run test:catalogue
 npm run test:visibility
 npm run test:companion
 npm run test:garden
@@ -126,17 +135,17 @@ npm run test:designs
 npm run test:doctor
 ```
 
-Run `npm run test:webkit` in the candidate directory for the optional Mac suite. To repeat the older rollback, also build `7e09000` in a separate directory and pass its absolute dist path to `FLORASEEK_PREVIOUS_DIST`. Without that variable the rollback test exercises a same-build restart only. Use only trusted local builds. The Chrome harness intercepts simulated origins and the Mac test serves local files on a temporary loopback port. The live crawler audit is outside this local procedure.
+Run `npm run test:webkit` in the candidate directory for the optional Mac suite. For additional recovery tests, extract the 300-entry revisions `50f4802` (Phase 8), `027f907` (Phase 7) and `7e09000` (Phase 6) from the original repository. Install and build each in a separate directory as above. From the candidate directory repeat `npm run test:rollback` with `FLORASEEK_PREVIOUS_DIST` pointing to each absolute dist path. Without that variable the rollback test exercises a same-build restart only. Use only trusted local builds. The Chrome harness intercepts simulated origins and the Mac test serves local files on a temporary loopback port. The live crawler audit is outside this local procedure.
 
 ## Release decisions and owners
 
-These are proposed roles. No sign-off is implied.
+The catalogue decision is closed. The remaining roles are proposed. Local automation cannot provide independent approval or evidence from physical phones.
 
 | Decision or issue | Responsible role | Required evidence or disposition |
 | --- | --- | --- |
-| Catalogue and accepted baseline | Product and catalogue owners | Select the exact reviewed photos, content, routes and tests. Rebuild a clean commit and reconcile its sitemap against the intended public inventory. Keep unrelated local work separate. |
-| Hardware and accessibility | QA and accessibility leads | Confirm the device matrix and record manual speech, zoom, touch, photo, storage and recovery results. Resolve any essential workflow failures and rerun the affected suite. |
-| Content and translations | Editorial and language reviewers | Review English, French and Simplified Chinese in context. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
+| Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Use `cbf91b1` for comparisons and local recovery. |
+| Hardware and accessibility | QA and accessibility leads | Confirm the device matrix and record manual VoiceOver, TalkBack, NVDA, zoom, touch, photo, storage and recovery results. Resolve any essential workflow failures and rerun the affected suite. |
+| Content and translations | Editorial and language reviewers | Review English, French and Simplified Chinese in context. Public FloraDoctor supports observations only. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
 | Runtime and tooling | Frontend maintainer | Track entry size, slower-device memory and dependency maintenance. Review existing ESLint 8 and transitive deprecations and npm notices for esbuild and fsevents. No dependency bump or registry audit was performed. |
 | Field performance and privacy | Performance and privacy leads | Compare equivalent authorized field samples when available. Check the real collector and host behavior separately with synthetic sessions under an approved plan. No customer data is needed in the report. |
 | Launch authorization | Release owner and project owner | Identify the exact target, approved artifact and compatible rollback artifact. Record operator, date, prior milestone acceptance, open risks and explicit authorization. Until then, keep this work local. |
