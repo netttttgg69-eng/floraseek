@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phases 1–4 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md) and [Growth Journal](docs/growth-journal.md). Phase 5 is approved and in progress. Milestones 6–8 remain proposals. **Stop before Phase 6.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phases 1–5 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md) and [FlowerBucks 2.0](docs/flowerbucks.md). Milestones 6–8 remain proposals. **Stop before Phase 6.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 
@@ -56,6 +56,8 @@ Implemented on `floraseek-2.0/growth-journal`. See [journal workflows and photo 
 - Backups restore notes and media together. Deleting one entry never removes a photo referenced elsewhere. No background uploads.
 
 ## 5. FlowerBucks 2.0
+
+**Complete on the local development branch.** See the [reward policy and recovery guide](docs/flowerbucks.md), [storage contract](docs/companion-storage.md#flowerbucks-20) and [verification results](PROGRESS.md#phase-5-verification).
 
 **Requirements.** Preserve balances, unlocked themes and selected appearance. Add transparent, optional achievements tied to meaningful actions. Retain cosmetic-only rewards and avoid incentives to overwater or repeat unnecessary care.
 

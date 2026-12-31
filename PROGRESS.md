@@ -9,7 +9,40 @@ Approved through milestone 5 on `floraseek-2.0/flowerbucks`. Stop before Phase 6
 - [x] Translated theme, achievement and activity controls. Added a lazy dialog with previews, eligibility checks, pause and resume, cost explanations, a balance breakdown and private file actions. Translation and variable checks for French and Simplified Chinese passed. All 134 tests, lint, production build and build validators passed. Generated SEO snapshot matches Phase 4.
 - [x] Browser verification, recovery and interaction checks. Added npm run test:rewards. Local Chrome passed EN 1440, FR 320 with Web Locks disabled, zh-Hans 390 and competing purchases at 768. Covered simultaneous claims and unlocks, insufficient funds, opt-in, pause and resume, file separation, interrupted publication, retry, rollback, second device and unsupported data. Reviewed screenshots. All ten reward unit tests passed, including clock jumps, idling and suspension.
 - [x] Review recovery, legacy transfer and privacy boundaries. Serialized the old www transfer, waiting for the bridge only when no reward keys exist. Recheck under the lock before importing. Added a delayed-response browser regression, translated privacy copy, feedback focus and a 16 MiB input guard. Integrated 135 tests, lint, build, both validators and SEO comparison passed. Reward browser tests passed again. Full regression and clean archive checks pending.
-- [ ] Final verification, preservation and handoff
+- [x] Final verification, preservation and handoff. Both builds and all automated checks passed at code checkpoint `d5cd418`. Rechecked the original files, unstaged diff and SEO snapshots. Recorded the [reward policy and restore instructions](docs/flowerbucks.md), [storage contract](docs/companion-storage.md#flowerbucks-20) and [roadmap status](FLORASEEK_2_ROADMAP.md). Only documentation changed after that code checkpoint.
+
+**Phase 5 is complete. Stop before Phase 6.** No open milestone blockers. No deployment, push, production branch edits, live user data access, new dependencies, paid services or accounts. FloraView Expansion requires separate approval. The working tree still contains the original 34 modified and 151 untracked files. Leave them unstaged.
+
+## Phase 5 verification
+
+Code checkpoint `d5cd418` on `floraseek-2.0/flowerbucks` descends from `7dcd888`. The second run used a separate Git archive containing only committed source and a link to installed dependencies. Each set of browser suites used its own completed build and disposable local Chrome profiles with synthetic data. All existing test scripts were included. The live crawler audit was outside the local verification scope.
+
+| Check | Integrated working tree | Clean Git archive |
+| --- | ---: | ---: |
+| npm test | 135 passed | 133 passed |
+| npm run lint | Passed | Passed |
+| npm run build | Passed | Passed |
+| npm run test:build | Both validators passed | Both validators passed |
+| npm run test:rewards | Passed | Passed |
+| npm run test:journal | Passed | Passed |
+| npm run test:care | Passed | Passed |
+| npm run test:companion | Passed | Passed |
+| npm run test:visibility | Passed | Passed |
+| npm run test:garden | Passed | Passed |
+| Sitemap URLs | 981 | 951 |
+| Localized catalogue pages | 930 | 900 |
+| JSON-LD documents | 2,904 | 2,814 |
+| Non-indexable pages checked | 9 | 9 |
+
+**Acceptance evidence.** All four original themes round-trip with the selected appearance, balance, daily claims, settings and partial progress. Replaying a milestone with a different specimen, repeating an unlock, skipping a sequence, overspending, invalid files and spending ahead of earnings are covered by unit tests. A simulated clock moved forward and backward across dates, then tested idle, suspended, hidden and unfocused intervals. Two real tabs queued behind the same lock to exercise duplicate claims, duplicate unlocks and competing purchases. A delayed old-host response preserved a newer local record.
+
+**Recovery and access.** Tests cover cancellation before activation, a forced failure after staging, discard, retry after reload, paused restore to a fresh browser profile, v1 byte preservation, unknown versions, failed theme writes, separation of garden and reward backups, and a restored garden with all four milestones already claimed. The browser suite exercised English at 1440 px, French at 320 px with the IndexedDB lock fallback, Simplified Chinese at 390 px and competing purchases at 768 px. Existing suites covered discovery, quiz, blog, comparisons, saved plants, FloraView, garden, care, journal and storage failures. Keyboard, touch and reduced-motion checks used Chrome emulation. Physical devices, Safari and Firefox remain untested.
+
+**Preservation.** All 185 previously changed files matched their Phase 4 checksums and the unstaged binary diff matched byte for byte. The earlier three shared-file changes also passed the isolated preservation check. No pre-existing edits entered the Phase 5 commits. Both builds matched their corresponding Phase 4 HTML head snapshots after excluding generated asset references, including all 1,384 integrated HTML pages. Sitemap and robots files were unchanged. The uncommitted catalogue work accounts for the extra two tests, 310 versus 300 entries and zero versus 150 localized placeholder pages.
+
+**Performance.** Integrated home asset references measured 261,323 gzip bytes, down 167 from Phase 4. The JS entry is 498,018 raw bytes. This measure excludes deferred loads. The reward session and wallet load after mounting and add about 3.73 kB gzip combined. The panel loads on demand with 4.12 kB gzip of JS and 0.85 kB of CSS. The eligibility module loads only when needed. This is a bundle comparison, with no field speed measurements.
+
+**Limits.** Rewards stay local and cosmetic. Previously opened v1 clients do not participate in v2 locking. Existing v2 balances cannot be merged or replaced through file restore. Keep a private download before changing devices or rolling back the code. There is no synchronization, backup service or tamper protection. An independent copy on another device can diverge. Future pricing changes must preserve the existing replay rules for old receipts.
 
 ## Phase 4 history
 

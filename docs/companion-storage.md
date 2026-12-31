@@ -2,18 +2,20 @@
 
 ## Boundary
 
-Existing preferences retain their original keys. The My Garden workspace opens IndexedDB only when visited. The migration inspector stays outside the application. There is no startup migration, network transport, login, background uploader or new tracking. Nothing makes the entire site available offline. IndexedDB operations can run locally once the code is available.
+Existing preferences retain their original keys. The My Garden workspace opens IndexedDB when visited. FlowerBucks can also open it for optional achievement checks and as a transaction lock on browsers without Web Locks. The migration inspector stays outside the application. There is no startup migration, network transport, login, background uploader or new tracking. Nothing makes the entire site available offline. IndexedDB operations can run locally once the code is available.
 
 | Current key | Format and treatment |
 | --- | --- |
 | floraseek-saved-plants | Ordered string IDs. Read unique IDs in memory and preserve unresolved strings. A shortlist does not establish ownership. |
 | floraseek-comparison | Ordered string IDs. Keep separate from saved plants and owned specimens. |
 | floraseek-flowerbucks-state-v1 | Partial or full v1 cosmetic balance, claims, activity, settings and themes. Never spend or earn as a migration side effect. |
+| floraseek-flowerbucks-ledger-v2 | Explicitly activated opening snapshot, settings, selected theme, activity counters and bounded receipts. |
+| floraseek-flowerbucks-ledger-v2-pending | Temporary verified import proposal and exact v1 source string, if any. |
 | floraseek.language | Raw en, fr or zh-Hans preference. Deep links retain their language. |
 | floraseek-climate-results | Disposable location cache. Exclude from migration, sync and backup. |
 | floraseek.importedFromWww | Existing origin transfer marker. Keep the www bridge separate. A failed preference write does not mark a transfer complete. |
 
-The current localStorage operations are synchronous and can still race across tabs. Unknown list formats, invalid JSON and unsupported reward shapes block replacement. A manual write failure raises a translated alert. Automatic reward failures are quiet. Existing preferences, photos and cached locations stay out of analytics.
+Saved lists and comparison writes use synchronous localStorage operations and can still race across tabs. FlowerBucks serializes updates as described below. Unknown list formats, invalid JSON and unsupported reward shapes block replacement. A manual write failure raises a translated alert. Automatic reward failures are quiet. Existing preferences, photos and cached locations stay out of analytics.
 
 ## Database contract
 
@@ -29,7 +31,7 @@ The garden hook calls `openCompanion()` on mount and closes its handle on teardo
 | journal | specimenId | Local observation day, creation instant, note, measurements, optional care event and photo IDs |
 | journalPhotos | type | Bounded JPEG blobs keyed separately from entry metadata |
 | designs | name | Versioned scene geometry, layer order, asset references |
-| achievements | ruleId | Rule version and unique event reference for deduplication |
+| achievements | ruleId | Reserved. The local v2 ledger keeps receipts and balance together in one preference. |
 | seasonal | gardenId | Region or hemisphere preference, source version and expiry |
 | doctor | specimenId | User observations, local evidence and guidance version |
 
@@ -93,6 +95,17 @@ Phase 4 adds two collections in the existing object store. No database upgrade, 
 - A version 3 JSON document extends version 2 with `journal` and `journalPhotos`. Entries are ID and payload pairs. Each distinct photo is serialized once as an ID and a base64 `jpeg` string. Original images, file names, local revision tokens and object URLs are excluded. The importer checks the complete graph, field shapes, dates, measurements, care links, matching image IDs, decoded dimensions and count and size limits. Missing, duplicate or unreferenced attachments invalidate the file.
 - A version 3 restore adds complete missing families in one transaction. Existing specimens and deletion markers win. For a missing photo only, the importer can repair a matching local entry with the same photo ID. It checks again inside the transaction. No profile or journal content is updated during repair. Downloads containing no observations continue to emit the lowest applicable version.
 - Photo bytes and count are capped. Large text histories and JSON backups are still held in memory. A future scale-up may need a streaming format and persistent reference indexes. Current users can export individual plants separately.
+
+## FlowerBucks 2.0
+
+The [reward guide](flowerbucks.md) describes consent, rates, prices, pause, privacy and restore. These rules apply specifically to FlowerBucks. Other potential preference migrations still follow the plan below.
+
+- **Reading.** Check the live key first. Validate the whole v2 file and replay receipts. If absent, validate the v1 value and read the pending key. Unrecognized live data never triggers a fallback write. The old www bridge waits for a validated postMessage and checks all three keys again under the same lock. A new profile waits for that transfer or the existing timeout before claiming a welcome reward.
+- **Activation.** Preview in memory. A confirmed proposal contains the exact previous string or null, a candidate export and its origin flag. Under the lock, recheck the source, stage, read back, validate and publish with one atomic replacement of the live key. Leave v1 in place. A valid pending proposal can be retried or discarded before publication. Once published, live data wins even if cleanup was interrupted. Corrupted staging data is preserved for inspection. No automatic deletion or merge is attempted.
+- **Transactions.** New clients serialize the read, check and replace operation with an exclusive Web Lock named after the live key. Without Web Locks a read-write IndexedDB transaction over the records store supplies mutual exclusion, with no row updates. The localStorage replacement is the commit point. There is no cross-store commit. When neither lock is available, writes stop. Existing older clients do not participate in this lock. Close them before moving a profile.
+- **Receipts.** A version 2 ledger contains the normalized v1 opening snapshot, selected theme, enabled flag, cumulative milliseconds, a monotonic sequence and at most seven receipts. One key per milestone and paid theme prevents repeat awards and purchases. Each receipt records its source ID and elapsed time. The replay checks the funds available at each purchase. Activity accepts the next sequence only and retains the opening partial interval. Keep v2 prices and amounts stable. A future pricing change needs a versioned policy so it cannot reprice old receipts.
+- **Eligibility.** Only the enabled achievement view and claim requests read specimens, schedules and journal metadata. A fresh read-only snapshot is checked at claim time. No writes to the garden are needed. A claim records the qualifying ID and remains valid if a later edit changes the garden. Event replay is independent of wall-clock timestamps and garden restoration.
+- **Files.** The reward JSON has format `floraseek-flowerbucks` and a versioned `ledger`. The file picker rejects inputs larger than 16 MiB before reading text. Available browser storage can be much smaller. The user needs room for both the pending and live copies during activation. Export does not mutate browser storage. Garden formats 1–3 and the IndexedDB database version are unchanged.
 
 ## Legacy preference migration and recovery
 
