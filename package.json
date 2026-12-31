@@ -10,6 +10,7 @@
     "test:garden": "node scripts/test-garden.mjs",
     "test:care": "node scripts/test-care.mjs",
     "test:journal": "node scripts/test-journal.mjs",
+    "test:rewards": "node scripts/test-rewards.mjs",
     "test:build": "node scripts/validate-catalogue-build.mjs && node scripts/validate-search-build.mjs",
     "audit:crawlers": "node scripts/audit-crawler-access.mjs",
     "dev": "vite",

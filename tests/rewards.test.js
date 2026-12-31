@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { activate, discard, pendingPreview, preview, readWallet } from "../src/rewards/wallet.js";
+import { FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY } from "../src/utils/flowerBucks.js";
 import test from "node:test";
 import { fromLegacy, replay, transition, exportRewards, parseRewards, milestones } from "../src/rewards/ledger.js";
 import { earnedSources } from "../src/rewards/eligibility.js";
+import { startActivity } from "../src/rewards/activity.js";
 import { FLOWERBUCK_THEMES } from "../src/utils/flowerBucks.js";
 import { newEntry } from "../src/garden/journal.js";
 import { scheduleDraft } from "../src/garden/care.js";
@@ -100,8 +103,6 @@ test("only committed garden, plan and observation milestones qualify, never repe
   assert.ok(!JSON.stringify(awards).includes("PrivateNote"));
 });
 
-import { activate, discard, pendingPreview, preview, readWallet } from "../src/rewards/wallet.js";
-import { FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY } from "../src/utils/flowerBucks.js";
 
 function memory(raw) {
   const store = new Map([[FLOWERBUCKS_STORAGE_KEY, raw]]);
@@ -195,4 +196,49 @@ test("reward controls, theme names, rules, notices and variables have both trans
       assert.deepEqual(variables(dictionary[key]), variables(key));
     }
   }
+});
+
+test("browsing uses monotonic active time across clock changes, suspension and input gaps", t => {
+  let now = 0;
+  let wall = 1_700_000_000_000;
+  let tick;
+  const tab = new EventTarget();
+  const doc = new EventTarget();
+  tab.setInterval = callback => { tick = callback; return 1; };
+  tab.clearInterval = () => { tick = undefined; };
+  doc.visibilityState = "visible";
+  doc.hasFocus = () => true;
+  globalThis.document = doc;
+  globalThis.window = tab;
+  t.after(() => { delete globalThis.document; delete globalThis.window; });
+  t.mock.method(performance, "now", () => now);
+  t.mock.method(Date, "now", () => wall);
+  let ledger = fromLegacy({ activeMilliseconds: 55000, settings: { inactivityTimeoutMs: 10000 } });
+  const read = () => ({ state: replay(ledger), ledger, pending: null });
+  const stop = startActivity(read, action => { ledger = transition(ledger, action); });
+  const advance = ms => { now += ms; tick(); };
+  wall += 86400000;
+  advance(5000);
+  wall -= 2 * 86400000;
+  advance(5000);
+  assert.equal(read().state.balance, 10);
+  assert.equal(ledger.elapsed, 10000);
+  advance(5000); // idle
+  tab.dispatchEvent(new Event("keydown"));
+  advance(3600000); // suspended
+  doc.visibilityState = "hidden";
+  doc.dispatchEvent(new Event("visibilitychange"));
+  advance(5000);
+  doc.visibilityState = "visible";
+  doc.dispatchEvent(new Event("visibilitychange"));
+  doc.hasFocus = () => false;
+  advance(5000);
+  assert.equal(ledger.elapsed, 10000);
+  doc.hasFocus = () => true;
+  tab.dispatchEvent(new Event("focus"));
+  advance(5000);
+  assert.equal(ledger.elapsed, 15000);
+  assert.equal(ledger.sequence, 3);
+  stop();
+  assert.equal(tick, undefined);
 });
