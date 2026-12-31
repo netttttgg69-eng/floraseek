@@ -4,6 +4,9 @@ import {
   assess, checkAnswers, emptyAnswers, messages, previewHost, sources, symptoms, context,
 } from "../src/doctor/guidance.js";
 
+import { checkObservation, observationBatch, standalone } from "../src/doctor/history.js";
+import { newEntry } from "../src/garden/journal.js";
+
 const indoor = { ...emptyAnswers(), setting: "indoor", pace: "steady" };
 const wilt = { ...indoor, symptoms: ["wilt"] };
 
@@ -70,4 +73,41 @@ test("all structured inputs respect scope, conflicting evidence and rapid change
     }
   }
   assert.deepEqual(outcomes, new Set(Object.keys(messages).filter(id => id !== "review")));
+});
+
+const input = {
+  day: "2024-02-29", answers: wilt, note: "PrivateNote",
+  photo: new Blob(["local"], { type: "image/jpeg" }),
+};
+
+test("history is independent of diagnoses and optional media is kept only on explicit request", () => {
+  const batch = observationBatch(input);
+  assert.deepEqual(batch.guards, []);
+  const [row] = batch.changes;
+  assert.equal(row.kind, "doctor");
+  assert.equal(row.expectedRevision, 0);
+  assert.equal(row.payload.specimenId, standalone);
+  assert.equal(row.payload.photo, null);
+  assert.equal(observationBatch({ ...input, keep: true }).changes[0].payload.photo, input.photo);
+  for (const changes of [{ version: 2 }, { note: "a".repeat(1201) }, { day: "2024-02-30" },
+    { photo: "https://private.invalid" }, { journalRevision: 1 }, { cause: "anything" }, { specimenId: "" }]) {
+    assert.throws(() => checkObservation({ ...row, payload: { ...row.payload, ...changes } }));
+  }
+});
+
+test("a journal reference requires an exact parent and revision and never copies private content", () => {
+  const specimen = { id: "plant", revision: 3 };
+  const journal = { ...newEntry("plant", input.day), revision: 4 };
+  journal.payload.note = "PrivateJournal";
+  const batch = observationBatch({ ...input, specimen, journal });
+  assert.deepEqual(batch.guards, [
+    { kind: "specimens", id: "plant", expectedRevision: 3 },
+    { kind: "journal", id: journal.id, expectedRevision: 4 },
+  ]);
+  assert.equal(batch.changes.length, 1);
+  assert.equal(batch.changes[0].payload.journalId, journal.id);
+  assert.equal(JSON.stringify(batch).includes("PrivateJournal"), false);
+  assert.throws(() => observationBatch({ ...input, journal }));
+  assert.throws(() => observationBatch({ ...input, journal, specimen: { ...specimen, id: "other" } }));
+  assert.throws(() => observationBatch({ ...input, journal: { ...journal, revision: 0 }, specimen }));
 });
