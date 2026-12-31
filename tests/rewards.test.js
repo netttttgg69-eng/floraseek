@@ -98,3 +98,78 @@ test("only committed garden, plan and observation milestones qualify, never repe
   assert.deepEqual(Object.keys(awards), milestones.map(rule => rule.id));
   assert.ok(!JSON.stringify(awards).includes("PrivateNote"));
 });
+
+import { activate, discard, pendingPreview, preview, readWallet } from "../src/rewards/wallet.js";
+import { FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY } from "../src/utils/flowerBucks.js";
+
+function memory(raw) {
+  const store = new Map([[FLOWERBUCKS_STORAGE_KEY, raw]]);
+  return {
+    getItem: key => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, value),
+    removeItem: key => store.delete(key),
+  };
+}
+
+test("staging is consent-only, source checked and recoverable on either side of publication", () => {
+  const original = ' { "balance": 170, "dailyRewards":{"claimedRewardIds":["day-1"]} } ';
+  const storage = memory(original);
+  const plan = preview(readWallet(storage));
+  assert.equal(storage.getItem(STAGE_KEY), null);
+  storage.setItem(FLOWERBUCKS_STORAGE_KEY, original + " ");
+  assert.throws(() => activate(storage, plan), { name: "StaleReward" });
+  storage.setItem(FLOWERBUCKS_STORAGE_KEY, original);
+  const write = storage.setItem;
+  storage.setItem = (key, value) => {
+    if (key === LEDGER_KEY) throw new DOMException("Quota", "QuotaExceededError");
+    write(key, value);
+  };
+  assert.throws(() => activate(storage, plan), { name: "QuotaExceededError" });
+  const interrupted = readWallet(storage);
+  assert.equal(interrupted.ledger, null);
+  assert.equal(interrupted.state.balance, 170);
+  assert.deepEqual(pendingPreview(interrupted), plan);
+  assert.equal(discard(storage, interrupted.pending).pending, null);
+  assert.equal(storage.getItem(FLOWERBUCKS_STORAGE_KEY), original);
+  assert.throws(() => activate(storage, plan));
+  storage.setItem = write;
+  storage.removeItem = () => { throw new Error("Interrupted cleanup"); };
+  const result = activate(storage, pendingPreview(readWallet(storage)));
+  assert.equal(result.state.balance, 170);
+  assert.deepEqual(readWallet(storage), result);
+  assert.throws(() => activate(storage, plan), { name: "StaleReward" });
+  assert.equal(storage.getItem(FLOWERBUCKS_STORAGE_KEY), original);
+});
+
+test("restoring rewards on a new device neither adds its old balance nor permits replay or replacement", () => {
+  const existing = transition(transition(fromLegacy({ balance: 190 }), claim), unlock);
+  const file = exportRewards(existing);
+  const device = memory('{"balance":10}');
+  const proposal = preview(readWallet(device), file);
+  const imported = activate(device, proposal);
+  assert.equal(imported.state.balance, 100);
+  assert.equal(imported.state.selectedTheme, "sunset-bloom");
+  assert.equal(transition(imported.ledger, claim), imported.ledger);
+  assert.equal(transition(imported.ledger, unlock), imported.ledger);
+  assert.throws(() => preview(readWallet(device), file));
+  assert.throws(() => activate(device, proposal));
+  assert.equal(device.getItem(LEDGER_KEY), file);
+  assert.equal(device.getItem(FLOWERBUCKS_STORAGE_KEY), '{"balance":10}');
+});
+
+test("newer data, malformed sources and staging corruption never publish or replace original bytes", () => {
+  const store = memory('{"balance":30}');
+  const plan = preview(readWallet(store));
+  const write = store.setItem;
+  store.setItem = (key, value) => write(key, key === STAGE_KEY ? "invalid" : value);
+  assert.throws(() => activate(store, plan));
+  assert.equal(store.getItem(LEDGER_KEY), null);
+  assert.throws(() => discard(store, "invalid"));
+  write(LEDGER_KEY, '{"version":9}');
+  assert.throws(() => readWallet(store));
+  assert.throws(() => activate(store, plan));
+  assert.equal(store.getItem(LEDGER_KEY), '{"version":9}');
+  for (const input of ['{"balance":"123"}', '{"version":3}', "null", "{"]) {
+    assert.throws(() => readWallet(memory(input)));
+  }
+});

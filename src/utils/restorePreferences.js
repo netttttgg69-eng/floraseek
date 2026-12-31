@@ -2,7 +2,7 @@ import { plants } from "../data/plants.js";
 import { languages, preferenceKey } from "../i18n/languages.js";
 import { writeSavedPlantIds } from "./savedPlants.js";
 import { writeComparisonPlantIds } from "./comparison.js";
-import { FLOWERBUCKS_STORAGE_KEY, writeFlowerBuckState } from "./flowerBucks.js";
+import { FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY, writeFlowerBuckState } from "./flowerBucks.js";
 
 const previousOrigin = "https://www.floraseek.org";
 const importedKey = "floraseek.importedFromWww";
@@ -50,7 +50,9 @@ export function restorePreferences(origin) {
         localStorage.setItem(preferenceKey, data.language);
       }
       const theme = parse(data.theme);
-      if (!hasTheme && theme && typeof theme === "object" && !writeFlowerBuckState(theme)) complete = false;
+      if (!hasTheme && theme && typeof theme === "object"
+          && localStorage.getItem(LEDGER_KEY) === null && localStorage.getItem(STAGE_KEY) === null
+          && !writeFlowerBuckState(theme)) complete = false;
       if (complete) localStorage.setItem(importedKey, "1");
     } catch { /* Quota and privacy settings must never block rendering. */ }
   }

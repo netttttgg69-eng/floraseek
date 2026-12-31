@@ -2,6 +2,7 @@ import { readPreference, writePreference } from "../storage/preferences.js";
 
 export const FLOWERBUCKS_STORAGE_KEY = "floraseek-flowerbucks-state-v1";
 export const LEDGER_KEY = "floraseek-flowerbucks-ledger-v2";
+export const STAGE_KEY = LEDGER_KEY + "-pending";
 export const FLOWERBUCKS_EVENT = "floraseek-flowerbucks-change";
 
 export const FLOWERBUCK_EARNING_SETTINGS = {
