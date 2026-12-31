@@ -13,6 +13,7 @@ export const collectionKeys = Object.freeze({
   journal: "specimenId",
   journalPhotos: "type",
   designs: "name",
+  designPhotos: "type",
   achievements: "ruleId",
   seasonal: "gardenId",
   doctor: "specimenId",

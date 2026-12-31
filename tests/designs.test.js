@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
+import { planDesign } from "../src/floraview/designStore.js";
 import { cutouts } from "../src/floraview/cutouts.js";
 import { limits, sceneFor, checkScene, supported, checkRoom, validName } from "../src/floraview/scene.js";
 import { plantBounds, sampleRoom } from "../src/floraview/photo.js";
@@ -61,4 +62,53 @@ test("all 22 registered cutouts and previews exist locally with their source cre
     if (asset.url.endsWith(".png")) assert.ok(credits.includes(asset.id + ".png"));
   }
   assert.match(credits, /CC BY 4.0/);
+});
+
+function library() {
+  const source = { id: "first", revision: 3, payload: { ...scene, background: "local" } };
+  const room = { type: "image/png", blob: new Blob(["local"], { type: "image/png" }) };
+  const rows = { designs: new Map([[source.id, source]]), designPhotos: new Map([
+    [source.id, { id: source.id, revision: 1, payload: room }],
+  ]) };
+  return { rows, source, room };
+}
+
+test("new saves and duplicates own their media only with consent and never change the source", () => {
+  const { rows, source, room } = library();
+  const action = { type: "duplicate", source, id: "second", name: "Hall" };
+  const copy = planDesign(rows, action);
+  assert.equal(copy.changes.length, 1);
+  assert.equal(copy.changes[0].payload.background, null);
+  assert.equal(source.payload.background, "local");
+  const retained = planDesign(rows, { ...action, keep: true });
+  assert.deepEqual(retained.changes.map(row => row.id), ["second", "second"]);
+  assert.equal(retained.changes[0].payload, room);
+  assert.equal(retained.changes[1].payload.name, "Hall");
+  const layout = planDesign(rows, { type: "save", id: "entry", scene: { ...scene, name: "Kitchen" }, room });
+  assert.equal(layout.changes.length, 1);
+  assert.equal(layout.changes[0].kind, "designs");
+  assert.deepEqual(planDesign(rows, { type: "remove", source }).changes.map(row =>
+    [row.kind, row.expectedRevision, row.payload]), [["designs", 3, null], ["designPhotos", 1, null]]);
+  rows.designPhotos.clear();
+  assert.throws(() => planDesign(rows, { ...action, keep: true }), { name: "MissingRoomError" });
+  assert.equal(planDesign(rows, action).changes.length, 1);
+});
+
+test("stale tabs, duplicate names, exhausted capacity and unsupported records cannot replace a design", () => {
+  const { rows, source } = library();
+  const action = { type: "duplicate", source, id: "second", name: "Hall" };
+  assert.throws(() => planDesign(rows, { ...action, name: "STUDY" }), { name: "NameTakenError" });
+  assert.throws(() => planDesign(rows, { ...action, id: source.id }), { name: "VersionError" });
+  for (const type of ["rename", "duplicate", "remove"]) {
+    assert.throws(() => planDesign(rows, { ...action, type, source: { ...source, revision: 2 } }), { name: "VersionError" });
+  }
+  const rename = planDesign(rows, { ...action, type: "rename" });
+  assert.deepEqual(rename.changes, [{ kind: "designs", id: source.id, expectedRevision: 3,
+    payload: { ...source.payload, name: "Hall" } }]);
+  for (let i = 1; i < limits.designs; i++) rows.designs.set(String(i), { ...source, id: String(i) });
+  assert.throws(() => planDesign(rows, action), { name: "DesignLimitError" });
+  source.payload.version = 9;
+  for (const type of ["rename", "duplicate", "remove"]) {
+    assert.throws(() => planDesign(rows, { ...action, type }));
+  }
 });
