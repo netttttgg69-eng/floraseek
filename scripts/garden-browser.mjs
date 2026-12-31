@@ -5,11 +5,11 @@ import { join, resolve, sep } from "node:path";
 import { chromium } from "playwright-core";
 
 const origin = "https://floraseek.org";
-const dist = resolve("dist");
 const errors = [];
 const capture = process.env.GARDEN_SCREENSHOTS;
 
-async function open(profile, width, timezoneId, baseURL = origin) {
+async function open(profile, width, timezoneId, baseURL = origin, build = "dist") {
+  const dist = resolve(build);
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chrome", baseURL, timezoneId, acceptDownloads: true, reducedMotion: "reduce",
     viewport: { width, height: 890 }, hasTouch: true, isMobile: width < 500,
@@ -25,16 +25,17 @@ async function open(profile, width, timezoneId, baseURL = origin) {
   }, baseURL);
   await context.route("**/*", route => {
     const url = new URL(route.request().url());
-    if (url.origin !== baseURL || url.pathname.startsWith("/api/") || /PrivateNote/.test(url.href)) {
+    if (route.request().method() !== "GET" || url.origin !== baseURL || url.pathname.startsWith("/api/") || /PrivateNote/.test(url.href)) {
       errors.push("Unexpected network request");
       return route.abort();
     }
     if (url.pathname.startsWith("/_vercel/")) {
-      if (route.request().frame().url().endsWith("/my-garden")) errors.push("Analytics on private route");
+      const path = new URL(route.request().frame().url()).pathname;
+      if (/\/(?:my-garden|saved-plants)\/?$/.test(path)) errors.push("Analytics on private route");
       return route.fulfill({ contentType: "text/javascript", body: "" });
     }
     const path = resolve(dist, "." + decodeURIComponent(url.pathname));
-    assert.ok(path.startsWith(dist + sep));
+    assert.ok(path === dist || path.startsWith(dist + sep));
     return route.fulfill({ path: /\.[a-z0-9]+$/i.test(path) ? path : resolve(path, "index.html") });
   });
   return context;

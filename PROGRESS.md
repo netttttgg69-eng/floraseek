@@ -5,7 +5,7 @@ Approved for local pre-deployment work only on `floraseek-2.0/release-candidate`
 - [x] Verified Phase 7 handoff `027f907` and created the local branch. Empty index, all 34 modified and 151 untracked files matched, including the binary patch. SEO snapshot unchanged. All 149 baseline tests and lint passed. Temporary comparison files in `/private/tmp/flora-phase8/before`.
 - [x] Reviewed the interaction principles and header. Add a localized keyboard bypass and restore focus on mobile panel dismissal. Use isolated Chrome and synthetic backups. Test both the integrated tree and a separate Git archive because their catalogue and SEO inputs differ. Real assistive technology and hardware review, editorial approval and target selection remain separate.
 - [x] Keyboard navigation and localized layout. Added a theme-aware bypass link, mobile search and menu entry and Escape focus, plus safe fragment scrolling for unusual shared links. Preserved the main landmark and preregistered destinations. All 149 tests, lint, build, both validators and Phase 7 head comparison passed. Browser review follows.
-- [ ] Accessibility and privacy regression checks
+- [x] Accessibility and privacy regression checks. Added npm run test:release with Chrome accessibility tree, landmark, keyboard, touch, 2× visual zoom, five layout widths and reduced-motion checks. Verified the queued analytics filter, GPC, DNT, malformed fragments, private deep links and in-app transitions with a local script stub. Passed in all locales. Screenshots caught a separate 320px English heading overlap.
 - [ ] Recovery and rollback rehearsal
 - [ ] Release comparisons and performance checks
 - [ ] Full integrated and clean candidate verification
