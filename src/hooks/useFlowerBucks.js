@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { rewardTransfer } from "../utils/restorePreferences.js";
 
 export default function useFlowerBucks() {
   const [wallet, setWallet] = useState(undefined);
@@ -6,7 +7,7 @@ export default function useFlowerBucks() {
   const reviewing = useRef(false);
   useEffect(() => {
     let active = true;
-    import("../rewards/session.js").then(({ connect }) => {
+    Promise.all([import("../rewards/session.js"), rewardTransfer]).then(([{ connect }]) => {
       if (active) session.current = connect(setWallet, () => reviewing.current);
     }).catch(() => { if (active) setWallet(null); });
     return () => {

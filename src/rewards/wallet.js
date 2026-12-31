@@ -1,7 +1,7 @@
 import {
   FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY,
   claimAvailableDailyFlowerBuckReward, recordActiveFlowerBuckTime,
-  selectFlowerBuckTheme, unlockFlowerBuckTheme,
+  selectFlowerBuckTheme, unlockFlowerBuckTheme, writeFlowerBuckState,
 } from "../utils/flowerBucks.js";
 import { exportRewards, fromLegacy, parseRewards, replay, requireReward, transition } from "./ledger.js";
 
@@ -18,6 +18,15 @@ async function exclusive(task) {
   } finally {
     db.close();
   }
+}
+
+// The old host may respond after another tab has established its own
+// rewards. Never overwrite that tab, even if there was no balance at startup.
+export function importTransferredTheme(theme) {
+  return exclusive(() => {
+    if ([FLOWERBUCKS_STORAGE_KEY, LEDGER_KEY, STAGE_KEY].some(key => window.localStorage.getItem(key) !== null)) return true;
+    return Boolean(writeFlowerBuckState(fromLegacy(theme).initial));
+  });
 }
 
 export function readWallet(storage = window.localStorage) {

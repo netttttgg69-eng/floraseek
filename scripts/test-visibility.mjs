@@ -132,6 +132,25 @@ async function migration() {
   await page.close();
 }
 
+async function delayedMigration() {
+  const page = await newPage(390, [storage(old, { [FLOWERBUCKS_STORAGE_KEY]: '{"balance":250}' })]);
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route(old + "/www-preferences.html", async route => {
+    await held;
+    await route.fallback();
+  });
+  await page.goto("/saved-plants", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('iframe[src$="/www-preferences.html"]', { state: "attached" });
+  const concurrent = '{"balance":810,"dailyRewards":{"claimedRewardIds":["day-1"]}}';
+  await page.evaluate(([key, raw]) => localStorage.setItem(key, raw), [FLOWERBUCKS_STORAGE_KEY, concurrent]);
+  release();
+  await page.waitForFunction(() => localStorage.getItem("floraseek.importedFromWww") === "1");
+  await page.waitForSelector("html[data-flower-theme]");
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), FLOWERBUCKS_STORAGE_KEY), concurrent);
+  await page.close();
+}
+
 async function tools(page, prefix) {
   await visit(page, prefix + "/finder");
   await page.locator(".more-filters").click();
@@ -308,6 +327,7 @@ async function restrictedStorage() {
 
 try {
   await migration();
+  await delayedMigration();
   await restrictedStorage();
   await storageChanges();
   await climateLookup();

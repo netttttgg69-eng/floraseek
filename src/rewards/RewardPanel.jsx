@@ -147,6 +147,7 @@ export default function RewardPanel({ wallet, session, reviewing }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const notice = useRef(null);
+  const confirmation = useRef(null);
   const { ledger, state, pending } = wallet;
 
   useEffect(() => {
@@ -156,11 +157,17 @@ export default function RewardPanel({ wallet, session, reviewing }) {
   useEffect(() => { if (ledger) setProposal(null); }, [ledger]);
   useEffect(() => { if (error) notice.current?.focus(); }, [error]);
 
+  useEffect(() => {
+    if (status && !busy) confirmation.current?.focus();
+  }, [status, busy]);
+
   async function begin(file) {
     setBusy(true);
     setStatus("");
     setError("");
     try {
+      // Reject large unrelated files before allocating a text copy.
+      if (file && file.size > 16 * 1024 * 1024) throw new RangeError();
       if (pending !== null) setProposal(pendingPreview(wallet));
       else setProposal(preview(wallet, file ? await file.text() : undefined));
     } catch {
@@ -216,7 +223,7 @@ export default function RewardPanel({ wallet, session, reviewing }) {
     </div>
     {ledger && !ledger.enabled && <p className="reward-paused">{t("Earnings paused. Your balance and themes are still available.")}</p>}
     {error && <p tabIndex={-1} ref={notice} role="alert">{t(error)}</p>}
-    <p role="status">{status && t(status)}</p>
+    <p ref={confirmation} tabIndex={-1} role="status">{status && t(status)}</p>
     {proposal && !ledger ? <Review {...{ proposal, wallet, busy, send }} cancel={() => { setProposal(null); setError(""); }} />
       : pending !== null ? <div className="reward-review">
         <strong>{t("An import was interrupted.")}</strong>
