@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { fromLegacy, replay, transition, exportRewards, parseRewards, milestones } from "../src/rewards/ledger.js";
 import { earnedSources } from "../src/rewards/eligibility.js";
@@ -171,5 +172,27 @@ test("newer data, malformed sources and staging corruption never publish or repl
   assert.equal(store.getItem(LEDGER_KEY), '{"version":9}');
   for (const input of ['{"balance":"123"}', '{"version":3}', "null", "{"]) {
     assert.throws(() => readWallet(memory(input)));
+  }
+});
+
+test("reward controls, theme names, rules, notices and variables have both translations", async () => {
+  const read = path => readFile(new URL("../src/" + path, import.meta.url), "utf8");
+  const texts = FLOWERBUCK_THEMES.flatMap(theme => [theme.name, theme.description]);
+  const internal = ["InsufficientFunds", "StaleReward", "NotEligible", "InvalidRewardData", "FlowerBucks"];
+  for (const path of ["components/FlowerBuckDisplay.jsx", "rewards/RewardPanel.jsx", "rewards/Themes.jsx", "rewards/ledger.js"]) {
+    for (const [, key] of (await read(path)).matchAll(/"([A-Z{][^"\n]*)"/g)) {
+      if (!internal.includes(key)) texts.push(key);
+    }
+  }
+  const variables = text => (text.match(/\{\w+\}/g) ?? []).sort();
+  for (const locale of ["fr", "zh-Hans"]) {
+    const dictionary = {};
+    for (const part of ["interface", "site-info"]) {
+      Object.assign(dictionary, JSON.parse(await read("i18n/catalogs/" + locale + "/" + part + ".json")));
+    }
+    for (const key of texts) {
+      assert.ok(dictionary[key], locale + " " + key);
+      assert.deepEqual(variables(dictionary[key]), variables(key));
+    }
   }
 });

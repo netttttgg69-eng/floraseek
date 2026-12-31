@@ -1,0 +1,51 @@
+.fs-modal.flowerbuck-panel { width: min(28rem, calc(100% - 1.5rem)); padding: clamp(1rem, 3vw, 1.35rem); }
+.reward-content { overflow-wrap: anywhere; }
+.reward-content .flowerbuck-panel-heading { gap: .85rem; }
+.reward-content .flowerbuck-panel-heading > svg { color: var(--theme-accent); flex: none; }
+.reward-content .flowerbuck-panel-heading span { margin-top: .3rem; color: var(--theme-accent); font-size: .92rem; }
+.reward-nav, .reward-actions { display: flex; flex-wrap: wrap; gap: .6rem; clear: both; }
+.reward-nav { margin: 1rem 0; gap: .25rem 1.1rem; border-bottom: 1px solid var(--line); }
+.reward-nav button {
+  min-height: var(--control-size);
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: .45rem 0;
+  font: var(--type-label);
+}
+.reward-nav [aria-pressed=true] { color: var(--theme-accent); border-color: currentColor; }
+.reward-content .flowerbuck-theme-card:first-child { border-top: 0; padding-top: .1rem; }
+.reward-content .flowerbuck-theme-card { gap: .8rem; }
+.reward-content .theme-swatches span { width: .6rem; height: 1.35rem; border-radius: .3rem; }
+.reward-content :is(.theme-card-copy small, p, dl, .reward-amount) { font-size: .89rem; }
+.reward-content .button { padding-inline: .78rem; max-width: 100%; }
+.reward-content [role=alert], .reward-content [role=status]:not(:empty), .reward-paused {
+  padding: .65rem .85rem;
+  margin-top: .75rem;
+  background: var(--ground);
+  border-left: 2px solid var(--theme-accent);
+  color: var(--ink);
+}
+.reward-activity, .reward-review, .reward-achievements { display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); }
+.reward-achievements > .button { justify-self: start; }
+.reward-review { clear: both; margin-top: 1rem; }
+.reward-rule, .reward-activity dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .9rem;
+  border-top: 1px solid var(--line);
+  padding-top: .75rem;
+}
+.reward-rule > div { flex: 1 1 12rem; }
+.reward-amount, .reward-activity dd { display: flex; align-items: center; gap: .28rem; color: var(--theme-accent); font-variant-numeric: tabular-nums; }
+.reward-activity dl > div { justify-content: space-between; padding-block: .5rem; }
+.reward-help, .reward-activity dl { font-variant-numeric: tabular-nums; }
+.reward-content + .flowerbuck-panel-note, .flowerbuck-panel .flowerbuck-panel-note { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: .9rem; }
+@media (max-width: 26rem) {
+  .reward-nav { justify-content: space-between; gap: .45rem; }
+  .reward-nav button { font-size: .82rem; }
+  .reward-content .flowerbuck-theme-card { gap: .45rem; }
+}
