@@ -23,7 +23,13 @@ for (let i = 0; i < 4; i++) {
   console.log("Header search prefixes", { ms: (performance.now() - start).toFixed(1), matches });
 }
 
-const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: "custom" });
+const server = await createServer({
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+  appType: "custom",
+  // Only SSR imports are measured. Client dependency discovery can still be
+  // crawling unrelated HTML when this short-lived server shuts down.
+  optimizeDeps: { noDiscovery: true, include: [] },
+});
 try {
   const { loadLanguage } = await server.ssrLoadModule("/src/i18n/resources.js");
   const { loadSections } = await server.ssrLoadModule("/src/i18n/catalogs.js");
