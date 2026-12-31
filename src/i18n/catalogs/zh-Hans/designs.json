@@ -48,5 +48,6 @@
   "Each save creates a new design in this browser. Anyone using this profile can open it.": "每次保存都会在此浏览器中新建设计。使用此个人资料的任何人都可以打开它。",
   "Keep a copy of the room photo on this device": "在此设备上保留房间照片的副本",
   "Leave this unchecked to save only the layout. You can add a photo when you reopen it.": "不勾选则仅保存布局。重新打开后可以添加照片。",
-  "Delete design": "删除设计"
+  "Delete design": "删除设计",
+  "Delete": "删除"
 }

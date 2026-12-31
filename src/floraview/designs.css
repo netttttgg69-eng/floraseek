@@ -25,9 +25,12 @@
 .fv-design-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 .fv-design-actions .button { padding-inline: .8rem; min-width: var(--control-size); gap: .4rem; }
 .fv-design-actions .fv-remove { margin-left: auto; }
+.fv-design-actions .fv-remove span { display: none; }
 @media (max-width: 30rem) {
   .fv-design .fv-design-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fv-design-actions .button { padding-inline: .45rem; font-size: .85rem; }
+  .fv-design .fv-design-actions .button { width: 100%; margin: 0; }
+  .fv-design-actions .fv-remove span { display: inline; }
 }
 .fv-file-actions { display: flex; gap: .55rem; flex-wrap: wrap; }
 .fv-file-actions .button { min-height: 2.9rem; gap: .45rem; padding-inline: 1rem; }

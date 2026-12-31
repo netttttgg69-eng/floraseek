@@ -5,7 +5,6 @@ import { useLanguage } from "../i18n/context.js";
 import { cutouts, loadCutout } from "./cutouts.js";
 import { listDesigns, readDesign, writeDesign } from "./designStore.js";
 import { limits, openScene, supported, validName } from "./scene.js";
-import "./designs.css";
 
 const headings = {
   list: "Saved designs", save: "Save design", duplicate: "Duplicate design", rename: "Rename design",
@@ -22,12 +21,12 @@ const errors = {
   QuotaExceededError: "Storage is full. Try saving without the photo or download a PNG. Your saved designs are unchanged.",
 };
 
-function DesignRow({ row, choose, busy }) {
-  const { t, locale } = useLanguage();
+function DesignRow({ row, choose, busy, dates }) {
+  const { t } = useLanguage();
   const { name, layers, background } = row.payload;
   const valid = supported(row.payload);
   const cover = valid && cutouts.find(asset => asset.id === layers.at(-1)?.plantId);
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(row.updatedAt);
+  const date = Math.abs(row.updatedAt) <= 8.64e15 ? dates.format(row.updatedAt) : "";
   return <li className="fv-design" aria-label={name}>
     <div className="fv-design-summary">
       <span className="fv-design-art" aria-hidden="true">
@@ -45,14 +44,15 @@ function DesignRow({ row, choose, busy }) {
       <Button className="fv-duplicate" disabled={busy} onClick={() => choose("duplicate", row)}><Copy size={15} />{t("Duplicate")}</Button>
       <Button className="fv-rename" disabled={busy} onClick={() => choose("rename", row)}><Pencil size={15} />{t("Rename")}</Button>
       <Button className="fv-remove" aria-label={t("Delete {name}", { name })} disabled={busy} onClick={() => choose("remove", row)}>
-        <Trash2 size={16} aria-hidden="true" />
+        <Trash2 size={16} aria-hidden="true" /><span>{t("Delete")}</span>
       </Button>
     </div> : <p>{t("This design cannot be read by this version. Keep it here and try a compatible version of FloraView.")}</p>}
   </li>;
 }
 
 export default function DesignDialog({ initial, photo, items, dismiss, saved, restore }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const dates = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
   const [mode, setMode] = useState(initial);
   const [rows, setRows] = useState(null);
   const [source, setSource] = useState(null);
@@ -159,7 +159,7 @@ export default function DesignDialog({ initial, photo, items, dismiss, saved, re
         <p>{t("Designs are private to this browser profile. Opening a design leaves its saved version unchanged.")}</p>
         {!rows && !error && <LoadingStatus>{t("Loading designs…")}</LoadingStatus>}
         {rows?.length === 0 && <p className="fv-design-empty">{t("No saved designs yet. Start with a photo or the sample room, then choose Save design.")}</p>}
-        {rows?.length > 0 && <ul>{rows.map(row => <DesignRow key={row.id} {...{ row, busy, choose }} />)}</ul>}
+        {rows?.length > 0 && <ul>{rows.map(row => <DesignRow key={row.id} {...{ row, busy, choose, dates }} />)}</ul>}
       </> : mode === "open" || mode === "recovery" ? <>
         <strong>{source.payload.name}</strong>
         {mode === "recovery" && <>

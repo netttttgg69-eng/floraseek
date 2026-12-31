@@ -1,11 +1,11 @@
-import { Button, LoadingStatus } from "../components/ui.jsx";
+import { Button, LoadingStatus, Modal } from "../components/ui.jsx";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Camera, Check, Download, FolderOpen, Image as ImageIcon, Layers, LockKeyhole, Plus, Save, Sprout, Upload } from "lucide-react";
 import { useLanguage } from "../i18n/context.js";
 import { cutouts, loadCutout } from "../floraview/cutouts.js";
 import { exportPhoto, exportSize, PhotoInputError, photoTypes, preparePhoto, sampleRoom } from "../floraview/photo.js";
-import DesignDialog from "../floraview/DesignDialog.jsx";
+import "../floraview/designs.css";
 import PlantTools from "../floraview/PlantTools.jsx";
 
 const PlantCanvas = lazy(() => import("../floraview/PlantCanvas.jsx"));
@@ -26,6 +26,7 @@ export default function FloraViewPage() {
   const [params] = useSearchParams();
   const requested = params.get("plant");
   const [dialog, setDialog] = useState(null);
+  const [DesignDialog, setDesignDialog] = useState(null);
   const [assets, setAssets] = useState([]);
   const [loadingPlants, setLoadingPlants] = useState(0);
   const placements = useRef(Promise.resolve());
@@ -54,6 +55,19 @@ export default function FloraViewPage() {
     alive.current = true;
     return () => { alive.current = false; };
   }, []);
+
+  useEffect(() => {
+    if (!dialog || DesignDialog) return;
+    let active = true;
+    import("../floraview/DesignDialog.jsx").then(module => {
+      if (active) setDesignDialog(() => module.default);
+    }).catch(() => {
+      if (!active) return;
+      setDialog(null);
+      setError("Cannot open saved designs. Check browser storage and try again. You can still edit and download a PNG.");
+    });
+    return () => { active = false; };
+  }, [dialog, DesignDialog]);
 
   useEffect(() => {
     if (!notice) return;
@@ -294,8 +308,12 @@ export default function FloraViewPage() {
         </div>}
       </aside>
     </div>
-    {dialog && <DesignDialog initial={dialog} photo={photo} items={items} dismiss={() => setDialog(null)}
-      restore={restoreDesign} saved={name => { setDialog(null); setNotice({ name, message: "Saved {name}." }); }} />}
+    {dialog && (DesignDialog
+      ? <DesignDialog initial={dialog} photo={photo} items={items} dismiss={() => setDialog(null)}
+        restore={restoreDesign} saved={name => { setDialog(null); setNotice({ name, message: "Saved {name}." }); }} />
+      : <Modal label={t("Loading designs…")} onDismiss={() => setDialog(null)}>
+        <LoadingStatus>{t("Loading designs…")}</LoadingStatus>
+      </Modal>)}
     <div role="status" aria-atomic="true" className="fv-notice">
       {notice && <span key={notice.id ?? notice.message}><Check size={16} aria-hidden="true" />{notice.message ? t(notice.message, { name: notice.name }) : t("{name} added to your photo.", { name: t(notice.name) })}</span>}
     </div>

@@ -48,5 +48,6 @@
   "Each save creates a new design in this browser. Anyone using this profile can open it.": "Chaque enregistrement crée une nouvelle composition dans ce navigateur. Toute personne utilisant ce profil peut l’ouvrir.",
   "Keep a copy of the room photo on this device": "Conserver une copie de la photo sur cet appareil",
   "Leave this unchecked to save only the layout. You can add a photo when you reopen it.": "Laissez la case vide pour conserver uniquement l’agencement. Vous pourrez ajouter une photo à la réouverture.",
-  "Delete design": "Supprimer la création"
+  "Delete design": "Supprimer la création",
+  "Delete": "Supprimer"
 }

@@ -131,3 +131,13 @@ test("translated design controls, messages and variables cover every localized e
     }
   }
 });
+
+test("optional media budget cannot block a layout-only copy", () => {
+  const { rows, source } = library();
+  const action = { type: "duplicate", source, id: "second", name: "Hall" };
+  // Reuse immutable blob data to exercise the logical cap without decoding any images.
+  const room = { type: "image/png", blob: new Blob([new Uint8Array(1024 * 1024)], { type: "image/png" }) };
+  for (let i = 0; i < limits.total / room.blob.size; i++) rows.designPhotos.set(String(i), { payload: room });
+  assert.throws(() => planDesign(rows, { ...action, keep: true }), { name: "RoomLimitError" });
+  assert.equal(planDesign(rows, action).changes[0].payload.background, null);
+});
