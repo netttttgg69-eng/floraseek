@@ -26,7 +26,8 @@ The garden hook calls `openCompanion()` on mount and closes its handle on teardo
 | schedules | specimenId | Check type, label, local recurrence, anchor day, snooze, enabled flag and sequence |
 | careSettings | specimenId | Plant-wide pause flag, optional season and growth stage |
 | careEvents | scheduleId | Immutable occurrence, specimen, type, label, due date, action and local action date |
-| journal | specimenId | Observation time, note and optional media identifiers |
+| journal | specimenId | Local observation day, creation instant, note, measurements, optional care event and photo IDs |
+| journalPhotos | type | Bounded JPEG blobs keyed separately from entry metadata |
 | designs | name | Versioned scene geometry, layer order, asset references |
 | achievements | ruleId | Rule version and unique event reference for deduplication |
 | seasonal | gardenId | Region or hemisphere preference, source version and expiry |
@@ -34,7 +35,7 @@ The garden hook calls `openCompanion()` on mount and closes its handle on teardo
 
 Use `get(kind, id)` for a single record. Use `page(kind, { after, limit })` for ordered ID pages of 50 by default and at most 250. Pages include tombstones. Filter them from normal UI. `commit({ kind, id, expectedRevision, payload })` inserts at revision zero or replaces the exact revision read. A null payload records a deletion with no prior content. A tombstone prevents stale resurrection but is not an undo log. A restore needs a retained copy and the current revision. The transaction checks the previous record and writes atomically, reports success only on completion, and rejects stale writes or unsupported schemas. Reload on conflict and let the person reconcile independent changes. Close handles on teardown. Older tabs close on version changes. Surface storage denial, blocked upgrades and quota errors before implying a save.
 
-Do not put image data in list records. Before adding photos, introduce a separate blob store with size limits, reference and orphan checks and atomic attachment updates.
+The journal keeps images outside list records in a dedicated collection in the same transactional store. The shared database version remains 1.
 
 ## My Garden backup contract
 
@@ -64,7 +65,7 @@ A download is UTF-8 JSON. This example shows the entire v1 shape with fictional 
 ```
 
 - The identifier is generated once for each specimen. Both identifiers accept 1 to 128 ASCII letters, digits, hyphens or underscores. Nickname, location and notes are strings limited to 100, 160 and 4,000 UTF-16 code units. Empty strings are valid. The date is empty or a real YYYY-MM-DD calendar day displayed without timezone drift. Archived is a boolean.
-- A single readonly snapshot supplies the export. The archive is included. Shortlists, comparison data, rewards, photos, storage revisions and browser preferences are excluded. Backup files are plain text and user-controlled.
+- A single readonly snapshot supplies the export. The archive is included. Shortlists, comparison data, rewards, storage revisions and browser preferences are excluded. Journal photos are included only in file version 3. Backup files are plain text and user-controlled.
 - `parseGarden` validates the complete file before any writes. It rejects extra or missing fields, unsupported versions, invalid values and duplicate specimen IDs. Catalogue IDs that are absent locally remain readable and exportable. Edit the plant to link it to another profile.
 - The user sees counts and explicitly confirms the restore. `insertMissing` checks IDs again in a single read-write transaction before inserting. Existing records, edits, archived items and deletion markers win. Invalid input or an aborted transaction leaves the previous records intact. To recover an earlier version without overwriting local changes, open the backup in a separate fresh browser profile and compare.
 - Cross-tab notifications carry only a change signal. Focus and page restoration also refresh the snapshot. A stale edit keeps the local draft visible and blocks saving until the current version is reviewed. Revisions are checked again inside the transaction.
@@ -73,14 +74,25 @@ A download is UTF-8 JSON. This example shows the entire v1 shape with fictional 
 
 ## Care records and version 2 backups
 
-The IndexedDB version and record schema remain **1**. The new kinds use the existing store. Older Phase 2 clients query only specimens. They cannot export the care kinds. Use Phase 3 to make a complete backup before reverting code. No row is rewritten automatically.
+The IndexedDB version and record schema remain **1**. The new kinds use the existing store. Older Phase 2 clients query only specimens. They cannot export the care kinds. Use the latest client to make a complete backup before reverting code. No row is rewritten automatically.
 
 - `snapshotMany` reads related kinds in one transaction. The garden indexes current schedules by specimen and sorts active checks by effective due date. The existing compound primary key provides indexed history reads using the specimen ID and a colon prefix. IDs cannot contain that separator. No database upgrade or persistent derived rows are needed.
 - `commitBatch` checks related revisions in the same read-write transaction as its writes. A care action guards the specimen and pause settings, compares the exact schedule revision, advances the schedule and inserts one event at expected revision zero. Event IDs combine specimen ID, schedule ID and the next sequence number. A stale replay or a competing edit aborts the transaction. A quota failure while writing the event also rolls back the schedule.
 - Skip and completion increment the schedule sequence. Snooze, undo snooze, editing, disabling, pausing and archiving never invent an event. A schedule keeps its identity through edits. History preserves the original type and label. No user-facing permanent deletion is provided.
-- Downloads without care still use file version 1. Version 2 adds three required arrays named `careSettings`, `schedules` and `careEvents` to the v1 shape. Each contains only ID and payload. Settings are keyed by the specimen ID. Checks have opaque IDs. Each event must match a schedule of the same specimen. Sequences must be unique, positive and complete through the schedule counter. Local revisions, notification permissions, reminder state and climate caches stay out of the file.
+- Downloads without care or journals still use file version 1. Version 2 adds three required arrays named `careSettings`, `schedules` and `careEvents` to the v1 shape. Each contains only ID and payload. Settings are keyed by the specimen ID. Checks have opaque IDs. Each event must match a schedule of the same specimen. Sequences must be unique, positive and complete through the schedule counter. Local revisions, notification permissions, reminder state and climate caches stay out of the file.
 - Import validates the entire graph before preview and again before writing. A missing specimen and all its records are added together. An existing specimen or deletion marker skips its entire family, even when the file has additional checks. A conflicting child ID under a new specimen aborts the whole restore. To inspect a different version of an existing plant, restore into a separate empty browser profile.
 - See [care rules and examples](plant-care.md) and run `npm run test:care` after a production build. The storage suite exercises forced rollback, stale replays, concurrent tabs, parent guards and key collisions.
+
+## Observations and version 3 backups
+
+Phase 4 adds two collections in the existing object store. No database upgrade, automatic conversion or new preference key is required. The garden workspace fetches journal data only on demand. `snapshotMany` reads the current specimen’s events and journal rows using ordered parent prefixes in the same transaction as the bounded photo collection. Blobs are referenced by handle and rendered with temporary object URLs revoked on change or unmount.
+
+- An entry ID combines the specimen ID and an opaque generated ID separated by a colon. The payload contains `specimenId`, `on`, `createdAt`, `note`, `heightCm`, `spreadCm`, `leafCount`, `careEventId` and `photoId`. Absent measurements are null. Absent links are empty strings. A care link must resolve to an event belonging to this specimen.
+- The media collection stores a JPEG type and Blob under the SHA-256 digest of the compressed bytes. The app uses the browser’s Web Crypto implementation. The ID checks file consistency and enables sharing. It provides no encryption or proof of authorship. The preview and backup limits are documented in the [journal guide](growth-journal.md).
+- Compression, hashing and decoding happen before writes. A new text observation needs only a guarded batch. For photo edits, deletion and version 3 restore, `updateCollections` runs a synchronous plan over a consistent read-write transaction. It verifies revisions, computes references and checks post-change capacity before committing. The last live reference releases the blob through a payload-free tombstone. Reusing the same content ID can repopulate that slot. An interrupt, conflict or quota error rolls back every queued change.
+- A version 3 JSON document extends version 2 with `journal` and `journalPhotos`. Entries are ID and payload pairs. Each distinct photo is serialized once as an ID and a base64 `jpeg` string. Original images, file names, local revision tokens and object URLs are excluded. The importer checks the complete graph, field shapes, dates, measurements, care links, matching image IDs, decoded dimensions and count and size limits. Missing, duplicate or unreferenced attachments invalidate the file.
+- A version 3 restore adds complete missing families in one transaction. Existing specimens and deletion markers win. For a missing photo only, the importer can repair a matching local entry with the same photo ID. It checks again inside the transaction. No profile or journal content is updated during repair. Downloads containing no observations continue to emit the lowest applicable version.
+- Photo bytes and count are capped. Large text histories and JSON backups are still held in memory. A future scale-up may need a streaming format and persistent reference indexes. Current users can export individual plants separately.
 
 ## Legacy preference migration and recovery
 

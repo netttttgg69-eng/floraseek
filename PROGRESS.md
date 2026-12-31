@@ -8,9 +8,29 @@ Approved through milestone 4 on local branch `floraseek-2.0/growth-journal`. Sto
 - [x] Timeline, measurements, care links, editor and comparison. Connected personal journal views to growing and archived cards. Added text and photo editor, event links, comparisons with numeric differences, delete confirmation, full and single-plant downloads and backup repair preview. Updated EN, FR and zh-Hans controls and privacy copy. All 125 tests, lint and build passed. Browser checks follow.
 - [x] Localized recovery, privacy and browser checks. Added npm run test:journal. In isolated Chrome, EN 1440, FR 320 and zh-Hans 390 passed rotated JPEG, metadata removal, oversized and invalid files, Los Angeles to Tokyo restart, conditional care links, draft conflicts, shared photos, comparison, archive, quota rollback and v3 restore. Screenshots identified narrow desktop comparison columns and previews captured before decoding.
 - [x] Refine layouts, preview checks and recovery. Widened the comparison dialog, simplified selectors, aligned card controls and added image decode checks and a missing-photo repair flow in the browser suite. EN and FR passed before an overlapping rebuild interrupted the zh-Hans run by replacing dist. Rebuilt fully and confirmed the asset was present. All 125 tests, lint, both validators and baseline SEO comparison passed. Run the full browser suites on finished builds.
+- [x] Completed integrated journal rerun against stable assets in all three locales, including the new attachment repair test. The independent archive built from `075e2ca` passed its 123 unit tests, lint and both validators. All original 185 uncommitted files and their unstaged patch matched the Phase 3 handoff. Prepared the [Growth Journal guide](docs/growth-journal.md), [storage contract](docs/companion-storage.md) and updates to garden and care instructions.
 - [ ] Final verification, preservation and handoff
 
-Use separate journal and photo collections inside the existing version 1 database to avoid locking out older clients. Check shared references before freeing a photo. No automatic uploads or migrations. No blockers.
+## Phase 4 verification
+
+Code checkpoint `075e2ca`. The working tree includes the existing catalogue work. The clean archive uses only committed files and installed dependencies. All browser checks use synthetic records in disposable local Chrome profiles. Use the completed build before starting browser tests and leave its dist directory unchanged until they finish.
+
+| Check | Integrated working tree | Clean Git archive |
+| --- | ---: | ---: |
+| npm test | 125 passed | 123 passed |
+| npm run lint | Passed | Passed |
+| npm run build | Passed | Passed |
+| npm run test:build | Both passed | Both passed |
+| Sitemap URLs | 981 | 951 |
+| Localized catalogue pages | 930 | 900 |
+| JSON-LD documents | 2,904 | 2,814 |
+| Non-indexable pages checked | 9 | 9 |
+
+**Preservation.** The integrated site contains 310 entries and zero placeholder profile pages. The clean archive contains 300 entries and the existing 150 localized placeholder pages. The original unstaged catalogue additions, photographs and tests explain the differences. All 1,384 integrated HTML heads matched the Phase 3 baseline after excluding generated asset references. Sitemap and robots hashes matched exactly.
+
+**Performance.** Initial home assets measured 261,490 gzip bytes, up 37 bytes. The primary JS entry is 499,557 bytes before compression, close to the 500 kB Vite warning threshold. Garden workspace JS grew from 14.25 to 20.95 kB gzip and CSS from 2.01 to 2.67 kB. Shared photo decoding is a separate 1.16 kB gzip chunk. Journals and images stay off public routes.
+
+**Decisions and limits.** The database remains version 1. Journal photos have a separate, bounded collection in the same store. A local observation accepts one optional photo. The whole garden allows 128 distinct JPEG copies and 32 MiB. Photo processing and backup verification require a secure browser context. Text observations work independently. Backups are unencrypted and can contain private photos and locations. Version 3 requires the new importer. Other clients omit journal data when exporting. Large JSON files and long histories are processed in memory. No external upload, automatic migration, new dependency, account flow or reward change was introduced.
 
 ## Phase 3 history
 

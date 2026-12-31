@@ -6,8 +6,9 @@
 2. Choose **Add a plant** to search the catalogue. Give the plant a nickname, location, acquisition date or notes if useful. Save it explicitly. Add the same species again for another individual.
 3. Choose **Edit** for corrections, including changing a species. **Archive** moves one plant out of Growing. Under **Archived**, select **Restore** to bring it back. The shortlist under Saved Plants remains independent.
 4. Choose **Care** on a growing plant to set up [care checks](plant-care.md), manage conditions and review history.
-5. Choose **Garden backup → Download backup** to save the full garden, including archived plants, care settings, schedules and history. Download again after important changes. Keep the file private. Anyone who can open the file or the same browser profile can read your notes.
-6. To move to another browser, open **Garden backup → Choose backup**, review the counts, then choose **Restore missing plants**. Nothing is added until confirmation. Repeating a restore skips existing IDs, even if they have changed. A backup will not revert newer edits. See the [backup format and recovery rules](companion-storage.md).
+5. Choose **Journal** on a plant to [record and compare growth](growth-journal.md). Archived journals are read-only.
+6. Choose **Garden backup → Download backup** to save the full garden, including archived plants, care settings, schedules, history, journal entries and photos. Download again after important changes. Keep the file private. Anyone who can open the file or the same browser profile can read your notes.
+7. To move to another browser, open **Garden backup → Choose backup**, review the counts, then choose **Restore missing plants**. Nothing is added until confirmation. Repeating a restore skips existing plant IDs. A matching file can repair a missing journal photo. A backup will not revert newer edits. See the [backup format and recovery rules](companion-storage.md).
 
 ## Troubleshooting
 
@@ -20,6 +21,6 @@
 
 The public entry points pass only the catalogue ID through React Router state. The private route consumes it once. The garden workspace, editor, backup controls, data validation, translations and stylesheet load on demand. Only the generic shell is prerendered. The existing theme, responsive card grid, focus controls and native dialog are reused.
 
-Use `npm test`, `npm run lint`, `npm run build`, `npm run test:build`, `npm run test:visibility`, `npm run test:companion`, `npm run test:garden` and `npm run test:care`. Browser checks require installed Chrome. They use local build files, isolated synthetic profiles and no production endpoint. The garden suite restarts Chrome and tests restore in a fresh profile.
+Use `npm test`, `npm run lint`, `npm run build`, `npm run test:build`, `npm run test:visibility`, `npm run test:companion`, `npm run test:garden`, `npm run test:care` and `npm run test:journal`. Browser checks require installed Chrome. They use local build files, isolated synthetic profiles and no production endpoint. The garden suite restarts Chrome and tests restore in a fresh profile.
 
-Phase 3 adds local care checks and optional alerts while the garden is open. Growth Journal remains a future milestone.
+Phase 3 adds local care checks and optional alerts while the garden is open. Phase 4 adds private growth observations, comparison and bounded photo storage.

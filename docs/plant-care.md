@@ -34,7 +34,7 @@ Advance from the original cadence to the first slot after both the scheduled occ
 
 ## Engineering and recovery
 
-See the [local storage and backup contract](companion-storage.md). Download a fresh backup after changes. Files containing care require Phase 3. Retain a copy before switching versions. Phase 2 can still open the same database and its own profile-only files, but its exporter omits care records.
+See the [local storage and backup contract](companion-storage.md). Download a fresh backup after changes. Care-only backups require Phase 3 or later. Backups with [journal entries](growth-journal.md) require Phase 4. Retain a copy before switching versions. Phase 2 can still open the same database and its own profile-only files, but its exporter omits care records.
 
 The queue indexes live in memory. Each garden refresh reads the current specimens, settings and schedules in one transaction. History loads by specimen key range on demand, displayed in groups of 20. Only backup operations need all events. A very large garden may eventually need disk-backed date indexes and paged reads. Records remain local to the browser profile and site origin. Sharing a browser profile also shares access to the garden.
 
