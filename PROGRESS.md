@@ -1,4 +1,14 @@
-# Floraseek 2.0 · Device testing preview
+# Floraseek 2.0 · Device and accessibility testing
+
+**Preview testing authorized. Stop before production deployment.** Continue on `floraseek-2.0/release-candidate` from `728f2fb`. On recovery inspect this section, status, tests and current preview before resuming. Keep real browser storage, system settings, the seven promotional files and production unchanged.
+
+- [x] Inspected the preview handoff and tracked tree. This Mac runs macOS 27.3 and Safari 27.3. No recognized iOS or Android hardware on USB, no mobile tooling, VoiceOver inactive and terminal accessibility control unavailable. An initial SafariDriver session disconnected. Kept system settings unchanged. Installed cached axe-core 4.12.1 in an isolated temporary directory and began a scan of the verified preview.
+- [x] Record device coverage and reproducible issues. Used a separate private Safari 27.3 window on the physical Mac and closed it afterward. Passed Option-Tab bypass, keyboard backup dialog dismissal and focus, adding Eastern Bluestar, watering setup, snooze, early confirmation, date progression, reload and journal entry. Native accessibility exposed duplicated picker names and loss of the care and journal opener after pointer activation. Axe found an invalid Finder heading role, a consequent level skip and a Saved Plants heading skip across the four viewport and language combinations. No spoken output or phone result claimed.
+- [ ] Address confirmed defects and retest
+- [x] Kept Finder’s live match count as a real heading, used level two for Saved Plants cards and removed duplicated image names inside the plant picker. Made garden dialog openers reliable focus targets on pointer activation. All 149 tests, lint, both static validators, production build and comparison against 9a8b1ec passed. The text resize stress test identified additional narrow navigation, filter and FloraView layout issues.
+- [ ] Document candidate, results and remaining gates
+
+## Prior device testing preview
 
 **[Preview ready](https://floraseek-51fifoewa-floraseek.vercel.app/) · Stop before production deployment.** The approved preview runs `9a8b1ec` from `floraseek-2.0/release-candidate`. This approval supersedes earlier local-only notes for this preview. No production release, domain or protection changes, migration, purchase, repository push or messages to testers. On recovery inspect Git status and recent commits, then verify the existing deployment before creating another build.
 

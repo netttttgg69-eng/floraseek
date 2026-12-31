@@ -98,7 +98,7 @@ export default function FinderPage() {
           <button className="discovery-clear" onClick={clearAll} type="button">{t("Clear all")}</button>
         </div>}
         <div className="discovery-results-bar">
-          <h2 role="status" aria-live="polite" aria-atomic="true">{resultLabel}</h2>
+          <h2 aria-live="polite" aria-atomic="true">{resultLabel}</h2>
           <details className="discovery-climate" open={hash === "#climate-finder" || undefined}>
             <summary><MapPin size={15} />{t("Find your climate by city")}</summary>
             <ClimateFinder onApplyClimate={climate => setParam("climate", climate)} />

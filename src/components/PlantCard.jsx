@@ -17,7 +17,7 @@ const compactCategoryLabels = {
   Techniques: "Technique",
 };
 
-export default function PlantCard({ plant, variant = "default", eyebrow, description, actions }) {
+export default function PlantCard({ plant, variant = "default", heading: Heading = "h3", eyebrow, description, actions }) {
   const { t } = useLanguage();
   const compact = variant === "finder";
   return (
@@ -27,7 +27,7 @@ export default function PlantCard({ plant, variant = "default", eyebrow, descrip
       <div className="plant-card-body">
         <div>
           <p className="eyebrow">{t(eyebrow || labelFor("type", plant.type))}</p>
-          <h3><Link className="plant-title-link" to={`/plants/${plant.slug}`}>{t(plant.name)}</Link></h3>
+          <Heading><Link className="plant-title-link" to={`/plants/${plant.slug}`}>{t(plant.name)}</Link></Heading>
         </div>
         {compact ? (
           <div className="plant-card-tags" aria-label={t("{name} key details", { name: t(plant.name) })}>

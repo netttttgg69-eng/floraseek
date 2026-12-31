@@ -28,7 +28,7 @@ function PlantPicker({ choose }) {
       <div className="garden-options">
         {matches.slice(0, limit).map(plant => (
           <button type="button" key={plant.id} onClick={() => choose(plant.id)}>
-            <PlantImage plant={plant} sizes="48px" />
+            <span aria-hidden="true"><PlantImage plant={plant} sizes="48px" /></span>
             <span>{t(plant.name)}{plant.scientificName && <i lang="la">{plant.scientificName}</i>}</span>
             <ChevronRight aria-hidden="true" size={17} />
           </button>

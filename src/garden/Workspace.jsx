@@ -17,6 +17,15 @@ import useToday from "./useToday.js";
 import "./garden.css";
 import "./journal.css";
 
+// Safari does not focus a button on pointer activation. Give the native
+// dialog a reliable return target for clicks as well as keyboard activation.
+function DialogButton({ onClick, ...props }) {
+  return <Button {...props} aria-haspopup="dialog" onClick={event => {
+    event.currentTarget.focus({ preventScroll: true });
+    onClick(event);
+  }} />;
+}
+
 function SpecimenCard({ record, onEdit, onMove, onCare, onJournal, busy }) {
   const { t, locale } = useLanguage();
   const { catalogueId, nickname, location, acquiredOn, notes, archived } = record.payload;
@@ -44,15 +53,15 @@ function SpecimenCard({ record, onEdit, onMove, onCare, onJournal, busy }) {
         </p>}
         {notes && <details><summary>{t("Notes")}</summary><p>{notes}</p></details>}
         <div className="plant-card-actions">
-          <Button onClick={onEdit} disabled={busy} aria-label={t("Edit {plant}", { plant: title })}>
+          <DialogButton onClick={onEdit} disabled={busy} aria-label={t("Edit {plant}", { plant: title })}>
             <Pencil size={16} aria-hidden="true" />{t("Edit")}
-          </Button>
-          {!archived && <Button className="garden-care" disabled={busy} onClick={onCare} aria-label={t("Care for {plant}", { plant: title })}>
+          </DialogButton>
+          {!archived && <DialogButton className="garden-care" disabled={busy} onClick={onCare} aria-label={t("Care for {plant}", { plant: title })}>
             <CalendarDays size={16} aria-hidden="true" />{t("Care")}
-          </Button>}
-          <Button className="garden-journal" disabled={busy} onClick={onJournal} aria-label={t("Journal for {plant}", { plant: title })}>
+          </DialogButton>}
+          <DialogButton className="garden-journal" disabled={busy} onClick={onJournal} aria-label={t("Journal for {plant}", { plant: title })}>
             <BookOpen size={16} aria-hidden="true" />{t("Journal")}
-          </Button>
+          </DialogButton>
           <DoctorAccess specimen={record} title={title} />
           <Button onClick={onMove} disabled={busy} aria-label={t(archived ? "Restore {plant}" : "Archive {plant}", { plant: title })}>
             <MoveIcon size={16} aria-hidden="true" />{t(archived ? "Restore" : "Archive")}
@@ -71,7 +80,7 @@ function EmptyGarden({ onAdd }) {
         <h2>{t("Start with one plant")}</h2>
         <p>{t("Choose a plant you grow, give it a nickname and record where it lives. You can add the same species more than once.")}</p>
         <div className="garden-actions">
-          <Button variant="primary" onClick={onAdd}><Plus size={18} aria-hidden="true" />{t("Add a plant")}</Button>
+          <DialogButton variant="primary" onClick={onAdd}><Plus size={18} aria-hidden="true" />{t("Add a plant")}</DialogButton>
           <Link className="text-link" to="/saved-plants">{t("View saved plants")} →</Link>
         </div>
       </div>
@@ -185,10 +194,10 @@ export default function Workspace() {
           <p>{t("Plants and notes stay in this browser. Download a backup before clearing its data.")}</p>
         </div>
         <div className="garden-actions">
-          {records && <Button disabled={unavailable} onClick={() => setBackup(true)}><Download size={17} aria-hidden="true" />{t("Garden backup")}</Button>}
-          {hasRecords && <Button variant="primary" disabled={unavailable} onClick={add}>
+          {records && <DialogButton disabled={unavailable} onClick={() => setBackup(true)}><Download size={17} aria-hidden="true" />{t("Garden backup")}</DialogButton>}
+          {hasRecords && <DialogButton variant="primary" disabled={unavailable} onClick={add}>
             <Plus size={18} aria-hidden="true" />{t("Add a plant")}
-          </Button>}
+          </DialogButton>}
           <DoctorAccess plants={records ?? []} />
         </div>
       </header>

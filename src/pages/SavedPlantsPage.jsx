@@ -31,9 +31,9 @@ export default function SavedPlantsPage() {
         </div>
 
         {savedPlants.length > 0 ? (
-          <CardGrid>
+          <CardGrid className="saved-plants">
             {savedPlants.map((plant) => (
-              <PlantCard key={plant.id} plant={plant} actions={<AddToGarden plant={plant} />} />
+              <PlantCard heading="h2" key={plant.id} plant={plant} actions={<AddToGarden plant={plant} />} />
             ))}
           </CardGrid>
         ) : (

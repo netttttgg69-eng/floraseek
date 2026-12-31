@@ -126,6 +126,7 @@
   .home-hero .hero-emblem { width: min(18%, 3.5rem); }
   .home-hero .hero-intro { display: block; max-width: 80%; }
 }
+.saved-plants .plant-card h2 { font: var(--type-heading); letter-spacing: -.035em; }
 .plant-card-actions .garden-link {
   position: relative;
   z-index: 1;
