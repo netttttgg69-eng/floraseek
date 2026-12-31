@@ -2,7 +2,7 @@
 
 ## Boundary
 
-Existing preferences retain their original keys. The My Garden workspace opens IndexedDB when visited. FlowerBucks can also open it for optional achievement checks and as a transaction lock on browsers without Web Locks. The migration inspector stays outside the application. There is no startup migration, network transport, login, background uploader or new tracking. Nothing makes the entire site available offline. IndexedDB operations can run locally once the code is available.
+Existing preferences retain their original keys. The My Garden workspace opens IndexedDB when visited. FlowerBucks can also open it for optional achievement checks and as a transaction lock on browsers without Web Locks. FloraView opens the database on demand for the saved design library. The migration inspector stays outside the application. There is no startup migration, network transport, login, background uploader or new tracking. Nothing makes the entire site available offline. IndexedDB operations can run locally once the code is available.
 
 | Current key | Format and treatment |
 | --- | --- |
@@ -30,7 +30,8 @@ The garden hook calls `openCompanion()` on mount and closes its handle on teardo
 | careEvents | scheduleId | Immutable occurrence, specimen, type, label, due date, action and local action date |
 | journal | specimenId | Local observation day, creation instant, note, measurements, optional care event and photo IDs |
 | journalPhotos | type | Bounded JPEG blobs keyed separately from entry metadata |
-| designs | name | Versioned scene geometry, layer order, asset references |
+| designs | name | FloraView scene version, frame dimensions, background choice and ordered plant layers |
+| designPhotos | type | Opt-in background PNG Blob paired to one design by its ID |
 | achievements | ruleId | Reserved. The local v2 ledger keeps receipts and balance together in one preference. |
 | seasonal | gardenId | Region or hemisphere preference, source version and expiry |
 | doctor | specimenId | User observations, local evidence and guidance version |
@@ -95,6 +96,18 @@ Phase 4 adds two collections in the existing object store. No database upgrade, 
 - A version 3 JSON document extends version 2 with `journal` and `journalPhotos`. Entries are ID and payload pairs. Each distinct photo is serialized once as an ID and a base64 `jpeg` string. Original images, file names, local revision tokens and object URLs are excluded. The importer checks the complete graph, field shapes, dates, measurements, care links, matching image IDs, decoded dimensions and count and size limits. Missing, duplicate or unreferenced attachments invalidate the file.
 - A version 3 restore adds complete missing families in one transaction. Existing specimens and deletion markers win. For a missing photo only, the importer can repair a matching local entry with the same photo ID. It checks again inside the transaction. No profile or journal content is updated during repair. Downloads containing no observations continue to emit the lowest applicable version.
 - Photo bytes and count are capped. Large text histories and JSON backups are still held in memory. A future scale-up may need a streaming format and persistent reference indexes. Current users can export individual plants separately.
+
+## FloraView designs
+
+See the [FloraView guide](floraview.md) for user controls, privacy, format limits and recovery. The IndexedDB version and record envelope stay at 1. The two collections use existing compound keys in the records store. Neither a preview nor a PNG download writes a design. No migration reads the older garden, reward, journal or preference formats.
+
+- **Scene.** A `designs` payload contains `version` 1, `name`, source `width` and `height`, `background` and `layers`. The background is null for layout only, `sample-room` for the fixed bundled asset or `local` for a PNG identified by the same design ID. No user-supplied URL is resolved. The plain canvas uses the stored aspect ratio, including for exports.
+- **Geometry.** Layers are stored back to front. Each has a unique positive instance ID, a catalogue cutout ID, normalized centre coordinates, relative size, rotation in degrees and an original transform for reset. The renderers share `plantBounds`. Position uses the respective frame axis. Size represents the longest cutout edge relative to the shorter frame edge. The next instance starts beyond the highest restored ID. Missing registry IDs or failed decodes are excluded only from a user-approved working copy.
+- **Photos.** Each `designPhotos` payload contains a MIME type and a PNG Blob. Rendering the background alone at export resolution removes source metadata. The logic reuses the local image decoder shared with journal photos. Opening checks the type, byte limit, PNG signature, image header and decoded dimensions against the saved frame. Local object URLs are revoked after decoding. The library list reads scene metadata only. The new media stays separate from journal data and its capacity budget.
+- **Atomic changes.** Save and duplicate create fresh IDs. A synchronous plan inside `updateCollections` checks name conflicts, source revisions, limits and ID collisions before writing. Encoding happens before the transaction. A failed write rolls back the scene and any attached photo. Rename changes only the metadata. A confirmed removal writes payload-free tombstones for the design and its optional image together. Each duplicate has its own attachment key, so removing a copy cannot release another design's photo.
+- **Validation and recovery.** Unsupported scene payloads with readable envelopes are shown without mutation controls. A bad database envelope or inaccessible storage can prevent opening the library. Preserve the records and use session editing and PNG export. Never clear storage to retry. There is no editable file import or cross-profile synchronization. Keep the same profile and origin for later editing.
+
+Run `node --test tests/designs.test.js tests/floraView.test.js tests/companion.test.js` for the contracts. After a production build, `npm run test:designs` exercises local Chrome with synthetic media, isolated profiles, blocked external requests and byte comparisons of exported PNGs.
 
 ## FlowerBucks 2.0
 
