@@ -127,7 +127,7 @@ export const answerGuides = {
     question: "How can I visualise plants in my room?",
     answer: "Use Floraseek’s FloraView with a sample room or a photo from your device. Add a supported plant, move and resize it, then download the arrangement as a PNG. The preview helps you compare shapes and placement; it does not measure room dimensions or assess whether a plant will thrive there.",
     sections: [
-      { heading: "Plan the look, then check the growing conditions", text: "Room photos and arrangements stay in the current browser session. Use the plant profile to check light, mature size and care before buying. Only plants with an available FloraView cutout can be added to the preview." },
+      { heading: "Plan the look, then check the growing conditions", text: "You can save a design in this browser. Room photos stay in the session unless you choose to keep a copy. Use the plant profile to check light, mature size and care before buying. Only plants with an available FloraView cutout can be added to the preview." },
     ],
     links: [
       { to: "/best-indoor-plants", label: "Best indoor plants for your space" },

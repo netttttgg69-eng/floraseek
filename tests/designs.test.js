@@ -112,3 +112,22 @@ test("stale tabs, duplicate names, exhausted capacity and unsupported records ca
     assert.throws(() => planDesign(rows, { ...action, type }));
   }
 });
+
+test("translated design controls, messages and variables cover every localized editor", async () => {
+  const read = path => readFile("src/" + path, "utf8");
+  const keys = new Set();
+  for (const path of ["floraview/DesignDialog.jsx", "pages/FloraViewPage.jsx"]) {
+    for (const [, key] of (await read(path)).matchAll(/"([A-Z{][^"\n]*)"/g)) keys.add(key);
+  }
+  const slots = value => (value.match(/\{\w+\}/g) ?? []).sort();
+  for (const lang of ["fr", "zh-Hans"]) {
+    const dictionary = {};
+    for (const section of ["interface", "site-info", "designs", "answers"]) {
+      Object.assign(dictionary, JSON.parse(await read("i18n/catalogs/" + lang + "/" + section + ".json")));
+    }
+    for (const key of keys) {
+      assert.ok(dictionary[key], lang + " " + key);
+      assert.deepEqual(slots(dictionary[key]), slots(key));
+    }
+  }
+});

@@ -9,6 +9,7 @@ export async function loadLanguage(locale, pathname) {
   if (locale === "en") return identity;
   const path = pathname.replace(/\/+$/, "") || "/";
   const sections = ["interface", "names", "site-info"];
+  if (path === "/floraview") sections.push("designs");
   if (path === "/my-garden") sections.push("garden");
   if (answerGuides[path]) sections.push("answers");
   const plant = getPlantBySlug(path.replace(/^\/plants\//, ""));

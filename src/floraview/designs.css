@@ -1,0 +1,39 @@
+.fs-modal.fv-design-dialog { width: min(33rem, calc(100% - 1.5rem)); padding: clamp(1rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
+.fv-design-dialog h2 { display: flex; align-items: center; min-height: var(--control-size); font: var(--type-heading); }
+.fv-design-body, .fv-design-body form, .fv-design-body ul, .fv-design-body label {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); clear: both;
+}
+.fv-design-body { margin-top: .75rem; }
+.fv-design-body ul { list-style: none; margin: 0; padding: 0; }
+.fv-design-body label { gap: .5rem; font: var(--type-label); line-height: 1.5; }
+.fv-design-body p { font-size: .92rem; }
+.fv-design-body input[name] {
+  min-width: 0; width: 100%; padding: .7rem; font: 1rem var(--sans); color: var(--ink);
+  background: var(--ground); border: 1px solid var(--line); border-radius: 3px;
+}
+.fv-design-body .fv-keep { grid-template-columns: auto 1fr; align-items: start; cursor: pointer; }
+.fv-keep input { margin: .1rem 0 0; accent-color: var(--theme-accent); width: 1.2rem; height: 1.2rem; }
+.fv-design-body .fv-alert { margin-bottom: 0; }
+.fv-design-body .fv-alert button { margin-top: .6rem; }
+.fv-design-empty { background: var(--ground); padding: 1rem; }
+.fv-design { display: grid; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.fv-design-summary { display: grid; gap: .85rem; align-items: center; grid-template-columns: 4rem minmax(0, 1fr); }
+.fv-design-summary h3 { font: 400 1.35rem/1.2 var(--serif); }
+.fv-design-summary p { font-size: .84rem; margin-top: .15rem; }
+.fv-design-art { background: #dee4d5; color: #254d36; border-radius: 3px; height: 4.8rem; display: grid; place-items: center; }
+.fv-design-art img { height: 4.2rem; width: 3.6rem; object-fit: contain; }
+.fv-design-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.fv-design-actions .button { padding-inline: .8rem; min-width: var(--control-size); gap: .4rem; }
+.fv-design-actions .fv-remove { margin-left: auto; }
+@media (max-width: 30rem) {
+  .fv-design .fv-design-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fv-design-actions .button { padding-inline: .45rem; font-size: .85rem; }
+}
+.fv-file-actions { display: flex; gap: .55rem; flex-wrap: wrap; }
+.fv-file-actions .button { min-height: 2.9rem; gap: .45rem; padding-inline: 1rem; }
+.fv-layout-hint { padding: .65rem 1rem; border-inline: 1px solid var(--line); background: var(--surface); font-size: .9rem; }
+.fv-notice span { overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  .fv-file-actions { width: 100%; }
+  .fv-file-actions .button { flex: 1 1 auto; font-size: .88rem; padding-inline: .65rem; }
+}

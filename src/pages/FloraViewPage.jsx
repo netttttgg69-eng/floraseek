@@ -1,10 +1,11 @@
 import { Button, LoadingStatus } from "../components/ui.jsx";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Camera, Check, Download, Image as ImageIcon, Layers, LockKeyhole, Plus, Sprout, Upload } from "lucide-react";
+import { Camera, Check, Download, FolderOpen, Image as ImageIcon, Layers, LockKeyhole, Plus, Save, Sprout, Upload } from "lucide-react";
 import { useLanguage } from "../i18n/context.js";
 import { cutouts, loadCutout } from "../floraview/cutouts.js";
 import { exportPhoto, exportSize, PhotoInputError, photoTypes, preparePhoto, sampleRoom } from "../floraview/photo.js";
+import DesignDialog from "../floraview/DesignDialog.jsx";
 import PlantTools from "../floraview/PlantTools.jsx";
 
 const PlantCanvas = lazy(() => import("../floraview/PlantCanvas.jsx"));
@@ -24,6 +25,7 @@ export default function FloraViewPage() {
   const { t } = useLanguage();
   const [params] = useSearchParams();
   const requested = params.get("plant");
+  const [dialog, setDialog] = useState(null);
   const [assets, setAssets] = useState([]);
   const [loadingPlants, setLoadingPlants] = useState(0);
   const placements = useRef(Promise.resolve());
@@ -99,6 +101,22 @@ export default function FloraViewPage() {
     const entry = items.find(instance => instance.id === id);
     if (entry) setChoice(entry.plantId);
     setSelected(id);
+  }
+
+  function restoreDesign(draft, name) {
+    revision.current++;
+    queuedPlant.current = null;
+    nextId.current = Math.max(0, ...draft.items.map(entry => entry.id)) + 1;
+    setPending(null);
+    setPhoto(draft.photo);
+    setAssets(draft.assets);
+    setItems(draft.items);
+    const top = draft.items.at(-1);
+    setSelected(top?.id ?? null);
+    setChoice(top?.plantId ?? null);
+    setError("");
+    setDialog(null);
+    setNotice({ name, message: "Opened {name}." });
   }
 
   function applyPhoto(next) {
@@ -188,9 +206,19 @@ export default function FloraViewPage() {
   return <section className="container fv-page">
     <header className="fv-heading">
       <div><h1>Flora<em>View</em></h1><p>{t("Arrange plants in a photo of your home or garden.")}</p></div>
-      <Button variant="primary" className="fv-download" aria-busy={exporting} disabled={!editing || reading || exporting || loadingPlants > 0} onClick={download}>
-        <Download size={18} aria-hidden="true" /> {t(exporting ? "Preparing PNG…" : "Download PNG")}
-      </Button>
+      <div className="fv-file-actions">
+        <Button className="fv-saved" disabled={!!pending || reading || exporting || loadingPlants > 0}
+          aria-haspopup="dialog" onClick={() => setDialog("list")}>
+          <FolderOpen size={17} aria-hidden="true" />{t("Saved designs")}
+        </Button>
+        {editing && <Button className="fv-save" disabled={reading || exporting || loadingPlants > 0}
+          aria-haspopup="dialog" onClick={() => setDialog("save")}>
+          <Save size={17} aria-hidden="true" />{t("Save design")}
+        </Button>}
+        <Button variant="primary" className="fv-download" aria-busy={exporting} disabled={!editing || reading || exporting || loadingPlants > 0} onClick={download}>
+          <Download size={18} aria-hidden="true" /> {t(exporting ? "Preparing PNG…" : "Download PNG")}
+        </Button>
+      </div>
     </header>
     <input type="file" ref={upload} accept={photoTypes} hidden onChange={fromInput} />
     <input type="file" ref={camera} accept="image/*" capture="environment" hidden onChange={fromInput} />
@@ -229,6 +257,7 @@ export default function FloraViewPage() {
           }}>{t("Cancel")}</button>
           <button className="button primary" type="button" disabled={reading} onClick={() => applyPhoto(pending)}>{t("Use photo")}</button>
         </div> : editing ? <>
+          {photo.source === null && <p className="fv-layout-hint">{t("Layout only. Choose Replace photo to add a background.")}</p>}
           <PlantTools item={item} index={index} total={items.length} change={values => change(selected, values)} reorder={reorder} remove={remove} />
           <p className="fv-hint">{t("Drag a plant to move it. Use the corner handles to resize and the round handle above to rotate.")}</p>
         </> : <div className="fv-file-note"><Upload size={15} />{t("Drop a JPG, PNG or WebP here")}<span>{t("Up to 35 MB")}</span></div>}
@@ -265,8 +294,10 @@ export default function FloraViewPage() {
         </div>}
       </aside>
     </div>
+    {dialog && <DesignDialog initial={dialog} photo={photo} items={items} dismiss={() => setDialog(null)}
+      restore={restoreDesign} saved={name => { setDialog(null); setNotice({ name, message: "Saved {name}." }); }} />}
     <div role="status" aria-atomic="true" className="fv-notice">
-      {notice && <span key={notice.id}><Check size={16} aria-hidden="true" />{t("{name} added to your photo.", { name: t(notice.name) })}</span>}
+      {notice && <span key={notice.id ?? notice.message}><Check size={16} aria-hidden="true" />{notice.message ? t(notice.message, { name: notice.name }) : t("{name} added to your photo.", { name: t(notice.name) })}</span>}
     </div>
   </section>;
 }
