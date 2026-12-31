@@ -1,4 +1,16 @@
-# Floraseek 2.0 · Phase 6 · FloraView Expansion
+# Floraseek 2.0 · Phase 7 · FloraDoctor
+
+Approved through Phase 7 on `floraseek-2.0/floradoctor`. Stop before Phase 8. No deployment, push, production changes, paid services, accounts, external processing, private uploads or irreversible migrations. On recovery inspect Git status, recent commits, this checkpoint and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 7 files.
+
+- [x] Verified the Phase 6 handoff `7e09000`. The 34 tracked edits and 151 untracked files match all 185 previous hashes. The binary patch matches, the index is empty and the generated SEO snapshot is unchanged. Baseline 143 unit tests and lint passed. Local copies in `/private/tmp/flora-phase7/before`.
+- [x] Reviewed the private My Garden route, specimen and journal identifiers, media preparation, existing doctor collection and analytics exclusion. Reviewed University of Maryland Extension guidance on water stress and University of Minnesota Extension guidance on indoor light. Limit initial suggestions to observable environmental patterns in indoor potted plants. Use no external inference. Hold public guidance for editorial, safety and language sign-off.
+- [ ] Guidance rules, evidence and reviewed cases
+- [ ] Optional local observation history and deletion
+- [ ] Private multilingual workflow and accessibility
+- [ ] Browser, privacy and failure checks
+- [ ] Editorial review process, full regression and handoff
+
+## Phase 6 history
 
 Approved through Phase 6 on `floraseek-2.0/floraview-expansion`. Stop before FloraDoctor. No deployment, push, production branch edits, payment, accounts, uploads or irreversible migration. On recovery inspect Git status and recent commits, this checkpoint and [the roadmap](FLORASEEK_2_ROADMAP.md). Continue at the first open item. Stage only named Phase 6 files.
 
