@@ -14,6 +14,7 @@
     "test:designs": "node scripts/test-designs.mjs",
     "test:doctor": "node scripts/test-doctor.mjs",
     "test:release": "node scripts/test-release.mjs",
+    "test:rollback": "node scripts/test-rollback.mjs",
     "test:build": "node scripts/validate-catalogue-build.mjs && node scripts/validate-search-build.mjs",
     "audit:crawlers": "node scripts/audit-crawler-access.mjs",
     "dev": "vite",
