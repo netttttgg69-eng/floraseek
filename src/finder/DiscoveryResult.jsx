@@ -1,3 +1,4 @@
+import FactSource from "../components/FactSource.jsx";
 import { useState } from "react";
 import { BookOpen, ChevronDown, Sun } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -57,14 +58,6 @@ function suitability(profile, selections, t, locale) {
   return water && water !== UNKNOWN ? sentence + " " + t(facets.water.labels[water]) + (locale === "zh-Hans" ? "。" : ".") : sentence;
 }
 
-function Source({ record }) {
-  const host = new URL(record.source).hostname;
-  return <a href={record.source} target="_blank" rel="noreferrer">
-    {host.endsWith("aspca.org") ? "ASPCA" : host === "plants.ces.ncsu.edu" ? "NC State Extension" : host.replace(/^www\./, "")}
-    {record.taxon && <> · <i>{record.taxon}</i></>}
-  </a>;
-}
-
 function Facts({ profile, selections }) {
   const { t, locale } = useLanguage();
   return <div className="discovery-facts">
@@ -77,7 +70,7 @@ function Facts({ profile, selections }) {
             <dt>{t(facets[key].label)}</dt>
             {profile.evidence[key]?.map(record => <dd key={record.source + record.taxon}>
               {facets[key].unit ? formatInterval(record.values, facets[key].unit, locale) : record.values.map(v => t(v)).join(", ")}
-              <small><Source record={record} /></small>
+              <small><FactSource record={record} /></small>
             </dd>) || <dd>{traitText(profile, key, t, locale)}</dd>}
           </div>
         ))}</dl>

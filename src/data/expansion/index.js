@@ -1,4 +1,5 @@
 import { species as collection, traits as collectionTraits } from "./collection.js";
+import { species as perennials, traits as perennialTraits } from "./perennials.js";
 import { species as indoor, traits as indoorTraits } from "./indoor.js";
 import { species as outdoor, traits as outdoorTraits } from "./outdoor.js";
 import { species as ediblesSucculents, traits as ediblesSucculentsTraits } from "./edibles-succulents.js";
@@ -8,6 +9,7 @@ import { species as additionsEdiblesSucculents, traits as additionsEdiblesSuccul
 
 export const expansionTraits = {
   ...collectionTraits,
+  ...perennialTraits,
   ...indoorTraits, ...outdoorTraits, ...ediblesSucculentsTraits,
   ...additionsIndoorTraits, ...additionsOutdoorTraits, ...additionsEdiblesSucculentsTraits,
 };
@@ -19,6 +21,7 @@ export const expandedPlants = [
   ...additionsOutdoor.map(plant => ({ ...plant, guideGroup: "additions-outdoor" })),
   ...additionsEdiblesSucculents.map(plant => ({ ...plant, guideGroup: "additions-edibles-succulents" })),
   ...collection,
+  ...perennials,
 ].map(plant => ({
   ...plant,
   slug: plant.id,

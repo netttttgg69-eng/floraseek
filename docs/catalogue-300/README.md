@@ -1,6 +1,6 @@
 # Floraseek catalogue expansion to 300 entries
 
-Prepared on 18 December 2026 for the development branch `codex/catalogue-300`. The [image checklist](image-checklist.md) lists the 50 names, scientific identities, IDs and paths by category. A [JSON version](image-checklist.json) is available for asset intake.
+Prepared on 18 December 2026 for the development branch `codex/catalogue-300`. The [image checklist](image-checklist.md) lists the 50 names, scientific identities, IDs and paths by category. The [photo register](image-checklist.json) includes paths and checksums for the full photos and thumbnails.
 
 | Measure | Before | After |
 | --- | ---: | ---: |
@@ -30,7 +30,7 @@ The [source inventory](source-checks.json) maps 124 unique URLs to the profiles 
 
 ## Assets and discovery
 
-No matching, documented photos or cutouts were identified among the existing assets. The 50 profiles use the existing placeholder, omit missing image URLs from structured data, and have no FloraView action. All 250 original photo records remain intact. No live merchant URLs were supplied. The existing affiliate workflow was exercised with an in-memory test URL.
+The [photo gallery](gallery.html) shows all 50 plants. Thirty photos come from NC State Extension and twenty from Wikimedia Commons. Each has a full WebP, a Finder thumbnail and a linked credit. These replace the original placeholders on profiles and provide images for social previews and structured data. The collection has no FloraView cutouts. All 250 original photo records remain intact. No live merchant URLs were supplied. The existing affiliate workflow was exercised with an in-memory test URL.
 
 Each plant has three hand-selected related profiles. Names and aliases are available in search and in WebPage keywords and alternate names. The new paths use the site's botanical slugs with the default English prefix, `/fr` or `/zh-hans`. All have localized canonical URLs, reciprocal hreflang links, sitemap entries, breadcrumbs and unique metadata.
 
@@ -38,6 +38,6 @@ Each plant has three hand-selected related profiles. Names and aliases are avail
 
 - All 250 prior discovery profiles including their plant records and growing guides matched the [baseline fingerprints](../../tests/fixtures/catalogue-250.json). All 4,499 pre-existing messages across the eight edited shared translation files retained their values. No new normalized name, taxon or alias collided with another plant. The older Lady Palm and Bamboo Palm profiles share the French name “Palmier bambou”. Their existing translations were retained.
 - `npm run lint` passed with no warnings. `npm test` passed 82 tests with no failures or skips, including every populated facet, numeric intervals, compound filters, multilingual search, quiz results, saved and compared IDs, affiliate rendering and translation presence.
-- `npm run build` and `npm run test:build` passed. The validators checked 951 indexable URLs, 2,814 JSON-LD documents and 75,366 internal references. The 480 localized expansion pages contain 5,760 step instances. The latest 150 of those pages use placeholders. The 750 older localized catalogue pages retain credited photos.
+- `npm run build` and `npm run test:build` passed. The validators checked 951 indexable URLs, 2,814 JSON-LD documents and 75,366 internal references. The 480 localized expansion pages contain 5,760 step instances. At the original expansion check, 150 pages still used placeholders. All now have credited photos.
 - Headless Chrome opened all 150 new localized profiles, expanded both guides and measured each at 390, 820 and 1440 pixels. No overflow or browser errors were detected. Additional interactive checks covered saving Lucky Bamboo, comparing it with Old Man Banksia, switching Golden Barrel Cactus to French, mobile French and Chinese guides, Chinese search with four filters, and a full-sun subtropical quiz returning avocado and mango.
 - Seven additional English guide modules load on demand. The production entry grew from 487,055 bytes in the initial local build to 488,365 bytes. The separately cached catalogue addition costs about 18.8 kB compressed. The comparison uses the pre-existing build as a reference, and includes the concurrent changes. No field performance measurement was made.

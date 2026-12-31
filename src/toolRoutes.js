@@ -16,6 +16,12 @@ export async function loadToolPage(pathname) {
   return match ? (await match.route.load()).default : null;
 }
 
-export function loadPlantGuide(pathname) {
-  return getGrowingGuide(getPlantBySlug(pathname.replace(/^\/plants\//, "").replace(/\/$/, "")));
+export async function loadPlantProfile(pathname) {
+  const plant = getPlantBySlug(pathname.replace(/^\/plants\//, "").replace(/\/$/, ""));
+  if (!plant) return null;
+  // Keep the discovery data off unrelated routes and load it alongside the guide.
+  const [{ getProfileById }, guide] = await Promise.all([
+    import("./data/discovery.js"), getGrowingGuide(plant),
+  ]);
+  return { ...getProfileById(plant.id), guide };
 }

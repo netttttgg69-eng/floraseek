@@ -1,6 +1,7 @@
 import { growingGuides } from "./index.js";
 
 const loaders = {
+  perennials: () => import("./perennials.js"),
   "collection-indoor": () => import("./collectionIndoor.js"),
   "collection-flowers": () => import("./collectionFlowers.js"),
   "collection-food": () => import("./collectionFood.js"),

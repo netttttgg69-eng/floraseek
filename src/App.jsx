@@ -21,7 +21,7 @@ import ToolOverview from "./components/ToolOverview.jsx";
 import { standaloneAnswerPaths } from "./data/answerGuides.js";
 import { canonicalPaths, origin } from "./utils/meta.js";
 
-export default function App({ ToolPage, plantGuide }) {
+export default function App({ ToolPage, plantProfile }) {
   return (
     <>
       <ScrollToTop />
@@ -47,8 +47,8 @@ export default function App({ ToolPage, plantGuide }) {
           <Route path="contact" element={<ContactPage />} />
           <Route path="flowers" element={<CategoryPage type="flower" />} />
           <Route path="plants" element={<CategoryPage type="plant" />} />
-          <Route path="plants/:slug" element={<PlantPage guide={plantGuide} />} />
-          <Route path=":legacySlug" element={<PlantPage guide={plantGuide} legacy />} />
+          <Route path="plants/:slug" element={<PlantPage profile={plantProfile} />} />
+          <Route path=":legacySlug" element={<PlantPage profile={plantProfile} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

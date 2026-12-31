@@ -29,7 +29,7 @@ export default defineConfig({
           "catalogue-photos": ["./src/utils/plantImages.js", "./src/data/plantImageSources.json"],
           // Cache the added catalogue records independently of the application.
           // Detailed guides remain lazy-loaded only when a profile is opened.
-          "catalogue-collection": ["./src/data/expansion/collection.js"],
+          "catalogue-collection": ["./src/data/expansion/collection.js", "./src/data/expansion/perennials.js"],
           "catalogue-additions": [
             "./src/data/expansion/additionsIndoor.js",
             "./src/data/expansion/additionsOutdoor.js",

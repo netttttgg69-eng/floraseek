@@ -1,4 +1,14 @@
-# Floraseek 2.0 · Phase 8 · UX, testing and launch preparation
+# Floraseek 2.0 · Approved 310-entry release candidate
+
+Work locally on `floraseek-2.0/release-candidate`. **Stop before deployment.** The project owner approved the full 310-entry catalogue with additional photos. Keep unrelated changes, storage and production untouched. No push, external sharing, new accounts, purchases or migrations. On recovery inspect Git status, recent commits, this file and the [readiness report](docs/release-readiness.md). Resume at the first open checkpoint.
+
+- [x] Checked handoff `50f4802`, the empty index, 185 checksums, original binary diff and integrated SEO snapshot against the previous verification. Identified 178 catalogue paths covering ten perennials, 60 full WebP and thumbnail pairs, profile facts and sources, loading, metadata, translations, tests and registers. Exclude all seven files under docs/promotion. Original evidence is in `/private/tmp/flora-310/before`.
+- [x] Integrate the approved catalogue and photo files. The 149 baseline tests, lint and both existing build validators passed. Preserved the integrated release as a local comparison input. Commit the verified 178 catalogue paths together to keep profile loading, image credits, multilingual guides and validation consistent. Installed 303 locked packages offline in the clean check directory.
+- [ ] Check the release delta, remaining risks and rollback coverage
+- [ ] Verify clean and working builds, device coverage and recovery
+- [ ] Update release evidence, outstanding decisions and handoff
+
+## Prior Phase 8 verification history
 
 Approved for local pre-deployment work only on `floraseek-2.0/release-candidate`. **Stop before deployment.** No push, live changes, external processing, accounts, spending or irreversible migrations. On recovery inspect Git status, recent commits, this file and the [roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open checkpoint and stage only named Phase 8 files.
 

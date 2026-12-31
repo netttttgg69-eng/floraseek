@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { createServer } from "vite";
-import { plants } from "../src/data/plants.js";
+import { DomUtils, parseDocument } from "htmlparser2";
+import { getPlantBySlug, plants } from "../src/data/plants.js";
+import { getProfileById } from "../src/data/discovery.js";
+import { plantFactFields, plantFactText } from "../src/utils/plantFacts.js";
 import { getPublishedBlogPosts, blogPosts } from "../src/data/blogPosts.js";
 import { cleanDocumentPath } from "../src/i18n/languages.js";
 import { readFileSync } from "node:fs";
@@ -127,7 +130,41 @@ test("Chinese inline article fragments use Chinese punctuation without English w
   assert.ok(fr(" before moving into fussier tropical plants.").startsWith(" "));
 });
 
+function checkPlantProfile(path, code, t, body, meta) {
+  const plant = getPlantBySlug(path.slice("/plants/".length));
+  const { taxon, traits, evidence } = getProfileById(plant.id);
+  const route = code + path;
+  const doc = parseDocument(body);
+  const [identity] = DomUtils.getElements({ class: "plant-identity" }, doc);
+  assert.equal(DomUtils.textContent(DomUtils.getElementsByTagName("h1", identity)), t(plant.name), route);
+  const [actions] = DomUtils.getElements({ class: "profile-actions" }, doc);
+  assert.equal(DomUtils.getElementsByTagName("button", actions).length, 2, route);
+  assert.equal(DomUtils.getElements({ class: "plant-title-link" }, doc).length, 3, route);
+  const facts = DomUtils.getElementById("plant-facts", doc);
+  const guide = DomUtils.getElementById("growing-guide", doc);
+  assert.equal(DomUtils.getElementsByTagName("button", guide).length, 2, route);
+  assert.ok(body.includes('class="profile-photo"') && body.includes('href="#growing-guide"'), route);
+  if (plant.type === "technique") {
+    assert.ok(!facts && !body.includes('href="#plant-facts"'), route);
+    return;
+  }
+  const name = plant.scientificName || taxon;
+  assert.equal(DomUtils.textContent(DomUtils.getElements({ lang: "la" }, identity)), name, route);
+  assert.ok(meta.schema.about.alternateName.includes(name), route);
+  assert.ok(facts && body.includes('href="#plant-facts"'), route);
+  const labels = DomUtils.getElementsByTagName("dt", facts).map(node => DomUtils.textContent(node));
+  const values = DomUtils.getElementsByTagName("dd", facts).map(node => DomUtils.textContent(node));
+  const required = ["sunlight", "water", "height", "width", "temperature", "speed", "catSafety", "dogSafety", "humanToxicity"];
+  const fields = plantFactFields.filter(([key]) => traits[key]?.length || required.includes(key));
+  assert.deepEqual(labels, fields.map(([, label]) => t(label)), route);
+  assert.deepEqual(values, fields.map(([key, , unit]) => plantFactText(traits[key], unit, t, code)), route);
+  const sources = DomUtils.getElementsByTagName("a", guide).map(link => link.attribs.href);
+  assert.equal(new Set(sources).size, sources.length, route);
+  for (const { source } of Object.values(evidence).flat()) assert.ok(sources.includes(source), route + " " + source);
+}
+
 test("indexable pages and canonical profile URLs render without a browser", async () => {
+  const { loadLanguage } = await server.ssrLoadModule("/src/i18n/resources.js");
   for (const { code } of site.languages) {
     const titles = new Set();
     const descriptions = new Set();
@@ -139,6 +176,7 @@ test("indexable pages and canonical profile URLs render without a browser", asyn
       if (!meta.indexable) continue;
       assert.ok(meta.schema && meta.alternates.length, path);
       if (path === "/") assert.equal(meta.schema.url, meta.canonical);
+      if (path.startsWith("/plants/")) checkPlantProfile(path, code, await loadLanguage(code, path), body, meta);
       if (path.startsWith("/plants/") || path.startsWith("/blog/")) {
         assert.equal(meta.breadcrumbSchema["@type"], "BreadcrumbList", path);
         const items = meta.breadcrumbSchema.itemListElement;

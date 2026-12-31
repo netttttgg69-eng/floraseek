@@ -4,349 +4,669 @@
     "name": "Norfolk Island Pine",
     "scientificName": "Araucaria heterophylla",
     "id": "araucaria-heterophylla",
-    "filename": "public/images/catalogue/araucaria-heterophylla.jpg"
+    "filename": "public/images/catalogue/araucaria-heterophylla.webp",
+    "thumbnail": "public/images/catalogue/thumbs/araucaria-heterophylla.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/",
+    "galleryId": 40364,
+    "downloadSha256": "5cb7e4d51213eb8f9a30c27c76eb1325d0b447aaeb9162e3e7163f087ca90b92",
+    "webpSha256": "6a942632be0d4304a48fc102012643243c4120df04488b5789f9fb84b2e40994",
+    "thumbnailSha256": "4c6230c188c16975e90da540cf4c16d08c16ef0b4f80d1ab499a43ec7742f78b"
   },
   {
     "group": "Indoor",
     "name": "Lace Asparagus Fern",
     "scientificName": "Asparagus setaceus",
     "id": "asparagus-setaceus",
-    "filename": "public/images/catalogue/asparagus-setaceus.jpg"
+    "filename": "public/images/catalogue/asparagus-setaceus.webp",
+    "thumbnail": "public/images/catalogue/thumbs/asparagus-setaceus.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/asparagus-setaceus/",
+    "galleryId": 8296,
+    "downloadSha256": "10f2d93031cc8da114035c4cdc446bd33bc2f4be1a6591a07420593d97469137",
+    "webpSha256": "77aa23193d068370ab6fef3960e6d411dce569353596b9f88a5a7294de72b1a1",
+    "thumbnailSha256": "d0817dac3f148f86b81805f322ff55a0632ce290378b4da685696da197db18e5"
   },
   {
     "group": "Indoor",
     "name": "Purple Heart",
     "scientificName": "Tradescantia pallida",
     "id": "tradescantia-pallida",
-    "filename": "public/images/catalogue/tradescantia-pallida.jpg"
+    "filename": "public/images/catalogue/tradescantia-pallida.webp",
+    "thumbnail": "public/images/catalogue/thumbs/tradescantia-pallida.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/tradescantia-pallida/",
+    "galleryId": 29160,
+    "downloadSha256": "55f4b941754dec15b10d73087dcb2bb30dfa1387c13ffe9625c63a021e872215",
+    "webpSha256": "684672a69231206dd01fa10b28a33a8ce6dbd473a9d3a131c9d0099bca125121",
+    "thumbnailSha256": "eae0bcaf65ec0fb75f491359cf99679981490add41be12df07fe9cb2b40b2f20"
   },
   {
     "group": "Indoor",
     "name": "Lucky Bamboo",
     "scientificName": "Dracaena sanderiana",
     "id": "dracaena-sanderiana",
-    "filename": "public/images/catalogue/dracaena-sanderiana.jpg"
+    "filename": "public/images/catalogue/dracaena-sanderiana.webp",
+    "thumbnail": "public/images/catalogue/thumbs/dracaena-sanderiana.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/dracaena-sanderiana/",
+    "galleryId": 13217,
+    "downloadSha256": "1588ef6d0fb1de240bae1d33b25ff094803827ac89f58f9c4e7cd96bd397ca3f",
+    "webpSha256": "136db9f47ebc8320569af3f95611deca2f23fc40402cd1fabeceb20672ed5659",
+    "thumbnailSha256": "c3220c5d919d93cfb1fdb5b8d66a7015e06fc2f00c59c896ad0ac4837cfc1132"
   },
   {
     "group": "Indoor",
     "name": "Chinese Fan Palm",
     "scientificName": "Livistona chinensis",
     "id": "livistona-chinensis",
-    "filename": "public/images/catalogue/livistona-chinensis.jpg"
+    "filename": "public/images/catalogue/livistona-chinensis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/livistona-chinensis.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Livistona_chinensis_1zz.jpg",
+    "commonsPageId": 60986919,
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/12/Livistona_chinensis_1zz.jpg",
+    "downloadSha256": "219e2ea2e3c2aafa853d782506b2c269f1e60a72a88a4d07213281aa953ca2be",
+    "webpSha256": "3cfea336c90637634e953496ba2c1b1d7bf320ebd0cbcc648ee477e0f4107c7c",
+    "thumbnailSha256": "84250af1b2d63b5ccc024514b87ee1d7e6212a0053dd232e8fe6f96d4e5bcbb7"
   },
   {
     "group": "Indoor",
     "name": "Persian Shield",
     "scientificName": "Strobilanthes auriculata var. dyeriana",
     "id": "strobilanthes-auriculata-var-dyeriana",
-    "filename": "public/images/catalogue/strobilanthes-auriculata-var-dyeriana.jpg"
+    "filename": "public/images/catalogue/strobilanthes-auriculata-var-dyeriana.webp",
+    "thumbnail": "public/images/catalogue/thumbs/strobilanthes-auriculata-var-dyeriana.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/strobilanthes-auriculata-var-dyeriana/",
+    "galleryId": 23625,
+    "downloadSha256": "fc289d1173cebe3a6111a1bee9e9875dcb7b7a54103bb88c20d52de9b7c05fcf",
+    "webpSha256": "7cb73dc92261b57032a6031dd33685061e9bf6595c40f4457cdbe92d66bb260b",
+    "thumbnailSha256": "3b045f0a9741b4d38c65b5dc0ae216b8a47585b23de1e79d4cf2fd13e0a10614"
   },
   {
     "group": "Indoor",
     "name": "Coleus",
     "scientificName": "Coleus scutellarioides",
     "id": "coleus-scutellarioides",
-    "filename": "public/images/catalogue/coleus-scutellarioides.jpg"
+    "filename": "public/images/catalogue/coleus-scutellarioides.webp",
+    "thumbnail": "public/images/catalogue/thumbs/coleus-scutellarioides.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/coleus-scutellarioides/",
+    "galleryId": 13395,
+    "downloadSha256": "29df560712562cddf06d99babf900e191285f1e28067925854f2cc6558ee8131",
+    "webpSha256": "dd07d46ad68c683fe6c71e32223113cf33987a08f05615e82664c0b53334bbbd",
+    "thumbnailSha256": "54ef5e0ac3da5fd4b5a4054cbacbc32f3c0cfcb873a6917b6a0ab759e1a5bac5"
   },
   {
     "group": "Indoor",
     "name": "Rex Begonia",
     "scientificName": "Begonia rex",
     "id": "begonia-rex",
-    "filename": "public/images/catalogue/begonia-rex.jpg"
+    "filename": "public/images/catalogue/begonia-rex.webp",
+    "thumbnail": "public/images/catalogue/thumbs/begonia-rex.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Begonia_rex_1zz.jpg",
+    "commonsPageId": 61231557,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Begonia_rex_1zz.jpg/1280px-Begonia_rex_1zz.jpg",
+    "downloadSha256": "d4cd9a48ac61e65e44e349695ff5440f4cb9061511fbdc16dcc63cbd7004f94d",
+    "webpSha256": "921808f998430d792abb2ec45d0154e1f51788023de5c69533a1f70d9f1977f1",
+    "thumbnailSha256": "bcf4e149bb538d87d865b3d6907b3415b8c7d42fea5e8183efd6439a1c33d095"
   },
   {
     "group": "Indoor",
     "name": "Sago Palm",
     "scientificName": "Cycas revoluta",
     "id": "cycas-revoluta",
-    "filename": "public/images/catalogue/cycas-revoluta.jpg"
+    "filename": "public/images/catalogue/cycas-revoluta.webp",
+    "thumbnail": "public/images/catalogue/thumbs/cycas-revoluta.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/cycas-revoluta/",
+    "galleryId": 40639,
+    "downloadSha256": "bd87e634d87bf8ae1466c45f4473278a0586963d8755372ef69244f28675cd39",
+    "webpSha256": "dcfd453df7f4bf9045424d9c05b75de1c83a149813510f1016394f3633478b54",
+    "thumbnailSha256": "13486658601b6eab9f1fe076a687a3d0c4387d78a8210a509982c6d3c001c4be"
   },
   {
     "group": "Indoor",
     "name": "Blushing Bromeliad",
     "scientificName": "Neoregelia carolinae",
     "id": "neoregelia-carolinae",
-    "filename": "public/images/catalogue/neoregelia-carolinae.jpg"
+    "filename": "public/images/catalogue/neoregelia-carolinae.webp",
+    "thumbnail": "public/images/catalogue/thumbs/neoregelia-carolinae.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Berne_Botanic_garden_Neoregelia_carolinae.jpg",
+    "commonsPageId": 6375037,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Berne_Botanic_garden_Neoregelia_carolinae.jpg/1280px-Berne_Botanic_garden_Neoregelia_carolinae.jpg",
+    "downloadSha256": "5503d758038f0074fc9238b925e637f0341fee032ab82166f91f69cd334fc5f0",
+    "webpSha256": "6a4744f0d7ae1b5144367799bae19c2c1ada712c4bf312945164dfd1e317e03c",
+    "thumbnailSha256": "66748e7f7f94612055ee3afaaaef4d0e1a2f7ec2d3d662b63e1cab5763026a61"
   },
   {
     "group": "Flowers",
     "name": "Scarlet Bee Balm",
     "scientificName": "Monarda didyma",
     "id": "monarda-didyma",
-    "filename": "public/images/catalogue/monarda-didyma.jpg"
+    "filename": "public/images/catalogue/monarda-didyma.webp",
+    "thumbnail": "public/images/catalogue/thumbs/monarda-didyma.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/monarda-didyma/",
+    "galleryId": 22283,
+    "downloadSha256": "553553378c696e18fc4f01e0403320199f8cb7259fef418b317814e217c9dfb6",
+    "webpSha256": "957a733093a9983312835cdc50f4d769f756f4ffd7f6cea65f619b9fbec9479e",
+    "thumbnailSha256": "afd7d6badccfe780b22cb670fb0cc83b87e0e9336d93d9f27694f36c06f3c084"
   },
   {
     "group": "Flowers",
     "name": "Butterfly Weed",
     "scientificName": "Asclepias tuberosa",
     "id": "asclepias-tuberosa",
-    "filename": "public/images/catalogue/asclepias-tuberosa.jpg"
+    "filename": "public/images/catalogue/asclepias-tuberosa.webp",
+    "thumbnail": "public/images/catalogue/thumbs/asclepias-tuberosa.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+    "galleryId": 13482,
+    "downloadSha256": "e0ee34a5a5e016e618295ce39cf9f441a3d8c04e916465055d69b33d50a15ff5",
+    "webpSha256": "74bb396c3f5cb38fadf767f2337e7164eb60d0599d07e9754d2bba862a84c55d",
+    "thumbnailSha256": "32b7609c7a227d2cdf0193244d392a25c4f0e949650ee4f64d497d3752e1cda1"
   },
   {
     "group": "Flowers",
     "name": "Bleeding Heart",
     "scientificName": "Lamprocapnos spectabilis",
     "id": "lamprocapnos-spectabilis",
-    "filename": "public/images/catalogue/lamprocapnos-spectabilis.jpg"
+    "filename": "public/images/catalogue/lamprocapnos-spectabilis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/lamprocapnos-spectabilis.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/lamprocapnos-spectabilis/",
+    "galleryId": 12048,
+    "downloadSha256": "eb9606e0d5c0ee66d6cc408d0aba46bcebe3f61850a60869f5270814efc31b45",
+    "webpSha256": "0355cabd8b981581b3a2213434c2eb0584e4931376253261a3ba1e20653be3f9",
+    "thumbnailSha256": "4cb0069c200b7c0f29b9d7764aa96de34592180a14e9f631a0034159d28f1c27"
   },
   {
     "group": "Flowers",
     "name": "Eastern Red Columbine",
     "scientificName": "Aquilegia canadensis",
     "id": "aquilegia-canadensis",
-    "filename": "public/images/catalogue/aquilegia-canadensis.jpg"
+    "filename": "public/images/catalogue/aquilegia-canadensis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/aquilegia-canadensis.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+    "galleryId": 26855,
+    "downloadSha256": "679ebd59cc1700a2baa863dfa265fcefcefdb6b682d2cc95547e4dbbea5b6f5f",
+    "webpSha256": "d9a646c5812df62afbe86c3d2201b4c5bf384b4fd695ce27d62f6a233f38424c",
+    "thumbnailSha256": "341db1a3184a547ff782b6a3eb306b891c64dbf0552c81007dc68adf321f07c3"
   },
   {
     "group": "Flowers",
     "name": "Shasta Daisy",
     "scientificName": "Leucanthemum × superbum",
     "id": "leucanthemum-x-superbum",
-    "filename": "public/images/catalogue/leucanthemum-x-superbum.jpg"
+    "filename": "public/images/catalogue/leucanthemum-x-superbum.webp",
+    "thumbnail": "public/images/catalogue/thumbs/leucanthemum-x-superbum.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+    "galleryId": 14528,
+    "downloadSha256": "71dbd9abf116d0b9617e8b358abd8331accb24de15d01a7252c9159f82bbe961",
+    "webpSha256": "956387a6b80617f65c141292cbffcd80ce01da59aa2f0ec2b2481ebf5fed619d",
+    "thumbnailSha256": "cd5994512832c0d90b21f752e35862456503d88f65cc58b3566f0741c3558a05"
   },
   {
     "group": "Flowers",
     "name": "Garden Nasturtium",
     "scientificName": "Tropaeolum majus",
     "id": "tropaeolum-majus",
-    "filename": "public/images/catalogue/tropaeolum-majus.jpg"
+    "filename": "public/images/catalogue/tropaeolum-majus.webp",
+    "thumbnail": "public/images/catalogue/thumbs/tropaeolum-majus.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:3853_-_Tropaeolum_majus_(Gro%C3%9Fe_Kapuzinerkresse).JPG",
+    "commonsPageId": 7871080,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/3853_-_Tropaeolum_majus_%28Gro%C3%9Fe_Kapuzinerkresse%29.JPG/1280px-3853_-_Tropaeolum_majus_%28Gro%C3%9Fe_Kapuzinerkresse%29.JPG",
+    "downloadSha256": "f62b53d5011d8f9ed7ce2d69bed06fe4c57a0e6a2e417bfddbd8efaabf25dfbb",
+    "webpSha256": "a523b100929847481cde8b463d2cbd5941aefdbba660d1054b46fee20a37ecdd",
+    "thumbnailSha256": "a678b3ca3ec8052731d3174f81337315d8367a6545f345080c3b7d241bbced8c"
   },
   {
     "group": "Flowers",
     "name": "Sweet Alyssum",
     "scientificName": "Lobularia maritima",
     "id": "lobularia-maritima",
-    "filename": "public/images/catalogue/lobularia-maritima.jpg"
+    "filename": "public/images/catalogue/lobularia-maritima.webp",
+    "thumbnail": "public/images/catalogue/thumbs/lobularia-maritima.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lobularia_maritima_1DS-II_4700.jpg",
+    "commonsPageId": 191798798,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lobularia_maritima_1DS-II_4700.jpg/1280px-Lobularia_maritima_1DS-II_4700.jpg",
+    "downloadSha256": "f3cf7bc424300f16a0c4ae75ca8a0bfae9f0cff82281c36005f90eff2ce5201e",
+    "webpSha256": "01adcb7735f99235909344b004f70f051b2620d01b535fb87af59e61af1bfb46",
+    "thumbnailSha256": "dc9ca31ef293cf85fac5bbe0af57f5263969b50fbd0fafa6ccca3f379bee309d"
   },
   {
     "group": "Flowers",
     "name": "Moss Rose",
     "scientificName": "Portulaca grandiflora",
     "id": "portulaca-grandiflora",
-    "filename": "public/images/catalogue/portulaca-grandiflora.jpg"
+    "filename": "public/images/catalogue/portulaca-grandiflora.webp",
+    "thumbnail": "public/images/catalogue/thumbs/portulaca-grandiflora.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/portulaca-grandiflora/",
+    "galleryId": 15363,
+    "downloadSha256": "4a94822fbdf738b26ee1f28b32f976ee8040c65f455adbb94d95df4119ad7048",
+    "webpSha256": "82ac3e7b861e45d2e52bf47facbe92d0c535b7e5a08b370b275d25d6e2c6037c",
+    "thumbnailSha256": "c13689af66e351312c5d9b2330892c3c914e2f7801cf6dd0f42aca29524af97b"
   },
   {
     "group": "Flowers",
     "name": "Garden Phlox",
     "scientificName": "Phlox paniculata",
     "id": "phlox-paniculata",
-    "filename": "public/images/catalogue/phlox-paniculata.jpg"
+    "filename": "public/images/catalogue/phlox-paniculata.webp",
+    "thumbnail": "public/images/catalogue/thumbs/phlox-paniculata.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/phlox-paniculata/",
+    "galleryId": 30983,
+    "downloadSha256": "5143a303a187398b2e9187595ac5bd913286a7a58281d0189c60a81a94d2720c",
+    "webpSha256": "ec8d908a6db72c9ad1ee0af3c6633789b0dddedc4d56b58bbd62fdae24dc08cd",
+    "thumbnailSha256": "27191a3e0eb2e99cd69fcaf17769f7262c42b7a03bb4347956ceb998ba8eac2a"
   },
   {
     "group": "Flowers",
     "name": "Lily of the Valley",
     "scientificName": "Convallaria majalis",
     "id": "convallaria-majalis",
-    "filename": "public/images/catalogue/convallaria-majalis.jpg"
+    "filename": "public/images/catalogue/convallaria-majalis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/convallaria-majalis.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/convallaria-majalis/",
+    "galleryId": 12659,
+    "downloadSha256": "d1f4f4bd31a1472ec9239747d69ac7138a3983b289c33b0f73233b7199c9e3fd",
+    "webpSha256": "30bedf98db115d163e11983e6ef1b8cb7a14e00cb1c0b52538a331fe4ca79d6d",
+    "thumbnailSha256": "b300312757ecfd38e4aca84d8403b9329263225ffff8d01e819f01186f4cfb53"
   },
   {
     "group": "Food",
     "name": "Avocado Tree",
     "scientificName": "Persea americana",
     "id": "persea-americana",
-    "filename": "public/images/catalogue/persea-americana.jpg"
+    "filename": "public/images/catalogue/persea-americana.webp",
+    "thumbnail": "public/images/catalogue/thumbs/persea-americana.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/persea-americana/",
+    "galleryId": 30686,
+    "downloadSha256": "a7cbcb16e65818967d52bab7861f82e2f2afc75ef4cb8e3f9620d3941c689f02",
+    "webpSha256": "598aee1e9670507f72ed051e8fd72cce07c7fc627d9013f128c3ff54a26ba850",
+    "thumbnailSha256": "6f45656d8f2da8ed027c175fe74630c1d8e377e7c56fb9076751a9cbeca8a469"
   },
   {
     "group": "Food",
     "name": "Mango Tree",
     "scientificName": "Mangifera indica",
     "id": "mangifera-indica",
-    "filename": "public/images/catalogue/mangifera-indica.jpg"
+    "filename": "public/images/catalogue/mangifera-indica.webp",
+    "thumbnail": "public/images/catalogue/thumbs/mangifera-indica.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mangifera_indica_%27Gold_Nugget%27_-_Fruit_and_Spice_Park_-_Homestead,_Florida_-_DSC09052.jpg",
+    "commonsPageId": 66090660,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mangifera_indica_%27Gold_Nugget%27_-_Fruit_and_Spice_Park_-_Homestead%2C_Florida_-_DSC09052.jpg/1280px-Mangifera_indica_%27Gold_Nugget%27_-_Fruit_and_Spice_Park_-_Homestead%2C_Florida_-_DSC09052.jpg",
+    "downloadSha256": "8e01e5c424d0d96d96509d6b0ea3dd1572ddc0a06286f366e1441de136e96c21",
+    "webpSha256": "d4a601bec863b4e06f550cd153cf56b31a4f9f7f9f9617484a3165f6c22512b9",
+    "thumbnailSha256": "80986d1fdce0ad15befa72fcb0ae8f24d42690a7659860e722eade927b56c656"
   },
   {
     "group": "Food",
     "name": "Pineapple",
     "scientificName": "Ananas comosus",
     "id": "ananas-comosus",
-    "filename": "public/images/catalogue/ananas-comosus.jpg"
+    "filename": "public/images/catalogue/ananas-comosus.webp",
+    "thumbnail": "public/images/catalogue/thumbs/ananas-comosus.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/ananas-comosus/",
+    "galleryId": 13500,
+    "downloadSha256": "485a68fd627f7570691a368616ecf511d1db9660ad9145565b907075da70caa9",
+    "webpSha256": "c837c328b0ecffad268c74d57686739c1c69a53695998f17623e9802ded7afc1",
+    "thumbnailSha256": "462f8639983e7a39a1ec8f47540a34612653d00a4245d447778ef2460bd1ba44"
   },
   {
     "group": "Food",
     "name": "Watermelon",
     "scientificName": "Citrullus lanatus",
     "id": "citrullus-lanatus",
-    "filename": "public/images/catalogue/citrullus-lanatus.jpg"
+    "filename": "public/images/catalogue/citrullus-lanatus.webp",
+    "thumbnail": "public/images/catalogue/thumbs/citrullus-lanatus.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/",
+    "galleryId": 25218,
+    "downloadSha256": "a518eb27e2a20e2a2e1338cd64bcc52bbe8d3898b87a819041e77f3ad5364cfa",
+    "webpSha256": "e7ecb2abd0c42de16a89dde894749d1d1b68981ea1ff60aac8a08bd38c4fa879",
+    "thumbnailSha256": "00aa0c2294c82aca5969238048819c909eedd2fbc4d9f810e1223b42ef93f0d0"
   },
   {
     "group": "Food",
     "name": "Potato",
     "scientificName": "Solanum tuberosum",
     "id": "solanum-tuberosum",
-    "filename": "public/images/catalogue/solanum-tuberosum.jpg"
+    "filename": "public/images/catalogue/solanum-tuberosum.webp",
+    "thumbnail": "public/images/catalogue/thumbs/solanum-tuberosum.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/solanum-tuberosum/",
+    "galleryId": 21040,
+    "downloadSha256": "01a93536cbaf78b8f7a28c0ada943556144c78f6b24592492c47b6598bb54281",
+    "webpSha256": "3b143b253c3f1abe4c5b3e9e7d72e34466293c7d8aceb9d13fa32ba4870dde57",
+    "thumbnailSha256": "c0ee4927af61b95378e8dfaebcf55038783f11f0e4564ccb5ccce3be57556296"
   },
   {
     "group": "Food",
     "name": "Garden Asparagus",
     "scientificName": "Asparagus officinalis",
     "id": "asparagus-officinalis",
-    "filename": "public/images/catalogue/asparagus-officinalis.jpg"
+    "filename": "public/images/catalogue/asparagus-officinalis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/asparagus-officinalis.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Asparagus_officinalis_002.JPG",
+    "commonsPageId": 9102335,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Asparagus_officinalis_002.JPG/960px-Asparagus_officinalis_002.JPG",
+    "downloadSha256": "4f07e86f960b4562905130351fd6ee3f1ebe2b27031453b443ef9f95d28df93d",
+    "webpSha256": "5454686dc008869577c20e797ae9a1dc8aef9a7948c9ddf29a5396c81081571c",
+    "thumbnailSha256": "4f33491a5233a8d57a16443baa86e6022b8e3de25cc58efa2a8388aef4994b73"
   },
   {
     "group": "Food",
     "name": "Okra",
     "scientificName": "Abelmoschus esculentus",
     "id": "abelmoschus-esculentus",
-    "filename": "public/images/catalogue/abelmoschus-esculentus.jpg"
+    "filename": "public/images/catalogue/abelmoschus-esculentus.webp",
+    "thumbnail": "public/images/catalogue/thumbs/abelmoschus-esculentus.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/",
+    "galleryId": 14223,
+    "downloadSha256": "5cdc823046b3b87cd65ba93f24b048955b311549373356a79bcd66af8ea491fe",
+    "webpSha256": "17585cd01d36368ffc3876796f618da2011abd290ee5d42885da842b428ca71e",
+    "thumbnailSha256": "8c210140e4256d303bedf6959760b57f9eba4d387a702b6e1c3c3371a7a5903b"
   },
   {
     "group": "Food",
     "name": "Sweet Corn",
     "scientificName": "Zea mays",
     "id": "zea-mays",
-    "filename": "public/images/catalogue/zea-mays.jpg"
+    "filename": "public/images/catalogue/zea-mays.webp",
+    "thumbnail": "public/images/catalogue/thumbs/zea-mays.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/zea-mays/",
+    "galleryId": 22646,
+    "downloadSha256": "6f0b3ec39d1b1802cddf86157752ae50dfa41e2f423f2faa27de43e98eaeb779",
+    "webpSha256": "3e9ed0c302acddc128d71d420c9a213471c5d7b33a32d5bf7bdfa476e157a2ef",
+    "thumbnailSha256": "05f897ab450c85ae4df625ce925ce3dc14da1e567356aa6db12262ec67170a4e"
   },
   {
     "group": "Natives",
     "name": "Illawarra Flame Tree",
     "scientificName": "Brachychiton acerifolius",
     "id": "brachychiton-acerifolius",
-    "filename": "public/images/catalogue/brachychiton-acerifolius.jpg"
+    "filename": "public/images/catalogue/brachychiton-acerifolius.webp",
+    "thumbnail": "public/images/catalogue/thumbs/brachychiton-acerifolius.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Illawarra_flame_tree.jpg",
+    "commonsPageId": 180528749,
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Illawarra_flame_tree.jpg",
+    "downloadSha256": "16b3d3b6a720bbfcd223679607e8c1570e2c75e040d8e8d8c72dfbaa1064be06",
+    "webpSha256": "80b0cd7815661c2139395d66de8d869ea085442ea4a073ac1ad7614759b6aaf8",
+    "thumbnailSha256": "f82c1cc28366a1a3d7ea012d834c7756e40529ab7b5089c2d897cdffefa99311"
   },
   {
     "group": "Natives",
     "name": "Golden Wattle",
     "scientificName": "Acacia pycnantha",
     "id": "acacia-pycnantha",
-    "filename": "public/images/catalogue/acacia-pycnantha.jpg"
+    "filename": "public/images/catalogue/acacia-pycnantha.webp",
+    "thumbnail": "public/images/catalogue/thumbs/acacia-pycnantha.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Acacia_pycnantha_(golden_wattle)_(Sellicks_Hill,_Fleurieu_Peninsula,_South_Australia)_6.jpg",
+    "commonsPageId": 95005359,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Acacia_pycnantha_%28golden_wattle%29_%28Sellicks_Hill%2C_Fleurieu_Peninsula%2C_South_Australia%29_6.jpg/1280px-Acacia_pycnantha_%28golden_wattle%29_%28Sellicks_Hill%2C_Fleurieu_Peninsula%2C_South_Australia%29_6.jpg",
+    "downloadSha256": "8d11a518d7648b4e4ff789db1ab9644e369e33c6dfb9dd560b51a443c402b575",
+    "webpSha256": "90b7e1c7a361c19a8a085e80e1154eb05f57398f3e47e180b48614c3fb9f3eaf",
+    "thumbnailSha256": "1049c73d63e1abc142f1563cdaa1811388def5b52d1084c95e83f8ded185d44f"
   },
   {
     "group": "Natives",
     "name": "Weeping Bottlebrush",
     "scientificName": "Melaleuca viminalis",
     "id": "melaleuca-viminalis",
-    "filename": "public/images/catalogue/melaleuca-viminalis.jpg"
+    "filename": "public/images/catalogue/melaleuca-viminalis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/melaleuca-viminalis.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Callistemon_viminalis_001.jpg",
+    "commonsPageId": 52070321,
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Callistemon_viminalis_001.jpg",
+    "downloadSha256": "0bfd74b00c96d1bac3b6ca6f9af09aaac31beafa3cd7c9c8646bd336f2abe2ce",
+    "webpSha256": "aa0ce9b76c85b6a62ca13d5fb08593e345c99b9e2e691ea1060b3a3bd157cb24",
+    "thumbnailSha256": "c15492bdde0bae17bda9615b257bbe8192ed17e9e4b60930836cd7387e143295"
   },
   {
     "group": "Natives",
     "name": "Strawflower",
     "scientificName": "Xerochrysum bracteatum",
     "id": "xerochrysum-bracteatum",
-    "filename": "public/images/catalogue/xerochrysum-bracteatum.jpg"
+    "filename": "public/images/catalogue/xerochrysum-bracteatum.webp",
+    "thumbnail": "public/images/catalogue/thumbs/xerochrysum-bracteatum.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Xerochrysum_bracteatum,_wild.jpg",
+    "commonsPageId": 98949371,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Xerochrysum_bracteatum%2C_wild.jpg/1280px-Xerochrysum_bracteatum%2C_wild.jpg",
+    "downloadSha256": "63bf0bc9f4bb244a635bb10b2bef2952f6dc00a827a0c1c11b8add009f17000a",
+    "webpSha256": "6d8163ee2721d8e407281778ba5a8222c5d29274731fcd00ab59722692596f7f",
+    "thumbnailSha256": "162344a12d3f431454db61fd8eb51c543b438ba529cda51195f1eee6d993c530"
   },
   {
     "group": "Natives",
     "name": "Brown Boronia",
     "scientificName": "Boronia megastigma",
     "id": "boronia-megastigma",
-    "filename": "public/images/catalogue/boronia-megastigma.jpg"
+    "filename": "public/images/catalogue/boronia-megastigma.webp",
+    "thumbnail": "public/images/catalogue/thumbs/boronia-megastigma.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Boronia_megastigma.jpg",
+    "commonsPageId": 3917243,
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Boronia_megastigma.jpg",
+    "downloadSha256": "6894f04e6df6716cf2a1de8f2a1a815e6adb9516be94f3ec4c44bd7c186ddce3",
+    "webpSha256": "b6f28b6319b6a5fbcc618d3149352d56f1b42bc40c4e9fc91c38d889ae90639c",
+    "thumbnailSha256": "68d7c741c4b2331f134e12c8420290837a1fbfba9c8e6aa39c6805cbd9660c54"
   },
   {
     "group": "Natives",
     "name": "Old Man Banksia",
     "scientificName": "Banksia serrata",
     "id": "banksia-serrata",
-    "filename": "public/images/catalogue/banksia-serrata.jpg"
+    "filename": "public/images/catalogue/banksia-serrata.webp",
+    "thumbnail": "public/images/catalogue/thumbs/banksia-serrata.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Saw_Banksia_flowers.jpg",
+    "commonsPageId": 135326322,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Saw_Banksia_flowers.jpg/1280px-Saw_Banksia_flowers.jpg",
+    "downloadSha256": "c0bd92f7841d1ad8c51e400decfdea06a66b4a15453e73ebaf505b6dbbaded44",
+    "webpSha256": "9be8bc0be4d2c38e55af170add9052fa3d6f363bf06337c52b4bfe94ceafe4ca",
+    "thumbnailSha256": "4cf9dc40d19d2cf6e3178b2d92bf78f99906d71651986689159a073c285d3e28"
   },
   {
     "group": "Natives",
     "name": "Small Crowea",
     "scientificName": "Crowea exalata",
     "id": "crowea-exalata",
-    "filename": "public/images/catalogue/crowea-exalata.jpg"
+    "filename": "public/images/catalogue/crowea-exalata.webp",
+    "thumbnail": "public/images/catalogue/thumbs/crowea-exalata.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Crowea_exalata.jpg",
+    "commonsPageId": 1488823,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Crowea_exalata.jpg/1280px-Crowea_exalata.jpg",
+    "downloadSha256": "d07fff21ca5a38c38286b0a5847643bd6e923a2e33c8be1bcf786af49c0f1bde",
+    "webpSha256": "fa979f4f3cb57cb492569d47bd7de98264a9bb715afd0d0bcfc7c7cb0c0c67fa",
+    "thumbnailSha256": "3a34a74798b38e6e307032b627065c48909c5fbb5602ffdcdccfab0f45b80c47"
   },
   {
     "group": "Succulents",
     "name": "Old Man Cactus",
     "scientificName": "Cephalocereus senilis",
     "id": "cephalocereus-senilis",
-    "filename": "public/images/catalogue/cephalocereus-senilis.jpg"
+    "filename": "public/images/catalogue/cephalocereus-senilis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/cephalocereus-senilis.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/cephalocereus-senilis/",
+    "galleryId": 41059,
+    "downloadSha256": "5b9716456643be284177c1dfa3ff0719b28f4116a10eee81d4adbd7843b8ac73",
+    "webpSha256": "5d30de6cc2d82328501eca938632a428fcc19918e48b53eaecf9e0e0c8354370",
+    "thumbnailSha256": "d6de88b15aed53dc56e40523941833eed2eae33e67dc719cb2705379f7cc80e9"
   },
   {
     "group": "Succulents",
     "name": "Golden Barrel Cactus",
     "scientificName": "Kroenleinia grusonii",
     "id": "kroenleinia-grusonii",
-    "filename": "public/images/catalogue/kroenleinia-grusonii.jpg"
+    "filename": "public/images/catalogue/kroenleinia-grusonii.webp",
+    "thumbnail": "public/images/catalogue/thumbs/kroenleinia-grusonii.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:.00_2563_Kaktus_(Echinocactus_grusonii).jpg",
+    "commonsPageId": 118407853,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/.00_2563_Kaktus_%28Echinocactus_grusonii%29.jpg/1280px-.00_2563_Kaktus_%28Echinocactus_grusonii%29.jpg",
+    "downloadSha256": "84e4927e841f498f5d6859d5b2135ed4570c0bf592e3e3681229424c2597b340",
+    "webpSha256": "559144b63a99d9500bf42d7f11e02082a790ce509f4521d2f169a93fa552c95e",
+    "thumbnailSha256": "a8111555717639ff7f8269cc24e33728a54aa9328e4d6a99046473e757e01d2c"
   },
   {
     "group": "Succulents",
     "name": "Thanksgiving Cactus",
     "scientificName": "Schlumbergera truncata",
     "id": "schlumbergera-truncata",
-    "filename": "public/images/catalogue/schlumbergera-truncata.jpg"
+    "filename": "public/images/catalogue/schlumbergera-truncata.webp",
+    "thumbnail": "public/images/catalogue/thumbs/schlumbergera-truncata.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/",
+    "galleryId": 40354,
+    "downloadSha256": "9f33e0fa553ac239702caa26b824a9643cb36c94aab348c8307f5492c467a0ce",
+    "webpSha256": "ef46ebed117a0f7cbf4a2c94452ba8d4f1d1de0436c9621aeaceefa104d20b25",
+    "thumbnailSha256": "118682e195e1180b3f55b4e3a57264b5d572970e6ee242b57c5801a563419824"
   },
   {
     "group": "Succulents",
     "name": "String of Bananas",
     "scientificName": "Curio radicans",
     "id": "curio-radicans",
-    "filename": "public/images/catalogue/curio-radicans.jpg"
+    "filename": "public/images/catalogue/curio-radicans.webp",
+    "thumbnail": "public/images/catalogue/thumbs/curio-radicans.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/curio-radicans/",
+    "galleryId": 41334,
+    "downloadSha256": "3b487efd0c2f284ba55f31962b3389ee50fbde0cdb64e29a3b393e1ccf2870af",
+    "webpSha256": "2a0dcf21ef16901ec2d79acbfa35b567b04e9edb2954cf908cf54b3d87bc14fb",
+    "thumbnailSha256": "b78e6962c763aaae71b1e15f019e5d2e787ea25a000d26d607540b46e5b2c3c8"
   },
   {
     "group": "Succulents",
     "name": "Foxtail Agave",
     "scientificName": "Agave attenuata",
     "id": "agave-attenuata",
-    "filename": "public/images/catalogue/agave-attenuata.jpg"
+    "filename": "public/images/catalogue/agave-attenuata.webp",
+    "thumbnail": "public/images/catalogue/thumbs/agave-attenuata.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Agave_attenuata_(2).jpeg",
+    "commonsPageId": 48236392,
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/52/Agave_attenuata_%282%29.jpeg",
+    "downloadSha256": "5389c1e4768e71c8a6876a8ee1a8c44c4626df005fc3b81ab5e0745404b6c12f",
+    "webpSha256": "d3b77379ede398a20a8790abbd3ffb85cb3697e1a5045876086d48935fcfc204",
+    "thumbnailSha256": "54845762d54dd543cfe20b21f79240901ace4ae2dbe767c5695a316300a754c7"
   },
   {
     "group": "Trees",
     "name": "Eastern Redbud",
     "scientificName": "Cercis canadensis",
     "id": "cercis-canadensis",
-    "filename": "public/images/catalogue/cercis-canadensis.jpg"
+    "filename": "public/images/catalogue/cercis-canadensis.webp",
+    "thumbnail": "public/images/catalogue/thumbs/cercis-canadensis.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/cercis-canadensis/",
+    "galleryId": 13881,
+    "downloadSha256": "fa967445d66b71e124e343c42c9eb7299d520bbe19e604382b0acf1cef2b3be5",
+    "webpSha256": "8ee5a807d9ece4681331c7671865f590ebea6773ebbd8539ea96241fa0b36775",
+    "thumbnailSha256": "e4c87a6e1d43126ca0bc99778fc8d51adec24ebd211776bb0425bb48fa842b00"
   },
   {
     "group": "Trees",
     "name": "Ginkgo",
     "scientificName": "Ginkgo biloba",
     "id": "ginkgo-biloba",
-    "filename": "public/images/catalogue/ginkgo-biloba.jpg"
+    "filename": "public/images/catalogue/ginkgo-biloba.webp",
+    "thumbnail": "public/images/catalogue/thumbs/ginkgo-biloba.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/",
+    "galleryId": 27008,
+    "downloadSha256": "0c3e98c6715eb9d914329247420f2ecbf18702a2b9072321e640ed575a7e175b",
+    "webpSha256": "7ce83e827d8d6f3e29eb97bf5bfdc19ba5f9be039f12e2f3d70b4d048e2aa2e3",
+    "thumbnailSha256": "ad0afb538d2da3dc8ba5c1203a272dc990da73f8c2059e3d45d152e8ab185ac9"
   },
   {
     "group": "Trees",
     "name": "Smoke Bush",
     "scientificName": "Cotinus coggygria",
     "id": "cotinus-coggygria",
-    "filename": "public/images/catalogue/cotinus-coggygria.jpg"
+    "filename": "public/images/catalogue/cotinus-coggygria.webp",
+    "thumbnail": "public/images/catalogue/thumbs/cotinus-coggygria.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+    "galleryId": 14110,
+    "downloadSha256": "a14aceaf42e19d58e4a835c979c0471aacc8bdcc53104468aa625e72d74f4bbf",
+    "webpSha256": "9a08bb6a45fea8772330fb7047c39a6ee2233ae802bee5474150c59ab3124529",
+    "thumbnailSha256": "c93d174fa276f8f13250a24cc99ba9a403ee4a04f898329b4bf5b898f712701c"
   },
   {
     "group": "Trees",
     "name": "American Witch Hazel",
     "scientificName": "Hamamelis virginiana",
     "id": "hamamelis-virginiana",
-    "filename": "public/images/catalogue/hamamelis-virginiana.jpg"
+    "filename": "public/images/catalogue/hamamelis-virginiana.webp",
+    "thumbnail": "public/images/catalogue/thumbs/hamamelis-virginiana.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Hamamelis_virginiana_flower.jpg",
+    "commonsPageId": 179286769,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Hamamelis_virginiana_flower.jpg/960px-Hamamelis_virginiana_flower.jpg",
+    "downloadSha256": "b0e09348e7e769a272d8920cec145ecbc39763caea452d8f5ff3cfdef3f5b005",
+    "webpSha256": "2db4a06582a647d715873499a4c17eaec8b0a64be7d19c304905d595688e4ab4",
+    "thumbnailSha256": "497f7c640766b3d3aeac467fed1fe13e50626afd35a9d6166baaea5e4006df86"
   },
   {
     "group": "Trees",
     "name": "Southern Magnolia",
     "scientificName": "Magnolia grandiflora",
     "id": "magnolia-grandiflora",
-    "filename": "public/images/catalogue/magnolia-grandiflora.jpg"
+    "filename": "public/images/catalogue/magnolia-grandiflora.webp",
+    "thumbnail": "public/images/catalogue/thumbs/magnolia-grandiflora.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/magnolia-grandiflora/",
+    "galleryId": 33608,
+    "downloadSha256": "5f7ed6936258e13fc6a97720cdb7b364562a314742ec8a4c74e3e2cd6c7fdae1",
+    "webpSha256": "ae69033f48e3bc1c717db64cf1d7a5167fffb1fad1cf06d815cfcf2cee9ee56f",
+    "thumbnailSha256": "8db48673f87efd50e72ba70f0b2910dc682ad735a0f4d633ccff55e37a9ea434"
   },
   {
     "group": "Special",
     "name": "Jack-in-the-Pulpit",
     "scientificName": "Arisaema triphyllum",
     "id": "arisaema-triphyllum",
-    "filename": "public/images/catalogue/arisaema-triphyllum.jpg"
+    "filename": "public/images/catalogue/arisaema-triphyllum.webp",
+    "thumbnail": "public/images/catalogue/thumbs/arisaema-triphyllum.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/arisaema-triphyllum/",
+    "galleryId": 35256,
+    "downloadSha256": "c2ba8177fd65ed6fb2367f10d225171c19c68e4acc3dcb00dfc38c548e35ac54",
+    "webpSha256": "b98287a0a1015940849262529b39b785ff6dbd693342781b4f6187972d100e2c",
+    "thumbnailSha256": "243b633557d03fcaa4fa5e4cc6a30220a0d4ae337331f3b7e623ff3368abc732"
   },
   {
     "group": "Special",
     "name": "Voodoo Lily",
     "scientificName": "Sauromatum venosum",
     "id": "sauromatum-venosum",
-    "filename": "public/images/catalogue/sauromatum-venosum.jpg"
+    "filename": "public/images/catalogue/sauromatum-venosum.webp",
+    "thumbnail": "public/images/catalogue/thumbs/sauromatum-venosum.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Typhonium_venosum_004.jpg",
+    "commonsPageId": 17331330,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Typhonium_venosum_004.jpg/1280px-Typhonium_venosum_004.jpg",
+    "downloadSha256": "78d87d68dd83d14bb6113683112311f12329d99db83833b2d180e5d478206b01",
+    "webpSha256": "8de1fc05349dc69e031e0a3e2e69be7cb858b06a5936c1f2631de41a64f3833f",
+    "thumbnailSha256": "0fa2a4ec577c05406fc9653c34f929d2a4c8ee1345e6f0f966efe70b173c791f"
   },
   {
     "group": "Special",
     "name": "Black Bat Flower",
     "scientificName": "Tacca chantrieri",
     "id": "tacca-chantrieri",
-    "filename": "public/images/catalogue/tacca-chantrieri.jpg"
+    "filename": "public/images/catalogue/tacca-chantrieri.webp",
+    "thumbnail": "public/images/catalogue/thumbs/tacca-chantrieri.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Bat_Flower_4519.jpg",
+    "commonsPageId": 53729902,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bat_Flower_4519.jpg/1280px-Bat_Flower_4519.jpg",
+    "downloadSha256": "56620ee951f29ef1ff8212f393fcd9689759e4e0a4fe926c80c7deea77c61322",
+    "webpSha256": "b9a0dae1233e7c3f6561bb8433914111ec69ac553aa1c79374003b380be6b0c7",
+    "thumbnailSha256": "68cc8d4025067e5784f52e6cdd1041328a6d9508cbbba95729e5d48e122ef481"
   },
   {
     "group": "Special",
     "name": "Cobra Lily",
     "scientificName": "Darlingtonia californica",
     "id": "darlingtonia-californica",
-    "filename": "public/images/catalogue/darlingtonia-californica.jpg"
+    "filename": "public/images/catalogue/darlingtonia-californica.webp",
+    "thumbnail": "public/images/catalogue/thumbs/darlingtonia-californica.webp",
+    "source": "https://plants.ces.ncsu.edu/plants/darlingtonia-californica/",
+    "galleryId": 24472,
+    "downloadSha256": "0d6b01b3c8a38ea7712be341e246be00d2776b9d0a0bb2ef6715a70390e518fe",
+    "webpSha256": "5aec57f334fc107318eb90e0a44f808ba782f5e1b9663e6eb8986dfe6592431b",
+    "thumbnailSha256": "2bbf93d9e65d97ae3a2e712caf443669d860e6869f7ab963c5e257740bcef366"
   },
   {
     "group": "Special",
     "name": "Love-Lies-Bleeding",
     "scientificName": "Amaranthus caudatus",
     "id": "amaranthus-caudatus",
-    "filename": "public/images/catalogue/amaranthus-caudatus.jpg"
+    "filename": "public/images/catalogue/amaranthus-caudatus.webp",
+    "thumbnail": "public/images/catalogue/thumbs/amaranthus-caudatus.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Amaranthus_caudatus_%27Love-Lies-Bleeding%27_(Amaranthaceae)_plant.JPG",
+    "commonsPageId": 14281292,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Amaranthus_caudatus_%27Love-Lies-Bleeding%27_%28Amaranthaceae%29_plant.JPG/960px-Amaranthus_caudatus_%27Love-Lies-Bleeding%27_%28Amaranthaceae%29_plant.JPG",
+    "downloadSha256": "3c2693bad744ff6e286bb5ea0d78b06f8188f4e020ee1ebf3b0000ef75a7f9b5",
+    "webpSha256": "231602965bc78fe6e8b04f9ec70092bb5f8cebb07d531ecc7c4fd4a3b9063fcf",
+    "thumbnailSha256": "c09831a5d45d066d21d166e76303e17286f16479ca58c012934aed0edcd6ba25"
   }
 ]

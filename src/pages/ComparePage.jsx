@@ -7,9 +7,7 @@ import PlantImage from "../components/PlantImage.jsx";
 import useComparison from "../hooks/useComparison.js";
 import { formatList, labelFor, plants } from "../data/plants.js";
 import { getComparisonRows } from "../utils/comparison.js";
-import { profiles } from "../data/discovery.js";
-
-const profileById = new Map(profiles.map(profile => [profile.plant.id, profile]));
+import { getProfileById } from "../data/discovery.js";
 
 export default function ComparePage() {
   const { t, locale } = useLanguage();
@@ -27,7 +25,7 @@ export default function ComparePage() {
 
   const comparisonRows = useMemo(() => (
     getComparisonRows(selectedPlants, { formatList: (values, category) => formatList(values, category, t),
-      labelFor, t, locale, profileFor: id => profileById.get(id) })
+      labelFor, t, locale, profileFor: getProfileById })
   ), [selectedPlants, t, locale]);
 
   return (

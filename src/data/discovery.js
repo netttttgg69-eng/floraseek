@@ -54,6 +54,11 @@ export const profiles = plants.map(plant => {
   return { plant, traits, evidence, taxon: records[0]?.taxon };
 });
 
+const profileById = new Map(profiles.map(profile => [profile.plant.id, profile]));
+export function getProfileById(id) {
+  return profileById.get(id);
+}
+
 function optionKey(label) {
   return normalizeSearchQuery(label).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }

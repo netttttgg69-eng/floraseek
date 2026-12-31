@@ -1,6 +1,7 @@
 import { useLanguage } from "../i18n/context.js";
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
+import FactSource from "./FactSource.jsx";
 
 function GuideSection({ title, steps }) {
   const { t } = useLanguage();
@@ -34,18 +35,28 @@ function GuideSection({ title, steps }) {
   );
 }
 
-export default function PlantGuides({ guide }) {
+export default function PlantGuides({ guide, evidence }) {
   const { t } = useLanguage();
   if (!guide) return null;
+  const cited = new Set(guide.references.map(ref => ref.url));
+  const factSources = new Map();
+  for (const record of Object.values(evidence).flat()) {
+    if (!cited.has(record.source)) factSources.set(record.source, record);
+  }
   return (
     <div className="container plant-guides" id="growing-guide">
-      <GuideSection title={t("How to Plant")} steps={guide.planting} />
-      <GuideSection title={t("How to Care for Your Plant")} steps={guide.care} />
-      <div className="guide-references">
+      <GuideSection title="How to Plant" steps={guide.planting} />
+      <GuideSection title="How to Care for Your Plant" steps={guide.care} />
+      <div className="guide-references" id="profile-sources">
         <span>{t("Sources")}</span>
-        <ul>{guide.references.map(({ title, url }) => (
-          <li key={url}><a href={url}>{t(title)}</a></li>
-        ))}</ul>
+        <ul>
+          {guide.references.map(({ title, url }) => (
+            <li key={url}><a href={url}>{t(title)}</a></li>
+          ))}
+          {[...factSources.values()].map(record => (
+            <li key={record.source}><FactSource record={record} /></li>
+          ))}
+        </ul>
       </div>
     </div>
   );

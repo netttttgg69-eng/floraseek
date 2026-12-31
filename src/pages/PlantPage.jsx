@@ -1,6 +1,6 @@
 import { useLanguage } from "../i18n/context.js";
-import { ArrowLeft, Compass, Leaf, ThermometerSun } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { ArrowDown, ArrowLeft, Compass, Leaf, ThermometerSun } from "lucide-react";
+import { Link } from "react-router-dom";
 import Badge from "../components/Badge.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
 import { plantBreadcrumbs } from "../utils/breadcrumbs.js";
@@ -14,7 +14,7 @@ import PlantGrowingFacts from "../components/PlantGrowingFacts.jsx";
 import AddToGarden from "../garden/AddToGarden.jsx";
 import SavePlantButton from "../components/SavePlantButton.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
-import { formatList, getPlantBySlug, getRelatedPlants, labelFor } from "../data/plants.js";
+import { formatList, getRelatedPlants, labelFor } from "../data/plants.js";
 import VisualisePlantButton from "../components/VisualisePlantButton.jsx";
 import { cutouts } from "../floraview/cutouts.js";
 import { getPublishedBlogPosts } from "../data/blogPosts.js";
@@ -22,15 +22,12 @@ import { indoorPicks, lowMaintenancePicks } from "../data/recommendations.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import { answerGuides, standaloneAnswerPaths } from "../data/answerGuides.js";
 
-export default function PlantPage({ guide }) {
+export default function PlantPage({ profile }) {
   const { t } = useLanguage();
-  const { slug, legacySlug } = useParams();
-  const plant = getPlantBySlug(slug || legacySlug);
+  if (!profile) return <NotFoundPage />;
 
-  if (!plant) {
-    return <NotFoundPage />;
-  }
-
+  const { plant, guide, taxon, traits, evidence } = profile;
+  const scientificName = plant.scientificName || taxon;
   const relatedPlants = getRelatedPlants(plant);
   const photoCredit = plantPhotoCredit(plant);
   const shopUrl = (plant.shopUrl || "").trim();
@@ -41,20 +38,30 @@ export default function PlantPage({ guide }) {
   return (
     <>
       <section className="plant-hero">
+        <div className="container profile-navigation">
+          <Breadcrumbs items={plantBreadcrumbs(plant)} />
+          <Link className="back-link" to="/finder">
+            <ArrowLeft size={17} aria-hidden="true" />
+            {t("Back to Plant Finder")}
+          </Link>
+        </div>
         <div className="container plant-hero-grid">
-          <div className="plant-hero-copy">
-            <Breadcrumbs items={plantBreadcrumbs(plant)} />
-            <Link className="back-link" to="/finder">
-              <ArrowLeft size={17} aria-hidden="true" />
-              {t("Back to Plant Finder")}
-            </Link>
+          <div className="plant-identity">
             <p className="eyebrow">
               <Leaf size={16} aria-hidden="true" />
               {t("{type} profile", { type: t(labelFor("type", plant.type)) })}
             </p>
             <h1>{t(plant.name)}</h1>
-            {plant.scientificName && <i lang="la">{plant.scientificName}</i>}
+            {scientificName && <i lang="la">{scientificName}</i>}
             {plant.alternativeNames?.length > 0 && <p className="plant-aliases">{t("Also known as")}: {plant.alternativeNames.map(name => t(name)).join(" · ")}</p>}
+          </div>
+          <div className="plant-hero-image-frame">
+            <div className="profile-photo">
+              <PlantImage plant={plant} size="hero" sizes="(max-width: 48rem) 91vw, (max-width: 100rem) 43vw, 660px" />
+            </div>
+            {photoCredit && <PhotoCredit credit={photoCredit} />}
+          </div>
+          <div className="plant-hero-copy">
             <p>{t(description)}</p>
             <div className="profile-badges">
               <Badge category="category" value={plant.category} />
@@ -68,10 +75,10 @@ export default function PlantPage({ guide }) {
               <ComparePlantButton plant={plant} className="profile-compare-button" />
               {cutouts.some(asset => asset.id === plant.id) && <VisualisePlantButton plant={plant} />}
             </div>
-          </div>
-          <div className="plant-hero-image-frame">
-            <PlantImage plant={plant} size="hero" />
-            {photoCredit && <PhotoCredit credit={photoCredit} />}
+            <div className="profile-jumps">
+              {!isTechniqueProfile && <a className="text-link" href="#plant-facts">{t("Plant facts")} <ArrowDown size={15} aria-hidden="true" /></a>}
+              <a className="text-link" href="#growing-guide">{t("Growing guide")} <ArrowDown size={15} aria-hidden="true" /></a>
+            </div>
           </div>
         </div>
       </section>
@@ -134,8 +141,8 @@ export default function PlantPage({ guide }) {
         </div>
       </section>
 
-      <PlantGrowingFacts plant={plant} />
-      <PlantGuides key={plant.id} guide={guide} />
+      {!isTechniqueProfile && <PlantGrowingFacts traits={traits} />}
+      <PlantGuides key={plant.id} guide={guide} evidence={evidence} />
 
       <section className="section muted">
         <div className="container">

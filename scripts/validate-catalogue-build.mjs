@@ -14,7 +14,7 @@ const origin = "https://floraseek.org";
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(plants.length, 300);
+assert.equal(plants.length, 310);
 const pages = JSON.parse(await readFile("src/i18n/pages.json", "utf8"));
 const publicPageCount = Object.keys(pages).filter(path => path !== "404" && path !== "/saved-plants").length;
 const expectedUrls = (publicPageCount + plants.length + getPublishedBlogPosts().length) * languages.length;
@@ -156,9 +156,11 @@ const additionChunks = assets.filter(name => /^additions(?:Indoor|Outdoor|Edible
 assert.equal(additionChunks.length, 3, "The next 50 guides must also remain separate lazy chunks");
 const collectionChunks = assets.filter(name => /^collection(?:Indoor|Flowers|Food|Natives|Succulents|Trees|Special)-.*\.js$/.test(name));
 assert.equal(collectionChunks.length, 7, "Each collection should have a separate lazy guide chunk");
+const perennialChunks = assets.filter(name => /^perennials-.*\.js$/.test(name));
+assert.equal(perennialChunks.length, 1, "Perennial guides should load separately from the catalogue");
 const entry = assets.find(name => /^index-.*\.js$/.test(name));
 const bytes = await readFile("dist/assets/" + entry);
 const sizes = await Promise.all([...imageFiles].map(path => stat("dist" + path)));
 console.log(JSON.stringify({ profilesChecked, photoPages, creditedPhotoPages, imageFiles: imageFiles.size,
   imageBytes: sizes.reduce((sum, file) => sum + file.size, 0), guideSteps, internalLinks, placeholderPages, sitemapUrls: locations.length,
-  entryBytes: bytes.length, entryGzipBytes: gzipSync(bytes).length, lazyEnglishGuideChunks: [...guideChunks, ...additionChunks, ...collectionChunks] }, null, 2));
+  entryBytes: bytes.length, entryGzipBytes: gzipSync(bytes).length, lazyEnglishGuideChunks: [...guideChunks, ...additionChunks, ...collectionChunks, ...perennialChunks] }, null, 2));

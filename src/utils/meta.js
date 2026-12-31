@@ -16,7 +16,7 @@ export const canonicalPaths = [
   ...getPublishedBlogPosts().map(post => "/blog/" + post.slug),
 ];
 
-export function pageMetadata(pathname, locale, t) {
+export function pageMetadata(pathname, locale, t, taxon) {
   const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";
   const plant = !pages[path] && getPlantBySlug(path.replace(/^\/plants\//, ""));
   const photoUrl = plant && plantPhotoUrl(plant);
@@ -96,7 +96,7 @@ export function pageMetadata(pathname, locale, t) {
     const picks = path === "/best-indoor-plants" ? indoorPicks : lowMaintenancePicks;
     schema = { ...page, "@type": "CollectionPage", mainEntity: itemList(picks.map(({ slug }) => slug)) };
   } else if (plant) {
-    const alternateName = [plant.scientificName, ...(plant.alternativeNames || []).map(name => t(name))].filter(Boolean);
+    const alternateName = [plant.scientificName || taxon, ...(plant.alternativeNames || []).map(name => t(name))].filter(Boolean);
     schema = {
       ...page,
       keywords: alternateName.length ? [t(plant.name), ...alternateName] : undefined,

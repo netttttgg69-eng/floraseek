@@ -213,7 +213,6 @@ input::placeholder { color: var(--muted); }
 .gallery-tile { width: clamp(11rem, 19vw, 19rem); display: grid; align-content: start; padding-bottom: .2rem; }
 .gallery-tile:focus-visible { outline-offset: -2px; }
 .plant-image { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; background: var(--surface); }
-.plant-hero-image-frame { min-width: 0; }
 .photo-credit { display: block; margin-top: .5rem; color: var(--muted); overflow-wrap: anywhere; }
 .photo-credit a { color: var(--theme-accent); text-decoration: underline; text-underline-offset: .18em; }
 .photo-credit a[rel="license"] { white-space: nowrap; }
@@ -225,16 +224,11 @@ input::placeholder { color: var(--muted); }
 .photo-credits li { padding-block: 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .plant-image-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; color: var(--muted); background: var(--surface); text-align: center; padding: 1rem; }
 .plant-image-placeholder span { font-size: .875rem; }
-.plant-aliases { font-size: .9rem; color: var(--muted); }
-.plant-growing-facts { margin-top: 1.5rem; }
-.plant-growing-facts dd { overflow-wrap: anywhere; }
-.expanded-plant-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
-@media (max-width: 52rem) { .expanded-plant-facts { grid-template-columns: minmax(0, 1fr); } }
 .blog-cover { width: 100%; object-fit: cover; background: var(--surface); }
 .gallery-tile strong { margin-top: .68rem; font: 400 clamp(1.25rem, 1.85vw, 1.7rem)/1.14 var(--serif); letter-spacing: -.025em; }
 .gallery-tile small { margin-top: .22rem; color: var(--muted); font-size: .82rem; }
 .gallery-tile:hover strong, .plant-title-link:hover, .blog-card h3 a:hover { color: var(--theme-accent); }
-.plant-week-card, .plant-hero-grid, .blog-article-hero-grid {
+.plant-week-card, .blog-article-hero-grid {
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.75rem, 5.5vw, 6.5rem);
 }
 .plant-week-copy > * + *, .plant-hero-copy > * + * { margin-top: 1rem; }
@@ -285,8 +279,40 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 }
 .badge-difficulty { color: var(--theme-accent); }
 .plant-hero, .blog-article-hero { padding-block: clamp(2rem, 4vw, 4rem); border-bottom: 1px solid var(--line); }
-.plant-hero-copy .back-link, .blog-article-hero-copy .back-link { margin-bottom: 1.1rem; }
-.plant-detail-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 7vw, 8rem); }
+.blog-article-hero-copy .back-link { margin-bottom: 1.1rem; }
+.plant-hero { padding-top: 1.25rem; }
+.profile-navigation, .profile-jumps {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem;
+}
+.profile-navigation { justify-content: space-between; margin-bottom: clamp(1.5rem, 3vw, 3rem); }
+.profile-navigation .breadcrumbs { margin: 0; }
+.plant-hero-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.75rem, 5.5vw, 6.5rem); overflow-wrap: anywhere;
+}
+.plant-identity { align-self: end; }
+.plant-identity h1 { margin-block: .45rem; }
+.plant-identity i { display: block; color: var(--theme-accent); font: italic 1.25rem/1.4 var(--serif); }
+.plant-aliases { margin-top: .5rem; font-size: .9rem; }
+.plant-hero-image-frame { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+/* Keep the same frame for photos and placeholders. Taller reviewed crops
+   retain their aspect ratio and focal point inside the frame. */
+.profile-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--surface); }
+.profile-photo .plant-image-hero { width: auto; height: 100%; min-height: 0; }
+.profile-photo .plant-image-placeholder { width: 100%; }
+.profile-jumps { margin-top: 1.25rem; }
+.plant-detail-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 8rem); overflow-wrap: anywhere; }
+.plant-growing-facts { padding-bottom: clamp(2.5rem, 5vw, 4.8rem); }
+.plant-growing-facts, .plant-guides, .guide-references { scroll-margin-top: 1.5rem; overflow-wrap: anywhere; }
+.plant-growing-facts p { font-size: .94rem; }
+.plant-growing-facts h2 + p { margin-top: .75rem; }
+.expanded-plant-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; margin-bottom: 1rem; }
+.shop-card .guide-links { flex-direction: column; align-items: flex-start; }
+@media (max-width: 52rem) { .expanded-plant-facts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 48rem) {
+  .plant-hero-grid, .plant-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .plant-hero-image-frame { grid-area: auto; }
+}
 .plant-facts { width: 100%; margin-top: 1rem; }
 .plant-facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .6rem; border-top: 1px solid var(--line); padding-block: .7rem; }
 .plant-facts dt { display: flex; align-items: center; gap: .55rem; color: var(--muted); }
@@ -420,7 +446,7 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
   .explore-heading { gap: .4rem; }
   .explore-heading h2 { font-size: 1.85rem; }
   .gallery-tile { width: clamp(10.4rem, 49vw, 15rem); }
-  .plant-week-card, .plant-hero-grid, .plant-detail-grid, .blog-article-hero-grid, .blog-card-featured, .policy-list { grid-template-columns: 1fr; }
+  .plant-week-card, .blog-article-hero-grid, .blog-card-featured, .policy-list { grid-template-columns: 1fr; }
   .blog-card-featured .blog-cover { aspect-ratio: 1.6; }
   .finder-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .8rem; gap: .65rem; }
   .reset-button { width: 100%; }
