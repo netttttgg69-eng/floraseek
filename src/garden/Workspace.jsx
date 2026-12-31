@@ -11,6 +11,7 @@ import SpecimenEditor from "./SpecimenEditor.jsx";
 import BackupDialog from "./BackupDialog.jsx";
 import JournalDialog from "./JournalDialog.jsx";
 import CareDialog from "./CareDialog.jsx";
+import DoctorAccess from "../doctor/DoctorAccess.jsx";
 import CareQueue from "./CareQueue.jsx";
 import useToday from "./useToday.js";
 import "./garden.css";
@@ -52,6 +53,7 @@ function SpecimenCard({ record, onEdit, onMove, onCare, onJournal, busy }) {
           <Button className="garden-journal" disabled={busy} onClick={onJournal} aria-label={t("Journal for {plant}", { plant: title })}>
             <BookOpen size={16} aria-hidden="true" />{t("Journal")}
           </Button>
+          <DoctorAccess specimen={record} title={title} />
           <Button onClick={onMove} disabled={busy} aria-label={t(archived ? "Restore {plant}" : "Archive {plant}", { plant: title })}>
             <MoveIcon size={16} aria-hidden="true" />{t(archived ? "Restore" : "Archive")}
           </Button>
@@ -182,12 +184,13 @@ export default function Workspace() {
           <h1>{t("My Garden")}</h1>
           <p>{t("Plants and notes stay in this browser. Download a backup before clearing its data.")}</p>
         </div>
-        {records && <div className="garden-actions">
-          <Button disabled={unavailable} onClick={() => setBackup(true)}><Download size={17} aria-hidden="true" />{t("Garden backup")}</Button>
+        <div className="garden-actions">
+          {records && <Button disabled={unavailable} onClick={() => setBackup(true)}><Download size={17} aria-hidden="true" />{t("Garden backup")}</Button>}
           {hasRecords && <Button variant="primary" disabled={unavailable} onClick={add}>
             <Plus size={18} aria-hidden="true" />{t("Add a plant")}
           </Button>}
-        </div>}
+          <DoctorAccess plants={records ?? []} />
+        </div>
       </header>
       {unavailable ? <div className="empty-state" role="alert">
         <p>{t("Garden storage is unavailable. Check your browser settings or close older Floraseek tabs.")}</p>

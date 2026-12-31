@@ -1,0 +1,46 @@
+.fs-modal.garden-dialog.doctor-dialog { width: min(37rem, calc(100% - 1.5rem)); overflow-wrap: anywhere; }
+.doctor-dialog .doctor-brand {
+  display: flex; align-items: center; gap: .5rem; color: var(--theme-accent);
+  font: var(--type-label); margin: .35rem 0 .55rem;
+}
+.doctor-dialog h2 { clear: both; min-height: 0; }
+.doctor-content, .doctor-summary, .doctor-pattern, .doctor-findings, .doctor-signs, .doctor-context {
+  display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr);
+}
+.doctor-content p, .doctor-content :is(time, dl, a) { font-size: .92rem; }
+.doctor-content .garden-actions { gap: .5rem; justify-content: flex-start; }
+.doctor-content .button { padding-inline: .85rem; max-width: 100%; }
+.doctor-content :is(.doctor-history,.doctor-link-journal) { justify-self: start; }
+.doctor-form fieldset { border: 0; padding: 0; min-width: 0; margin: 0; }
+.doctor-form legend { padding: 0 0 .6rem; font: var(--type-label); }
+.doctor-form select {
+  min-height: var(--control-size); width: 100%; min-width: 0; text-overflow: ellipsis;
+  background-color: var(--ground); color: var(--ink); font: 1rem var(--sans); border: 1px solid var(--line);
+  border-radius: 3px; padding: .55rem .7rem;
+}
+.doctor-form .doctor-context label { align-content: space-between; line-height: 1.4; }
+.doctor-signs { gap: .35rem; }
+.doctor-content .doctor-check {
+  display: flex; align-items: center; gap: .65rem; cursor: pointer; padding: .5rem .65rem; min-height: var(--control-size);
+  background: var(--ground); border: 1px solid var(--line); border-radius: 3px; font-size: .92rem;
+}
+.doctor-check:has(:checked) { border-color: var(--theme-accent); }
+.doctor-check input[type=checkbox] { flex: none; width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0; accent-color: var(--theme-accent); }
+.doctor-link .button { margin-top: .6rem; }
+.doctor-photo { width: 100%; max-height: min(18rem, 36vh); object-fit: contain; background: var(--ground); }
+.doctor-findings h3, .doctor-summary h3, .doctor-pattern h4 { font: 400 1.48rem/1.15 var(--serif); }
+.doctor-summary, .doctor-pattern { background: var(--ground); padding: 1rem; gap: .6rem; border: 1px solid var(--line); border-radius: 3px; }
+.doctor-pattern .doctor-evidence, .doctor-content [role=status] { color: var(--theme-accent); }
+.doctor-pattern strong { font: var(--type-label); }
+.doctor-pattern .text-link { justify-self: start; display: inline-block; padding-block: .55rem; }
+.doctor-escalation { padding: .7rem .85rem; border-left: 2px solid var(--theme-accent); }
+.doctor-findings[data-outcome=rapid] .doctor-escalation { color: var(--ink); border-color: #dfb871; }
+.doctor-summary dl { margin: 0; }
+.doctor-summary dl div { display: flex; justify-content: space-between; gap: .2rem 1rem; flex-wrap: wrap; padding: .5rem 0; border-top: 1px solid var(--line); }
+.doctor-summary dd { margin: 0; color: var(--theme-accent); }
+.doctor-note { white-space: pre-wrap; }
+.doctor-content .doctor-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; text-align: left; white-space: normal; }
+.doctor-row span { color: var(--muted); }
+@media (min-width: 36rem) {
+  .doctor-context, .doctor-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

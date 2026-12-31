@@ -111,3 +111,28 @@ test("a journal reference requires an exact parent and revision and never copies
   assert.throws(() => observationBatch({ ...input, journal, specimen: { ...specimen, id: "other" } }));
   assert.throws(() => observationBatch({ ...input, journal: { ...journal, revision: 0 }, specimen }));
 });
+
+test("FloraDoctor controls, source links and uncertainty are available in both translated locales", async () => {
+  const { readFile, readdir } = await import("node:fs/promises");
+  const keys = new Set();
+  for (const file of await readdir("src/doctor")) {
+    if (!/\.jsx?$/.test(file)) continue;
+    const source = await readFile("src/doctor/" + file, "utf8");
+    for (const [, key] of source.matchAll(/"([A-Z][^"\n]*)"/g)) if (key !== "VersionError") keys.add(key);
+  }
+  for (const lang of ["fr", "zh-Hans"]) {
+    const dictionary = {};
+    for (const section of ["interface", "site-info", "garden", "doctor"]) {
+      Object.assign(dictionary, JSON.parse(await readFile("src/i18n/catalogs/" + lang + "/" + section + ".json")));
+    }
+    const slots = value => (value.match(/\{\w+\}/g) ?? []).sort();
+    for (const key of keys) {
+      assert.ok(dictionary[key]?.trim(), lang + " " + key);
+      assert.notEqual(dictionary[key], key);
+      assert.deepEqual(slots(key), slots(dictionary[key]));
+    }
+    for (const value of Object.values(messages)) {
+      assert.match(dictionary[value], lang === "fr" ? /ne |pas |autres|insuffisantes|contredisent|révision|d’autres/i : /无法|不足|不|审核/);
+    }
+  }
+});
