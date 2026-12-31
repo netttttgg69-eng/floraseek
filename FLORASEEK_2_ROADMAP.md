@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phases 1–7 are implemented on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md), [FlowerBucks 2.0](docs/flowerbucks.md), [FloraView Expansion](docs/floraview.md) and [FloraDoctor](docs/floradoctor.md). FloraDoctor guidance is restricted to local preview pending independent review. **Stop before Phase 8.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phases 1–7 are implemented on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md), [FlowerBucks 2.0](docs/flowerbucks.md), [FloraView Expansion](docs/floraview.md) and [FloraDoctor](docs/floradoctor.md). FloraDoctor guidance is restricted to local preview pending independent review. Phase 8 is authorized for local verification and preparation only. **Stop before deployment.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 

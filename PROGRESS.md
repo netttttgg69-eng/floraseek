@@ -1,4 +1,17 @@
-# Floraseek 2.0 · Phase 7 · FloraDoctor
+# Floraseek 2.0 · Phase 8 · UX, testing and launch preparation
+
+Approved for local pre-deployment work only on `floraseek-2.0/release-candidate`. **Stop before deployment.** No push, live changes, external processing, accounts, spending or irreversible migrations. On recovery inspect Git status, recent commits, this file and the [roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open checkpoint and stage only named Phase 8 files.
+
+- [x] Verified Phase 7 handoff `027f907` and created the local branch. Empty index, all 34 modified and 151 untracked files matched, including the binary patch. SEO snapshot unchanged. All 149 baseline tests and lint passed. Temporary comparison files in `/private/tmp/flora-phase8/before`.
+- [x] Reviewed the interaction principles and header. Add a localized keyboard bypass and restore focus on mobile panel dismissal. Use isolated Chrome and synthetic backups. Test both the integrated tree and a separate Git archive because their catalogue and SEO inputs differ. Real assistive technology and hardware review, editorial approval and target selection remain separate.
+- [ ] Keyboard navigation and localized layout
+- [ ] Accessibility and privacy regression checks
+- [ ] Recovery and rollback rehearsal
+- [ ] Release comparisons and performance checks
+- [ ] Full integrated and clean candidate verification
+- [ ] Workflow review, release gates and handoff
+
+## Phase 7 history
 
 Approved through Phase 7 on `floraseek-2.0/floradoctor`. Stop before Phase 8. No deployment, push, production changes, paid services, accounts, external processing, private uploads or irreversible migrations. On recovery inspect Git status, recent commits, this checkpoint and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open item. Stage only named Phase 7 files.
 
