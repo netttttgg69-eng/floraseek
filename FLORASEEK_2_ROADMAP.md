@@ -1,6 +1,6 @@
 # Floraseek 2.0 roadmap
 
-Phases 1–5 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md) and [FlowerBucks 2.0](docs/flowerbucks.md). Milestones 6–8 remain proposals. **Stop before Phase 6.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
+Phases 1–5 are complete on local development branches. See [My Garden](docs/my-garden.md), [Plant Care System](docs/plant-care.md), [Growth Journal](docs/growth-journal.md) and [FlowerBucks 2.0](docs/flowerbucks.md). Phase 6 is approved and in progress. Milestones 7–8 remain proposals. **Stop before Phase 7.** Launch, accounts, synchronization, external processing and spending each need a separate decision. Keep the catalogue, Finder and personal tools usable without signing in.
 
 ## 1. Foundation
 

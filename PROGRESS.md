@@ -1,4 +1,16 @@
-# Floraseek 2.0 · Phase 5 · FlowerBucks 2.0
+# Floraseek 2.0 · Phase 6 · FloraView Expansion
+
+Approved through Phase 6 on `floraseek-2.0/floraview-expansion`. Stop before FloraDoctor. No deployment, push, production branch edits, payment, accounts, uploads or irreversible migration. On recovery inspect Git status and recent commits, this checkpoint and [the roadmap](FLORASEEK_2_ROADMAP.md). Continue at the first open item. Stage only named Phase 6 files.
+
+- [x] Verified the Phase 5 handoff at `66a0c30`. All 34 modified and 151 untracked files match the original checksums and the binary patch matches exactly. The index was empty. Integrated baseline 135 unit tests, lint and comparison to the Phase 5 generated SEO snapshot passed. Copies in `/private/tmp/flora-phase6/before`.
+- [x] Reviewed editing, local photo decoding, export, the 22 credited cutouts and the companion database. Preserve relative coordinates and plant order. Save only by explicit choice. Default to a layout without private media and reopen it on a neutral canvas at the same aspect ratio. Resolve assets only from the existing registry.
+- [ ] Versioned scene contract and local photo handling
+- [ ] Transactional library and recovery
+- [ ] Accessible editor controls, translations and privacy
+- [ ] Browser interaction, recovery and reference image comparisons
+- [ ] Complete regression, preservation and handoff
+
+## Phase 5 history
 
 Approved through milestone 5 on `floraseek-2.0/flowerbucks`. Stop before Phase 6. No production edits, deployment, spending, accounts, external messages or irreversible migration. On recovery inspect `git status -sb`, `git log -8 --oneline`, this file and [the roadmap](FLORASEEK_2_ROADMAP.md). Resume at the first open checkpoint. Stage only named Phase 5 files.
 
