@@ -9,9 +9,9 @@ const dist = resolve("dist");
 const errors = [];
 const capture = process.env.GARDEN_SCREENSHOTS;
 
-async function open(profile, width, timezoneId) {
+async function open(profile, width, timezoneId, baseURL = origin) {
   const context = await chromium.launchPersistentContext(profile, {
-    channel: "chrome", baseURL: origin, timezoneId, acceptDownloads: true, reducedMotion: "reduce",
+    channel: "chrome", baseURL, timezoneId, acceptDownloads: true, reducedMotion: "reduce",
     viewport: { width, height: 890 }, hasTouch: true, isMobile: width < 500,
     serviceWorkers: "block",
   });
@@ -22,10 +22,10 @@ async function open(profile, width, timezoneId) {
   });
   await context.addInitScript(host => {
     if (location.origin === host) localStorage.setItem("floraseek.importedFromWww", "1");
-  }, origin);
+  }, baseURL);
   await context.route("**/*", route => {
     const url = new URL(route.request().url());
-    if (url.origin !== origin || url.pathname.startsWith("/api/") || /PrivateNote/.test(url.href)) {
+    if (url.origin !== baseURL || url.pathname.startsWith("/api/") || /PrivateNote/.test(url.href)) {
       errors.push("Unexpected network request");
       return route.abort();
     }
