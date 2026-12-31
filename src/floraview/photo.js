@@ -1,4 +1,5 @@
 export const sampleRoom = "/images/floraview/sample-room.jpg";
+export const neutralColor = "#eeede4";
 export const photoTypes = "image/jpeg,image/png,image/webp";
 
 function fit(width, height, maxSide, maxPixels = Infinity) {
@@ -69,7 +70,12 @@ export async function exportPhoto(photo, items, assets) {
   try {
     const ctx = canvas.getContext("2d");
     ctx.imageSmoothingQuality = "high";
-    await withPhoto(photo.source, image => ctx.drawImage(image, 0, 0, width, height));
+    if (photo.source === null) {
+      ctx.fillStyle = neutralColor;
+      ctx.fillRect(0, 0, width, height);
+    } else {
+      await withPhoto(photo.source, image => ctx.drawImage(image, 0, 0, width, height));
+    }
     for (const item of items) {
       const image = assets.find(asset => asset.id === item.plantId).image;
       const box = plantBounds(item, image, width, height);

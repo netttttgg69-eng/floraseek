@@ -4,7 +4,7 @@ Approved through Phase 6 on `floraseek-2.0/floraview-expansion`. Stop before Flo
 
 - [x] Verified the Phase 5 handoff at `66a0c30`. All 34 modified and 151 untracked files match the original checksums and the binary patch matches exactly. The index was empty. Integrated baseline 135 unit tests, lint and comparison to the Phase 5 generated SEO snapshot passed. Copies in `/private/tmp/flora-phase6/before`.
 - [x] Reviewed editing, local photo decoding, export, the 22 credited cutouts and the companion database. Preserve relative coordinates and plant order. Save only by explicit choice. Default to a layout without private media and reopen it on a neutral canvas at the same aspect ratio. Resolve assets only from the existing registry.
-- [ ] Versioned scene contract and local photo handling
+- [x] Versioned scene contract and local photo handling. Scene v1 validates normalized transforms, reset positions, unique IDs, dimensions, asset references and drawing order. Use the existing photo decoder and export path to create metadata-free background PNGs only on request. Missing media permits a neutral recovery draft. Verified seven focused tests including the 22 local registry entries and previews. Lint passed.
 - [ ] Transactional library and recovery
 - [ ] Accessible editor controls, translations and privacy
 - [ ] Browser interaction, recovery and reference image comparisons
