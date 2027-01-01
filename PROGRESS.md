@@ -7,6 +7,7 @@
 - [ ] Address confirmed defects and retest
 - [x] Kept Finder’s live match count as a real heading, used level two for Saved Plants cards and removed duplicated image names inside the plant picker. Made garden dialog openers reliable focus targets on pointer activation. All 149 tests, lint, both static validators, production build and comparison against 9a8b1ec passed. The text resize stress test identified additional narrow navigation, filter and FloraView layout issues.
 - [x] Retested the same 56 route and dialog states with axe-core. All reported zero automated violations after the fixes. The 390 px navigation had extended 183 px beyond the layout viewport at 200% root text. Added a two-row header when space runs out, text wrapping, adaptable filters and room for longer FloraView labels. Retested narrow screens and adjusted the closing CSS rules before final verification.
+- [x] Added a development-only axe-core dependency and `npm run test:accessibility`. All 64 local states, 189 text reflow checks, all 11 existing Chrome suites including rollback and storage recovery, and 36 ephemeral WebKit checks passed. Reviewed incomplete axe results. Blog filter semantics and FloraView copy over a bright photo need follow-up. French body copy measured as low as 1.65:1 across its line boxes.
 - [ ] Document candidate, results and remaining gates
 
 ## Prior device testing preview

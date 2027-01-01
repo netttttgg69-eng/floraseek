@@ -13,6 +13,7 @@
     "test:rewards": "node scripts/test-rewards.mjs",
     "test:designs": "node scripts/test-designs.mjs",
     "test:doctor": "node scripts/test-doctor.mjs",
+    "test:accessibility": "node scripts/test-accessibility.mjs",
     "test:release": "node scripts/test-release.mjs",
     "test:catalogue": "node scripts/test-catalogue.mjs",
     "test:webkit": "node scripts/test-webkit.mjs",
@@ -39,6 +40,7 @@
     "vite": "^6.0.5"
   },
   "devDependencies": {
+    "axe-core": "4.12.1",
     "eslint": "^8.57.1",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.1.0",
