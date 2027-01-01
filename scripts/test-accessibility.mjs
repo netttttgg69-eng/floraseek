@@ -79,7 +79,7 @@ async function check({ code, prefix }, width) {
     await page.route(origin + "/api/medium", r => r.fulfill({ json: { articles: [], expiresAt: Date.now() + 60000 } }));
     const label = code + " " + width;
     for (const route of ["/my-garden", "/", "/finder", "/plants/amsonia-tabernaemontana", "/find-my-plant",
-      "/floraview", "/blog", "/about", "/saved-plants", "/compare"]) {
+      "/floraview", "/blog", "/about", "/contact", "/saved-plants", "/compare"]) {
       await page.goto(prefix + route);
       await page.locator("html[data-flower-theme] main h1").first().waitFor();
       if (route === "/my-garden") await page.locator(".garden-empty").waitFor();
@@ -90,7 +90,17 @@ async function check({ code, prefix }, width) {
       if (route === "/saved-plants") await page.locator(".plant-card .plant-title-link").waitFor();
       await page.addScriptTag({ content: axe.source });
       await scan(page, label + route);
-      if (width < 500 && route !== "/about") await resize(page, label + route);
+      if (route === "/about") {
+        const targets = page.locator(".photo-credits li > a");
+        assert.ok(await targets.count());
+        // Include offscreen credits deferred by content-visibility.
+        const small = await targets.evaluateAll(links => links.filter(link => {
+          const box = link.getBoundingClientRect();
+          return box.width < 24 || box.height < 24;
+        }).map(link => link.pathname));
+        assert.deepEqual(small, [], label + " credit profile targets");
+      }
+      if (width < 500) await resize(page, label + route);
 
       if (route === "/my-garden") {
         const opener = backup(page);
