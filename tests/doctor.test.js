@@ -1,32 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  assess, checkAnswers, emptyAnswers, messages, previewHost, sources, symptoms, context,
+  assess, checkAnswers, messages, previewHost, sources, symptoms, context,
 } from "../src/doctor/guidance.js";
 
 import { checkObservation, observationBatch, standalone } from "../src/doctor/history.js";
 import { newEntry } from "../src/garden/journal.js";
 
-const indoor = { ...emptyAnswers(), setting: "indoor", pace: "steady" };
-const wilt = { ...indoor, symptoms: ["wilt"] };
-
-// Each reviewed case maps to the evidence table in docs/floradoctor.md.
-const cases = [
-  ["empty", {}, "insufficient", []],
-  ["missing setting", { ...wilt, setting: "unknown", moisture: "dry" }, "insufficient", []],
-  ["no supporting context", wilt, "insufficient", []],
-  ["different setting", { ...wilt, setting: "other", moisture: "dry" }, "outside", []],
-  ["moisture conflict overrides light", { symptoms: ["leggy"], moisture: "mixed", light: "dim" }, "conflict", []],
-  ["rapid decline overrides matching evidence", { ...wilt, pace: "rapid", moisture: "wet" }, "rapid", []],
-  ["unsupported symptom", { symptoms: ["other", "tips"], crust: true }, "unmatched", []],
-  ["no match", { ...wilt, moisture: "usual" }, "unmatched", []],
-  ["wilting in dry mix", { ...wilt, moisture: "dry" }, "possible", ["dry"]],
-  ["wilting in wet mix", { ...wilt, moisture: "wet" }, "possible", ["wet"]],
-  ["elongation", { symptoms: ["leggy"], light: "dim" }, "possible", ["dim"]],
-  ["bleaching", { symptoms: ["pale"], light: "direct" }, "possible", ["sun"]],
-  ["tips with deposits", { symptoms: ["tips"], crust: true }, "possible", ["salts"]],
-  ["ambiguous yellowing", { symptoms: ["yellow"], light: "dim", moisture: "wet" }, "ambiguous", ["wet", "dim"]],
-];
+import { indoor, wilt, cases } from "./fixtures/doctor-cases.js";
 
 test("reviewed indoor plant fixtures show supported clues or abstain and always offer escalation", () => {
   for (const [label, input, code, ids] of cases) {
@@ -62,7 +43,11 @@ test("all structured inputs respect scope, conflicting evidence and rapid change
     const selected = signs.filter((_, index) => mask & (1 << index));
     for (const setting of choices("setting")) for (const moisture of choices("moisture")) {
       for (const light of choices("light")) for (const pace of choices("pace")) for (const crust of [true, false]) {
-        const result = assess({ symptoms: selected, setting, moisture, light, pace, crust }, true);
+        const answers = { symptoms: selected, setting, moisture, light, pace, crust };
+        const publicResult = assess(answers, false);
+        assert.equal(publicResult.code, "review");
+        assert.equal(publicResult.matches.length, 0);
+        const result = assess(answers, true);
         outcomes.add(result.code);
         if (pace === "rapid") assert.equal(result.code, "rapid");
         if (pace === "rapid" || setting !== "indoor" || moisture === "mixed" || selected.includes("other")) {
