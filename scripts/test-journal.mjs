@@ -274,7 +274,8 @@ async function exercise({ code, prefix }, width) {
     console.log(code, width, "journal orientation, dates, comparison, shared photos, conflicts, quota and backup recovery passed");
   } finally {
     await context?.close();
-    await rm(profile, { recursive: true, force: true });
+    // Chrome may finish writing its temporary profile just after close.
+    await rm(profile, { recursive: true, force: true, maxRetries: 5 });
   }
 }
 
