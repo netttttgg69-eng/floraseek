@@ -1,18 +1,18 @@
 # Floraseek 2.0 release readiness
 
-**[Device testing preview](https://floraseek-51fifoewa-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and one preview for device and accessibility testing. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
+**[Device testing preview](https://floraseek-1kia7vqz9-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and preview testing on devices and with assistive technology. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
 
 ## Hosted preview
 
 | Item | Evidence |
 | --- | --- |
-| Vercel | `floraseek/floraseek` · [deployment record](https://vercel.com/floraseek/floraseek/5TYokMNbD9jcLgrZ6rWW95WSszGj) · READY · preview only · no aliases |
-| Source | `9a8b1ec` on `floraseek-2.0/release-candidate` · verified application and tests from `3458b0c` with final handoff documents |
-| Build | Vite on Node 24 · 27 seconds · 981 indexable URLs generated for the catalogue and site · preview responses carry `X-Robots-Tag: noindex` |
+| Vercel | `floraseek/floraseek` · [deployment record](https://vercel.com/floraseek/floraseek/9uWMKVWRHuYLYs6rhQpdK6w76Lzd) · READY · preview only · no aliases |
+| Source | `080a0c5` on `floraseek-2.0/release-candidate` · accessibility fixes over the first preview `9a8b1ec` |
+| Build | Vite on Node 24 · 23 seconds · 981 indexable URLs generated for the catalogue and site · preview responses carry `X-Robots-Tag: noindex` |
 | Access | No Vercel login required in fresh sessions. Anyone with the link may be able to open it. No accounts, invitation messages or protection changes. |
 | Production | `dpl_BCmaC12KtRVWrbAab4xzNxqPyCFL` remained the latest production deployment before and after verification. |
 
-The preview was submitted directly to Vercel without a Git push. A temporary build step reconstructs the candidate from the project's public Git archive at `2eb1a0d16c22c950ddc0236b2702480c7c75a789` and the approved changes. The build checks SHA-256 digests for 1,471 inputs before compiling. The local rehearsal produced the same entry and sitemap. The first hosted build stopped on the project name that Vercel adds to the config. The successful attempt accepts only the expected name and checks every route and setting against the candidate, allowing the preview build command. No project setting was changed.
+The preview was submitted directly to Vercel without a Git push. A temporary build step reconstructs the candidate from the project's public Git archive at `2eb1a0d16c22c950ddc0236b2702480c7c75a789` and the approved changes. The build checks SHA-256 digests for 1,471 inputs before compiling. The rehearsal and Vercel build both verified the inputs for `080a0c5`. The adapter accepts only the expected project name added by Vercel and the preview build command. It checks the remaining configuration against the candidate. No project setting was changed.
 
 **Do not promote this adapter.** Its environment check rejects production. A future production release requires a separately authorized build from the reviewed Git revision with its original configuration, a compatible rollback choice and renewed checks. Keep the exact preview hostname throughout a test cycle. Another deployment has a separate browser storage origin.
 
@@ -22,8 +22,15 @@ The preview was submitted directly to Vercel without a Git push. A temporary bui
 - **Preference bridge.** Vercel appended its optional feedback script to HTML. For the bridge, the original file matched before that exact tag. The existing CSP blocks the external script. The bridge reads preferences only in an embedded frame on the original www origin. No browser data was transferred between preview and production.
 - **Chrome.** Isolated sessions used English at 390 px, French at 320 px and Simplified Chinese at 1440 px. Synthetic tests exercised focus return, keyboard bypass, the public FloraDoctor review notice, Finder, Eastern Bluestar and its photo, saving, comparing, garden persistence, backup export and the FloraView sample selector. Requests outside the preview were blocked and telemetry stubbed. No runtime error or fatal groups appeared in the preview-specific 15-minute query.
 - **WebKit.** An ephemeral Mac web view checked four routes in three languages at three zoom levels. All 36 cases passed. Speech, hardware keyboards on phones, virtual keyboards, rotation and actual device storage still need manual testing.
+- **Accessibility.** The first preview had automated violations in eight of 56 states. The revised preview returned zero violations in 56 states across English at 390 and 1440 px, French at 320 px and Simplified Chinese at 390 px. The only rule with incomplete results was colour contrast. The [device review](#device-and-accessibility-review) separates native Safari results, simulated checks and outstanding speech tests.
 
-The remaining sections record the earlier local test runs, their reproduction steps and proposed owners.
+### Verification of the accessibility fixes
+
+Both the checkout and an independent archive of `080a0c5` passed lint, all 149 unit tests, production build and both static validators. The archive used an offline install from the lockfile. All 1,384 HTML heads, 393 redirects, the sitemap, hosting rules, robots and the preference bridge matched `9a8b1ec` after normalizing asset hashes. The catalogue still contains 310 entries and 930 translated and original profile pages with credited images. All 185 original file hashes matched, including the seven untracked promotional files.
+
+The checkout passed the 11 existing isolated Chrome suites and the new accessibility suite. Rollback and return used the prior preview build as a local fallback. There were no storage schema changes. Entry JavaScript is 494,986 bytes (129,452 gzip). Six initial assets total 1,049,861 bytes (260,687 gzip), up 298 compressed bytes from the earlier preview. The axe library runs only in development tests.
+
+The following baseline counts and performance comparisons describe the earlier 310-entry build. See [local verification](#repeat-local-verification) to repeat the checks.
 
 ## Candidate and evidence
 
@@ -31,7 +38,7 @@ The remaining sections record the earlier local test runs, their reproduction st
 - **Application** — `8b31729` keeps only the shared FlowerBucks keys and formatting helpers on the initial path. Wallet mutations load with the existing deferred wallet. Storage keys, behavior, database version and dependency versions are unchanged.
 - **Tested candidate** — `3458b0c` adds image, guide, zoom and rollback tests. The independent archive matched all 1,645 tracked files. A fresh offline install from the lockfile resolved 303 packages with Node 24.18.0 and npm 11.16.0 on macOS 27.3. Both the checkout and archive use the same catalogue. The original 185 content hashes matched, including seven unrelated promotional files left untracked.
 
-| Check | Previous tracked release candidate | Current checkout and clean archive, each |
+| Check | Previous tracked release candidate | Earlier 310-entry checkout and archive, each |
 | --- | ---: | ---: |
 | Node tests passed, none skipped | 147 | 149 |
 | Chrome suites passed | 10 | 11 |
@@ -46,7 +53,7 @@ The remaining sections record the earlier local test runs, their reproduction st
 | Static redirects checked | 393 | 393 |
 | Non-indexable documents checked | 9 | 9 |
 
-The previous column records the original Phase 8 results at handoff `50f4802`. The current runs include lint with zero warnings, production builds and both catalogue and search validators. Separate lint checks covered the changed JavaScript test tools. All browser checks use disposable profiles and generated data.
+The previous column records the original Phase 8 results at handoff `50f4802`. The 310-entry runs included lint with zero warnings, production builds and both catalogue and search validators. Separate lint checks covered the changed JavaScript test tools. All browser checks use disposable profiles and generated data.
 
 ### Catalogue, images and search visibility
 
@@ -96,10 +103,20 @@ The phone screenshots exposed a leaf overlapping the English headline despite th
 
 | Environment | Observed coverage | Outstanding evidence |
 | --- | --- | --- |
+| Physical Mac, Safari 27.3 on macOS 27.3 | Used a private English session. On `080a0c5`, keyboard bypass, the single plant name, adding Window A, restoring focus in Care, Journal and FloraDoctor, and the public observation review passed. On `9a8b1ec` also exercised backup dismissal, care dates, snooze, early completion, reload and a journal note. | VoiceOver was off. No speech, phone or complete end-to-end sign-off. See [the test matrix](device-testing.md#evidence-to-retain-locally). |
 | Chrome 159, Playwright Core 1.66, macOS | 320, 390, 640, 768 and 1440 CSS px, keyboard, focus return, modal isolation, reduced motion, simulated touch and 2× visual zoom. Inspected accessibility trees in English, French and Simplified Chinese. | Spoken navigation, announcements and interaction with actual assistive technology |
-| Native Mac WebKit, ephemeral WKWebView | My Garden, Finder, FloraView and Eastern Bluestar in all languages at 100%, 200% and 400% page zoom. Checked the main heading, reflow, garden backup dialog and profile photo decoding. | Safari browser controls, VoiceOver and device-specific behavior |
+| Native Mac WebKit, ephemeral WKWebView | My Garden, Finder, FloraView and Eastern Bluestar in all languages at 100%, 200% and 400% page zoom. Checked the main heading, reflow, garden backup dialog and profile photo decoding. | VoiceOver and device-specific behavior |
 | Proposed physical iPhone Safari and Android Chrome | Pending hardware access | Portrait, landscape, virtual keyboard, touch targets, pinch zoom, photo input, memory pressure, file recovery and browser restart |
 | Proposed desktop Safari with VoiceOver and Windows browser with NVDA | Pending independent review | Reading order, landmarks, speech, focus, live regions, errors and zoom through the main journeys |
+
+### Findings and retests
+
+- **Focus and names.** The initial private Safari session exposed a duplicated common name and lost focus after opening Care or Journal by pointer. The picker now hides the redundant image from assistive technology. The garden sets focus on the dialog opener before opening it. In the new private session, Escape followed immediately by Space reopened the same dialog. The same sequence passed for FloraDoctor, including after reviewing an observation.
+- **Headings and groups.** Kept the Finder result count as a live heading, corrected Saved Plants card levels and gave blog categories and compact plant details named groups. Rechecked all three languages.
+- **Reflow.** At 200% root text and 390 px width, navigation initially overflowed by 183 px. Navigation can now use two rows. Filters, gallery headings and FloraView labels wrap. The local suite runs 189 reflow assertions across three languages, nine routes and seven viewport and text combinations from 320 to 667 px with 100%, 150% and 200% root sizes. WebKit page zoom is checked separately.
+- **Contrast.** Reviewed line boxes by sampling their brightest background pixels with the text hidden. At 320, 390, 667 and 1440 px and at 390 px with 200% root text in all three languages, the lowest sampled FloraView body contrast improved from 1.65:1 to 7.22:1 after extending the shade through the copy. This test uses the bundled room photo. Retain visual checks for dynamic backgrounds, focus visibility and alternate themes.
+- **Themes.** An additional offline pass set each of the four theme attributes in isolated test pages. Axe reported zero colour violations in 224 combinations (56 states per theme). For sampled text on opaque backgrounds, computed colours yielded at least 7.74:1 in dialogs and 8.10:1 on gallery labels. These calculations omit clipping and translucent layers. Check them visually on the target devices.
+- **Scope.** The local suite runs axe-core 4.12.1 on 64 page and dialog states with the WCAG A and AA tags through 2.2 and axe best practices. It also checks the picker name and keyboard focus after dismissal. The hosted scan covered 56 states. Both used disposable contexts and a fixture for the article feed. The HTTP suite checked the live preview feed separately. Automated results cannot establish screen reader usability or WCAG conformance.
 
 The product owner and accessibility reviewer should confirm supported versions and record the candidate hash, OS, browser, assistive technology, language, result and issue owner. Use synthetic records in a separate profile. Avoid changing a person's existing accessibility settings.
 
@@ -128,7 +145,7 @@ See [storage contracts](companion-storage.md), [My Garden](my-garden.md), [care]
 
 ## Repeat local verification
 
-Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Compare with the full 310-entry baseline. The strict comparison intentionally rejects a 300-entry baseline with fewer routes. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
+Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Compare with the full 310-entry baseline. Substitute `9a8b1ec` for `cbf91b1` to repeat the accessibility comparison against the first preview. The strict comparison intentionally rejects a 300-entry baseline with fewer routes. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
 
 ```sh
 set -e
@@ -147,6 +164,7 @@ npm run check:release -- "$work/baseline"
 node --expose-gc scripts/measure-foundation.mjs
 FLORASEEK_PREVIOUS_DIST="$work/baseline/dist" npm run test:rollback
 npm run test:release
+npm run test:accessibility
 npm run test:catalogue
 npm run test:visibility
 npm run test:companion

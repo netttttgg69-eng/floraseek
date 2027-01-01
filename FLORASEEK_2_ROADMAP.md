@@ -99,7 +99,7 @@ Implemented on `floraseek-2.0/growth-journal`. See [journal workflows and photo 
 
 ## 8. UX, Testing and Launch
 
-**The approved 310-entry catalogue and photos are available on the [verified preview](docs/device-testing.md). Production remains on hold.** See the [release readiness report](docs/release-readiness.md) and [310-entry verification](PROGRESS.md#310-entry-verification) for the comparison baseline, checks and recovery results. Physical device and screen reader testing, independent content reviews, an approved production target and launch authorization remain open. Public FloraDoctor explanations remain disabled pending review.
+**The approved 310-entry catalogue and photos are available on the [verified preview](docs/device-testing.md). Production remains on hold.** See the [release readiness report](docs/release-readiness.md) and [310-entry verification](PROGRESS.md#310-entry-verification) for the comparison baseline, checks and recovery results. The physical Mac retest covered Safari keyboard navigation and dialog focus. Phone testing, spoken screen reader checks, independent content reviews, an approved production target and launch authorization remain open. Public FloraDoctor explanations remain disabled pending review.
 
 **Requirements.** Review all workflows against the five [interaction principles](docs/foundation-design.md). Confirm privacy boundaries, recoverability, performance budgets, multilingual parity, SEO continuity and operational rollback.
 
