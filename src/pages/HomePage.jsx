@@ -18,8 +18,8 @@ const techniqueCount = plants.filter(plant => plant.type === "technique").length
 function DiscoveryGuide() {
   const { t } = useLanguage();
   return (
-    <section className="section container home-discovery" aria-labelledby="discovery-title">
-      <h2 id="discovery-title">{t("How to use Floraseek")}</h2>
+    <section id="how-it-works" className="section container home-discovery" aria-labelledby="discovery-title">
+      <h2 id="discovery-title">{t("How Floraseek works")}</h2>
       <p>{t("The catalogue has {total} entries, including {profiles} plant profiles and {techniques} growing techniques. Browse in English, French or Simplified Chinese.", {
         total: plants.length, profiles: plants.length - techniqueCount, techniques: techniqueCount,
       })}</p>
@@ -37,7 +37,10 @@ function DiscoveryGuide() {
           <p>{t("Place cutouts of selected plants in a photo of your room or garden. Move and resize them to try different arrangements.")}</p>
         </div>
       </div>
-      <Link className="text-link" to="/about">{t("About Floraseek")} <ArrowRight size={17} aria-hidden="true" /></Link>
+      <ul className="guide-links">
+        <li><Link to="/about">{t("About Floraseek")}</Link></li>
+        <li><Link to="/contact">{t("Contact Floraseek")}</Link></li>
+      </ul>
     </section>
   );
 }
@@ -105,7 +108,7 @@ export default function HomePage() {
       <section className="home-hero container">
         <div className="hero-copy">
           <Headline playing={playing} />
-          <p>{t("Floraseek is an independent plant finder for your home or garden. Take the quiz for a personal shortlist or filter by climate, light and care needs.")}</p>
+          <p>{t("Floraseek is an independent plant discovery website for home gardeners. Take the quiz or filter plants by light, climate and care needs.")}</p>
           <div className="hero-actions">
             <Link className="button primary" to="/find-my-plant">{t("Take the plant quiz")}</Link>
             <Link className="button secondary" to="/finder">{t("Open Plant Finder")}</Link>

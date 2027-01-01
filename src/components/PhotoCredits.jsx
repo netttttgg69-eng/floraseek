@@ -19,7 +19,7 @@ export default function PhotoCredits() {
     ].join(" ")).includes(term)
   ).sort((a, b) => t(a.plant.name).localeCompare(t(b.plant.name), locale));
 
-  return <section id="image-credits" className="photo-credits">
+  return <section data-nosnippet="" id="image-credits" className="photo-credits">
     <h2>{t("Image credits")}</h2>
     <p>{t("These photographs were resized for the web. WebP versions and thumbnails use the licence shown for each original. Photos may be cropped to fit the screen.")}</p>
     <label>{t("Find a plant or photographer")}

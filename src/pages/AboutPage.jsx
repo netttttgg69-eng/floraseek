@@ -1,7 +1,8 @@
 import { useLanguage } from "../i18n/context.js";
 import { Sprout } from "lucide-react";
 import { Link } from "react-router-dom";
-import { officialProfiles, siteDescription } from "../data/siteInfo.js";
+import OfficialProfiles from "../components/OfficialProfiles.jsx";
+import { siteDescription } from "../data/siteInfo.js";
 import PhotoCredits from "../components/PhotoCredits.jsx";
 
 export default function AboutPage() {
@@ -15,14 +16,13 @@ export default function AboutPage() {
             <Sprout size={16} aria-hidden="true" />
             <Link to="/">{t("Floraseek homepage")}</Link>
           </p>
-          <h1>{t("About Floraseek")}</h1>
+          <h1 className="about-heading">
+            <img src="/favicon-512x512.png" width="56" height="56" alt="" />
+            {t("About Floraseek")}
+          </h1>
           <p>{t(siteDescription)}</p>
-          <p>{t("Start with the spot where the plant will grow. A sunny balcony and a shelf across the room from a window can call for very different plants, even in the same home.")}</p>
-          <ul className="guide-links">
-            {Object.entries(officialProfiles).map(([name, href]) => (
-              <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{t("Floraseek on {platform}", { platform: name })}</a></li>
-            ))}
-          </ul>
+          <p>{t("Floraseek runs in your browser at floraseek.org. It helps you choose what to grow. The discontinued plant identification app from the United Arab Emirates was a separate project.")}</p>
+          <OfficialProfiles />
           <h2>{t("About the Creator")}</h2>
           <p>
             {t("Floraseek was created by Lincoln Zhang as a personal project to make choosing plants simpler and more accessible.")}
@@ -35,6 +35,15 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="policy-list">
+          <section className="detail-card">
+            <h2>{t("How Floraseek works")}</h2>
+            <p>{t("The quiz compares your answers with the growing conditions in each profile and explains up to three suggestions. If you already know your constraints, choose filters in Plant Finder instead.")}</p>
+            <p>{t("For a dim shelf, start with the low-light guide. Compare the mature sizes of two candidates, then try a supported plant in a room photo with FloraView. The preview shows the arrangement. It cannot measure light or identify plants in the photo.")}</p>
+            <ul className="guide-links">
+              <li><Link to="/low-light-houseplants">{t("Low-light houseplants")}</Link></li>
+              <li><Link to="/#how-it-works">{t("How to use Floraseek")}</Link></li>
+            </ul>
+          </section>
           <section className="detail-card">
             <h2>{t("From choosing a plant to planning its place")}</h2>
             <ul className="guide-links">

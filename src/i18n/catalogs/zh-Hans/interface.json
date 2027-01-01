@@ -143,7 +143,6 @@
   "Selected plants and their characteristics": "已选植物及其特征",
   "Characteristic": "特征",
   "Contact Floraseek": "联系 Floraseek",
-  "Contact Floraseek for questions, feedback, bug reports, or suggestions.": "如有问题、反馈、故障报告或建议，欢迎联系 Floraseek。",
   "Send Lincoln your questions, feedback, bug reports or suggestions.": "欢迎向 Lincoln 发送问题、反馈、故障报告或建议。",
   "lincoln.zhang11@gmail.com": "lincoln.zhang11@gmail.com",
   "Find My Plant Quiz": "植物推荐小测验",
@@ -456,8 +455,6 @@
   "Pothos vines with cream and green marbled leaves trailing over a pot": "绿萝藤蔓垂落在花盆边缘，叶片带有奶油色与绿色相间的斑纹",
   "Close-up of a glossy, dark green rubber plant leaf against a pink background": "粉色背景前，一片深绿油亮的橡皮树叶片特写",
   "Calathea leaves with dark green bands on a bright green background": "肖竹芋叶片，鲜绿底色上带有深绿色条纹",
-  "Find the Perfect Plants for You": "找到适合你的植物",
-  "Discover plants for your climate, lifestyle and growing conditions with Floraseek. Take a personalised quiz, compare plant profiles and preview plants in your space.": "用 Floraseek 寻找适合当地气候、生活习惯和种植环境的植物。参加个性化测验，对比植物档案，预览植物摆放在家中的效果。",
   "Indoor and outdoor plant finder by light and space": "室内与户外植物筛选器：按光照和空间选植物",
   "Find houseplants for low light or a bright window. Filter indoor and outdoor plants by watering needs, mature size and pet safety, then compare your picks.": "为光线较弱的角落或明亮的窗边挑选室内植物。按浇水需求、成株大小和对猫狗的毒性筛选室内外植物，再对比候选植物。",
   "Plant recommendation quiz – What plant is right for me?": "植物推荐测验——什么植物适合我？",
@@ -466,7 +463,6 @@
   "Compare plants side by side. Check light, watering needs, mature size and pet safety to decide which plant suits your room or garden.": "并排比较植物的光照需求、浇水方式、成株大小和对猫狗的毒性。查看高亮显示的差异，为房间或花园选择合适的植物。",
   "Low-maintenance plants for less frequent watering": "无需频繁浇水的省心植物",
   "Compare ZZ plant, jade plant and culinary thyme for three different spots. Learn when to water each and find more plants with similar care needs.": "对比适合三种不同位置的金钱树、玉树和食用百里香。了解何时浇水，并寻找养护需求相似的植物。",
-  "Floraseek is an independent plant finder for your home or garden. Take the quiz for a personal shortlist or filter by climate, light and care needs.": "Floraseek 是一个独立的植物筛选网站，帮你为家中或花园挑选植物。参加测验获取专属推荐，或按气候、光照和养护需求筛选。",
   "Take the plant quiz": "开始植物测验",
   "Choose a spot first. A trailing pothos can grow down from a shelf, while a rubber plant needs room to grow upwards. Then consider how often you want to check the soil.": "先选好位置。绿萝的藤蔓可以从架子上垂落，橡皮树则需要向上生长的空间。然后考虑自己愿意多久检查一次土壤。",
   "Seven houseplants for beginners": "适合新手的七种室内植物",
@@ -1057,5 +1053,9 @@
   "RHS · Darlingtonia californica": "英国皇家园艺学会 · Darlingtonia californica",
   "ICPS · Cobra lily roots and runners": "国际食虫植物协会 · 眼镜蛇瓶子草的根与走茎",
   "NC State Extension · Amaranthus caudatus": "北卡罗来纳州立大学推广部 · Amaranthus caudatus",
-  "RHS · Amaranthus caudatus": "英国皇家园艺学会 · Amaranthus caudatus"
+  "RHS · Amaranthus caudatus": "英国皇家园艺学会 · Amaranthus caudatus",
+  "Plant Finder and Quiz for Your Home or Garden": "为家中或花园选植物，试试植物筛选和小测验",
+  "Floraseek is a plant discovery website. Find plants for your light, climate and space, compare care needs and preview plants in your room with FloraView.": "Floraseek 是一个帮你挑选植物的网站。按光照、气候和空间筛选植物，比较养护需求，用 FloraView 预览植物摆在房间里的效果。",
+  "Floraseek is an independent plant discovery website for home gardeners. Take the quiz or filter plants by light, climate and care needs.": "Floraseek 是一个面向家庭园艺爱好者的独立植物挑选网站。你可以做小测验，也可以按光照、气候和养护需求筛选植物。",
+  "Contact Lincoln Zhang about Floraseek, suggest a correction to a plant profile, report a website issue or find the official YouTube and Medium accounts.": "联系 Floraseek 创建者 Lincoln Zhang，提出植物档案更正建议、报告网站问题，或查找官方 YouTube 和 Medium 账号。"
 }

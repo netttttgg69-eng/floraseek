@@ -50,11 +50,14 @@ try {
       if (meta.indexable) {
         const requestedUrl = origin + localizedPath(code, path);
         if (meta.canonical !== requestedUrl) throw new Error("Noncanonical sitemap entry: " + requestedUrl);
-        urls.set(meta.canonical, meta.alternates);
+        // Record actual editorial changes only. Rebuilding does not refresh dates.
+        const lastmod = ["/", "/about", "/contact"].includes(path) ? "2027-01-01" : null;
+        urls.set(meta.canonical, { alternates: meta.alternates, lastmod });
       }
     }
   }
-  const entries = Array.from(urls, ([url, alternates]) => "<url><loc>" + escape(url) + "</loc>" +
+  const entries = Array.from(urls, ([url, { alternates, lastmod }]) => "<url><loc>" + escape(url) + "</loc>" +
+    (lastmod ? "<lastmod>" + lastmod + "</lastmod>" : "") +
     alternates.map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${escape(href)}"/>`).join("") + "</url>");
   await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + entries.join("\n") + "\n</urlset>\n");
   await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);

@@ -39,5 +39,16 @@
   "Try FloraView": "Essayer FloraView",
   "Place cutouts of selected plants in a photo of your room or garden. Move and resize them to try different arrangements.": "Ajoutez des images détourées de certaines plantes à une photo de votre pièce ou de votre jardin. Déplacez-les et ajustez leur taille pour tester plusieurs agencements.",
   "Start with the spot where the plant will grow. A sunny balcony and a shelf across the room from a window can call for very different plants, even in the same home.": "Commencez par choisir un emplacement. Dans un même logement, un balcon ensoleillé et une étagère éloignée de la fenêtre peuvent convenir à des plantes très différentes.",
-  "Floraseek on {platform}": "Floraseek sur {platform}"
+  "Floraseek on {platform}": "Floraseek sur {platform}",
+  "How Floraseek works": "Comment fonctionne Floraseek",
+  "Official Floraseek profiles": "Comptes officiels de Floraseek",
+  "Floraseek runs in your browser at floraseek.org. It helps you choose what to grow. The discontinued plant identification app from the United Arab Emirates was a separate project.": "Floraseek fonctionne dans votre navigateur sur floraseek.org et vous aide à choisir vos plantations. L’ancienne application d’identification de plantes des Émirats arabes unis était un projet distinct.",
+  "The quiz compares your answers with the growing conditions in each profile and explains up to three suggestions. If you already know your constraints, choose filters in Plant Finder instead.": "Le quiz compare vos réponses aux conditions de culture de chaque fiche et explique jusqu’à trois suggestions. Si vous connaissez déjà vos contraintes, utilisez les filtres du chercheur de plantes.",
+  "For a dim shelf, start with the low-light guide. Compare the mature sizes of two candidates, then try a supported plant in a room photo with FloraView. The preview shows the arrangement. It cannot measure light or identify plants in the photo.": "Pour une étagère peu éclairée, consultez le guide sur la faible luminosité. Comparez la taille adulte de deux plantes, puis placez une plante disponible dans FloraView sur une photo de la pièce. Cet aperçu montre la disposition sans mesurer la lumière ni identifier les plantes sur la photo.",
+  "Email Lincoln Zhang, the creator of Floraseek, with questions or suggestions about the website.": "Pour toute question ou suggestion sur le site, écrivez à Lincoln Zhang, le créateur de Floraseek.",
+  "Correct a plant profile": "Corriger une fiche de plante",
+  "Include the page link, the scientific name and the detail to check. A link to a botanical garden or university reference helps us verify the correction.": "Indiquez le lien de la fiche, le nom scientifique et le point à vérifier. Une référence publiée par un jardin botanique ou une université facilite la vérification.",
+  "Report a website problem": "Signaler un problème sur le site",
+  "Tell us which tool you used, what you expected and what happened. Include your browser and device. Leave out private photos and personal details.": "Précisez l’outil utilisé, le résultat attendu et ce qui s’est passé. Indiquez votre navigateur et votre appareil sans joindre de photos privées ni de renseignements personnels.",
+  "Floraseek logo": "Logo de Floraseek"
 }

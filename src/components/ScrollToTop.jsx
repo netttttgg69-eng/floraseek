@@ -6,7 +6,7 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "instant" });
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
       return;
     }
 

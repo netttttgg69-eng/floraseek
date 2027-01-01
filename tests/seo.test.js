@@ -24,10 +24,31 @@ test("home and About connect the real catalogue, official accounts and localized
     const { body, meta } = await site.renderPage("/", code);
     const about = await site.renderPage("/about", code);
     assert.ok(meta.title.startsWith("Floraseek | "));
-    if (code === "en") assert.equal(meta.title, "Floraseek | Find the Perfect Plants for You");
-    assert.equal(meta.schema["@type"], "WebSite");
+    if (code === "en") assert.equal(meta.title, "Floraseek | Plant Finder and Quiz for Your Home or Garden");
+    assert.equal(meta.schema["@type"], "WebPage");
     assert.equal(meta.schema.url, site.origin + prefix + "/");
-    assert.ok(!meta.identitySchema["@graph"].some(node => node["@type"] === "WebSite"));
+    const website = meta.identitySchema["@graph"].find(node => node["@type"] === "WebSite");
+    assert.equal(website["@id"], site.origin + "/#website");
+    assert.equal(website.url, site.origin + "/");
+    assert.equal(meta.schema.isPartOf["@id"], website["@id"]);
+    assert.equal(about.meta.schema.mainEntity["@id"], website.publisher["@id"]);
+    const contact = await site.renderPage("/contact", code);
+    const contactOrg = contact.meta.identitySchema["@graph"].find(node => node["@type"] === "Organization");
+    assert.equal(contact.meta.schema["@type"], "ContactPage");
+    assert.equal(contactOrg.contactPoint["@id"], contact.meta.schema.mainEntity["@id"]);
+    assert.ok(contact.body.includes('href="mailto:' + contactOrg.contactPoint.email + '"'));
+    assert.ok(body.includes('id="how-it-works"'));
+    for (const document of [about, contact]) {
+      assert.ok(document.body.includes('href="' + prefix + '/#how-it-works"'));
+      assert.equal(document.meta.title.split("Floraseek").length, 2);
+      assert.ok(document.body.includes('id="official-profiles"'));
+    }
+    assert.ok(about.body.includes("floraseek.org"));
+    if (code !== "en") {
+      assert.ok(!about.body.includes("United Arab Emirates"));
+      assert.ok(!contact.body.includes("Correct a plant profile"));
+      assert.ok(!body.includes("independent plant discovery website"));
+    }
     const org = meta.identitySchema["@graph"].find(node => node["@type"] === "Organization");
     assert.equal(org.url, site.origin + "/");
     assert.deepEqual(org.sameAs, accounts);
@@ -37,7 +58,7 @@ test("home and About connect the real catalogue, official accounts and localized
     for (const count of [plants.length, profiles, plants.length - profiles]) assert.ok(guide.includes(String(count)));
     assert.doesNotMatch(guide, /\{(?:profiles|total|techniques)\}/);
     assert.ok(about.body.includes('href="' + prefix + '/"'));
-    for (const path of ["/about", "/finder", "/find-my-plant", "/compare", "/floraview"]) {
+    for (const path of ["/about", "/contact", "/finder", "/find-my-plant", "/compare", "/floraview"]) {
       assert.ok(main.includes('href="' + prefix + path + '"'), code + path);
     }
   }

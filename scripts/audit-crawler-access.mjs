@@ -14,7 +14,7 @@ export const agents = {
 };
 
 export const publicPaths = [
-  "/", "/fr/", "/zh-hans/", "/about", "/plants/pothos", "/plants/howea-forsteriana", "/finder", "/find-my-plant",
+  "/", "/fr/", "/zh-hans/", "/about", "/contact", "/plants/pothos", "/plants/howea-forsteriana", "/finder", "/find-my-plant",
   "/compare", "/floraview", "/best-indoor-plants", "/low-maintenance-plants",
   "/blog/7-easy-houseplants-for-beginners", "/fr/plants/pothos", "/zh-hans/plants/pothos",
 ];

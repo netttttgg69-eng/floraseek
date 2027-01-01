@@ -80,6 +80,20 @@ async function home(page, { prefix, code }) {
   await page.locator('.home-discovery a[href$="/about"]').click();
   await page.waitForSelector(".about-intro");
   await checkMetadata(page, prefix + "/about");
+  await page.locator('main a[href$="/contact"]').click();
+  await page.waitForSelector(".contact-email");
+  await checkMetadata(page, prefix + "/contact");
+  assert.equal(await page.locator("#official-profiles a").count(), 2);
+  await page.locator('main a[href$="/#how-it-works"]').click();
+  await page.waitForSelector("#how-it-works");
+  await page.waitForFunction(() => {
+    const top = document.querySelector("#how-it-works").getBoundingClientRect().top;
+    return top >= 0 && top < innerHeight;
+  });
+  await page.waitForURL(origin + prefix + "/#how-it-works");
+  await fits(page);
+  await page.locator('.home-discovery a[href$="/about"]').click();
+  await page.waitForSelector(".about-intro");
   await page.locator(".about-intro .eyebrow a").click();
   await page.waitForSelector(".home-page");
   await checkMetadata(page, prefix + "/");

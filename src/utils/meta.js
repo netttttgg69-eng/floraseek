@@ -6,7 +6,7 @@ import pages from "../i18n/pages.json";
 import { articleBreadcrumbs, plantBreadcrumbs } from "./breadcrumbs.js";
 import { plantPhotoUrl } from "./plantImages.js";
 import { answerGuides, standaloneAnswerPaths } from "../data/answerGuides.js";
-import { officialProfiles, siteDescription, toolInfo } from "../data/siteInfo.js";
+import { contactEmail, officialProfiles, siteDescription, toolInfo } from "../data/siteInfo.js";
 
 export const origin = "https://floraseek.org";
 const absolute = path => new URL(path, origin).href;
@@ -38,18 +38,26 @@ export function pageMetadata(pathname, locale, t) {
   const pageUrl = route => absolute(localizedPath(locale, route));
   const url = known ? pageUrl(canonicalPath) : null;
   const organizationId = origin + "/#organization";
-  const websiteId = pageUrl("/") + "#website";
+  // Language variants are pages of one site. Only the WebPage ID varies.
+  const websiteId = origin + "/#website";
+  const logoUrl = absolute("/favicon-512x512.png");
+  const contactId = origin + "/contact#email";
+  const inLanguage = languages.map(({ code }) => code);
   const publisher = { "@id": organizationId };
   const organization = {
     "@type": "Organization", "@id": organizationId, name: "Floraseek", url: origin + "/",
-    logo: { "@type": "ImageObject", url: absolute("/favicon-512x512.png"), width: 512, height: 512 },
+    logo: { "@type": "ImageObject", "@id": origin + "/#logo", url: logoUrl, contentUrl: logoUrl, width: 512, height: 512 },
+    mainEntityOfPage: { "@id": origin + "/about#webpage" },
+    ...(path === "/contact" && { contactPoint: {
+      "@type": "ContactPoint", "@id": contactId, email: contactEmail, url: absolute("/contact"),
+    } }),
     sameAs: Object.values(officialProfiles),
     description: t(siteDescription), founder: { "@id": origin + "/#creator" },
   };
-  const website = { "@type": "WebSite", "@id": websiteId, name: "Floraseek", url: pageUrl("/"), inLanguage: locale, publisher };
+  const website = { "@type": "WebSite", "@id": websiteId, name: "Floraseek", url: origin + "/", description: t(siteDescription), inLanguage, publisher };
   const identitySchema = indexable ? { "@context": "https://schema.org", "@graph": [organization,
     { "@type": "Person", "@id": origin + "/#creator", name: "Lincoln Zhang", url: absolute("/about") },
-    ...(path === "/" ? [] : [website]),
+    website,
   ] } : undefined;
   const page = {
     "@context": "https://schema.org", "@type": "WebPage",
@@ -74,12 +82,14 @@ export function pageMetadata(pathname, locale, t) {
       image: post.coverImage ? absolute(post.coverImage) : undefined,
       author: publisher, publisher, isPartOf: { "@id": websiteId } };
   } else if (path === "/blog") {
-    schema = { "@context": "https://schema.org", "@type": "Blog", inLanguage: locale, name: title,
-      description, url, blogPost: getPublishedBlogPosts().map(article) };
+    schema = { ...page, "@type": "Blog",
+      blogPost: getPublishedBlogPosts().map(article) };
   } else if (path === "/") {
-    schema = { "@context": "https://schema.org", ...website, description };
+    schema = { ...page, about: publisher };
   } else if (path === "/about") {
-    schema = { ...page, "@type": "AboutPage", about: [{ "@id": organizationId }, { "@id": origin + "/#creator" }] };
+    schema = { ...page, "@type": "AboutPage", mainEntity: publisher, about: [{ "@id": organizationId }, { "@id": origin + "/#creator" }] };
+  } else if (path === "/contact") {
+    schema = { ...page, "@type": "ContactPage", about: publisher, mainEntity: { "@id": contactId } };
   } else if (toolInfo[path]) {
     schema = { ...page, mainEntity: {
       "@type": "WebApplication", "@id": url + "#tool", name: title, description, url,
@@ -121,7 +131,9 @@ export function pageMetadata(pathname, locale, t) {
       "@type": "ListItem", position: index + 1, name: t(label), item: pageUrl(route),
     })),
   } : undefined;
-  const pageTitle = path === "/" ? "Floraseek | " + title : title + " | Floraseek";
+  const pageTitle = path === "/" ? "Floraseek | " + title
+    : ["/about", "/contact"].includes(path) ? title : title + " | Floraseek";
+  const image = post?.coverImage || photoUrl;
   return {
     title: pageTitle, description, schema, indexable,
     breadcrumbSchema, identitySchema,
@@ -129,7 +141,11 @@ export function pageMetadata(pathname, locale, t) {
       ["property", "og:site_name", "Floraseek"], ["property", "og:title", pageTitle],
       ["property", "og:description", description], ["property", "og:url", url],
       ["property", "og:type", post ? "article" : "website"],
-      ["property", "og:image", absolute(post?.coverImage || photoUrl || "/favicon-512x512.png")],
+      ["property", "og:image", image ? absolute(image) : logoUrl],
+      ...(!image ? [
+        ["property", "og:image:width", "512"], ["property", "og:image:height", "512"],
+        ["property", "og:image:type", "image/png"], ["property", "og:image:alt", t("Floraseek logo")],
+      ] : []),
       ["name", "twitter:card", "summary"],
     ] : [],
     canonical: url,
