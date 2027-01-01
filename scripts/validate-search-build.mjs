@@ -5,6 +5,7 @@ import { plants } from "../src/data/plants.js";
 import { getPublishedBlogPosts } from "../src/data/blogPosts.js";
 import { languages, localizedPath, splitLanguage } from "../src/i18n/languages.js";
 import { standaloneAnswerPaths } from "../src/data/answerGuides.js";
+import { officialProfiles } from "../src/data/siteInfo.js";
 
 // Read-only validation of the actual generated documents; no browser or network.
 const origin = "https://floraseek.org";
@@ -118,6 +119,9 @@ for (const entry of entries) {
   assert.equal(htmlTags.length, 1, entry.url + " single HTML root");
   assert.equal(htmlTags[0].lang, locale, entry.url + " language");
   const canonicals = links.filter(link => link.rel === "canonical");
+  assert.deepEqual(links.filter(link => link.rel === "icon").map(link => link.href).sort(),
+    ["/favicon-16x16.png", "/favicon-32x32.png", "/favicon-192x192.png", "/favicon-512x512.png", "/favicon.svg"].sort(),
+    entry.url + " botanical favicon set");
   assert.equal(canonicals.length, 1, entry.url + " single canonical");
   assert.equal(canonicals[0].href, entry.url, entry.url + " self canonical");
   assert.ok(!canonicalUrls.has(canonicals[0].href), entry.url + " duplicate canonical");
@@ -140,7 +144,8 @@ for (const entry of entries) {
   assert.ok(!descriptionsByLanguage.get(locale).has(description), entry.url + " duplicate description");
   descriptionsByLanguage.get(locale).add(description);
   const robots = metas.filter(meta => /^(robots|googlebot|bingbot)$/i.test(meta.name || ""));
-  assert.ok(!robots.some(meta => /\b(?:noindex|none)\b/i.test(meta.content || "")), entry.url + " public page is noindex");
+  assert.ok(!robots.some(meta => /\b(?:noindex|none|nosnippet)\b|max-snippet:\s*0\b/i.test(meta.content || "")),
+    entry.url + " public indexing or snippets disabled");
   assert.equal((html.match(/<h1(?:\s|>)/gi) || []).length, 1, entry.url + " single H1");
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
   const mainText = decode(main.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<[^>]*>/g, " "))
@@ -190,6 +195,7 @@ for (const entry of entries) {
   assert.equal(organization.url, origin + "/");
   assert.equal(organization.founder["@id"], byType("Person")[0]["@id"]);
   assert.equal(organization.logo.url, origin + "/favicon-512x512.png");
+  assert.deepEqual(organization.sameAs, Object.values(officialProfiles), entry.url + " official profiles");
   for (const schema of schemas) {
     assert.ok(schema && typeof schema === "object", entry.url + " structured data must be an object");
     checkStructuredUrls(schema, entry.url);

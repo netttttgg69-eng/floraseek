@@ -13,6 +13,7 @@ import { COMPARISON_KEY } from "../src/utils/comparison.js";
 import { backup, card, close, download, errors, open, origin, preview, visitGarden } from "./garden-browser.mjs";
 
 const prior = process.env.FLORASEEK_PREVIOUS_DIST;
+const legacy = process.env.FLORASEEK_LEGACY_DIST;
 const perennial = "amsonia-tabernaemontana";
 const seed = {
   format: "floraseek-garden", version: 2,
@@ -199,6 +200,29 @@ try {
     console.log("Failed upgrade rolled back. All records, attachments, legacy choices and ledger intact.");
     return { before, file };
   });
+
+  // The original site has no companion UI. Exercise the common routes on
+  // that build, then check the complete private database again on 2.0.
+  if (legacy) {
+    assert.ok(!existsSync(join(legacy, "my-garden/index.html")), "Expected the pre-garden release");
+    const context = await open(profile, 1100, "America/Los_Angeles", origin, legacy);
+    try {
+      const page = await context.newPage();
+      for (const route of ["/saved-plants", "/compare"]) {
+        await page.goto(route);
+        await page.locator('html[data-flower-theme] main a[href="/plants/pothos"]').first().waitFor();
+        assert.equal(await page.locator('main a[href="/plants/' + perennial + '"]').count(), 0);
+        assert.deepEqual(await snapshot(page), before);
+      }
+    } finally { await context.close(); }
+    await session(profile, "dist", async page => {
+      await verifyPlant(page);
+      assert.deepEqual(await snapshot(page), before);
+      await page.goto("/saved-plants");
+      await page.locator('main a[href="/plants/' + perennial + '"]').first().waitFor();
+    });
+    console.log("Legacy saved plants and comparison round trip preserved hidden species, media and the ledger.");
+  }
 
   const after = await session(profile, prior || "dist", async page => {
     await verifyPlant(page, prior || "dist");

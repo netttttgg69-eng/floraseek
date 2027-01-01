@@ -85,6 +85,23 @@ test("only former production hosts redirect, with a single nonindexable www help
   assert.doesNotMatch(helper, /fetch\(|document.cookie|\.clear\(|\.removeItem\(/);
 });
 
+test("host rules keep preview noindex off public production paths", () => {
+  const { routes } = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url)));
+  const rules = routes.filter(route => Object.entries(route.headers ?? {}).some(([key, value]) =>
+    key.toLowerCase() === "x-robots-tag" && /\b(noindex|none)\b/i.test(value)));
+  const blocked = (host, path) => rules.some(rule => new RegExp("^" + rule.src).test(path)
+    && (rule.missing ?? []).every(condition => condition.type === "host" && condition.value !== host));
+  assert.ok(rules.every(rule => rule.continue && !rule.has));
+  for (const code of site.languages.map(lang => lang.code)) {
+    for (const path of [...site.canonicalPaths, "/robots.txt", "/sitemap.xml", "/favicon.svg"]) {
+      const url = site.localizedPath(code, path);
+      assert.equal(blocked("floraseek.org", url), false, url);
+      assert.equal(blocked("floraseek-preview.vercel.app", url), true, url);
+    }
+  }
+  assert.equal(blocked("www.floraseek.org", "/www-preferences.html"), true);
+});
+
 test("a new profile exposes a sponsored action only when a merchant URL is supplied", async () => {
   const { getPlantBySlug } = await server.ssrLoadModule("/src/data/plants.js");
   const plant = getPlantBySlug("ananas-comosus");
