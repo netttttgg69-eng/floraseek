@@ -34,7 +34,23 @@ const responsive = JSON.parse(await readFile("src/data/plantImageSources.json", 
 const imageFiles = new Set();
 let photoPages = 0;
 let profilesChecked = 0, guideSteps = 0, internalLinks = 0, placeholderPages = 0, creditedPhotoPages = 0;
-let publishedSteps = 0, publishedNotes = 0, guideCitations = 0;
+let publishedSteps = 0, publishedNotes = 0, guideCitations = 0, descriptionSets = 0;
+
+function verifyDescriptions(doc, route, source) {
+  const [head] = DomUtils.getElementsByTagName("head", doc.children);
+  const tags = DomUtils.getElementsByTagName("meta", head.children).map(tag => tag.attribs);
+  const descriptions = tags.filter(tag => tag.name === "description").map(tag => tag.content);
+  assert.equal(descriptions.length, 1, route);
+  assert.ok(descriptions[0]?.trim(), route);
+  if (source) assert.equal(descriptions[0], source, route + " translated description");
+  const social = tags.filter(tag => tag.property === "og:description").map(tag => tag.content);
+  const pages = DomUtils.getElementsByTagName("script", head.children)
+    .filter(tag => tag.attribs.type === "application/ld+json")
+    .map(tag => JSON.parse(DomUtils.textContent(tag))).filter(schema => schema["@type"] === "WebPage");
+  assert.deepEqual(social, descriptions, route + " Open Graph description");
+  assert.deepEqual(pages.map(page => page.description), descriptions, route + " WebPage description");
+  descriptionSets++;
+}
 
 // Compare the text in the actual instruction lists, not a matching string
 // elsewhere on the page. Include legacy profiles and techniques as well.
@@ -44,6 +60,7 @@ async function verifyGuide(plant, route, html, code, shared) {
     JSON.parse(await readFile(`src/i18n/catalogs/${code}/guide-${plant.id}.json`, "utf8"));
   const t = value => dictionary[value] ?? shared[value] ?? value;
   const doc = parseDocument(html);
+  verifyDescriptions(doc, route, plant.seoDescription && t(plant.seoDescription));
   const lists = DomUtils.findAll(node => node.attribs.class === "guide-steps", doc.children);
   assert.equal(lists.length, 2, route);
   for (const [index, section] of ["planting", "care"].entries()) {
@@ -138,7 +155,6 @@ for (const { code } of languages) {
     const canonical = origin + route;
     assert.ok(html.includes(`<html lang="${code}">`), route);
     assert.ok(html.includes(`<title>${escape(t(plant.seoTitle))} | Floraseek</title>`), route + " title");
-    assert.equal(html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1], escape(t(plant.seoDescription)), route + " description");
     assert.ok(html.includes(`rel="canonical" href="${canonical}"`), route + " canonical");
     assert.ok(locations.includes(canonical), route + " sitemap");
     assert.ok(html.includes(escape(plant.scientificName)), route + " botanical name");
@@ -193,6 +209,6 @@ assert.equal(perennialChunks.length, 1, "Perennial guides should load separately
 const entry = assets.find(name => /^index-.*\.js$/.test(name));
 const bytes = await readFile("dist/assets/" + entry);
 const sizes = await Promise.all([...imageFiles].map(path => stat("dist" + path)));
-console.log(JSON.stringify({ profilesChecked, publishedSteps, publishedNotes, guideCitations, photoPages, creditedPhotoPages, imageFiles: imageFiles.size,
+console.log(JSON.stringify({ profilesChecked, descriptionSets, publishedSteps, publishedNotes, guideCitations, photoPages, creditedPhotoPages, imageFiles: imageFiles.size,
   imageBytes: sizes.reduce((sum, file) => sum + file.size, 0), guideSteps, internalLinks, placeholderPages, sitemapUrls: locations.length,
   entryBytes: bytes.length, entryGzipBytes: gzipSync(bytes).length, lazyEnglishGuideChunks: [...guideChunks, ...additionChunks, ...collectionChunks, ...perennialChunks] }, null, 2));

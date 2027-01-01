@@ -41,6 +41,8 @@ for (const { plant, taxon, evidence, traits } of profiles) {
   const name = translate(plant.name);
   const links = guide.references.map(ref => ref.url);
   const rows = [["Name", ...name], ["Profile", ...translate(plant.shortDescription || plant.summary)]];
+  if (plant.seoTitle) rows.push(["SEO title", ...translate(plant.seoTitle)]);
+  if (plant.seoDescription) rows.push(["SEO description", ...translate(plant.seoDescription)]);
   for (const key of ["catSafety", "dogSafety", "humanToxicity", "edibility"]) {
     const values = traits[key] || ["Unknown"];
     rows.push([key, ...dictionaries.map(d => values.map(v => d[v] ?? v).join(" · "))]);
