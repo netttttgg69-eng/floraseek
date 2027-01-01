@@ -84,6 +84,9 @@ async function check({ code, prefix }, width) {
       await page.locator("html[data-flower-theme] main h1").first().waitFor();
       if (route === "/my-garden") await page.locator(".garden-empty").waitFor();
       if (route === "/floraview") await page.locator(".fv-sample").first().waitFor();
+      if (route === "/blog") {
+        await page.getByRole("group", { name: /\S/ }).and(page.locator(".blog-category-filters")).waitFor();
+      }
       if (route === "/saved-plants") await page.locator(".plant-card .plant-title-link").waitFor();
       await page.addScriptTag({ content: axe.source });
       await scan(page, label + route);

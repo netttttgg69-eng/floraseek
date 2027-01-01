@@ -30,7 +30,7 @@ export default function PlantCard({ plant, variant = "default", heading: Heading
           <Heading><Link className="plant-title-link" to={`/plants/${plant.slug}`}>{t(plant.name)}</Link></Heading>
         </div>
         {compact ? (
-          <div className="plant-card-tags" aria-label={t("{name} key details", { name: t(plant.name) })}>
+          <div className="plant-card-tags" role="group" aria-label={t("{name} key details", { name: t(plant.name) })}>
             <Badge category="difficulty" value={plant.difficulty} />
             {plant.climates?.[0] && <Badge category="climate" value={plant.climates[0]} />}
             <span className="badge">{t(compactCategoryLabels[plant.category] || plant.category)}</span>

@@ -86,7 +86,7 @@ export default function BlogPage() {
               </span>
             </label>
 
-            <div className="blog-category-filters" aria-label={t("Filter articles by category")}>
+            <div className="blog-category-filters" role="group" aria-label={t("Filter articles by category")}>
               {[allCategory, ...blogCategories, "Medium"].map((category) => (
                 <button
                   key={category}

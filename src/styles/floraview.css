@@ -10,8 +10,21 @@
 .fv-panel-heading h2, .fv-scene h3 { display: flex; align-items: center; gap: .55rem; letter-spacing: 0; font: 550 1rem/1.4 var(--sans); }
 .fv-panel-heading h2 svg { width: 19px; height: 19px; color: var(--theme-accent); }
 .fv-frame { display: grid; place-items: center; position: relative; isolation: isolate; width: 100%; height: clamp(23rem, 37vw, 35rem); background: #06110d; border-inline: 1px solid var(--line); }
-.fv-start { align-self: stretch; justify-self: stretch; display: flex; align-items: flex-end; padding: clamp(1.4rem, 4vw, 4.2rem); background: linear-gradient(90deg, rgba(4, 17, 12, .76), rgba(4, 17, 12, .26) 60%, rgba(4,17,12,.04)), linear-gradient(0deg, rgba(4, 17, 12, .56), transparent 70%), url("/images/floraview/sample-room.jpg") center 56% / cover; }
-.fv-start-copy { max-width: 27rem; }
+.fv-start {
+  --copy-width: 27rem;
+  --start-padding: clamp(1.4rem, 4vw, 4.2rem);
+  align-self: stretch;
+  justify-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--start-padding);
+  /* Keep the photo shaded through the last line, even when the image crops on phones. */
+  background:
+    linear-gradient(90deg, rgba(4, 17, 12, .76), rgba(4, 17, 12, .62) calc(var(--copy-width) + var(--start-padding)), rgba(4, 17, 12, .04)),
+    linear-gradient(0deg, rgba(4, 17, 12, .56), transparent 70%),
+    url("/images/floraview/sample-room.jpg") center 56% / cover;
+}
+.fv-start-copy { max-width: var(--copy-width); }
 .fv-start h3 { font-size: clamp(2.15rem, 3.8vw, 3.8rem); line-height: 1.03; color: #fff; }
 .fv-start p { margin-top: .7rem; color: #eef4ed; max-width: 32ch; font-size: 1rem; }
 .fv-start-actions, .fv-inline-actions, .fv-confirm { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
@@ -81,7 +94,7 @@
   .fv-panel-heading, .fv-file-note { padding-inline: .7rem; }
   .fv-frame { height: clamp(19rem, 77vw, 26rem); }
   .fv-frame:has(.fv-start) { height: auto; min-height: clamp(19rem, 77vw, 26rem); }
-  .fv-start { padding: 1.25rem; }
+  .fv-start { --start-padding: 1.25rem; }
   .fv-library-body { grid-template-columns: 1fr; padding: .7rem; }
   .fv-tools { gap: 0 .4rem; }
   .fv-tools > div + div { padding-left: 0; border: none; }
