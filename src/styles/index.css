@@ -230,6 +230,7 @@ input::placeholder { color: var(--muted); }
   padding-block: 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere;
   content-visibility: auto; contain-intrinsic-block-size: auto 6rem;
 }
+.photo-credits li > a { display: inline-block; max-width: 100%; min-width: 24px; min-height: 24px; }
 .plant-image-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; color: var(--muted); background: var(--surface); text-align: center; padding: 1rem; }
 .plant-image-placeholder span { font-size: .875rem; }
 .plant-aliases { font-size: .9rem; color: var(--muted); }
@@ -381,7 +382,11 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 .blog-figure-cover { max-height: 28rem; }
 .blog-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
 .blog-cover-placeholder { display: grid; align-content: center; justify-items: center; background: var(--surface); }
-.policy-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 3rem; }
+.policy-list {
+  display: grid; gap: 1.75rem 3rem; overflow-wrap: anywhere;
+  /* Let enlarged text switch the two columns to one even in landscape. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 40%)), 1fr));
+}
 .policy-list article { border-top: 1px solid var(--line); padding-top: 1rem; }
 .policy-list h2 { font-size: 1.8rem; margin: .4rem 0 .7rem; }
 .contact-email { display: flex; align-items: center; gap: .6rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
