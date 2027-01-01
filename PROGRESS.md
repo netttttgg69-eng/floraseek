@@ -1,6 +1,16 @@
-# Floraseek 2.0 · Device and accessibility testing
+# Floraseek 2.0 · Final release preparation
 
-**[Current preview · af2c1b6](https://floraseek-5sztrxs10-floraseek.vercel.app/) · Production remains on hold.** On recovery inspect this section, Git status and recent commits on `floraseek-2.0/release-candidate`. Retain the current host throughout a test cycle. Each preview has independent browser storage. Use synthetic fixtures and keep production, user records, system settings and the seven unrelated promotional files unchanged.
+### GitHub release candidate
+
+- [x] Resumed at `5d3c116`. Fetched origin. The candidate was nine commits ahead of `0d560a1` with no incoming commits. No tracked edits. Saved checksums for all seven untracked promotional files outside the repository. Keep those files and private Search Console material out of Git. Production remains on hold.
+- [x] Reviewed the release, device, editorial, analytics, prior search and recovery records. The last verified production deployment used `e55a4b4`. The separate local worktree has one newer brand commit, `bcd27e4`, with six predicted conflicts. Reconcile it on the candidate only. Preserve the existing 2.0 storage, localized profiles, accessibility and public FloraDoctor restrictions.
+- [x] Verified both requested French proposals against ASPCA and NC State. The species entry for Jack-in-the-pulpit discusses ingestion and does not support the earlier dermatitis attribution. The genus record specifically covers possible irritation from leaf sap and fruit pulp. Keep the wording conditional and record independent approval as pending before release.
+- [x] Corrected just the two flagged French profile descriptions for candidate review. Reproduced the earlier omission in a failing test, then passed all seven editorial tests. Recorded the precise texts and corrected the citation in the [review register](docs/editorial-review.md#other-french-descriptions-for-review). Independent decisions remain open.
+- [ ] Finish production preparation
+
+### Earlier testing preview
+
+**[Earlier preview · af2c1b6](https://floraseek-5sztrxs10-floraseek.vercel.app/) · Production remains on hold.** On recovery inspect this section, Git status and recent commits on `floraseek-2.0/release-candidate`. Retain the same host throughout a test cycle. Each preview has independent browser storage. Use synthetic fixtures and keep production, user records, system settings and the seven unrelated promotional files unchanged.
 
 ### Approved French giant taro description
 

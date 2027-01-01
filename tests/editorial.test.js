@@ -64,6 +64,13 @@ test("French giant taro metadata leads with the ingestion risk and distinguishes
   assert.equal(text, JSON.parse(readFileSync(source, "utf8")).profiles[seoDescription]);
 });
 
+test("French search descriptions identify the affected animals and qualify possible irritation", () => {
+  const profiles = read("fr", "profiles.json");
+  const description = id => profiles[plants.find(plant => plant.id === id).seoDescription];
+  assert.match(description("artemisia-dracunculus"), /estragon français est toxique pour les chats et les chiens/);
+  assert.match(description("arisaema-triphyllum"), /La sève et la pulpe des baies peuvent irriter la peau/);
+});
+
 test("each safety or edibility value has taxon-specific evidence and one status per animal", () => {
   for (const { plant, traits, evidence } of profiles) {
     for (const key of ["catSafety", "dogSafety", "humanToxicity", "edibility"]) {
