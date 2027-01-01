@@ -51,7 +51,7 @@ The engineering review covered these 14 named cases, the full 46,080 combination
 
 ## Editorial review before public use
 
-The following review record belongs to revision 1. Each reviewer should record their name, date, exact commit, language or rule IDs, decision and unresolved concerns. Any change in meaning reopens the affected reviews. Keep the preview restriction until all applicable reviews pass.
+The [editorial first pass](editorial-review.md) covers the three references, the trilingual observation wording and 14 local fixtures. On the tested revision, the public result returned no suggestions across all 46,080 combinations. The following review record belongs to revision 1. Each reviewer should record their name, date, exact commit, language or rule IDs, decision and unresolved concerns. Any change in meaning reopens the affected reviews. Keep the preview restriction until all applicable reviews pass.
 
 | Review | Evidence required | Status |
 | --- | --- | --- |

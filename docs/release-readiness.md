@@ -1,18 +1,18 @@
 # Floraseek 2.0 release readiness
 
-**[Device testing preview](https://floraseek-1kia7vqz9-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and preview testing on devices and with assistive technology. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
+**[Device testing preview](https://floraseek-es4llpthv-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and preview testing on devices and with assistive technology. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
 
 ## Hosted preview
 
 | Item | Evidence |
 | --- | --- |
-| Vercel | `floraseek/floraseek` · [deployment record](https://vercel.com/floraseek/floraseek/9uWMKVWRHuYLYs6rhQpdK6w76Lzd) · READY · preview only · no aliases |
-| Source | `080a0c5` on `floraseek-2.0/release-candidate` · accessibility fixes over the first preview `9a8b1ec` |
-| Build | Vite on Node 24 · 23 seconds · 981 indexable URLs generated for the catalogue and site · preview responses carry `X-Robots-Tag: noindex` |
+| Vercel | `floraseek/floraseek` · [deployment record](https://vercel.com/floraseek/floraseek/BYyS5j6JFUhuDWwsoXcpcZ9Rg5JK) · READY · preview only · no aliases |
+| Source | `f643ed3` on `floraseek-2.0/release-candidate` · editorial application source `07e20ba` |
+| Build | Vite on Node 24 · 28 seconds · 981 indexable URLs generated for the catalogue and site · preview responses carry `X-Robots-Tag: noindex` |
 | Access | No Vercel login required in fresh sessions. Anyone with the link may be able to open it. No accounts, invitation messages or protection changes. |
 | Production | `dpl_BCmaC12KtRVWrbAab4xzNxqPyCFL` remained the latest production deployment before and after verification. |
 
-The preview was submitted directly to Vercel without a Git push. A temporary build step reconstructs the candidate from the project's public Git archive at `2eb1a0d16c22c950ddc0236b2702480c7c75a789` and the approved changes. The build checks SHA-256 digests for 1,471 inputs before compiling. The rehearsal and Vercel build both verified the inputs for `080a0c5`. The adapter accepts only the expected project name added by Vercel and the preview build command. It checks the remaining configuration against the candidate. No project setting was changed.
+The preview was submitted directly to Vercel without a Git push. A temporary build step reconstructs the candidate from the project's public Git archive at `2eb1a0d16c22c950ddc0236b2702480c7c75a789` and the approved changes. The build checks SHA-256 digests for 1,472 inputs before compiling. The rehearsal and Vercel build both verified the inputs for `f643ed3`. The adapter accepts only the expected project name added by Vercel and the preview build command. It checks the remaining configuration against the candidate. No project setting was changed.
 
 **Do not promote this adapter.** Its environment check rejects production. A future production release requires a separately authorized build from the reviewed Git revision with its original configuration, a compatible rollback choice and renewed checks. Keep the exact preview hostname throughout a test cycle. Another deployment has a separate browser storage origin.
 
@@ -24,7 +24,15 @@ The preview was submitted directly to Vercel without a Git push. A temporary bui
 - **WebKit.** An ephemeral Mac web view checked four routes in three languages at three zoom levels. All 36 cases passed. Speech, hardware keyboards on phones, virtual keyboards, rotation and actual device storage still need manual testing.
 - **Accessibility.** The first preview had automated violations in eight of 56 states. The revised preview returned zero violations in 56 states across English at 390 and 1440 px, French at 320 px and Simplified Chinese at 390 px. The only rule with incomplete results was colour contrast. The [device review](#device-and-accessibility-review) separates native Safari results, simulated checks and outstanding speech tests.
 
-### Verification of the accessibility fixes
+### Editorial verification
+
+See the [review findings, sources and independent decision register](editorial-review.md). The hosted main text matched the archived build across 27 checks in English, French and Simplified Chinese. Public FloraDoctor shows the review notice. Private fixture comparisons remain outside the site. Earlier native Safari observations apply to `080a0c5`. Repeat them on this address before device sign-off.
+
+The checkout and a fresh offline archive passed lint, 154 tests, production build, both validators and strict comparison with `080a0c5`. All 1,384 document heads and 393 redirects matched, as did hosting rules, robots, sitemap and preference bridge. All 930 profile pages retained their credited photos. The expanded validator checked 8,151 guide steps, 216 notes and 2,055 guide citations. Initial JavaScript is 495,395 bytes. The six linked assets total 260,829 bytes compressed, up 142 bytes. No runtime dependency or data schema changed.
+
+All 11 existing Chrome suites passed, including rollback to the earlier preview build. A race when removing an isolated journal test profile was fixed with bounded retries. Local accessibility checks passed on 64 states plus 189 reflow checks. The local WebKit suite passed all 36 checks on repeat after an initial exit without diagnostics. The verification-only reader and exhaustive public gate tests were added after preview packaging. The 154-test suite passed again. No runtime files changed.
+
+### Earlier verification of the accessibility fixes
 
 Both the checkout and an independent archive of `080a0c5` passed lint, all 149 unit tests, production build and both static validators. The archive used an offline install from the lockfile. All 1,384 HTML heads, 393 redirects, the sitemap, hosting rules, robots and the preference bridge matched `9a8b1ec` after normalizing asset hashes. The catalogue still contains 310 entries and 930 translated and original profile pages with credited images. All 185 original file hashes matched, including the seven untracked promotional files.
 
@@ -145,7 +153,7 @@ See [storage contracts](companion-storage.md), [My Garden](my-garden.md), [care]
 
 ## Repeat local verification
 
-Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Compare with the full 310-entry baseline. Substitute `9a8b1ec` for `cbf91b1` to repeat the accessibility comparison against the first preview. The strict comparison intentionally rejects a 300-entry baseline with fewer routes. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
+Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Compare with the full 310-entry baseline. Substitute `080a0c5` for `cbf91b1` to repeat the editorial comparison against the earlier accessibility build. The strict comparison intentionally rejects a 300-entry baseline with fewer routes. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
 
 ```sh
 set -e
@@ -186,7 +194,7 @@ The catalogue decision is closed. The remaining roles are proposed. Local automa
 | --- | --- | --- |
 | Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Use `cbf91b1` for comparisons and local recovery. |
 | Hardware and accessibility | QA and accessibility leads | Confirm the device matrix and record manual VoiceOver, TalkBack, NVDA, zoom, touch, photo, storage and recovery results. Resolve any essential workflow failures and rerun the affected suite. |
-| Content and translations | Editorial and language reviewers | Review English, French and Simplified Chinese in context. Public FloraDoctor supports observations only. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
+| Content and translations | Editorial and language reviewers | Complete independent review of the [editorial findings](editorial-review.md) in English, French and Simplified Chinese. Public FloraDoctor supports observations only. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
 | Runtime and tooling | Frontend maintainer | Track entry size, slower-device memory and dependency maintenance. Review existing ESLint 8 and transitive deprecations and npm notices for esbuild and fsevents. No dependency bump or registry audit was performed. |
 | Field performance and privacy | Performance and privacy leads | Compare equivalent authorized field samples when available. Check the real collector and host behavior separately with synthetic sessions under an approved plan. No customer data is needed in the report. |
 | Launch authorization | Release owner and project owner | Identify the production target, approved release artifact and compatible rollback artifact. Record operator, date, prior milestone acceptance, open risks and explicit authorization. Until then, keep the hosted candidate in preview only. |
