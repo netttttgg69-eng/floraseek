@@ -63,6 +63,29 @@ async function verifyProfile(page, plant, { prefix, code }) {
   await fits(page, "profile-" + code + "-" + plant.id);
 }
 
+async function verifyGiantTaroMetadata(page, { code, prefix }) {
+  const plant = plants.find(item => item.id === "alocasia-macrorrhizos");
+  const path = prefix + "/plants/" + plant.slug;
+  const expected = code === "en" ? plant.seoDescription :
+    JSON.parse(await readFile("src/i18n/catalogs/" + code + "/profiles.json", "utf8"))[plant.seoDescription];
+  assert.ok(expected);
+  await page.locator(".discovery-search input").fill(plant.scientificName);
+  await page.locator('[data-plant="' + plant.id + '"] h3 a').press("Enter");
+  await page.waitForURL(origin + path);
+  for (const mode of ["from Finder", "after reload"]) {
+    if (mode === "after reload") await page.reload();
+    await page.waitForSelector("html[data-flower-theme] .plant-identity");
+    assert.equal(await page.locator('[rel="canonical"]').getAttribute("href"), origin + path);
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
+      assert.equal(await page.locator(selector).getAttribute("content"), expected, code + " " + mode);
+    }
+    const descriptions = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+      nodes.map(node => JSON.parse(node.textContent)).filter(schema => schema["@type"] === "WebPage")
+        .map(schema => schema.description));
+    assert.deepEqual(descriptions, [expected], code + " " + mode);
+  }
+}
+
 async function verifySharedName(page) {
   const palms = plants.filter(p => ["rhapis-excelsa", "chamaedorea-seifrizii"].includes(p.id));
   await page.goto("/fr/finder");
@@ -97,6 +120,9 @@ async function checkLocale(locale, width) {
     await page.goto(prefix + "/finder");
     await page.waitForSelector("html[data-flower-theme] .discovery-search input");
     if (code === "en") await decodePairs(page);
+    await verifyGiantTaroMetadata(page, locale);
+    await page.goto(prefix + "/finder");
+    await page.waitForSelector("html[data-flower-theme] .discovery-search input");
     const first = perennials[0];
     await page.locator(".discovery-search input").fill(first.scientificName);
     await page.locator('[data-plant="' + first.id + '"] h3 a').press("Enter");
@@ -118,7 +144,7 @@ async function checkLocale(locale, width) {
       await verifyProfile(page, plant, locale);
     }
     if (code === "fr") await verifySharedName(page);
-    console.log(code, width, "ten profiles, expanded guides, photo credits, search, save, compare and garden passed");
+    console.log(code, width, "giant taro metadata, ten perennial profiles, expanded guides, photo credits, search, save, compare and garden passed");
   } finally {
     await context?.close();
     await rm(profile, { recursive: true, force: true });

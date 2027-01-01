@@ -56,6 +56,14 @@ test("the shared French palm name keeps both results and distinguishes unnamed s
   }
 });
 
+test("French giant taro metadata leads with the ingestion risk and distinguishes edible taro", () => {
+  const { seoDescription } = plants.find(plant => plant.id === "alocasia-macrorrhizos");
+  const text = read("fr", "profiles.json")[seoDescription];
+  assert.match(text, /^L’alocasia géant est toxique en cas d’ingestion\. Ne le confondez pas avec le taro comestible\./);
+  const source = new URL("../docs/catalogue-additions-50/translations/indoor-fr.json", import.meta.url);
+  assert.equal(text, JSON.parse(readFileSync(source, "utf8")).profiles[seoDescription]);
+});
+
 test("each safety or edibility value has taxon-specific evidence and one status per animal", () => {
   for (const { plant, traits, evidence } of profiles) {
     for (const key of ["catSafety", "dogSafety", "humanToxicity", "edibility"]) {

@@ -2,6 +2,14 @@
 
 **[Current preview · f643ed3](https://floraseek-es4llpthv-floraseek.vercel.app/) · Production remains on hold.** On recovery inspect this section, Git status and recent commits on `floraseek-2.0/release-candidate`. Retain the current host throughout a test cycle. Each preview has independent browser storage. Use synthetic fixtures and keep production, user records, system settings and the seven unrelated promotional files unchanged.
 
+### Approved French giant taro description
+
+- [x] Resumed at `93a2c25` with a clean tracked tree and the same seven untracked promotional files. The user authorized one French metadata correction. Rechecked the [RHS species profile](https://www.rhs.org.uk/plants/197177/alocasia-macrorrhizos/details) and the existing French care warning. Use the independent build of `f643ed3` as the baseline. Keep all other metadata and public safety gates intact.
+- [x] Reproduced the omission in a failing editorial test. Updated the runtime French entry and its translation source together. The six editorial tests passed. The 156-character description now starts with the ingestion warning and distinguishes edible taro before giving care tips. Added browser assertions for the canonical URL and three description fields after Finder navigation and reload in every language.
+- [x] Lint, 155 unit tests, production build and both static validators passed. The unmodified strict comparison rejected the old French head as expected. Compared every head independently after normalizing Vite filenames. Only the French giant taro page changed, with exactly three substitutions in the description, Open Graph and WebPage JSON-LD. The strict checker passed against a disposable baseline copy with just those substitutions. All 1,384 heads, 393 redirects, sitemap, robots, hosting rules and preference bridge verified. Entry stayed 495,395 bytes. Linked assets rose six gzip bytes to 260,835.
+- [x] Rollback and return preserved synthetic records and attachments. Chrome passed release and catalogue journeys including all three giant taro locales through Finder and reload. WebKit passed 36 cases. Local axe passed 64 states and 189 reflow checks with colour contrast still requiring manual review.
+- [ ] Finish SEO verification and handoff
+
 ### Editorial, language and horticultural review
 
 - [x] Resumed from `1413e4a` with seven unrelated promotional files still untracked. The prior device testing preview served `080a0c5`. Keep this pass on the candidate branch and use no personal records.
@@ -23,7 +31,7 @@
 
 - [ ] Physical iPhone Safari and Android Chrome with real touch, rotation, on-screen keyboard, file selection, storage restart and recovery. No phones connected.
 - [ ] Spoken VoiceOver, TalkBack and NVDA checks with real users of these tools. Review colour, focus visibility and live announcements on the target hardware. Use the [test matrix](docs/device-testing.md#evidence-to-retain-locally).
-- [ ] Obtain independent language, editorial, safety and horticultural decisions in the [review register](docs/editorial-review.md). The French giant taro search description omits an explicit toxicity adjective. A metadata change requires a separate decision under the SEO preservation constraint. Keep FloraDoctor explanations unavailable on public hosts. Retain the [release decisions](docs/release-readiness.md#release-decisions-and-owners) for field performance, privacy and compatible rollback.
+- [ ] Obtain independent language, editorial, safety and horticultural decisions in the [review register](docs/editorial-review.md). Keep FloraDoctor explanations unavailable on public hosts. Retain the [release decisions](docs/release-readiness.md#release-decisions-and-owners) for field performance, privacy and compatible rollback.
 - [ ] Stop before production. A production artifact and release authorization remain outstanding. Never promote this preview adapter.
 
 ### Earlier device results on 080a0c5
