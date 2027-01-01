@@ -141,3 +141,28 @@
   .site-header .language-selector button { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
   .site-header .language-selector button svg { display: none; }
 }
+
+/* Enlarged text can leave less room than the viewport breakpoint suggests. */
+@media (max-width: 66rem) {
+  .site-header { container-type: inline-size; }
+  .site-header .nav { flex-wrap: wrap; }
+}
+@container (max-width: 19rem) {
+  .site-header .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: .35rem;
+  }
+  .nav .brand { min-width: 0; }
+  .site-header .language-selector { justify-self: end; }
+  .language-selector ul { min-width: min(9rem, 86vw); }
+  .site-header .nav .flowerbuck-widget { margin-left: 0; }
+  .nav .flowerbuck-balance-button { max-width: 100%; overflow-wrap: anywhere; }
+  .site-header .header-icon-button { min-width: clamp(44px, 2.75rem, 17vw); }
+  .site-header .mobile-menu-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 38rem) {
+  .site-shell :is(h1, h2, h3, .button, .skip-link) { overflow-wrap: anywhere; }
+  .home-hero .hero-words { height: auto; min-height: 1.16em; }
+  .home-hero .hero-words em:last-child { position: relative; display: block; }
+}

@@ -32,7 +32,7 @@
 .fv-specimen-art { position: relative; display: grid; place-items: center; padding: 1.2rem; background-color: #dee4d5; background-image: radial-gradient(#b7c1ad .75px, transparent .9px); background-size: 9px 9px; }
 .fv-specimen-art img { width: 100%; height: clamp(8rem, 13vw, 12rem); object-fit: contain; }
 .fv-check { position: absolute; top: .55rem; right: .55rem; display: grid; place-items: center; width: 1.36rem; height: 1.36rem; border-radius: 50%; background: #254d36; color: white; }
-.fv-specimen-label { display: grid; gap: .15rem; padding: .85rem; }
+.fv-specimen-label { display: grid; min-width: 0; gap: .15rem; padding: .85rem; overflow-wrap: anywhere; }
 .fv-specimen-label strong { font: 400 clamp(1.25rem, 1.6vw, 1.6rem)/1.2 var(--serif); }
 .fv-specimen-label small { color: var(--muted); font-size: .84rem; }
 .fv-page .fv-add { width: 100%; }
@@ -69,7 +69,8 @@
   .fv-library-body { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .fv-specimen { display: flex; align-items: center; }
   .fv-specimen-art { padding: .35rem; flex: none; }
-  .fv-specimen-art img { width: 4.5rem; height: 4.5rem; }
+  .fv-specimen-art img { width: min(4.5rem, 20vw); height: min(4.5rem, 20vw); }
+  .fv-specimen-label { padding-inline: min(.85rem, 3vw); }
   .fv-check { top: .15rem; right: .15rem; width: 1rem; height: 1rem; }
   .fv-check svg { width: .7rem; }
   .fv-inline-actions .button { min-height: 2.75rem; }
@@ -79,6 +80,7 @@
   .fv-heading h1 { font-size: 3.4rem; }
   .fv-panel-heading, .fv-file-note { padding-inline: .7rem; }
   .fv-frame { height: clamp(19rem, 77vw, 26rem); }
+  .fv-frame:has(.fv-start) { height: auto; min-height: clamp(19rem, 77vw, 26rem); }
   .fv-start { padding: 1.25rem; }
   .fv-library-body { grid-template-columns: 1fr; padding: .7rem; }
   .fv-tools { gap: 0 .4rem; }
