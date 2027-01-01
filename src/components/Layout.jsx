@@ -7,7 +7,7 @@ import useComparison from "../hooks/useComparison.js";
 import FlowerBuckDisplay from "./FlowerBuckDisplay.jsx";
 import PlantSearch from "./PlantSearch.jsx";
 import { beginnerGuide } from "../data/recommendations.js";
-import { mediumProfile } from "../utils/medium.js";
+import { officialProfiles } from "../data/siteInfo.js";
 import { PreferenceNotice } from "./ui.jsx";
 
 const mainNavLinks = [
@@ -177,11 +177,14 @@ export default function Layout() {
             <NavLink to="/low-light-houseplants">{t("Low-light houseplants")}</NavLink>
             <NavLink to="/flowers">{t("Flowers")}</NavLink>
             <NavLink to="/plants">{t("Plants")}</NavLink>
+            <Link to="/#how-it-works">{t("How Floraseek works")}</Link>
             <NavLink to="/about">{t("About Floraseek")}</NavLink>
             <Link to="/about#image-credits">{t("Image credits")}</Link>
             <NavLink to="/contact">{t("Contact")}</NavLink>
             <NavLink to="/ai-policy">{t("AI Policy")}</NavLink>
-            <a href={mediumProfile} target="_blank" rel="noopener noreferrer">{t("Follow us on Medium")}</a>
+            {Object.entries(officialProfiles).map(([platform, href]) => (
+              <a key={platform} href={href} target="_blank" rel="noopener noreferrer">{t("Floraseek on {platform}", { platform })}</a>
+            ))}
           </nav>
         </div>
       </footer>

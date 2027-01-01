@@ -105,5 +105,16 @@
   "Look back": "回顾成长",
   "Keep observations on two different dates for the same plant.": "为同一株植物保留两个不同日期的观察记录。",
   "FlowerBucks stores your balance, themes and claims in this browser. Optional achievements use garden records. Reward backups include the IDs of qualifying records and exclude your notes and photos.": "FlowerBucks 在此浏览器中保存余额、主题和奖励领取记录。可选成就使用花园记录。奖励备份包含符合条件的记录编号，不含笔记或照片。",
-  "FloraDoctor uses the answers you select on this device. Notes and photos are optional. Saved observations stay in this browser profile, separate from garden backups. You can delete them in FloraDoctor.": "FloraDoctor 使用你在本设备上选择的回答。笔记和照片均为可选项。观察记录仅保存在此浏览器个人资料中，不包含在花园备份里。你可以在 FloraDoctor 中删除这些记录。"
+  "FloraDoctor uses the answers you select on this device. Notes and photos are optional. Saved observations stay in this browser profile, separate from garden backups. You can delete them in FloraDoctor.": "FloraDoctor 使用你在本设备上选择的回答。笔记和照片均为可选项。观察记录仅保存在此浏览器个人资料中，不包含在花园备份里。你可以在 FloraDoctor 中删除这些记录。",
+  "How Floraseek works": "Floraseek 的工作原理",
+  "Official Floraseek profiles": "Floraseek 官方账号",
+  "Floraseek runs in your browser at floraseek.org. It helps you choose what to grow. The discontinued plant identification app from the United Arab Emirates was a separate project.": "你可以用浏览器打开 floraseek.org，挑选适合种植的植物。阿联酋那款已经下架的植物识别应用与本站无关。",
+  "The quiz compares your answers with the growing conditions in each profile and explains up to three suggestions. If you already know your constraints, choose filters in Plant Finder instead.": "小测验会将你的回答与植物档案中的生长条件进行匹配，最多推荐三种植物并说明理由。如果已明确种植条件，可以直接使用植物筛选工具。",
+  "For a dim shelf, start with the low-light guide. Compare the mature sizes of two candidates, then try a supported plant in a room photo with FloraView. The preview shows the arrangement. It cannot measure light or identify plants in the photo.": "如果想在光线偏暗的架子上摆放植物，可以先阅读弱光植物指南，比较两种植物长大后的尺寸，再用 FloraView 将支持预览的植物放到房间照片中。预览只展示摆放效果，不能测量光照或识别照片中的植物。",
+  "Email Lincoln Zhang, the creator of Floraseek, with questions or suggestions about the website.": "如对网站有疑问或建议，请发邮件给 Floraseek 创建者 Lincoln Zhang。",
+  "Correct a plant profile": "更正植物档案",
+  "Include the page link, the scientific name and the detail to check. A link to a botanical garden or university reference helps us verify the correction.": "请提供页面链接、植物学名和需要核实的内容。附上植物园或大学发布的参考资料链接有助于核查。",
+  "Report a website problem": "报告网站问题",
+  "Tell us which tool you used, what you expected and what happened. Include your browser and device. Leave out private photos and personal details.": "请说明使用的工具、预期结果和实际情况，并注明浏览器和设备。请勿附上私人照片或个人信息。",
+  "Floraseek logo": "Floraseek 标志"
 }

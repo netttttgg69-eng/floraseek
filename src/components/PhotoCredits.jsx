@@ -27,7 +27,7 @@ export default function PhotoCredits() {
   }, [t, locale]);
   const results = credits.filter(entry => entry.text.includes(term));
 
-  return <section id="image-credits" className="photo-credits">
+  return <section data-nosnippet="" id="image-credits" className="photo-credits">
     <h2>{t("Image credits")}</h2>
     <p>{t("These photographs were resized for the web. WebP versions and thumbnails use the licence shown for each original. Photos may be cropped to fit the screen.")}</p>
     <label>{t("Find a plant or photographer")}

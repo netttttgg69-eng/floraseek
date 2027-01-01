@@ -1,6 +1,7 @@
 import { mediumProfile } from "../utils/medium.js";
 
 export const siteDescription = "Floraseek is an independent plant discovery website for home gardeners. It helps you choose plants for your climate, space and daily routine, then learn how to care for them.";
+export const contactEmail = "lincoln.zhang11@gmail.com";
 export const officialProfiles = {
   YouTube: "https://www.youtube.com/@Floraseekplants",
   Medium: mediumProfile,

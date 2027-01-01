@@ -175,6 +175,10 @@ input::placeholder { color: var(--muted); }
 @keyframes depart { to { opacity: 0; transform: translateY(-48%); } }
 .hero-copy > p { max-width: 33rem; margin: .85rem 0 1.6rem; font-size: clamp(1.03rem, 1.45vw, 1.24rem); line-height: 1.55; }
 .hero-actions .button { min-height: 2.9rem; padding-inline: 1.4rem; }
+.about-heading { display: flex; align-items: center; gap: .35em; flex-wrap: wrap; }
+.about-heading img { width: 1em; height: 1em; background: #081913; border-radius: 25%; padding: .1em; }
+#how-it-works, #official-profiles { scroll-margin-top: 6rem; }
+.contact-email a { overflow-wrap: anywhere; }
 .home-discovery { border-block: 1px solid var(--line); }
 .home-discovery p, .about-intro h2 + p { margin-top: .75rem; }
 .discovery-steps {
@@ -221,7 +225,10 @@ input::placeholder { color: var(--muted); }
 .photo-credits label { display: block; max-width: 30rem; }
 .photo-credits input { display: block; width: 100%; margin-top: .4rem; padding: .7rem; color: var(--ink); background: var(--surface); border: 1px solid var(--accent); border-radius: .35rem; }
 .photo-credits ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 2rem; padding: 0; list-style: none; }
-.photo-credits li { padding-block: 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.photo-credits li {
+  padding-block: 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere;
+  content-visibility: auto; contain-intrinsic-block-size: auto 6rem;
+}
 .plant-image-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; color: var(--muted); background: var(--surface); text-align: center; padding: 1rem; }
 .plant-image-placeholder span { font-size: .875rem; }
 .blog-cover { width: 100%; object-fit: cover; background: var(--surface); }

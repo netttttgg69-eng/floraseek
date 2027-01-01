@@ -163,7 +163,29 @@ for (const entry of entries) {
   }
   const [website] = byType("WebSite"), [organization] = byType("Organization");
   assert.equal(website.name, "Floraseek");
-  assert.equal(website.url, origin + localizedPath(locale, "/"));
+  assert.ok(website.description && organization.description);
+  if (path === "/about") {
+    assert.ok(main.includes('src="/favicon-512x512.png"'));
+    assert.ok(main.includes('data-nosnippet="" id="image-credits"'));
+  }
+  assert.equal(website.url, origin + "/");
+  assert.equal(website["@id"], origin + "/#website");
+  assert.deepEqual(website.inLanguage, languages.map(language => language.code));
+  assert.equal(organization["@id"], origin + "/#organization");
+  assert.equal(organization.logo["@id"], origin + "/#logo");
+  assert.equal(organization.logo.contentUrl, organization.logo.url);
+  if (["/", "/about", "/contact"].includes(path)) {
+    const type = path === "/" ? "WebPage" : path === "/about" ? "AboutPage" : "ContactPage";
+    const [page] = byType(type);
+    assert.equal(page.url, entry.url);
+    assert.equal(page["@id"], entry.url + "#webpage");
+    assert.equal(page.isPartOf["@id"], website["@id"]);
+    assert.equal(page.inLanguage, locale);
+    assert.equal(page.publisher["@id"], organization["@id"]);
+    if (path !== "/") {
+      for (const href of organization.sameAs) assert.ok(main.includes('href="' + href + '"'));
+    }
+  }
   assert.equal(website.publisher["@id"], organization["@id"]);
   assert.equal(organization.url, origin + "/");
   assert.equal(organization.founder["@id"], byType("Person")[0]["@id"]);
