@@ -39,7 +39,7 @@ export const answerGuides = {
       ],
     },
     sections: [
-      { heading: "Check the species, not just the common name", text: "Plant names on shop labels can be ambiguous. Check both cat and dog safety in the Finder, then open the profile and its source. These recommendations do not establish safety for birds, rabbits or other animals. If a pet becomes unwell after chewing a plant, contact a veterinarian.", sources: [petDirectory] },
+      { heading: "Check the species, not just the common name", text: "Check the botanical name on the label. In Finder, look up the species and check the sources for cats and dogs separately. These ratings do not cover birds, rabbits or other animals. If your pet may have eaten a toxic plant, contact a veterinarian immediately, even if your pet seems well.", sources: [petDirectory] },
       { heading: "Choose a place your pet cannot reach", text: "A stable pot and a secure shelf help keep curious pets away from foliage, soil and fertiliser. A hanging plant still needs to be out of jumping reach. Use FloraView to plan the arrangement, then check the real room before placing the pot." },
     ],
     links: [

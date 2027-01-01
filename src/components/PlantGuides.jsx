@@ -3,6 +3,14 @@ import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import FactSource from "./FactSource.jsx";
 
+function referenceTitle(t, title) {
+  const localized = t(title);
+  // Older guides supply only the Latin name after the publisher. Keep any
+  // translated subject or qualifier that a newer guide supplies.
+  if (!title.startsWith("NC State Extension · ")) return localized;
+  return localized.replace(/^[^·]+(?= · )/, () => t("NC State Extension"));
+}
+
 function GuideSection({ title, steps }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -51,7 +59,7 @@ export default function PlantGuides({ guide, evidence }) {
         <span>{t("Sources")}</span>
         <ul>
           {guide.references.map(({ title, url }) => (
-            <li key={url}><a href={url}>{t(title)}</a></li>
+            <li key={url}><a href={url}>{referenceTitle(t, title)}</a></li>
           ))}
           {[...factSources.values()].map(record => (
             <li key={record.source}><FactSource record={record} /></li>

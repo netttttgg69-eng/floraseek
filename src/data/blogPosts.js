@@ -135,7 +135,7 @@ export const blogPosts = [
         type: "paragraph",
         children: [
           { type: "strong", text: "Peace Lily" },
-          " tolerates lower light than many flowering houseplants, though it blooms best in bright indirect light. It often droops when thirsty, then recovers after watering.",
+          " tolerates lower light than many flowering houseplants and blooms best in bright indirect light. Its leaves can droop in dry or overly wet soil. Check the mix before watering.",
         ],
       },
       {
@@ -159,7 +159,7 @@ export const blogPosts = [
       {
         type: "paragraph",
         text:
-          "Check plants once a week rather than watering on a fixed calendar. Push a finger into the potting mix, feel the weight of the pot, and water only when the plant and soil actually need it. Most beginner problems come from too much water, not too little.",
+          "Use a reminder to check the plant. Feel the mix below the surface and lift the pot to judge how much moisture remains. A small pot in bright light can dry out faster than a large pot in a dim corner. Water when the mix has dried enough for that species.",
       },
       {
         type: "callout",

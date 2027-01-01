@@ -6,6 +6,8 @@ import { languages } from "../src/i18n/languages.js";
 import { plantChoice } from "../src/i18n/plantChoice.js";
 import { plantTitle } from "../src/garden/careLabels.js";
 import { plantLabel } from "../src/doctor/labels.js";
+import { profiles } from "../src/data/discovery.js";
+import { answerGuides } from "../src/data/answerGuides.js";
 
 const catalogs = locale => new URL("../src/i18n/catalogs/" + locale + "/", import.meta.url);
 const read = (locale, name) => JSON.parse(readFileSync(new URL(name, catalogs(locale)), "utf8"));
@@ -52,4 +54,25 @@ test("the shared French palm name keeps both results and distinguishes unnamed s
     record.payload.nickname = "Fenêtre";
     assert.equal(plantLabel(t, record), "Fenêtre");
   }
+});
+
+test("each safety or edibility value has taxon-specific evidence and one status per animal", () => {
+  for (const { plant, traits, evidence } of profiles) {
+    for (const key of ["catSafety", "dogSafety", "humanToxicity", "edibility"]) {
+      const values = traits[key] ?? [];
+      if (key === "catSafety" || key === "dogSafety") assert.ok(values.length <= 1, plant.id);
+      for (const value of values) {
+        const cited = evidence[key]?.some(item =>
+          item.taxon?.trim() && new URL(item.source).protocol === "https:" && item.values.includes(value));
+        assert.ok(cited, [plant.id, key, value].join(" "));
+      }
+    }
+  }
+});
+
+test("pet guidance in every locale calls for help on suspected ingestion before symptoms", () => {
+  const section = answerGuides["/pet-safe-houseplants"].sections.find(item => item.text.includes("veterinarian"));
+  assert.match(section.text, /may have eaten.*veterinarian immediately.*seems well/);
+  assert.match(read("fr", "answers.json")[section.text], /a pu manger.*immédiatement un vétérinaire.*semble aller bien/);
+  assert.match(read("zh-Hans", "answers.json")[section.text], /可能误食.*没有异常.*立即联系兽医/);
 });

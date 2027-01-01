@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
+import { DomUtils, parseDocument } from "htmlparser2";
 import { plants } from "../src/data/plants.js";
 import { expandedPlants } from "../src/data/expansion/index.js";
 import { getGrowingGuide } from "../src/data/guides/load.js";
@@ -33,7 +34,45 @@ const responsive = JSON.parse(await readFile("src/data/plantImageSources.json", 
 const imageFiles = new Set();
 let photoPages = 0;
 let profilesChecked = 0, guideSteps = 0, internalLinks = 0, placeholderPages = 0, creditedPhotoPages = 0;
+let publishedSteps = 0, publishedNotes = 0, guideCitations = 0;
+
+// Compare the text in the actual instruction lists, not a matching string
+// elsewhere on the page. Include legacy profiles and techniques as well.
+async function verifyGuide(plant, route, html, code, shared) {
+  const guide = await getGrowingGuide(plant);
+  const dictionary = code === "en" ? {} :
+    JSON.parse(await readFile(`src/i18n/catalogs/${code}/guide-${plant.id}.json`, "utf8"));
+  const t = value => dictionary[value] ?? shared[value] ?? value;
+  const doc = parseDocument(html);
+  const lists = DomUtils.findAll(node => node.attribs.class === "guide-steps", doc.children);
+  assert.equal(lists.length, 2, route);
+  for (const [index, section] of ["planting", "care"].entries()) {
+    const rows = DomUtils.getElementsByTagName("li", lists[index].children);
+    const actual = rows.map(row => DomUtils.findAll(node => ["h3", "p"].includes(node.name), row.children)
+      .map(node => DomUtils.textContent(node)));
+    const expected = guide[section].map(({ title, instruction, note }) =>
+      [t(title), t(instruction), ...(note ? [t("Note") + " " + t(note)] : [])]);
+    assert.deepEqual(actual, expected, route + " " + section);
+    publishedSteps += rows.length;
+    publishedNotes += guide[section].filter(step => step.note).length;
+  }
+  const references = DomUtils.getElementById("profile-sources", doc.children);
+  const links = DomUtils.getElementsByTagName("a", references.children);
+  for (const { title, url } of guide.references) {
+    const link = links.find(node => node.attribs.href === url);
+    assert.ok(link, route + " " + url);
+    const label = DomUtils.textContent(link);
+    if (title.startsWith("NC State Extension · ")) {
+      assert.ok(label.startsWith(t("NC State Extension") + " · "), route + " " + label);
+      assert.equal(label.slice(label.indexOf(" · ")), t(title).slice(t(title).indexOf(" · ")), route);
+    } else assert.equal(label, t(title), route);
+    guideCitations++;
+  }
+}
+
 for (const { code } of languages) {
+  const shared = Object.assign({}, ...await Promise.all(["interface", "names", "site-info", "profiles", "finder"].map(async section =>
+    code === "en" ? {} : JSON.parse(await readFile(`src/i18n/catalogs/${code}/${section}.json`, "utf8")))));
   const credits = await readFile("dist" + localizedPath(code, "/about") + "/index.html", "utf8");
   const creditsByRoute = new Map([...credits.matchAll(/<li><a href="([^"]+)">[^<]*<\/a>(<small class="photo-credit">[\s\S]*?<\/small>)<\/li>/g)]
     .map(([, route, caption]) => [route, caption]));
@@ -41,6 +80,7 @@ for (const { code } of languages) {
   for (const plant of plants) {
     const route = localizedPath(code, "/plants/" + plant.slug);
     const html = await readFile("dist" + route + "/index.html", "utf8");
+    await verifyGuide(plant, route, html, code, shared);
     const original = plantPhotoUrl(plant);
     if (!original) {
       // The Vite build sees optional JPEGs through __CATALOGUE_IMAGES__.
@@ -89,8 +129,6 @@ for (const { code } of languages) {
     if (credit.galleryId) assert.ok(indexEntry.includes("NC State #" + credit.galleryId), route + " gallery ID");
     creditedPhotoPages++;
   }
-  const shared = Object.assign({}, ...await Promise.all(["names", "profiles", "interface", "finder"].map(async section =>
-    code === "en" ? {} : JSON.parse(await readFile(`src/i18n/catalogs/${code}/${section}.json`, "utf8")))));
   for (const plant of expandedPlants) {
     const route = localizedPath(code, "/plants/" + plant.slug);
     const html = await readFile("dist" + route + "/index.html", "utf8");
@@ -122,13 +160,7 @@ for (const { code } of languages) {
       const entry = sitemap.slice(sitemap.indexOf("<loc>" + canonical), sitemap.indexOf("</url>", sitemap.indexOf("<loc>" + canonical)));
       assert.ok(entry.includes(`hreflang="${alternate}" href="${href}"`), route + " sitemap " + alternate);
     }
-    for (const step of [...guide.planting, ...guide.care]) {
-      // React text escapes apostrophes as &#x27;, unlike metadata attributes.
-      for (const text of [step.title, step.instruction, step.note].filter(Boolean)) {
-        assert.ok(html.includes(escape(t(text)).replaceAll("'", "&#x27;")), route + ": " + text);
-      }
-      guideSteps++;
-    }
+    guideSteps += guide.planting.length + guide.care.length;
     for (const [, raw] of html.matchAll(/href="([^"#]+)"/g)) {
       const href = raw.replaceAll("&amp;", "&");
       if (!href.startsWith("/") || href.startsWith("//")) continue;
@@ -161,6 +193,6 @@ assert.equal(perennialChunks.length, 1, "Perennial guides should load separately
 const entry = assets.find(name => /^index-.*\.js$/.test(name));
 const bytes = await readFile("dist/assets/" + entry);
 const sizes = await Promise.all([...imageFiles].map(path => stat("dist" + path)));
-console.log(JSON.stringify({ profilesChecked, photoPages, creditedPhotoPages, imageFiles: imageFiles.size,
+console.log(JSON.stringify({ profilesChecked, publishedSteps, publishedNotes, guideCitations, photoPages, creditedPhotoPages, imageFiles: imageFiles.size,
   imageBytes: sizes.reduce((sum, file) => sum + file.size, 0), guideSteps, internalLinks, placeholderPages, sitemapUrls: locations.length,
   entryBytes: bytes.length, entryGzipBytes: gzipSync(bytes).length, lazyEnglishGuideChunks: [...guideChunks, ...additionChunks, ...collectionChunks, ...perennialChunks] }, null, 2));
