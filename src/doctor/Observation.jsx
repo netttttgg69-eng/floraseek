@@ -73,7 +73,7 @@ export function ObservationForm({ plants, draft, edit, review, history }) {
     finally { setReading(false); }
   }
   return <form className="garden-form doctor-form" autoComplete="off" onSubmit={event => { event.preventDefault(); review(); }}>
-    <p>{t("Check an indoor potted plant. This tool compares observations and cannot diagnose disease.")}</p>
+    <p>{t("Record changes in an indoor potted plant. FloraDoctor cannot diagnose disease.")}</p>
     <Button className="doctor-history" disabled={reading} onClick={history}>{t("Saved observations")}</Button>
     {plants ? plants.length > 0 && <label>{t("Plant in My Garden (optional)")}
       <select name="specimen" value={specimen?.id ?? ""} onChange={event => edit({
@@ -106,7 +106,7 @@ export function ObservationForm({ plants, draft, edit, review, history }) {
     <label>{t("Private notes (optional)")}
       <textarea name="note" rows={2} value={note} maxLength={maxNote} spellCheck={false} onChange={event => edit({ note: event.target.value })} />
     </label>
-    <p>{t("Only the answers above are compared. Notes, photos and journal entries are for your reference. Nothing is uploaded.")}</p>
+    <p>{t("FloraDoctor does not analyse your notes, photos or journal entries. Nothing is uploaded.")}</p>
     {photo && <Photo blob={photo} />}
     {reading && <LoadingStatus>{t("Preparing photo…")}</LoadingStatus>}
     {error && <p role="alert">{t("Could not add this photo. Try a smaller JPG, PNG or WebP up to 12 MiB, or continue with text.")}</p>}

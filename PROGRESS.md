@@ -2,6 +2,14 @@
 
 **[Current preview · 080a0c5](https://floraseek-1kia7vqz9-floraseek.vercel.app/) · Production remains on hold.** On recovery inspect this section, Git status and recent commits on `floraseek-2.0/release-candidate`. Retain the current host throughout a test cycle. Each preview has independent browser storage. Use synthetic fixtures and keep production, user records, system settings and the seven unrelated promotional files unchanged.
 
+### Editorial, language and horticultural review
+
+- [x] Resumed from `1413e4a` with seven unrelated promotional files still untracked. The existing preview serves `080a0c5`. Keep this pass on the candidate branch and use no personal records.
+- [x] Read the FloraDoctor revision 1 register and rechecked the three university extension sources for five conditional patterns. Retain the observation-only public gate and the existing interpretation of saved answers. Independent sign-off remains open.
+- [x] Scanned 320 catalog files per translated locale, covering 18,106 entries. No missing placeholders, empty values or duplicate JSON keys. Checked numeric differences and references. Found an ambiguous French palm label, imprecise moisture and leaf-spacing translations, and form text that implied public interpretation. Read the ten new perennial source pages and checked the indoor guidance against the original observations.
+- [x] Revised the trilingual FloraDoctor introduction and privacy notice so the public form no longer promises a comparison. Clarified wet substrate, uncertain readings, leaf spacing and follow-up wording. Kept all revision 1 fields, rules, escalation paths and data intact. Expanded local browser tests for all three public locales and both steady and rapid changes. Passed 149 tests, lint, build, both validators, strict release comparison and the full doctor suite including private history, failure and recovery.
+- [ ] Finish editorial verification and handoff
+
 ### Open checks
 
 - [ ] Physical iPhone Safari and Android Chrome with real touch, rotation, on-screen keyboard, file selection, storage restart and recovery. No phones connected.

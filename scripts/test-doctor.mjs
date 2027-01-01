@@ -267,16 +267,33 @@ for (const [index, lang] of languages.entries()) {
   await isolated(width, page => localized(page, lang, width));
 }
 
-await isolated(768, async page => {
-  await visitGarden(page, "");
-  await start(page).click();
-  await fill(page);
-  await submit(page);
-  await result(page, "review");
-  assert.equal(await panel(page).locator(".doctor-preview").count(), 0);
-  assert.equal(await page.locator(".doctor-pattern").count(), 0);
-  assert.deepEqual(await inspect(page), []);
-  console.log("Public host with no sign-off shows no unapproved suggestions");
-}, origin);
+const publicCopy = {
+  en: ["cannot diagnose disease", "Nothing is uploaded", "Guidance is under review"],
+  fr: ["ne peut pas diagnostiquer", "Rien n’est envoyé en ligne", "en cours de révision"],
+  "zh-Hans": ["无法诊断植物疾病", "均不会上传", "正在审核"],
+};
+for (const { code, prefix } of languages) {
+  await isolated(code === "fr" ? 320 : 390, async page => {
+    await visitGarden(page, prefix);
+    await start(page).click();
+    const [limit, privacy, notice] = publicCopy[code];
+    const text = await panel(page).locator(".doctor-form").innerText();
+    assert.ok(text.includes(limit) && text.includes(privacy), code);
+    await fill(page);
+    for (const pace of ["steady", "rapid"]) {
+      if (pace === "rapid") {
+        await edit(page);
+        await field(page, "pace").selectOption(pace);
+      }
+      await submit(page);
+      await result(page, "review");
+      assert.ok((await panel(page).locator(".doctor-findings").innerText()).includes(notice), code);
+      assert.equal(await panel(page).locator(".doctor-preview, .doctor-pattern").count(), 0);
+      await fits(page, "public-" + code + "-" + pace);
+    }
+    assert.deepEqual(await inspect(page), []);
+    console.log(code, "public review notice, privacy and withheld suggestions passed");
+  }, origin);
+}
 
 assert.deepEqual(errors, []);
