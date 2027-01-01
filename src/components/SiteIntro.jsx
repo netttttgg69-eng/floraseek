@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { Sprout } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -201,7 +202,7 @@ export default function SiteIntro() {
                   }}
                 />
                 <span>
-                  <strong>{t(plant.name)}</strong>
+                  <strong>{plantChoice(t, plant)}</strong>
                   <small>{t(plant.category)}</small>
                 </span>
               </article>

@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { normalizeSearchQuery, plants } from "../data/plants.js";
@@ -14,7 +15,7 @@ export default function PhotoCredits() {
     for (const plant of plants) {
       const credit = plantPhotoCredit(plant);
       if (!credit) continue;
-      const name = t(plant.name);
+      const name = plantChoice(t, plant);
       const text = normalizeSearchQuery([
         name, plant.name, plant.scientificName, credit.taxon, credit.title, credit.author, credit.attribution, credit.license,
         credit.galleryId && `NC State #${credit.galleryId}`,

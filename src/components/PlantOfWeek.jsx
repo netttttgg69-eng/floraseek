@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { ArrowRight, CalendarDays, Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -19,7 +20,7 @@ export default function PlantOfWeek() {
           <CalendarDays size={16} aria-hidden="true" />
           {t("Week {week}, {year}", { week, year })}
         </p>
-        <h3>{t(plant.name)}</h3>
+        <h3>{plantChoice(t, plant)}</h3>
         <p>{t(description)}</p>
         <div className="profile-badges plant-week-badges">
           <Badge category="category" value={plant.category} />

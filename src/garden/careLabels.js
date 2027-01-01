@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { byId } from "./catalogue.js";
 
 export const labels = {
@@ -13,7 +14,8 @@ export function checkTitle(t, { type, label }) {
 
 export function plantTitle(t, { payload }) {
   const { nickname, catalogueId } = payload;
-  return nickname.trim() || t(byId.get(catalogueId)?.name) || catalogueId;
+  const plant = byId.get(catalogueId);
+  return nickname.trim() || (plant ? plantChoice(t, plant) : catalogueId);
 }
 
 export function displayDate(locale, day) {

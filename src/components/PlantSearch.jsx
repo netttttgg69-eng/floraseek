@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -88,14 +89,14 @@ export default function PlantSearch({
               <button
                 key={plant.id}
                 type="button"
-                aria-label={t("Open {name}", { name: t(plant.name) })}
+                aria-label={t("Open {name}", { name: plantChoice(t, plant) })}
                 onMouseDown={(event) => {
                   event.preventDefault();
                   openPlant(plant);
                 }}
                 onClick={() => openPlant(plant)}
               >
-                <span className="search-result-name">{t(plant.name)}</span>
+                <span className="search-result-name">{plantChoice(t, plant)}</span>
               </button>
             ))
           ) : (

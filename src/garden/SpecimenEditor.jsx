@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight, Search } from "lucide-react";
 import { useLanguage } from "../i18n/context.js";
@@ -95,7 +96,7 @@ export default function SpecimenEditor({ initial, latest, onSave, onDismiss, ref
           <form autoComplete="off" onSubmit={submit} className="garden-form">
             <div className="garden-choice">
               {plant && <PlantImage plant={plant} sizes="60px" />}
-              <strong>{plant ? t(plant.name) : draft.payload.catalogueId}</strong>
+              <strong>{plant ? plantChoice(t, plant) : draft.payload.catalogueId}</strong>
               <Button onClick={() => setChoosing(true)} disabled={busy}>{t("Change plant")}</Button>
             </div>
             <label>{t("Nickname")}<input {...field("nickname")} /></label>

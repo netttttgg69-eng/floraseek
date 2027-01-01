@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { Heart } from "lucide-react";
 import { toggleSavedPlantId } from "../utils/savedPlants.js";
@@ -12,7 +13,7 @@ export default function SavePlantButton({ plant, className = "" }) {
       className={`save-plant-button ${saved ? "saved" : ""} ${className}`.trim()}
       type="button"
       aria-pressed={saved}
-      aria-label={saved ? t("Remove {name} from saved plants", { name: t(plant.name) }) : t("Save {name}", { name: t(plant.name) })}
+      aria-label={saved ? t("Remove {name} from saved plants", { name: plantChoice(t, plant) }) : t("Save {name}", { name: plantChoice(t, plant) })}
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();

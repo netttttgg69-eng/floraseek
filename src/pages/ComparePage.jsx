@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { ArrowRight, GitCompareArrows, Trash2, X } from "lucide-react";
 import { useMemo } from "react";
@@ -96,12 +97,12 @@ export default function ComparePage() {
                         <div className="comparison-plant-header">
                           <PlantImage plant={plant} />
                           <button className="icon-button comparison-remove" type="button"
-                            aria-label={t("Remove {name} from comparison", { name: t(plant.name) })}
+                            aria-label={t("Remove {name} from comparison", { name: plantChoice(t, plant) })}
                             onClick={() => removeFromComparison(plant.id)}>
                             <X size={17} aria-hidden="true" />
                           </button>
                           <Badge category="category" value={plant.category} />
-                          <Link to={`/plants/${plant.slug}`}>{t(plant.name)}</Link>
+                          <Link to={`/plants/${plant.slug}`}>{plantChoice(t, plant)}</Link>
                         </div>
                       </th>
                     ))}

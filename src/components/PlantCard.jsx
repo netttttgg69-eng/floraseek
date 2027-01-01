@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { Card } from "./ui.jsx";
 import { useLanguage } from "../i18n/context.js";
 import { Link } from "react-router-dom";
@@ -27,10 +28,10 @@ export default function PlantCard({ plant, variant = "default", heading: Heading
       <div className="plant-card-body">
         <div>
           <p className="eyebrow">{t(eyebrow || labelFor("type", plant.type))}</p>
-          <Heading><Link className="plant-title-link" to={`/plants/${plant.slug}`}>{t(plant.name)}</Link></Heading>
+          <Heading><Link className="plant-title-link" to={`/plants/${plant.slug}`}>{plantChoice(t, plant)}</Link></Heading>
         </div>
         {compact ? (
-          <div className="plant-card-tags" role="group" aria-label={t("{name} key details", { name: t(plant.name) })}>
+          <div className="plant-card-tags" role="group" aria-label={t("{name} key details", { name: plantChoice(t, plant) })}>
             <Badge category="difficulty" value={plant.difficulty} />
             {plant.climates?.[0] && <Badge category="climate" value={plant.climates[0]} />}
             <span className="badge">{t(compactCategoryLabels[plant.category] || plant.category)}</span>

@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Archive, ArchiveRestore, BookOpen, CalendarDays, Download, Leaf, MapPin, Pencil, Plus, Sprout } from "lucide-react";
@@ -30,7 +31,7 @@ function SpecimenCard({ record, onEdit, onMove, onCare, onJournal, busy }) {
   const { t, locale } = useLanguage();
   const { catalogueId, nickname, location, acquiredOn, notes, archived } = record.payload;
   const plant = byId.get(catalogueId);
-  const name = plant ? t(plant.name) : catalogueId;
+  const name = plant ? plantChoice(t, plant) : catalogueId;
   const title = nickname.trim() || name;
   const details = plant ? <Link className="text-link" to={"/plants/" + plant.slug}>{name}</Link> :
     <span>{t("Unavailable in this catalogue")} · {catalogueId}</span>;

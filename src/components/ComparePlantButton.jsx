@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { GitCompareArrows } from "lucide-react";
 import { addComparisonPlantId, removeComparisonPlantId } from "../utils/comparison.js";
@@ -14,7 +15,7 @@ export default function ComparePlantButton({ plant, className = "" }) {
       type="button"
       aria-pressed={compared}
       aria-label={
-        compared ? t("Remove {name} from comparison", { name: t(plant.name) }) : t("Add {name} to comparison", { name: t(plant.name) })
+        compared ? t("Remove {name} from comparison", { name: plantChoice(t, plant) }) : t("Add {name} to comparison", { name: plantChoice(t, plant) })
       }
       onClick={(event) => {
         event.preventDefault();

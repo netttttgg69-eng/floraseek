@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import FactSource from "../components/FactSource.jsx";
 import { useState } from "react";
 import { BookOpen, ChevronDown, Sun } from "lucide-react";
@@ -89,14 +90,14 @@ export default function DiscoveryResult({ profile, selections }) {
     .filter(key => key !== "category" && (profile.traits[key] || selections[key]?.values.includes(UNKNOWN))).slice(0, 2);
   return <article className="discovery-result" data-plant={plant.id}>
     <div className="discovery-photo">
-      <Link to={`/plants/${plant.slug}`} aria-label={t("Open {name}", { name: t(plant.name) })}>
+      <Link to={`/plants/${plant.slug}`} aria-label={t("Open {name}", { name: plantChoice(t, plant) })}>
         <PlantImage plant={plant} />
       </Link>
       <SavePlantButton plant={plant} className="discovery-save" />
     </div>
     <div className="discovery-result-title">
       <span>{t(plant.category)}</span>
-      <h3><Link to={`/plants/${plant.slug}`}>{t(plant.name)}</Link></h3>
+      <h3><Link to={`/plants/${plant.slug}`} aria-label={plantChoice(t, plant)}>{t(plant.name)}</Link></h3>
       {profile.taxon && <i className="discovery-taxon">{profile.taxon}</i>}
     </div>
     <p className="discovery-suitability"><Sun aria-hidden="true" /><span>{suitability(profile, selections, t, locale)}</span></p>

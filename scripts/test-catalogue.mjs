@@ -63,6 +63,29 @@ async function verifyProfile(page, plant, { prefix, code }) {
   await fits(page, "profile-" + code + "-" + plant.id);
 }
 
+async function verifySharedName(page) {
+  const palms = plants.filter(p => ["rhapis-excelsa", "chamaedorea-seifrizii"].includes(p.id));
+  await page.goto("/fr/finder");
+  await page.locator(".discovery-search input").fill("Palmier bambou");
+  for (const plant of palms) {
+    const result = page.locator('[data-plant="' + plant.id + '"]');
+    const name = "Palmier bambou (" + plant.scientificName + ")";
+    await result.getByRole("link", { name, exact: true }).waitFor();
+    for (const selector of [".discovery-save", ".compare-plant-button"]) {
+      const button = result.locator(selector);
+      assert.ok((await button.getAttribute("aria-label")).includes(name));
+      await button.click();
+    }
+  }
+  for (const route of ["saved-plants", "compare"]) {
+    await page.goto("/fr/" + route);
+    for (const palm of palms) {
+      await page.getByRole("link", { name: "Palmier bambou (" + palm.scientificName + ")", exact: true }).waitFor();
+    }
+    await fits(page, "palms-" + route);
+  }
+}
+
 async function checkLocale(locale, width) {
   const { prefix, code } = locale;
   const profile = await mkdtemp(join(tmpdir(), "floraseek-catalogue-"));
@@ -94,6 +117,7 @@ async function checkLocale(locale, width) {
       await page.goto(prefix + "/plants/" + plant.slug);
       await verifyProfile(page, plant, locale);
     }
+    if (code === "fr") await verifySharedName(page);
     console.log(code, width, "ten profiles, expanded guides, photo credits, search, save, compare and garden passed");
   } finally {
     await context?.close();

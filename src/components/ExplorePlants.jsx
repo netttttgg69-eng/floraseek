@@ -1,3 +1,4 @@
+import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -97,7 +98,7 @@ export default function ExplorePlants({ playing, reduced, onToggle }) {
               {selection.map((plant) => (
                 <Link key={plant.id} className="gallery-tile" tabIndex={copy ? -1 : undefined} to={`/plants/${plant.slug}`}>
                   <PlantImage plant={plant} sizes="(max-width: 38rem) 49vw, (max-width: 100rem) 19vw, 304px" />
-                  <strong>{t(plant.name)}</strong>
+                  <strong>{plantChoice(t, plant)}</strong>
                   <small>{t(plant.scientificName || plant.category)}</small>
                 </Link>
               ))}
