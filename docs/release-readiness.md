@@ -1,32 +1,48 @@
 # Floraseek 2.0 release readiness
 
-**[Device testing preview](https://floraseek-es4llpthv-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and preview testing on devices and with assistive technology. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
+**[Device testing preview](https://floraseek-5sztrxs10-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and preview testing on devices and with assistive technology. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
 
 ## Hosted preview
 
 | Item | Evidence |
 | --- | --- |
-| Vercel | `floraseek/floraseek` · [deployment record](https://vercel.com/floraseek/floraseek/BYyS5j6JFUhuDWwsoXcpcZ9Rg5JK) · READY · preview only · no aliases |
-| Source | `f643ed3` on `floraseek-2.0/release-candidate` · editorial application source `07e20ba` |
-| Build | Vite on Node 24 · 28 seconds · 981 indexable URLs generated for the catalogue and site · preview responses carry `X-Robots-Tag: noindex` |
+| Vercel | `floraseek/floraseek` · [deployment record](https://vercel.com/floraseek/floraseek/G35mhHEQCojSXCYX9QqP1TAWjwER) · READY · preview only · no aliases |
+| Source | `af2c1b6` on `floraseek-2.0/release-candidate` · editorial application source `3aecae9` |
+| Build | Vite on Node 24 · 26 seconds · 981 indexable URLs generated for the catalogue and site · preview responses carry `X-Robots-Tag: noindex` |
 | Access | No Vercel login required in fresh sessions. Anyone with the link may be able to open it. No accounts, invitation messages or protection changes. |
 | Production | `dpl_BCmaC12KtRVWrbAab4xzNxqPyCFL` remained the latest production deployment before and after verification. |
 
-The preview was submitted directly to Vercel without a Git push. A temporary build step reconstructs the candidate from the project's public Git archive at `2eb1a0d16c22c950ddc0236b2702480c7c75a789` and the approved changes. The build checks SHA-256 digests for 1,472 inputs before compiling. The rehearsal and Vercel build both verified the inputs for `f643ed3`. The adapter accepts only the expected project name added by Vercel and the preview build command. It checks the remaining configuration against the candidate. No project setting was changed.
+The preview was submitted directly to Vercel without a Git push. A temporary build step reconstructs the candidate from the project's public Git archive at `2eb1a0d16c22c950ddc0236b2702480c7c75a789` and the approved changes. The build checks SHA-256 digests for 1,472 inputs before compiling. The rehearsal and Vercel build both verified the inputs for `af2c1b6`. The adapter accepts only the expected project name added by Vercel and the preview build command. It checks the remaining configuration against the candidate. No project setting was changed.
 
 **Do not promote this adapter.** Its environment check rejects production. A future production release requires a separately authorized build from the reviewed Git revision with its original configuration, a compatible rollback choice and renewed checks. Keep the exact preview hostname throughout a test cycle. Another deployment has a separate browser storage origin.
 
 ### Hosted checks
 
 - **HTTP.** 42 cases checked without credentials. Three languages covered public pages, private pages and localized 404s. Both redirect cases stayed on the preview host. Canonicals continued to name the established site. The entry script, robots, sitemap and a new photo pair matched local bytes. The API returned eight public articles. No live analytics collector was tested.
+- **Crawler simulation.** Seven user-agent strings covered 18 HTML routes and robots. A sitemap request and three missing paths brought the total to 137. All status codes matched, including the three expected 404s. Every response carried the preview noindex header. Public markup retained production canonicals, Open Graph URLs and language alternates. This does not demonstrate real provider access, rankings or indexing.
 - **Preference bridge.** Vercel appended its optional feedback script to HTML. For the bridge, the original file matched before that exact tag. The existing CSP blocks the external script. The bridge reads preferences only in an embedded frame on the original www origin. No browser data was transferred between preview and production.
 - **Chrome.** Isolated sessions used English at 390 px, French at 320 px and Simplified Chinese at 1440 px. Synthetic tests exercised focus return, keyboard bypass, the public FloraDoctor review notice, Finder, Eastern Bluestar and its photo, saving, comparing, garden persistence, backup export and the FloraView sample selector. Requests outside the preview were blocked and telemetry stubbed. No runtime error or fatal groups appeared in the preview-specific 15-minute query.
 - **WebKit.** An ephemeral Mac web view checked four routes in three languages at three zoom levels. All 36 cases passed. Speech, hardware keyboards on phones, virtual keyboards, rotation and actual device storage still need manual testing.
 - **Accessibility.** The first preview had automated violations in eight of 56 states. The revised preview returned zero violations in 56 states across English at 390 and 1440 px, French at 320 px and Simplified Chinese at 390 px. The only rule with incomplete results was colour contrast. The [device review](#device-and-accessibility-review) separates native Safari results, simulated checks and outstanding speech tests.
 
-### Editorial verification
+### Approved French description and current verification
 
-See the [review findings, sources and independent decision register](editorial-review.md). The hosted main text matched the archived build across 27 checks in English, French and Simplified Chinese. Public FloraDoctor shows the review notice. Private fixture comparisons remain outside the site. Earlier native Safari observations apply to `080a0c5`. Repeat them on this address before device sign-off.
+The [French giant taro description](editorial-review.md#french-giant-taro) is the sole metadata correction since `f643ed3`. The standard description, Open Graph and WebPage JSON-LD now carry the same warning. Verified all three on the hosted page, through Finder navigation and after reload in every language. Main text on 27 hosted pages matched the archived build. The private review reader includes all 170 custom title and description pairs.
+
+| Local check | Result on `af2c1b6` |
+| --- | --- |
+| Checkout and fresh offline archive | Lint, all 156 tests, production build, static catalogue and search checks, and strict comparison of the two builds passed. All assets matched. |
+| Previous preview | The unchanged strict checker rejected the old French page. A separate comparison found precisely three substitutions in that one head after normalizing Vite filenames. The checker passed against a disposable copy of the previous build with only those substitutions. All 1,384 heads, 393 redirects, hosting rules, robots, sitemap and preference bridge accounted for. |
+| Catalogue | 930 pages with credited photos and matching sets of three descriptions. Verified 8,151 guide steps, 216 notes, 2,055 citations and 981 sitemap URLs. |
+| Browser journeys | All 11 Chrome suites passed on the checkout and the independent archive, including rollback to `f643ed3` and return with synthetic garden data and photos. Local accessibility checks passed across 64 states, 189 reflow checks and 36 WebKit cases. |
+| Additional colour checks | No violations reported for 224 theme and state combinations. Sampled minimums of 7.22:1 for body text over the room photo, 7.74:1 in dialogs and 8.10:1 for gallery labels. Manual contrast review remains open. |
+| Initial delivery | Entry JavaScript is 495,395 bytes, 129,600 gzip. The six linked assets total 1,050,270 bytes, 260,835 gzip, up six compressed bytes. No runtime dependency, storage or schema changes. |
+
+The strict check also passed against a fresh build of `3aecae9`. The homepage gallery randomizes its 18 plants. A separate comparison of all 1,384 HTML files with `f643ed3` found no other changes outside the shuffled galleries, Vite filenames and the approved French text.
+
+### Previous editorial build on `f643ed3`
+
+See the [review findings, sources and independent decision register](editorial-review.md). The hosted main text matched the archived build across 27 checks in English, French and Simplified Chinese. Public FloraDoctor shows the review notice. Private fixture comparisons remain outside the site. The [device matrix](device-testing.md#evidence-to-retain-locally) separates the earlier English and current French Mac sessions.
 
 The checkout and a fresh offline archive passed lint, 154 tests, production build, both validators and strict comparison with `080a0c5`. All 1,384 document heads and 393 redirects matched, as did hosting rules, robots, sitemap and preference bridge. All 930 profile pages retained their credited photos. The expanded validator checked 8,151 guide steps, 216 notes and 2,055 guide citations. Initial JavaScript is 495,395 bytes. The six linked assets total 260,829 bytes compressed, up 142 bytes. No runtime dependency or data schema changed.
 
@@ -111,7 +127,7 @@ The phone screenshots exposed a leaf overlapping the English headline despite th
 
 | Environment | Observed coverage | Outstanding evidence |
 | --- | --- | --- |
-| Physical Mac, Safari 27.3 on macOS 27.3 | Used a private English session. On `080a0c5`, keyboard bypass, the single plant name, adding Window A, restoring focus in Care, Journal and FloraDoctor, and the public observation review passed. On `9a8b1ec` also exercised backup dismissal, care dates, snooze, early completion, reload and a journal note. | VoiceOver was off. No speech, phone or complete end-to-end sign-off. See [the test matrix](device-testing.md#evidence-to-retain-locally). |
+| Physical Mac, Safari 27.3 on macOS 27.3 | On `af2c1b6` in private Safari, verified the French keyboard bypass, expanded care warning, two accented nicknames after reload and focus return in three dialogs. On `080a0c5` in English,, keyboard bypass, the single plant name, adding Window A, restoring focus in Care, Journal and FloraDoctor, and the public observation review passed. On `9a8b1ec` also exercised backup dismissal, care dates, snooze, early completion, reload and a journal note. | VoiceOver was off. No speech, phone or complete end-to-end sign-off. See [the test matrix](device-testing.md#evidence-to-retain-locally). |
 | Chrome 159, Playwright Core 1.66, macOS | 320, 390, 640, 768 and 1440 CSS px, keyboard, focus return, modal isolation, reduced motion, simulated touch and 2× visual zoom. Inspected accessibility trees in English, French and Simplified Chinese. | Spoken navigation, announcements and interaction with actual assistive technology |
 | Native Mac WebKit, ephemeral WKWebView | My Garden, Finder, FloraView and Eastern Bluestar in all languages at 100%, 200% and 400% page zoom. Checked the main heading, reflow, garden backup dialog and profile photo decoding. | VoiceOver and device-specific behavior |
 | Proposed physical iPhone Safari and Android Chrome | Pending hardware access | Portrait, landscape, virtual keyboard, touch targets, pinch zoom, photo input, memory pressure, file recovery and browser restart |
@@ -153,15 +169,19 @@ See [storage contracts](companion-storage.md), [My Garden](my-garden.md), [care]
 
 ## Repeat local verification
 
-Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Compare with the full 310-entry baseline. Substitute `080a0c5` for `cbf91b1` to repeat the editorial comparison against the earlier accessibility build. The strict comparison intentionally rejects a 300-entry baseline with fewer routes. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
+Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Use `3aecae9`, the first commit with the approved warning, for a strict comparison. Use a separate, unmodified archive of `f643ed3` for the earlier rollback target. Running the strict checker directly against that older build must report a head change at `fr/plants/alocasia-macrorrhizos/index.html`. Keep the checker strict for future comparisons. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
 
 ```sh
 set -e
 work=$(mktemp -d)
-mkdir "$work/baseline" "$work/candidate"
-git archive cbf91b1 | tar -x -C "$work/baseline"
+mkdir "$work/baseline" "$work/candidate" "$work/previous"
+git archive 3aecae9 | tar -x -C "$work/baseline"
+git archive f643ed3 | tar -x -C "$work/previous"
 git archive HEAD | tar -x -C "$work/candidate"
-(cd "$work/baseline" && npm ci --offline --no-audit --no-fund && npm run build)
+for build in baseline previous
+do
+  (cd "$work/$build" && npm ci --offline --no-audit --no-fund && npm run build)
+done
 cd "$work/candidate"
 npm ci --offline --no-audit --no-fund
 npm test
@@ -170,7 +190,7 @@ npm run build
 npm run test:build
 npm run check:release -- "$work/baseline"
 node --expose-gc scripts/measure-foundation.mjs
-FLORASEEK_PREVIOUS_DIST="$work/baseline/dist" npm run test:rollback
+FLORASEEK_PREVIOUS_DIST="$work/previous/dist" npm run test:rollback
 npm run test:release
 npm run test:accessibility
 npm run test:catalogue
@@ -184,7 +204,11 @@ npm run test:designs
 npm run test:doctor
 ```
 
-Run `npm run test:webkit` in the candidate directory for the optional Mac suite. For additional recovery tests, extract the 300-entry revisions `50f4802` (Phase 8), `027f907` (Phase 7) and `7e09000` (Phase 6) from the original repository. Install and build each in a separate directory as above. From the candidate directory repeat `npm run test:rollback` with `FLORASEEK_PREVIOUS_DIST` pointing to each absolute dist path. Without that variable the rollback test exercises a same-build restart only. Use only trusted local builds. The Chrome harness intercepts simulated origins and the Mac test serves local files on a temporary loopback port. The live crawler audit is outside this local procedure.
+Run `npm run test:webkit` in the candidate directory for the optional Mac suite. For additional recovery tests, extract the 300-entry revisions `50f4802` (Phase 8), `027f907` (Phase 7) and `7e09000` (Phase 6) from the original repository. Install and build each in a separate directory as above. From the candidate directory repeat `npm run test:rollback` with `FLORASEEK_PREVIOUS_DIST` pointing to each absolute dist path. Without that variable the rollback test exercises a same-build restart only. Use only trusted local builds. The Chrome harness intercepts simulated origins and the Mac test serves local files on a temporary loopback port. For an optional network check limited to the current preview, run the following from the candidate directory. This mode disables redirects. The default audit without arguments targets production.
+
+```sh
+npm run audit:crawlers -- --preview-only=https://floraseek-5sztrxs10-floraseek.vercel.app --json="$work/preview-audit.json"
+```
 
 ## Release decisions and owners
 
@@ -192,7 +216,8 @@ The catalogue decision is closed. The remaining roles are proposed. Local automa
 
 | Decision or issue | Responsible role | Required evidence or disposition |
 | --- | --- | --- |
-| Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Use `cbf91b1` for comparisons and local recovery. |
+| Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Retain `cbf91b1` as the original catalogue snapshot. Use `3aecae9` as the metadata baseline after the authorized French change. |
+| French metadata | Project owner and French editor | **Giant taro resolved.** Two other [wording proposals](editorial-review.md#other-french-descriptions-for-review) remain outside this approval. The preview keeps their current wording. |
 | Hardware and accessibility | QA and accessibility leads | Confirm the device matrix and record manual VoiceOver, TalkBack, NVDA, zoom, touch, photo, storage and recovery results. Resolve any essential workflow failures and rerun the affected suite. |
 | Content and translations | Editorial and language reviewers | Complete independent review of the [editorial findings](editorial-review.md) in English, French and Simplified Chinese. Public FloraDoctor supports observations only. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
 | Runtime and tooling | Frontend maintainer | Track entry size, slower-device memory and dependency maintenance. Review existing ESLint 8 and transitive deprecations and npm notices for esbuild and fsevents. No dependency bump or registry audit was performed. |
