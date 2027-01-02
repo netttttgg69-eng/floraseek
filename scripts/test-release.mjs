@@ -113,6 +113,13 @@ async function keyboardChanges(context, { prefix, code }) {
   await focused(buttons.nth(1));
   await buttons.last().press("Enter");
   await focused(buttons.first());
+  const single = {
+    en: "1 plant selected for comparison",
+    fr: "1 plante sélectionnée pour la comparaison",
+    "zh-Hans": "已选择 1 种植物进行对比",
+  };
+  assert.equal(await page.locator(".desktop-nav").getByRole("link", { name: single[code] }).count(), 1,
+    code + " singular comparison link");
   await buttons.first().press("Enter");
   const emptyHeading = page.locator(".compare-page .empty-state > h2");
   await focused(emptyHeading);

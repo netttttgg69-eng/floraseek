@@ -67,12 +67,12 @@ export default function Layout() {
       <NavLink key={to} to={to} onClick={closeHeaderPanels}>
         <span>{t(label)}</span>
         {showCount && comparisonCount > 0 && (
-          <span
-            className="nav-count"
-            aria-label={t("{comparisonCount} plants selected for comparison", { comparisonCount })}
-          >
-            {comparisonCount}
-          </span>
+          <>
+            <span className="nav-count" aria-hidden="true">{comparisonCount}</span>
+            <span className="sr-only">{comparisonCount === 1
+              ? t("1 plant selected for comparison")
+              : t("{comparisonCount} plants selected for comparison", { comparisonCount })}</span>
+          </>
         )}
       </NavLink>
     );
