@@ -13,7 +13,7 @@ Keep the pinned host throughout manual testing. The branch alias can move. Every
 ## Before authorization
 
 1. Complete [device cases A–F and the retests](device-testing.md) with synthetic records. Record iPhone Safari and macOS Safari with VoiceOver, Android Chrome with TalkBack, and Windows Chrome or Firefox with NVDA. Include focus and speech, contrast, text enlargement, touch, rotation, keyboards, camera and photo picker, export, restart and recovery. Check memory on a slower phone.
-2. Record the [independent language, horticulture and safety decisions](editorial-review.md#independent-review-workflow). Obtain owner acceptance of the [two proposed French descriptions](editorial-review.md#other-french-descriptions-for-review). Giant taro is already approved. Keep public FloraDoctor limited to observations and its review notice. Publishing possible causes needs separate review and authorization.
+2. Record the [independent language, horticulture and safety decisions](editorial-review.md#independent-review-workflow). The owner approved giant taro, [French tarragon and Jack-in-the-pulpit](editorial-review.md#other-french-descriptions-for-review). Keep public FloraDoctor limited to observations and its review notice. Publishing possible causes needs separate review and authorization.
 3. Resolve failures affecting data, accessibility, safety or core workflows. Rebuild and repeat affected checks after any code or content change. Record the accepted revision, production project, fallback, operator and explicit owner approval before any production action.
 
 ## Verification evidence

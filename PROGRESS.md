@@ -2,6 +2,12 @@
 
 **[Pinned Git preview](https://floraseek-m8yepbuz7-floraseek.vercel.app/) · application `de9bd12` · Production on hold.** See [release and rollback procedure](docs/production-release.md), [device checklist](docs/device-testing.md) and [independent review](docs/editorial-review.md). After interruption, inspect Git status, remote history and the current Vercel targets. The documentation commit following this revision changes no application files. Confirm the remote matches HEAD and check its Git preview before closing the handoff.
 
+### FloraView export follow-up
+
+- [x] Fetched and resumed at `cfbf5e3`. Remote and local branch matched. All seven promotional files remained untracked. Recorded the owner's approval of the [French tarragon and Jack-in-the-pulpit corrections](docs/editorial-review.md#other-french-descriptions-for-review). Independent content review and production authorization remain separate.
+- [x] All seven editorial tests passed. Verified the exact owner-approved French text on both built pages in the standard, Open Graph and WebPage JSON-LD descriptions. Made no changes to published copy, identifiers or storage.
+- [ ] Investigate restart PNGs
+
 ### GitHub release candidate
 
 - [x] Resumed at `5d3c116`. Fetched origin. The candidate was nine commits ahead of `0d560a1` with no incoming commits. No tracked edits. Saved checksums for all seven untracked promotional files outside the repository. Keep those files and private Search Console material out of Git. Production remains on hold.
@@ -25,7 +31,7 @@
 - [x] GitHub Desktop pushed `de9bd12`. Fresh fetch and remote checks showed 0 ahead and 0 behind. [Vercel Git preview](https://floraseek-m8yepbuz7-floraseek.vercel.app/) is READY. 42 HTTP and 144 crawler checks, three Chrome journeys, 60 axe states, 36 WebKit zoom checks and 33 editorial comparisons passed. QR round trip, bridge CSP, feed, asset bytes and the three warning descriptions passed. Zero error or fatal groups in the preview log query. Contrast still needs manual review.
 - [x] Production independently advanced to brand commit `4502864`, deployment `dpl_9f1N9444je1W927XWyPSbsZVKXw9`. Verified the actual live entry script, icons, sitemap and robots against a clean local archive. Rehearsed recovery again with that legacy client and prior 2.0 build. All 951 live URLs, seven icons and 2,853 brand entities carried over. All 136 live and preview controls passed including Contact. This supersedes the earlier fallback. No production action taken.
 - [x] Prepared the rollout, recovery procedure and human review checklist using the pinned Git preview. Verified 19 hosted review links, local document links and anchors, 18,138 translation entries for duplicate keys, blank values and placeholders, and all seven original promotion checksums. Kept private data, local review files and promotions outside Git.
-- [ ] Record the [physical and spoken accessibility checks](docs/device-testing.md), including manual contrast and FloraView export after restart. Record independent editorial, translation, horticultural and safety decisions and acceptance of both proposed French descriptions.
+- [ ] Record the [physical and spoken accessibility checks](docs/device-testing.md), including manual contrast and FloraView export after restart. Record independent editorial, translation, horticultural and safety decisions.
 - [ ] Obtain explicit production authorization for the accepted commit, domains and rollback choice. Recheck the live baseline, then follow the [release procedure](docs/production-release.md). Actual production promotion, live rollback, field performance and post-release monitoring are untested.
 
 ### Earlier testing preview
@@ -72,7 +78,7 @@
 
 - [ ] Physical iPhone Safari and Android Chrome with real touch, rotation, on-screen keyboard, file selection, storage restart and recovery. No phones connected.
 - [ ] Spoken VoiceOver, TalkBack and NVDA checks with real users of these tools. Review colour, focus visibility and live announcements on the target hardware. Use the [test matrix](docs/device-testing.md#evidence-to-retain-locally).
-- [ ] Obtain independent language, editorial, safety and horticultural decisions in the [review register](docs/editorial-review.md). Review the [two additional French proposals](docs/editorial-review.md#other-french-descriptions-for-review) separately. Keep FloraDoctor explanations unavailable on public hosts. Retain the [release decisions](docs/release-readiness.md#release-decisions-and-owners) for field performance, privacy and compatible rollback.
+- [ ] Obtain independent language, editorial, safety and horticultural decisions in the [review register](docs/editorial-review.md). The owner subsequently approved [both corrections](docs/editorial-review.md#other-french-descriptions-for-review). Keep FloraDoctor explanations unavailable on public hosts. Retain the [release decisions](docs/release-readiness.md#release-decisions-and-owners) for field performance, privacy and compatible rollback.
 - [ ] Stop before production. A production artifact and release authorization remain outstanding. Never promote this preview adapter.
 
 ### Earlier device results on 080a0c5

@@ -6,7 +6,7 @@
 
 **Candidate `de9bd12` · Preview only**
 
-This Git preview includes the [two French proposals](editorial-review.md#other-french-descriptions-for-review) and the [approved French giant taro correction](editorial-review.md#french-giant-taro). Records on the earlier preview stay in that browser and origin. Start with synthetic data here. Stay on the [same preview address](https://floraseek-m8yepbuz7-floraseek.vercel.app/) throughout the test. If the address changes to a different host during an internal journey, stop and record which control took you there. Do not use the production site for this test.
+This Git preview includes the [two approved French descriptions](editorial-review.md#other-french-descriptions-for-review) and the [approved French giant taro correction](editorial-review.md#french-giant-taro). Records on the earlier preview stay in that browser and origin. Start with synthetic data here. Stay on the [same preview address](https://floraseek-m8yepbuz7-floraseek.vercel.app/) throughout the test. If the address changes to a different host during an internal journey, stop and record which control took you there. Do not use the production site for this test.
 
 ## Before you start
 
@@ -39,7 +39,7 @@ This Git preview includes the [two French proposals](editorial-review.md#other-f
 2. Read the pet guide and beginner article in each language. Check urgency, wet and dry conditions and the localized source label against the [review register](editorial-review.md).
 3. In FloraDoctor, check the privacy and diagnosis limits before entering information. Repeat E with a rapid change. The public screen should continue to withhold explanations.
 4. Open [Alocasia géant](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/alocasia-macrorrhizos). Expand **Comment entretenir votre plante** and check that the ingestion warning and the distinction from food taro are accessible. Add two plants as **Fenêtre A** and **Fenêtre B**. Check the accents and specimen-specific action names after reload.
-5. Follow Finder to [French tarragon](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/artemisia-dracunculus) and [Jack-in-the-pulpit](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/arisaema-triphyllum). Check that the care precautions are accessible. Compare each page description with the [French proposals](editorial-review.md#other-french-descriptions-for-review) using the offline reader.
+5. Follow Finder to [French tarragon](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/artemisia-dracunculus) and [Jack-in-the-pulpit](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/arisaema-triphyllum). Check that the care precautions are accessible. Compare each page description with the [approved French descriptions](editorial-review.md#other-french-descriptions-for-review) using the offline reader.
 6. In FloraView, download a synthetic two-layer design before and after a restart, resize and rotation. Repeat after editing a large photo. Check the background, crop, placement, layer order and dimensions. Record any differing exports, browser version and steps. Keep files local. Two intermittent Chrome byte mismatches remain unexplained despite passing reruns.
 7. Review contrast on images, translucent panels, selected controls and focus indicators across all four themes. Check the enlarged About and Contact headings, photo-credit targets and the links to official accounts.
 

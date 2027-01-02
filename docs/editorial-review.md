@@ -72,9 +72,9 @@ The reader uses the [14 test fixtures](../tests/fixtures/doctor-cases.js) and 31
 
 ### Other French descriptions for review
 
-The final preparation request covers the following two French descriptions. Both edits are in the release candidate for review. The French edits have not been deployed to production. Independent French, horticultural and safety sign-off and final release authorization are still open.
+**Owner approved both corrections on 2 January 2027.** These exact descriptions are in the release candidate. Independent French, horticultural and safety review remains open, as does production authorization.
 
-| Profile | Evidence and correction | Proposed French description in the candidate |
+| Profile | Evidence and correction | Owner-approved French description |
 | --- | --- | --- |
 | French tarragon, *Artemisia dracunculus* | “précautions pour les animaux” omitted the risk and affected pets. The [ASPCA species record](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tarragon) lists cats and dogs. The profile’s care guidance identifies both. | L’estragon français est toxique pour les chats et les chiens. Découvrez comment le cultiver au soleil, l’arroser et le diviser. |
 | Jack-in-the-pulpit, *Arisaema triphyllum* | “protégez-vous de la sève et des baies rouges” left the reason unclear. The [NC State species entry](https://plants.ces.ncsu.edu/plants/arisaema-triphyllum/) describes ingestion hazards and explicitly lists “No” for contact dermatitis. [NC State’s genus guidance](https://plants.ces.ncsu.edu/plants/arisaema/) and its [extension article on Jack-in-the-pulpit](https://beaufort.ces.ncsu.edu/news/when-plants-change-their-minds-the-strange-biology-of-sex-changing-plants/) identify possible irritation from leaf sap and fruit pulp. Use conditional language and avoid a categorical dermatitis claim. | Plantez l’arisème petit-prêcheur sous les arbres et marquez son emplacement au repos. La sève et la pulpe des baies peuvent irriter la peau. |
