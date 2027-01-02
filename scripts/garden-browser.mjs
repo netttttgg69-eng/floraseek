@@ -8,9 +8,14 @@ const origin = "https://floraseek.org";
 const errors = [];
 const capture = process.env.GARDEN_SCREENSHOTS;
 
-async function open(profile, width, timezoneId, baseURL = origin, build = "dist") {
+function open(profile, width, timezoneId, baseURL, build) {
+  return openBrowser(profile, width, { timezoneId, baseURL, build });
+}
+
+export async function openBrowser(profile, width, { timezoneId, baseURL = origin, build = "dist", softwareCanvas = false } = {}) {
   const dist = resolve(build);
   const context = await chromium.launchPersistentContext(profile, {
+    args: softwareCanvas ? ["--disable-accelerated-2d-canvas"] : [],
     channel: "chrome", baseURL, timezoneId, acceptDownloads: true, reducedMotion: "reduce",
     viewport: { width, height: 890 }, hasTouch: true, isMobile: width < 500,
     serviceWorkers: "block",

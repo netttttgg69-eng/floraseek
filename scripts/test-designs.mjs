@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { languages } from "../src/i18n/languages.js";
 import { exportSize } from "../src/floraview/photo.js";
-import { errors, open, fits, close } from "./garden-browser.mjs";
+import { errors, openBrowser as open, fits, close } from "./garden-browser.mjs";
 
 const dialog = page => page.locator(".fv-design-dialog");
 const done = page => dialog(page).waitFor({ state: "detached" });
@@ -136,17 +136,22 @@ async function sample(page, code) {
   return reference;
 }
 
-async function acrossSizes(profile, { code, prefix }, width, next) {
+async function acrossSizes(profile, { code, prefix }, width, next, softwareCanvas = false) {
   let context = await open(profile, width);
   watch(context);
   try {
-    const reference = await sample(await visit(context, prefix), code);
+    const editor = await visit(context, prefix);
+    const reference = await sample(editor, code);
+    const before = await inspect(editor);
     await context.close();
-    context = await open(profile, next);
+    context = await open(profile, next, { softwareCanvas });
     watch(context);
     const page = await visit(context, prefix);
     await reopen(page, "Corner");
-    assert.ok((await png(page)).equals(reference), "Restart and resize must reproduce the reference PNG");
+    assert.deepEqual(await inspect(page), before, "Reopening changed the stored scene");
+    const restored = await png(page);
+    assert.ok(restored.equals(reference),
+      `${code} ${width} → ${next} (${softwareCanvas ? "software" : "default"} canvas) changed PNG after restart (${reference.length} → ${restored.length} bytes)`);
     await page.setViewportSize({ width: 844, height: 390 });
     await fits(page, "rotated-" + code);
     assert.ok((await png(page)).equals(reference), "Landscape must match portrait");
@@ -380,6 +385,10 @@ async function recovery(profile) {
   } finally { await context.close(); }
 }
 
+// A restart can switch the browser's canvas backend even on the same device.
+// Exercise that transition explicitly in addition to the ordinary restarts.
+await isolated(profile => acrossSizes(profile, languages[0], 1440, 390, true));
+console.log("Default to software canvas restart reproduced the exact PNG");
 await isolated(recovery);
 await isolated(media);
 

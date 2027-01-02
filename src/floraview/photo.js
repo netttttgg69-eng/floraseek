@@ -68,7 +68,9 @@ export async function exportPhoto(photo, items, assets) {
   const { width, height } = exportSize(photo);
   Object.assign(canvas, { width, height });
   try {
-    const ctx = canvas.getContext("2d");
+    // Prefer software rasterization for the final PNG readback. Switching
+    // between GPU and CPU sampling can change pixels after a browser restart.
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     ctx.imageSmoothingQuality = "high";
     if (photo.source === null) {
       ctx.fillStyle = neutralColor;

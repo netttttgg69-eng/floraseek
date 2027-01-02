@@ -21,6 +21,14 @@ Select a plant in the library to add it. Drag it with a finger or pointer, resiz
 
 **Replace photo** lets you add a background to a layout or try a different room. Positions are fractions of the frame and plant size follows its shorter side. Changing the aspect ratio can change how plants overlap. Rotation and drawing order stay with each plant.
 
+## PNG exports across restarts
+
+The final export canvas requests a readback-friendly context. In Chrome this keeps pixel sampling consistent between normal and software-only rendering. The interactive preview uses its existing renderer. Saving a room by choice still flattens the background without the plant layers. Opening or exporting an existing design does not rewrite the stored room photo.
+
+An export made with a previous version or a different browser can have slightly different colours at pixel level. Compare new downloads in the same browser version. The layer order, positions, rotation and output dimensions should stay the same after reopening and rotating the screen. Report missing plants, cropping or shifts in placement.
+
+For a regression check, build the site and run `npm run test:designs` with Chrome installed. The first case saves and duplicates a two-layer design, restarts Chrome with accelerated Canvas 2D disabled, checks the stored design, then compares the complete PNG before and after resizing and rotation. Ordinary restart tests in all three languages and the large retained photo test still run.
+
 ## Manage saved designs
 
 Choose **Saved designs** in the editor. The list shows a plant thumbnail, name, plant count, background choice and date. Room photos are not displayed in this list.
