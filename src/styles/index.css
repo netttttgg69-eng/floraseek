@@ -377,6 +377,8 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 .comparison-plant-header { position: relative; display: grid; gap: .6rem; }
 .comparison-plant-header a { font: 400 1.6rem/1.2 var(--serif); }
 .comparison-remove { position: absolute; top: .4rem; right: .4rem; }
+/* Keep the keyboard indicator on the solid button, clear of the plant photo. */
+.comparison-remove:focus-visible { outline-width: 3px; outline-offset: -5px; }
 
 .blog-heading h1 { font-size: clamp(3.1rem, 7vw, 6rem); }
 .blog-featured { border-top: 1px solid var(--line); padding-block: 1.6rem 3rem; }

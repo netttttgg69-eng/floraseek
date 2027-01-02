@@ -94,6 +94,14 @@ async function keyboardChanges(context, { prefix, code }) {
         await page.keyboard.press(i < count ? "Tab" : "Shift+Tab");
         const control = controls.nth(i < count ? i : count * 2 - i - 2);
         await focused(control);
+        if (i === 0) {
+          // Keep the entire outline on the opaque control, away from the photograph.
+          assert.ok(await buttons.first().evaluate(el => {
+            const style = getComputedStyle(el);
+            return el.matches(":focus-visible") && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2 &&
+              parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth) < 0;
+          }), code + " comparison focus ring overlaps the photo");
+        }
         assert.ok(await control.evaluate(el => {
           const rect = el.getBoundingClientRect();
           return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
