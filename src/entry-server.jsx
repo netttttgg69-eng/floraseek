@@ -1,5 +1,5 @@
 import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router-dom/server.mjs";
+import { StaticRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { loadToolPage, loadPlantProfile } from "./toolRoutes.js";
 import { LanguageContext } from "./i18n/context.js";

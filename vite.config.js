@@ -15,6 +15,8 @@ const catalogueImages = ["", "thumbs/"].flatMap(directory =>
     .filter(name => /\.(?:jpe?g|png|webp)$/i.test(name)).map(name => "/images/catalogue/" + directory + name));
 
 export default defineConfig({
+  // Resolve the router re-exports as ESM for the static renderer.
+  ssr: { resolve: { externalConditions: ["node", "module-sync"] } },
   plugins: [react(), {
     name: "medium-feed",
     configureServer: serveMedium,
@@ -25,7 +27,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          "react-runtime": ["react", "react-dom", "react-router-dom"],
+          "react-runtime": ["react", "react-dom", "react-router-dom", "@remix-run/router"],
           "catalogue-photos": ["./src/utils/plantImages.js", "./src/data/plantImageSources.json"],
           // Cache the added catalogue records independently of the application.
           // Detailed guides remain lazy-loaded only when a profile is opened.

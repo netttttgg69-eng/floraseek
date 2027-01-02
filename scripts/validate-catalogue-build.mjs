@@ -91,7 +91,7 @@ for (const { code } of languages) {
   const shared = Object.assign({}, ...await Promise.all(["interface", "names", "site-info", "profiles", "finder"].map(async section =>
     code === "en" ? {} : JSON.parse(await readFile(`src/i18n/catalogs/${code}/${section}.json`, "utf8")))));
   const credits = await readFile("dist" + localizedPath(code, "/about") + "/index.html", "utf8");
-  const creditsByRoute = new Map([...credits.matchAll(/<li><a href="([^"]+)">[^<]*<\/a>(<small class="photo-credit">[\s\S]*?<\/small>)<\/li>/g)]
+  const creditsByRoute = new Map([...credits.matchAll(/<li><a href="([^"]+)"(?: data-discover="true")?>[^<]*<\/a>(<small class="photo-credit">[\s\S]*?<\/small>)<\/li>/g)]
     .map(([, route, caption]) => [route, caption]));
   assert.equal(creditsByRoute.size, plants.filter(plantPhotoCredit).length, code + " credit coverage");
   for (const plant of plants) {
