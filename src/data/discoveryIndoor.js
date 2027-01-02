@@ -226,6 +226,7 @@ export const indoorTraits = {
     "taxon": "Clivia miniata",
     "source": "https://plants.ces.ncsu.edu/plants/clivia-miniata/",
     "traits": {
+      "humanToxicity": ["Toxic to humans"],
       "plantType": ["Herbaceous perennial", "Houseplant"],
       "nativeRegion": ["Africa"],
       "maintenance": ["Low maintenance"],

@@ -22,6 +22,33 @@ const catalog = (locale, section) => read(`../src/i18n/catalogs/${locale}/${sect
 const taxonKey = value => value?.toLowerCase().replace(/\s+/g, " ").trim();
 const isBotanicalAlias = value => /^[A-Z][a-z]+ (?:[a-z][a-z.-]*|×)(?: [a-z][a-z.-]*)*$/.test(value);
 
+// Assert the additional warnings and their exact sources, then compare the
+// earlier fields with the original snapshots. Never rewrite the snapshots.
+function historicalProfile(id) {
+  const current = profiles.find(p => p.plant.id === id);
+  if (id !== "tulip" && id !== "clivia-miniata") return current;
+  const profile = structuredClone(current);
+  const tulip = id === "tulip";
+  const taxon = tulip ? "Tulipa" : "Clivia miniata";
+  const source = "https://plants.ces.ncsu.edu/plants/" + (tulip ? "tulipa" : id) + "/";
+  for (const key of tulip ? ["humanToxicity"] : ["catSafety", "dogSafety", "humanToxicity"]) {
+    const values = key === "humanToxicity" ? ["Toxic to humans"] : ["Toxic"];
+    if (tulip) values.push("Contact irritant");
+    assert.deepEqual(profile.traits[key], values);
+    assert.deepEqual(profile.evidence[key], [{ taxon, source, values }]);
+    assert.deepEqual(profile.index[key], values.map(value => value.toLowerCase().replaceAll(" ", "-")));
+    profile.index[key] = [tulip ? "contact-irritant" : "unknown"];
+    if (tulip) {
+      profile.traits[key] = ["Contact irritant"];
+      profile.evidence[key][0].values = ["Contact irritant"];
+    } else {
+      delete profile.traits[key];
+      delete profile.evidence[key];
+    }
+  }
+  return profile;
+}
+
 test("catalogue additions preserve all previous records, discovery facts and care guides", () => {
   assert.equal(Object.keys(baseline).length, 200);
   assert.equal(plants.length, 310);
@@ -30,11 +57,11 @@ test("catalogue additions preserve all previous records, discovery facts and car
   assert.equal(Object.keys(prior).length, 250);
   assert.equal(latest.length, 60);
   for (const [id, expected] of Object.entries(prior)) {
-    assert.equal(hash([profiles.find(p => p.plant.id === id), guides[id]]), expected, id + " at fc89634");
+    assert.equal(hash([historicalProfile(id), guides[id]]), expected, id + " at fc89634");
   }
   for (const [id, expected] of Object.entries(baseline)) {
     assert.equal(hash(plants.find(plant => plant.id === id)), expected.plant, id + " original plant");
-    assert.equal(hash(profiles.find(profile => profile.plant.id === id)), expected.profile, id + " original discovery facts");
+    assert.equal(hash(historicalProfile(id)), expected.profile, id + " original discovery facts");
     assert.equal(hash(guides[id]), expected.guide, id + " original guide");
   }
   for (const field of ["id", "slug", "name"]) {

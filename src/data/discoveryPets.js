@@ -25,6 +25,7 @@ function extensionHazard(taxon, page) {
 }
 
 export const petsById = {
+  "clivia-miniata": extensionHazard("Clivia miniata", "clivia-miniata"),
   "zz-plant": extensionHazard("Zamioculcas zamiifolia", "zamioculcas-zamiifolia"),
   "fiddle-leaf-fig": extensionHazard("Ficus lyrata", "ficus-lyrata"),
   "anthurium": extensionHazard("Anthurium andraeanum", "anthurium-andraeanum"),

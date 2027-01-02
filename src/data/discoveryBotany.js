@@ -2266,7 +2266,7 @@ export const botanyById = {
       leafShape: ["Lance-shaped", "Linear", "Egg-shaped"],
       season: ["Spring"],
       habit: ["Upright"],
-      humanToxicity: ["Contact irritant"],
+      humanToxicity: ["Toxic to humans", "Contact irritant"],
       lifespan: ["Annual", "Perennial"],
       location: ["Lawn", "Meadow", "Slope", "Path edge", "Woodland garden"],
       placement: ["Outdoors"],

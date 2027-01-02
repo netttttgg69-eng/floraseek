@@ -61,6 +61,19 @@ test("the catalogue exposes each dimension once and keeps a source for every adv
   }
 });
 
+test("known ingestion hazards reach the safety filters without losing tulip's contact warning", () => {
+  const toxic = ids(find("catSafety=toxic&dogSafety=toxic&humanToxicity=toxic-to-humans"));
+  const unknown = ids(find("catSafety=unknown"));
+  const contact = ids(find("humanToxicity=contact-irritant"));
+  for (const id of ["clivia-miniata", "tulip", "foxglove", "oleander", "convallaria-majalis",
+    "daffodil", "azalea", "rhododendron", "kalanchoe"]) {
+    assert.ok(toxic.includes(id), id);
+    assert.ok(!unknown.includes(id), id);
+  }
+  assert.ok(contact.includes("tulip"));
+  assert.ok(!toxic.includes("penstemon-digitalis"), "Foxglove beardtongue is a different taxon");
+});
+
 test("legacy links combine with repeated options, and facet counts respect the other selections", () => {
   const a = "difficulty=easy&category=Houseplants";
   const b = "difficulty=easy&category=Succulents";
