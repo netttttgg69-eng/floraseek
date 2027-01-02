@@ -358,14 +358,21 @@ select { appearance: none; padding-right: 2.3rem; background-image: url("data:im
 
 .comparison-summary, .blog-browser-heading, .blog-card-footer { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .8rem; }
 .comparison-summary { margin-bottom: .9rem; }
-.comparison-scroller { overflow-x: auto; overscroll-behavior-inline: contain; border: 1px solid var(--line); }
+.comparison-scroller { container-type: inline-size; overflow-x: auto; overscroll-behavior-inline: contain; border: 1px solid var(--line); }
 .comparison-table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: left; }
 .comparison-table th, .comparison-table td { padding: .9rem 1.05rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; }
 .comparison-table thead th { vertical-align: bottom; }
-.comparison-table th:first-child { position: sticky; left: 0; z-index: 2; background: var(--ground); width: 10rem; min-width: 8rem; font: 550 .875rem/1.5 var(--sans); }
+.comparison-table th:first-child { position: sticky; left: 0; z-index: 2; background: var(--ground); width: 10rem; min-width: 8rem; max-width: 10rem; overflow-wrap: anywhere; font: 550 .875rem/1.5 var(--sans); }
 .comparison-table tr.different > * { background: var(--surface); }
 .comparison-table tr.different th { color: var(--theme-accent); box-shadow: inset 3px 0 var(--theme-accent); }
-.comparison-table th:not(:first-child), .comparison-table td { min-width: 14rem; max-width: 26rem; }
+.comparison-table th:not(:first-child), .comparison-table td { min-width: min(14rem, 99cqi); max-width: min(26rem, 100cqi - 11rem); overflow-wrap: anywhere; }
+.comparison-plant-header :is(a, button) { scroll-margin: 6px; scroll-margin-inline-start: calc(10rem + 6px); }
+/* Let the labels scroll with the plants when both columns cannot fit. */
+@container (max-width: 25rem) {
+  .comparison-table th:first-child { position: static; }
+  .comparison-table th:not(:first-child), .comparison-table td { max-width: 99cqi; }
+  .comparison-plant-header :is(a, button) { scroll-margin-inline-start: 6px; }
+}
 .comparison-table td { color: var(--muted); }
 .comparison-plant-header { position: relative; display: grid; gap: .6rem; }
 .comparison-plant-header a { font: 400 1.6rem/1.2 var(--serif); }

@@ -59,6 +59,64 @@ async function discovery(context, { prefix, code }) {
   console.log(code, "discovery, profile, quiz, comparison, FloraView and blog landmarks and controls passed");
 }
 
+async function keyboardChanges(context, { prefix, code }) {
+  const page = await context.newPage();
+  await page.goto(prefix + "/find-my-plant");
+  await page.waitForSelector("html[data-flower-theme] .quiz-option");
+  const progress = page.locator(".quiz-progress > span");
+  const question = page.locator(".quiz-question h2");
+  for (const action of ["last", "first"]) {
+    const step = await progress.innerText();
+    await page.locator(".quiz-actions button")[action]().press("Enter");
+    await focused(question);
+    const next = await progress.innerText();
+    assert.notEqual(next, step);
+    assert.ok(await page.getByRole("heading", { name: next }).and(question).count(), code + " missing step in focused question");
+  }
+
+  const seedComparison = () => page.evaluate(() => localStorage.setItem("floraseek-comparison",
+    JSON.stringify(["pothos", "snake-plant", "amsonia-tabernaemontana"])));
+  await seedComparison();
+  await page.goto(prefix + "/compare");
+  const region = page.locator(".comparison-scroller");
+  const buttons = region.locator(".comparison-remove");
+  await buttons.first().waitFor();
+  assert.equal(await buttons.count(), 3);
+  for (const [width, height] of [[320, 710], [667, 320], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    for (const scale of [100, 200]) {
+      await page.evaluate(size => { document.documentElement.style.fontSize = size + "%"; }, scale);
+      await region.focus();
+      const controls = region.locator("thead :is(button, a)");
+      const count = await controls.count();
+      assert.equal(count, 6);
+      for (let i = 0; i < count * 2 - 1; i++) {
+        await page.keyboard.press(i < count ? "Tab" : "Shift+Tab");
+        const control = controls.nth(i < count ? i : count * 2 - i - 2);
+        await focused(control);
+        assert.ok(await control.evaluate(el => {
+          const rect = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        }), `${code} ${width}px ${scale}% comparison focus obscured at step ${i}`);
+      }
+    }
+  }
+  await buttons.nth(1).press("Enter");
+  await focused(buttons.nth(1));
+  await buttons.last().press("Enter");
+  await focused(buttons.first());
+  await buttons.first().press("Enter");
+  const emptyHeading = page.locator(".compare-page .empty-state > h2");
+  await focused(emptyHeading);
+  await seedComparison();
+  await page.reload();
+  await buttons.first().waitFor();
+  await page.locator(".compare-page .page-heading-actions button").press("Enter");
+  await focused(emptyHeading);
+  await page.close();
+  console.log(code, "quiz step labels, comparison focus visibility, removal and clear passed");
+}
+
 async function navigation(page, { prefix, code }) {
   await visitGarden(page, prefix);
   assert.equal(await page.locator("html").getAttribute("lang"), code);
@@ -162,6 +220,7 @@ try {
     await page.close();
     await privacy(context, locale);
     await discovery(context, locale);
+    await keyboardChanges(context, locale);
   }
   for (const [name, value] of [["globalPrivacyControl", true], ["doNotTrack", "1"]]) {
     const page = await context.newPage();

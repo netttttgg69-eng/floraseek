@@ -1,7 +1,7 @@
 import { plantChoice } from "../i18n/plantChoice.js";
 import { useLanguage } from "../i18n/context.js";
 import { ArrowRight, GitCompareArrows, Trash2, X } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import Badge from "../components/Badge.jsx";
 import PlantImage from "../components/PlantImage.jsx";
@@ -29,6 +29,29 @@ export default function ComparePage() {
       labelFor, t, locale, profileFor: getProfileById })
   ), [selectedPlants, t, locale]);
 
+  const header = useRef(null);
+  const emptyHeading = useRef(null);
+  const pendingColumn = useRef(null);
+
+  // Restore focus only for a removal here. An edit in another tab must not move it.
+  useEffect(() => {
+    const index = pendingColumn.current;
+    if (index === null) return;
+    pendingColumn.current = null;
+    const buttons = header.current?.querySelectorAll(".comparison-remove");
+    (buttons?.[index] ?? buttons?.[index - 1] ?? emptyHeading.current)?.focus();
+  }, [selectedPlants]);
+
+  function removeColumn(id, index) {
+    pendingColumn.current = index;
+    if (removeFromComparison(id).includes(id)) pendingColumn.current = null;
+  }
+
+  function clearColumns() {
+    pendingColumn.current = 0;
+    if (clearComparison().length) pendingColumn.current = null;
+  }
+
   return (
     <section className="page-section compare-page">
       <div className="container">
@@ -47,7 +70,7 @@ export default function ComparePage() {
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
             {selectedPlants.length > 0 && (
-              <button className="button secondary" type="button" onClick={clearComparison}>
+              <button className="button secondary" type="button" onClick={clearColumns}>
                 {t("Clear all")}
                 <Trash2 size={17} aria-hidden="true" />
               </button>
@@ -58,7 +81,7 @@ export default function ComparePage() {
         {selectedPlants.length === 0 ? (
           <div className="empty-state">
             <GitCompareArrows size={42} aria-hidden="true" />
-            <h2>{t("No plants selected yet")}</h2>
+            <h2 ref={emptyHeading} tabIndex={-1}>{t("No plants selected yet")}</h2>
             <p>
               {t("Select Compare on two plant cards or profiles, then return here to see the differences.")}
             </p>
@@ -89,16 +112,17 @@ export default function ComparePage() {
             <div className="comparison-scroller" role="region" tabIndex={0} aria-label={t("Selected plant comparison")}>
               <table className="comparison-table">
                 <caption className="sr-only">{t("Selected plants and their characteristics")}</caption>
-                <thead>
+                <thead ref={header} onFocus={event =>
+                  event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
                   <tr>
                     <th scope="col">{t("Characteristic")}</th>
-                    {selectedPlants.map((plant) => (
+                    {selectedPlants.map((plant, index) => (
                       <th scope="col" key={plant.id}>
                         <div className="comparison-plant-header">
                           <PlantImage plant={plant} />
                           <button className="icon-button comparison-remove" type="button"
                             aria-label={t("Remove {name} from comparison", { name: plantChoice(t, plant) })}
-                            onClick={() => removeFromComparison(plant.id)}>
+                            onClick={() => removeColumn(plant.id, index)}>
                             <X size={17} aria-hidden="true" />
                           </button>
                           <Badge category="category" value={plant.category} />

@@ -22,6 +22,8 @@ export default function FindMyPlantPage() {
   const [stepIndex, setStepIndex] = useState(0);
   const isResultsStep = stepIndex >= quizQuestions.length;
   const currentQuestion = quizQuestions[stepIndex];
+  const stepLabel = isResultsStep ? t("Results")
+    : t("Question {current} of {total}", { current: stepIndex + 1, total: quizQuestions.length });
   const progress = isResultsStep
     ? 100
     : Math.round(((stepIndex + 1) / quizQuestions.length) * 100);
@@ -85,7 +87,7 @@ export default function FindMyPlantPage() {
 
         <div className="quiz-shell">
           <div className="quiz-progress" role="progressbar" aria-valuenow={progress} aria-label={t("Quiz progress: {progress}% complete", { progress })}>
-            <span>{isResultsStep ? t("Results") : t("Question {current} of {total}", { current: stepIndex + 1, total: quizQuestions.length })}</span>
+            <span>{stepLabel}</span>
             <div className="quiz-progress-track">
               <span style={{ width: `${progress}%` }} />
             </div>
@@ -93,7 +95,9 @@ export default function FindMyPlantPage() {
 
           {!isResultsStep ? (
             <div className="quiz-question" key={currentQuestion.id}>
-              <h2 tabIndex={-1} ref={heading} id={`quiz-question-${currentQuestion.id}`}>{t(currentQuestion.title)}</h2>
+              <h2 tabIndex={-1} ref={heading} id={`quiz-question-${currentQuestion.id}`}>
+                <span className="sr-only">{stepLabel} </span>{t(currentQuestion.title)}
+              </h2>
               <div
                 className="quiz-options"
                 role="radiogroup"
