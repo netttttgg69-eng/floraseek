@@ -1,26 +1,26 @@
 # Floraseek 2.0 device and accessibility test
 
-[Open the preview](https://floraseek-5sztrxs10-floraseek.vercel.app/) · [Français](https://floraseek-5sztrxs10-floraseek.vercel.app/fr/) · [简体中文](https://floraseek-5sztrxs10-floraseek.vercel.app/zh-hans/)
+[Open the preview](https://floraseek-m8yepbuz7-floraseek.vercel.app/) · [Français](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/) · [简体中文](https://floraseek-m8yepbuz7-floraseek.vercel.app/zh-hans/)
 
 ![Scan to open the same Floraseek test build on a phone](preview-qr.png)
 
-**Candidate `af2c1b6` · Preview only**
+**Candidate `de9bd12` · Preview only**
 
-This address includes the [approved French giant taro correction](editorial-review.md#french-giant-taro). Records on the earlier preview stay in that browser and origin. Start with synthetic data here. Stay on the [same preview address](https://floraseek-5sztrxs10-floraseek.vercel.app/) throughout the test. If the address changes to a different host during an internal journey, stop and record which control took you there. Do not use the production site for this test.
+This Git preview includes the [two French proposals](editorial-review.md#other-french-descriptions-for-review) and the [approved French giant taro correction](editorial-review.md#french-giant-taro). Records on the earlier preview stay in that browser and origin. Start with synthetic data here. Stay on the [same preview address](https://floraseek-m8yepbuz7-floraseek.vercel.app/) throughout the test. If the address changes to a different host during an internal journey, stop and record which control took you there. Do not use the production site for this test.
 
 ## Before you start
 
-- Use a spare browser profile or test device. Treat the preview link as public. Use made-up names and a plain test picture without people, location or identifying details. The [preview plant photo](https://floraseek-5sztrxs10-floraseek.vercel.app/images/catalogue/amsonia-tabernaemontana.webp) is available as a test file on devices that support WebP. Never import a real garden, backup, reward ledger or photo.
+- Use a spare browser profile or test device. Treat the preview link as public. Use made-up names and a plain test picture without people, location or identifying details. The [preview plant photo](https://floraseek-m8yepbuz7-floraseek.vercel.app/images/catalogue/amsonia-tabernaemontana.webp) is available as a test file on devices that support WebP. Never import a real garden, backup, reward ledger or photo.
 - Use a regular browser tab for the restart test. Keep the same browser, profile and preview address. Local storage belongs to that combination. A different phone or origin should start empty.
 - Record the device, software versions, language and accessibility settings below. Use the tester's preferred screen reader gestures and speech rate. On shared devices record the original settings and restore them afterward.
-- Use the [English garden](https://floraseek-5sztrxs10-floraseek.vercel.app/my-garden) to start without asking for location, notifications or an account. Select a different language in the site menu. Repeat key actions in English, French and Simplified Chinese with a reader of each language. A saved language can affect the next visit to the homepage. The links below open English pages. To keep a different language, use the site navigation after choosing it.
+- Use the [English garden](https://floraseek-m8yepbuz7-floraseek.vercel.app/my-garden) to start without asking for location, notifications or an account. Select a different language in the site menu. Repeat key actions in English, French and Simplified Chinese with a reader of each language. A saved language can affect the next visit to the homepage. The links below open English pages. To keep a different language, use the site navigation after choosing it.
 
 ## First pass on each device
 
 | ID | Action | Expected result |
 | --- | --- | --- |
 | A | Start at My Garden. Move by heading and landmark. Open the menu, search, language picker and backup dialog one at a time, then dismiss them. With a keyboard, use Tab, Shift+Tab, Enter and Escape. | One main heading, a keyboard bypass to content and controls with meaningful spoken names. Expanded state changes. The dialog traps focus until closed. Closing returns focus to the opener. |
-| B | In [Finder](https://floraseek-5sztrxs10-floraseek.vercel.app/finder), type **Amsonia tabernaemontana**. Open [Eastern Bluestar](https://floraseek-5sztrxs10-floraseek.vercel.app/plants/amsonia-tabernaemontana), expand the guide sections, save and select for comparison. Repeat with Pothos. | The search result leads to the matching name and labeled photo. Guide buttons announce expanded state. Saved and comparison states persist. [Comparison](https://floraseek-5sztrxs10-floraseek.vercel.app/compare) has understandable row and column labels. |
+| B | In [Finder](https://floraseek-m8yepbuz7-floraseek.vercel.app/finder), type **Amsonia tabernaemontana**. Open [Eastern Bluestar](https://floraseek-m8yepbuz7-floraseek.vercel.app/plants/amsonia-tabernaemontana), expand the guide sections, save and select for comparison. Repeat with Pothos. | The search result leads to the matching name and labeled photo. Guide buttons announce expanded state. Saved and comparison states persist. [Comparison](https://floraseek-m8yepbuz7-floraseek.vercel.app/compare) has understandable row and column labels. |
 | C | Add the same plant twice to My Garden as **Window A** and **Window B**. Type with the on-screen keyboard open. Create a care task for A, snooze it and complete it once. | Keyboard leaves the current field and save action reachable. The two plants stay distinguishable. Only A changes and has one completion. The next date and status are understandable without colour. |
 | D | On A, record two journal entries on different dates, one with a test image. Compare entries. Cancel a second image selection. Rotate while editing. | Dates, photo and observations remain with A. Cancel and rotation preserve edits. The reader can identify the controls and move out of the comparison. |
 | E | In FloraDoctor, record yellow leaves with wet soil, dim light and a steady pace. Review without saving a photo. | The review notice appears. No unapproved explanations appear on this host. Dismissing returns to the opening control. |
@@ -29,8 +29,8 @@ This address includes the [approved French giant taro correction](editorial-revi
 ## Second pass and stress cases
 
 1. **Layout and motion.** With large text, reduced motion and zoom, repeat A–D in portrait and landscape. At 200% and 400% desktop zoom check that visible focus stays on screen. A wide table can scroll within its frame. Controls and text elsewhere should remain readable and reachable. Repeat with a contrasting FlowerBucks theme.
-2. **Discovery.** Finish the [quiz](https://floraseek-5sztrxs10-floraseek.vercel.app/find-my-plant) with a keyboard or screen reader, go back and change an answer. Check the spoken question number and results. Try a search with no matches on the [blog](https://floraseek-5sztrxs10-floraseek.vercel.app/blog) and recover by clearing it. Find a photo credit in [About](https://floraseek-5sztrxs10-floraseek.vercel.app/about#image-credits).
-3. **Visual editor.** In [FloraView](https://floraseek-5sztrxs10-floraseek.vercel.app/floraview), choose the sample room. Add and move a plant using the layer controls, save, reopen and export a PNG. Confirm the file opens and the layer controls are usable without dragging.
+2. **Discovery.** Finish the [quiz](https://floraseek-m8yepbuz7-floraseek.vercel.app/find-my-plant) with a keyboard or screen reader, go back and change an answer. Check the spoken question number and results. Try a search with no matches on the [blog](https://floraseek-m8yepbuz7-floraseek.vercel.app/blog) and recover by clearing it. Find a photo credit in [About](https://floraseek-m8yepbuz7-floraseek.vercel.app/about#image-credits).
+3. **Visual editor.** In [FloraView](https://floraseek-m8yepbuz7-floraseek.vercel.app/floraview), choose the sample room. Add and move a plant using the layer controls, save, reopen and export a PNG. Confirm the file opens and the layer controls are usable without dragging.
 4. **Errors.** In the second profile, cancel a backup import, then select a harmless invalid text file where supported. Check for readable and announced feedback, an available retry and an intact garden. Deny an optional permission if prompted. Verify the core workflow remains usable.
 
 ## Retest the editorial changes
@@ -38,7 +38,10 @@ This address includes the [approved French giant taro correction](editorial-revi
 1. In French Finder, search for **Palmier bambou**. Save and compare both results. Confirm that *Rhapis excelsa* and *Chamaedorea seifrizii* remain distinguishable by keyboard and speech. Try adding each without a nickname.
 2. Read the pet guide and beginner article in each language. Check urgency, wet and dry conditions and the localized source label against the [review register](editorial-review.md).
 3. In FloraDoctor, check the privacy and diagnosis limits before entering information. Repeat E with a rapid change. The public screen should continue to withhold explanations.
-4. Open [Alocasia géant](https://floraseek-5sztrxs10-floraseek.vercel.app/fr/plants/alocasia-macrorrhizos). Expand **Comment entretenir votre plante** and check that the ingestion warning and the distinction from food taro are accessible. Add two plants as **Fenêtre A** and **Fenêtre B**. Check the accents and specimen-specific action names after reload.
+4. Open [Alocasia géant](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/alocasia-macrorrhizos). Expand **Comment entretenir votre plante** and check that the ingestion warning and the distinction from food taro are accessible. Add two plants as **Fenêtre A** and **Fenêtre B**. Check the accents and specimen-specific action names after reload.
+5. Follow Finder to [French tarragon](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/artemisia-dracunculus) and [Jack-in-the-pulpit](https://floraseek-m8yepbuz7-floraseek.vercel.app/fr/plants/arisaema-triphyllum). Check that the care precautions are accessible. Compare each page description with the [French proposals](editorial-review.md#other-french-descriptions-for-review) using the offline reader.
+6. In FloraView, download a synthetic two-layer design before and after a restart, resize and rotation. Repeat after editing a large photo. Check the background, crop, placement, layer order and dimensions. Record any differing exports, browser version and steps. Keep files local. Two intermittent Chrome byte mismatches remain unexplained despite passing reruns.
+7. Review contrast on images, translucent panels, selected controls and focus indicators across all four themes. Check the enlarged About and Contact headings, photo-credit targets and the links to official accounts.
 
 ## Evidence to retain locally
 

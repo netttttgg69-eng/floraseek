@@ -1,8 +1,10 @@
 # Floraseek 2.0 release readiness
 
-**[Device testing preview](https://floraseek-5sztrxs10-floraseek.vercel.app/) ready. Production remains on hold.** The project owner approved all 310 entries, additional photos and preview testing on devices and with assistive technology. Use the [QR code, test steps and results matrix](device-testing.md). [Open decisions](#release-decisions-and-owners) include physical devices, screen readers, independent review and production authorization. Production, domains, repository remotes and real user records were untouched.
+**[Test the Git preview](https://floraseek-m8yepbuz7-floraseek.vercel.app/) · `de9bd12` · Production on hold.** Use the [current results, production plan and rollback procedure](production-release.md), [device checklist and QR code](device-testing.md) and [independent editorial review](editorial-review.md). The application commit includes the approved 310-entry catalogue and additional photos. The [release decisions](#release-decisions-and-owners) still require human review and authorization.
 
-## Hosted preview
+## Previous adapter preview
+
+The following evidence through the earlier accessibility retests belongs to earlier builds. It is retained for comparison. Use the Git preview linked above for all new tests.
 
 | Item | Evidence |
 | --- | --- |
@@ -25,7 +27,7 @@ The preview was submitted directly to Vercel without a Git push. A temporary bui
 - **WebKit.** An ephemeral Mac web view checked four routes in three languages at three zoom levels. All 36 cases passed. Speech, hardware keyboards on phones, virtual keyboards, rotation and actual device storage still need manual testing.
 - **Accessibility.** The first preview had automated violations in eight of 56 states. The revised preview returned zero violations in 56 states across English at 390 and 1440 px, French at 320 px and Simplified Chinese at 390 px. The only rule with incomplete results was colour contrast. The [device review](#device-and-accessibility-review) separates native Safari results, simulated checks and outstanding speech tests.
 
-### Approved French description and current verification
+### Approved French description on the earlier preview
 
 The [French giant taro description](editorial-review.md#french-giant-taro) is the sole metadata correction since `f643ed3`. The standard description, Open Graph and WebPage JSON-LD now carry the same warning. Verified all three on the hosted page, through Finder navigation and after reload in every language. Main text on 27 hosted pages matched the archived build. The private review reader includes all 170 custom title and description pairs.
 
@@ -56,7 +58,7 @@ The checkout passed the 11 existing isolated Chrome suites and the new accessibi
 
 The following baseline counts and performance comparisons describe the earlier 310-entry build. See [local verification](#repeat-local-verification) to repeat the checks.
 
-## Candidate and evidence
+## Original catalogue candidate and evidence
 
 - **Approved baseline and local fallback** — `cbf91b1` captures the 178 approved files with their original content. Its clean build matched the previously reviewed local build across all page heads and the six initial asset sizes. It includes the new routes and credits. Reverting to the earlier 300-entry client would hide ten profiles.
 - **Application** — `8b31729` keeps only the shared FlowerBucks keys and formatting helpers on the initial path. Wallet mutations load with the existing deferred wallet. Storage keys, behavior, database version and dependency versions are unchanged.
@@ -169,16 +171,17 @@ See [storage contracts](companion-storage.md), [My Garden](my-garden.md), [care]
 
 ## Repeat local verification
 
-Use separate empty directories for archives. Keep both local builds unchanged while browser tests are running. Use `3aecae9`, the first commit with the approved warning, for a strict comparison. Use a separate, unmodified archive of `f643ed3` for the earlier rollback target. Running the strict checker directly against that older build must report a head change at `fr/plants/alocasia-macrorrhizos/index.html`. Keep the checker strict for future comparisons. It requires Node, npm, cached locked dependencies, Git and installed Chrome. Run the WebKit command separately on a Mac with Swift and WebKit.
+Use clean archives with Node 24, npm, cached locked dependencies, Git and installed Chrome. The pinned application is the strict comparison baseline. For recovery also build the previous 2.0 preview and the verified pre-garden production client. Keep the builds intact while the tests run. Run the Mac suite separately with Swift and WebKit. If dependencies are uncached, allow a normal locked install by omitting `--offline`.
 
 ```sh
 set -e
 work=$(mktemp -d)
-mkdir "$work/baseline" "$work/candidate" "$work/previous"
-git archive 3aecae9 | tar -x -C "$work/baseline"
-git archive f643ed3 | tar -x -C "$work/previous"
+mkdir "$work/baseline" "$work/candidate" "$work/previous" "$work/legacy"
+git archive de9bd12 | tar -x -C "$work/baseline"
+git archive af2c1b6 | tar -x -C "$work/previous"
+git archive 4502864 | tar -x -C "$work/legacy"
 git archive HEAD | tar -x -C "$work/candidate"
-for build in baseline previous
+for build in baseline previous legacy
 do
   (cd "$work/$build" && npm ci --offline --no-audit --no-fund && npm run build)
 done
@@ -190,7 +193,7 @@ npm run build
 npm run test:build
 npm run check:release -- "$work/baseline"
 node --expose-gc scripts/measure-foundation.mjs
-FLORASEEK_PREVIOUS_DIST="$work/previous/dist" npm run test:rollback
+FLORASEEK_LEGACY_DIST="$work/legacy/dist" FLORASEEK_PREVIOUS_DIST="$work/previous/dist" npm run test:rollback
 npm run test:release
 npm run test:accessibility
 npm run test:catalogue
@@ -207,7 +210,7 @@ npm run test:doctor
 Run `npm run test:webkit` in the candidate directory for the optional Mac suite. For additional recovery tests, extract the 300-entry revisions `50f4802` (Phase 8), `027f907` (Phase 7) and `7e09000` (Phase 6) from the original repository. Install and build each in a separate directory as above. From the candidate directory repeat `npm run test:rollback` with `FLORASEEK_PREVIOUS_DIST` pointing to each absolute dist path. Without that variable the rollback test exercises a same-build restart only. Use only trusted local builds. The Chrome harness intercepts simulated origins and the Mac test serves local files on a temporary loopback port. For an optional network check limited to the current preview, run the following from the candidate directory. This mode disables redirects. The default audit without arguments targets production.
 
 ```sh
-npm run audit:crawlers -- --preview-only=https://floraseek-5sztrxs10-floraseek.vercel.app --json="$work/preview-audit.json"
+npm run audit:crawlers -- --preview-only=https://floraseek-m8yepbuz7-floraseek.vercel.app --json="$work/preview-audit.json"
 ```
 
 ## Release decisions and owners
@@ -216,10 +219,10 @@ The catalogue decision is closed. The remaining roles are proposed. Local automa
 
 | Decision or issue | Responsible role | Required evidence or disposition |
 | --- | --- | --- |
-| Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Retain `cbf91b1` as the original catalogue snapshot. Use `3aecae9` as the metadata baseline after the authorized French change. |
-| French metadata | Project owner and French editor | **Giant taro resolved.** Two other [wording proposals](editorial-review.md#other-french-descriptions-for-review) remain outside this approval. The preview keeps their current wording. |
+| Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Retain `cbf91b1` as the original catalogue snapshot. Use `de9bd12` as the current build baseline. |
+| French metadata | Project owner and French editor | **Giant taro resolved.** Two other [wording proposals](editorial-review.md#other-french-descriptions-for-review) are in the Git preview for review. Obtain independent French, safety and horticultural decisions and owner acceptance before release. |
 | Hardware and accessibility | QA and accessibility leads | Confirm the device matrix and record manual VoiceOver, TalkBack, NVDA, zoom, touch, photo, storage and recovery results. Resolve any essential workflow failures and rerun the affected suite. |
 | Content and translations | Editorial and language reviewers | Complete independent review of the [editorial findings](editorial-review.md) in English, French and Simplified Chinese. Public FloraDoctor supports observations only. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
-| Runtime and tooling | Frontend maintainer | Track entry size, slower-device memory and dependency maintenance. Review existing ESLint 8 and transitive deprecations and npm notices for esbuild and fsevents. No dependency bump or registry audit was performed. |
+| Runtime and tooling | Frontend maintainer | Track entry size, slower-device memory and dependency maintenance. Review existing ESLint 8 and transitive deprecations and npm notices for esbuild and fsevents. The Git preview includes the audited dependency fixes. Both full and production-only npm audits reported zero known vulnerabilities at verification. |
 | Field performance and privacy | Performance and privacy leads | Compare equivalent authorized field samples when available. Check the real collector and host behavior separately with synthetic sessions under an approved plan. No customer data is needed in the report. |
 | Launch authorization | Release owner and project owner | Identify the production target, approved release artifact and compatible rollback artifact. Record operator, date, prior milestone acceptance, open risks and explicit authorization. Until then, keep the hosted candidate in preview only. |
