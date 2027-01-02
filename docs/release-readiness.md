@@ -1,6 +1,6 @@
 # Floraseek 2.0 release readiness
 
-**[Test the Git preview](https://floraseek-m8yepbuz7-floraseek.vercel.app/) · `de9bd12` · Production on hold.** Use the [current results, production plan and rollback procedure](production-release.md), [device checklist and QR code](device-testing.md) and [independent editorial review](editorial-review.md). The application commit includes the approved 310-entry catalogue and additional photos. The [release decisions](#release-decisions-and-owners) still require human review and authorization.
+**[Test the Git preview](https://floraseek-5lojephd7-floraseek.vercel.app/) · `215b48a` · Production on hold.** Use the [current results, production plan and rollback procedure](production-release.md), [device checklist and QR code](device-testing.md) and [independent editorial review](editorial-review.md). The application commit includes the approved 310-entry catalogue and additional photos. The [release decisions](#release-decisions-and-owners) still require human review and authorization.
 
 ## Previous adapter preview
 
@@ -177,7 +177,7 @@ Use clean archives with Node 24, npm, cached locked dependencies, Git and instal
 set -e
 work=$(mktemp -d)
 mkdir "$work/baseline" "$work/candidate" "$work/previous" "$work/legacy"
-git archive de9bd12 | tar -x -C "$work/baseline"
+git archive 215b48a | tar -x -C "$work/baseline"
 git archive af2c1b6 | tar -x -C "$work/previous"
 git archive 4502864 | tar -x -C "$work/legacy"
 git archive HEAD | tar -x -C "$work/candidate"
@@ -210,7 +210,7 @@ npm run test:doctor
 Run `npm run test:webkit` in the candidate directory for the optional Mac suite. For additional recovery tests, extract the 300-entry revisions `50f4802` (Phase 8), `027f907` (Phase 7) and `7e09000` (Phase 6) from the original repository. Install and build each in a separate directory as above. From the candidate directory repeat `npm run test:rollback` with `FLORASEEK_PREVIOUS_DIST` pointing to each absolute dist path. Without that variable the rollback test exercises a same-build restart only. Use only trusted local builds. The Chrome harness intercepts simulated origins and the Mac test serves local files on a temporary loopback port. For an optional network check limited to the current preview, run the following from the candidate directory. This mode disables redirects. The default audit without arguments targets production.
 
 ```sh
-npm run audit:crawlers -- --preview-only=https://floraseek-m8yepbuz7-floraseek.vercel.app --json="$work/preview-audit.json"
+npm run audit:crawlers -- --preview-only=https://floraseek-5lojephd7-floraseek.vercel.app --json="$work/preview-audit.json"
 ```
 
 ## Release decisions and owners
@@ -219,7 +219,7 @@ The catalogue decision is closed. The remaining roles are proposed. Local automa
 
 | Decision or issue | Responsible role | Required evidence or disposition |
 | --- | --- | --- |
-| Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Retain `cbf91b1` as the original catalogue snapshot. Use `de9bd12` as the current build baseline. |
+| Catalogue and accepted baseline | Project owner | **Resolved.** Approved all 310 entries and additional photos. Verified a clean build and reconciled the sitemap. Retain `cbf91b1` as the original catalogue snapshot. Use `215b48a` as the current build baseline. |
 | French metadata | Project owner and French editor | **Owner approval complete.** Giant taro, [French tarragon and Jack-in-the-pulpit](editorial-review.md#other-french-descriptions-for-review) are approved. Independent language, horticulture and safety reviews remain open. |
 | Hardware and accessibility | QA and accessibility leads | Confirm the device matrix and record manual VoiceOver, TalkBack, NVDA, zoom, touch, photo, storage and recovery results. Resolve any essential workflow failures and rerun the affected suite. |
 | Content and translations | Editorial and language reviewers | Complete independent review of the [editorial findings](editorial-review.md) in English, French and Simplified Chinese. Public FloraDoctor supports observations only. Follow the [FloraDoctor review register](floradoctor.md#editorial-review-before-public-use). Keep possible causes restricted to local preview. Publishing them requires a separate reviewed change. |
